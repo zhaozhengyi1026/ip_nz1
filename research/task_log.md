@@ -735,3 +735,36 @@
 ### 下一步
 
 - 完成首次提交和推送，再让 SuperPOD 工作目录切换为 Git 克隆/拉取工作流。
+
+---
+
+## 2026-09-25 22:47–22:58 — 通过 H800 计算节点预检并建立远端 Git 工作树
+
+### 工作
+
+- 提交修复后的作业 `613389`，在 `normal` 分区单卡计算节点运行 NVIDIA PyTorch 25.08 容器。
+- 读取并核对 GPU、驱动、Python、PyTorch/CUDA/cuDNN、bf16、Slurm 环境和存储产物。
+- 将本地首次提交 `91dc0f7` 推送至 GitHub `main`。
+- 因仓库为私有且 SuperPOD 未配置 GitHub 凭证，生成完整 Git bundle，经 `rsync` 传输后在 `/scratch/mscbdtspod2026/zzhaodn/ip_nz1` 克隆并切换到 `main`。
+- 检查 SuperPOD 上的 Hugging Face 登录与缓存状态，不读取任何 token 内容。
+
+### 成果
+
+- 作业 `613389` 状态 `COMPLETED`、退出码 0、耗时 57 秒。
+- 实测 GPU 为 NVIDIA H800，显存 81,559 MiB，驱动 580.173.02，compute capability 9.0。
+- 容器 Python 3.12.3；PyTorch `2.8.0a0+34c6371d24.nv25.08`；CUDA 13.0；cuDNN 9.12；CUDA 可用且 bf16 支持为真。
+- 工作目录文件系统报告约 5 TiB 可用，远高于图像、模型和运行产物的初期需求。
+- 远端 Git 工作树固定在提交 `91dc0f79f187b3156fc8e4595f75d09661de784a`，工作树干净，hidden-label CSV 未被克隆。
+- SuperPOD 当前无 Hugging Face token 文件、CLI 或 hub 缓存；Gemma 许可与账号认证成为模型访问的下一道外部门槛。
+
+### 限制/问题
+
+- 私有 GitHub 仓库无法在 SuperPOD 无凭证直接 `git pull`；当前用完整 bundle 完成首次克隆。以后可传增量 bundle，或由用户为集群配置 GitHub 凭证。
+- `SLURM_JOB_GPUS=2` 表示分配到节点内 GPU 编号 2；容器内经 `CUDA_VISIBLE_DEVICES=0` 重映射后仅看到 1 张卡，符合单 GPU 请求。
+- 预检只验证基础框架；尚未安装 Transformers/Hugging Face 依赖，也尚未验证模型访问和图像推理。
+
+### 下一步
+
+1. 在同一容器基础上创建持久虚拟环境并冻结依赖。
+2. 用户在 Hugging Face 接受 Gemma 3 12B 条款并在 SuperPOD 安全登录。
+3. 运行 checkpoint revision 与 Yes/No tokenizer 审计，然后下载 10 张 smoke 图像并做真实推理。

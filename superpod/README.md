@@ -33,6 +33,11 @@ scheduled gate. It requests one GPU for ten minutes on `normal`, follows the
 cluster's 1-GPU-to-28-CPU allocation ratio, and runs the check inside NVIDIA's
 PyTorch 25.08 container. Submit it only from the synchronized scratch worktree.
 
+After that gate succeeds, `superpod/setup_env_job.sbatch` creates a persistent
+virtual environment under project scratch. It inherits the container's tested
+PyTorch build, installs only the remaining smoke-test dependencies, and freezes
+the resolved package set to `artifacts/pip-freeze-setup.txt`.
+
 ## Hard gates
 
 - `nvidia-smi` must succeed in the scheduled job.

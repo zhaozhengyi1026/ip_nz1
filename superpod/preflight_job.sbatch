@@ -12,7 +12,7 @@
 
 set -euo pipefail
 
-work_dir=/scratch/mscbdtspod2026/zzhaodn/benchmark-drift-audit
+work_dir=/scratch/mscbdtspod2026/zzhaodn/ip_nz1
 artifact_dir="$work_dir/artifacts/preflight-$SLURM_JOB_ID"
 container_image='nvcr.io#nvidia/pytorch:25.08-py3'
 
