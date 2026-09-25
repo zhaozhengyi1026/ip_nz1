@@ -768,3 +768,46 @@
 1. 在同一容器基础上创建持久虚拟环境并冻结依赖。
 2. 用户在 Hugging Face 接受 Gemma 3 12B 条款并在 SuperPOD 安全登录。
 3. 运行 checkpoint revision 与 Yes/No tokenizer 审计，然后下载 10 张 smoke 图像并做真实推理。
+
+---
+
+## 2026-09-25 22:59–23:10 — 安装推理环境并通过模型访问/tokenizer 硬门槛
+
+### 工作
+
+- 提交环境安装作业 `613397`，基于已验证的 NVIDIA PyTorch 25.08 容器，在项目 scratch 创建持久 venv。
+- 安装 Transformers、Accelerate、Hugging Face Hub、qwen-vl-utils 等依赖，并保存完整 `pip freeze`。
+- 用户在项目 `HF_HOME` 中安全登录 Hugging Face 并接受 Gemma 3 12B 条款；token 未通过聊天、日志或 Git 传递。
+- 新建并提交模型访问审计作业；CPU 分区作业 `613403` 在容器启动前失败，随后在已验证的 `normal` 分区重提为 `613405`。
+- 使用 Hugging Face API 和各模型 tokenizer 验证三个候选 checkpoint 的访问权限、精确 revision，以及六种 Yes/No 字符串的 tokenization。
+
+### 证据
+
+- 环境作业：`613397`，`COMPLETED`，退出码 0，耗时 1 分 29 秒。
+- 模型审计作业：`613405`，`COMPLETED`，退出码 0，耗时 1 分 17 秒。
+- 远端环境：`/scratch/mscbdtspod2026/zzhaodn/envs/pytorch2508`。
+- 非秘密审计产物：`/scratch/mscbdtspod2026/zzhaodn/ip_nz1/artifacts/model-access-613405.json`。
+- 依赖冻结：`/scratch/mscbdtspod2026/zzhaodn/ip_nz1/artifacts/pip-freeze-setup.txt`。
+
+### 成果
+
+- 环境解析为 PyTorch `2.8.0a0+34c6371d24.nv25.08`、Transformers `5.17.0`、Hugging Face Hub `1.33.0`，CUDA 在作业内可用。
+- Qwen3-VL-8B-Instruct 可访问，revision：`0c351dd01ed87e9c1b53cbc748cba10e6187ff3b`。
+- Gemma 3 12B IT 可访问，gating 状态为 `manual`，revision：`96b6f1eccf38110c56df3a15bffe176da04bfd80`。
+- Qwen2-VL-7B-Instruct 可访问，revision：`eed13092ef92e448dd6875b2a00151bd3f7db0ac`。
+- 三个 tokenizer 中 `Yes`、` yes`、`No`、` no`、`YES`、`NO` 均为单 token；下一 token logit 概率方案具备实现基础。
+- Qwen3-VL 与 Qwen2-VL 的六个 token ID 相同；Gemma 使用另一套 ID，正式实现必须按 tokenizer/revision 动态记录，不能硬编码跨模型共享 ID。
+- GitHub 已包含模型访问审计作业，当前远端最新提交为 `1286a0e`。
+
+### 限制/问题
+
+- CPU 分区作业 `613403` 以 Slurm `0:53` 在启动前失败且无应用日志，说明当前 Pyxis/NVIDIA 容器路径不适用于该分区；后续容器作业暂用 `normal`。
+- 当前 `requirements-smoke.txt` 的 `transformers>=4.57.0` 解析到了 5.17.0。访问审计通过，但必须以真实图像推理验证模型类和 processor API 后再冻结版本范围。
+- 模型权重尚未下载，10 张 EvalMuse smoke 图像尚未获取或做文件完整性检查。
+
+### 当前断点/下一步
+
+1. 继续读取 EvalMuse 官方 `scripts/download.sh` 和 Hugging Face 数据集结构，优先只下载 smoke manifest 所需的 10 张图；若仓库只提供整包，则评估流式/按文件下载与 54.6 GB 整包方案。
+2. 校验 10 个 `img_path`、图像可解码性、尺寸与 SHA-256。
+3. 实现两个 holistic judge 的下一 token Yes/No 概率推理，先单图，再跑 10 图 smoke，并记录峰值显存、延迟与失败模式。
+4. smoke 通过后再实现 prompt-only atomic question 生成与缓存；不读取 hidden labels。
