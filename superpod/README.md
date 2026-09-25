@@ -38,6 +38,11 @@ virtual environment under project scratch. It inherits the container's tested
 PyTorch build, installs only the remaining smoke-test dependencies, and freezes
 the resolved package set to `artifacts/pip-freeze-setup.txt`.
 
+Once the user has logged in with a read-only Hugging Face token under the
+project `HF_HOME`, submit `superpod/model_access_job.sbatch`. It runs on the CPU
+partition, records exact model revisions and tokenizer variants, and never
+writes the token to an artifact.
+
 ## Hard gates
 
 - `nvidia-smi` must succeed in the scheduled job.
