@@ -1,0 +1,11 @@
+sample_id,prompt_group,prompt,generator,img_path,split,experiment_pool,paired_holdout_prompt,smoke_order,smoke_role
+072ca0d28d199435742c,02992,Several postman and none one housewife,SDXL,SDXL/02992.png,test_seen_generators,test_seen_generators,true,1,paired_transfer
+b5ea2d08da6b5191dcec,02992,Several postman and none one housewife,Dreamina_v2.0Pro,Dreamina_v2.0Pro/02992.png,test_heldout_generator,test_heldout_generator,true,2,paired_transfer
+238b440923392246e512,02642,"Blush is down the mathematician, and the Blush is rounder than the mathematician",LCM-SDXL,LCM-SDXL/02642.png,test_seen_generators,test_seen_generators,true,3,paired_transfer
+e5ca32b9803d1fce8f25,02642,"Blush is down the mathematician, and the Blush is rounder than the mathematician",Dreamina_v2.0Pro,Dreamina_v2.0Pro/02642.png,test_heldout_generator,test_heldout_generator,true,4,paired_transfer
+3fe964a9edf266f40c2f,03407,"a blackboard with text 'Laughing' on it ,Regular script font",LCM-SDXL,LCM-SDXL/03407.png,test_seen_generators,test_seen_generators,true,5,paired_transfer
+64029c3738908977178e,03407,"a blackboard with text 'Laughing' on it ,Regular script font",Dreamina_v2.0Pro,Dreamina_v2.0Pro/03407.png,test_heldout_generator,test_heldout_generator,true,6,paired_transfer
+d422f4026824647b4209,00641,"a spaceship flying above a cup of coffee, realistic, manipulation",Playground_v2.5,Playground_v2.5/00641.png,development,development,false,7,development_sanity
+e989d64e02f28129703a,01640,"simple yet detailed, pictogram fire warning flame enamel pin retro design",SDXL,SDXL/01640.png,development,development,false,8,development_sanity
+3fe5c4d4b794c8bc55ef,02606,An orange shelled turtle and a yellow metal truck,SD_v1.5,SD_v1.5/02606.png,development,development,false,9,development_sanity
+9271d0bd230d22f79253,03937,"the broker is up the blacksmith, and the broker is taller than the blacksmith",IF,IF/03937.png,development,development,false,10,development_sanity

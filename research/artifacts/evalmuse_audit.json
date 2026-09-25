@@ -1,0 +1,177 @@
+{
+  "rows": 32717,
+  "unique_prompt_groups": 2991,
+  "generator_count": 20,
+  "generators": {
+    "Dreamina_v2.0Pro": {
+      "rows": 1496,
+      "mean_human_total_score": 3.597594,
+      "min_human_total_score": 1.3333333333333333,
+      "max_human_total_score": 5.0
+    },
+    "HunyuanDiT": {
+      "rows": 414,
+      "mean_human_total_score": 2.911031,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "IF": {
+      "rows": 1705,
+      "mean_human_total_score": 2.644966,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "Kandinsky3": {
+      "rows": 1751,
+      "mean_human_total_score": 2.89625,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "Kolors": {
+      "rows": 425,
+      "mean_human_total_score": 2.677647,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "LCM-PixArt": {
+      "rows": 1681,
+      "mean_human_total_score": 2.781975,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "LCM-SDXL": {
+      "rows": 1674,
+      "mean_human_total_score": 2.746416,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "LCM-SSD1B": {
+      "rows": 1689,
+      "mean_human_total_score": 2.635583,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "Midjourney_v6.1": {
+      "rows": 1481,
+      "mean_human_total_score": 3.190074,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "PixArt-Sigma": {
+      "rows": 1644,
+      "mean_human_total_score": 2.942315,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "PixArt-alpha": {
+      "rows": 1688,
+      "mean_human_total_score": 2.951521,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "Playground_v2.5": {
+      "rows": 1767,
+      "mean_human_total_score": 3.078759,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "SD3": {
+      "rows": 387,
+      "mean_human_total_score": 2.977175,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "SDXL": {
+      "rows": 3179,
+      "mean_human_total_score": 3.000367,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "SDXL-Lightning": {
+      "rows": 1707,
+      "mean_human_total_score": 2.910174,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "SDXL-Turbo": {
+      "rows": 1703,
+      "mean_human_total_score": 2.950186,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "SD_v1.2": {
+      "rows": 1691,
+      "mean_human_total_score": 2.304455,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "SD_v1.5": {
+      "rows": 1687,
+      "mean_human_total_score": 2.308536,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "SD_v2.1": {
+      "rows": 3175,
+      "mean_human_total_score": 2.44273,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    },
+    "SSD1B": {
+      "rows": 1773,
+      "mean_human_total_score": 2.882121,
+      "min_human_total_score": 1.0,
+      "max_human_total_score": 5.0
+    }
+  },
+  "rows_per_prompt_group": {
+    "5": 2,
+    "6": 109,
+    "7": 1390,
+    "13": 25,
+    "14": 7,
+    "15": 1456,
+    "30": 2
+  },
+  "human_score_rater_count": {
+    "3": 25071,
+    "6": 7646
+  },
+  "element_count_distribution": {
+    "1": 1020,
+    "2": 4296,
+    "3": 3581,
+    "4": 9647,
+    "5": 4743,
+    "6": 2766,
+    "7": 1747,
+    "8": 1265,
+    "9": 970,
+    "10": 720,
+    "11": 614,
+    "12": 289,
+    "13": 285,
+    "14": 135,
+    "15": 75,
+    "16": 148,
+    "17": 90,
+    "18": 58,
+    "19": 30,
+    "20": 75,
+    "21": 45,
+    "22": 60,
+    "24": 30,
+    "25": 15,
+    "29": 13
+  },
+  "overall_human_score": {
+    "mean": 2.822839,
+    "min": 1.0,
+    "max": 5.0
+  },
+  "missing_required_fields": {},
+  "rows_without_valid_total_score": 0,
+  "additional_images_within_prompt_generator_groups": 5125,
+  "source": "data\\raw\\evalmuse\\train_list.json",
+  "source_sha256": "a3ea6941fd5f727a81fc2bbdd6d2360726c6fdd3d8546213b6a43ae46a26bf86"
+}

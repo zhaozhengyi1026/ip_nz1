@@ -1,0 +1,17 @@
+{
+  "source_rows": 32717,
+  "source_prompt_groups": 2991,
+  "seed": 6910,
+  "development_prompt_fraction_requested": 0.2,
+  "development_prompt_groups": 572,
+  "test_prompt_groups": 2419,
+  "development_prompt_fraction_actual": 0.19124038783015715,
+  "holdout_generator": "Dreamina_v2.0Pro",
+  "split_rows": {
+    "development": 6025,
+    "excluded_holdout_on_development_prompt": 280,
+    "test_heldout_generator": 1216,
+    "test_seen_generators": 25196
+  },
+  "prompt_overlap_development_test": 0
+}

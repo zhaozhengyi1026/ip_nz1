@@ -1,0 +1,401 @@
+sample_id,prompt_group,prompt,generator,img_path,split
+9d35b2c5b28fecaf71d0,03255,"a blackboard with text ' }' on it ,Times New Roman font",SDXL,SDXL/03255.png,pilot_development
+2f828e65dfb70cebb268,03769,"librarian organizes books, Panorama",Dreamina_v2.0Pro,Dreamina_v2.0Pro/03769.png,pilot_development
+bf6848669d175043d6b9,01724,text that says Pineapple,SDXL-Lightning,SDXL-Lightning/01724.png,pilot_development
+f86b00a6670f4f316b35,03667,"construction worker is up the sweater, and the construction worker is taller than the sweater",Kolors,Kolors/03667.png,pilot_development
+6808c7fb1613da855fc8,01949,your name,IF,IF/01949.png,pilot_development
+fbb4aa8a452381518ed2,00238,New York bird's perspective in the style of rollercoaster tycoon 2,IF,IF/00238.png,pilot_development
+bbbdf2dd943b27fed5cc,00707,"abstract symbol, vector art, illustration",SDXL-Lightning,SDXL-Lightning/00707.png,pilot_development
+79dac91b9931ec15aba0,03367,"a blackboard with text 'Gentle' on it ,Landscape orientation",Dreamina_v2.0Pro,Dreamina_v2.0Pro/03367.png,pilot_development
+df9c19732da65e391250,02317,"A mechanic on a stage, Chinese style, during a sunny day in the afternoon",SDXL,SDXL/02317.png,pilot_development
+bcb91bdf83e82e08fa19,03214,"a barber is in front of a veterinary, and the barber is taller than the veterinary",LCM-SDXL,LCM-SDXL/03214.png,pilot_development
+513be14875f4e02fc83a,03125,The octopus is beside the helicopter and the octopus is larger than the helicopter.,LCM-SDXL,LCM-SDXL/03125.png,pilot_development
+f71efdaa06ea5919f725,02888,Orange patterned octopus and chocolate woolen shawl,Midjourney_v6.1,Midjourney_v6.1/02888.png,pilot_development
+d695ccbc61d821a91a27,02690,"Coral shelters fish, Aerial shot",Dreamina_v2.0Pro,Dreamina_v2.0Pro/02690.png,pilot_development
+808c59b367ee082876a0,02386,"A priest at Buckingham Palace, in a watercolor style, on a rainy day in the late afternoon",PixArt-alpha,PixArt-alpha/02386.png,pilot_development
+83f989879cfdb764c737,00803,"artists rendition of a holy bond made in fire before the temple of god, oil paint, bright colors, sharp focus, thick paint, thick brush",SSD1B,SSD1B/00803_1.png,pilot_development
+dcd3413852f82a3b9641,02957,Royal Blue fabric backpack and dark-skinned plastic e-reader,SD_v1.2,SD_v1.2/02957.png,pilot_development
+927aa8f6cf01ce924734,03707,"doorman greets guest, Extreme close-up",SD_v1.2,SD_v1.2/03707.png,pilot_development
+a132b940190c3799cd28,03619,bronze metallic snail and fuchsia plastic microwave,LCM-PixArt,LCM-PixArt/03619.png,pilot_development
+7f67dc08e65ebe078677,01035,does this thing accept line breaks?,LCM-PixArt,LCM-PixArt/01035.png,pilot_development
+1b23fd789a34185f0c84,02915,Pink plastic vacuum cleaner and periwinkle plastic sunglasses,Dreamina_v2.0Pro,Dreamina_v2.0Pro/02915.png,pilot_development
+4ecbbe53c3f83f98f6b0,01912,"what's done is done, survived to see another day.",LCM-PixArt,LCM-PixArt/01912.png,pilot_development
+3f88f9fd54b95b43870b,03036,"Spider climbs tree, Long shot",LCM-PixArt,LCM-PixArt/03036.png,pilot_development
+f38562a125721af26101,03326,"a blackboard with text 'Delighted' on it ,Landscape orientation",SSD1B,SSD1B/03326.png,pilot_development
+4d29c3ba59f8c4c8c3fa,01034,diving into that weird hole under the bodega stock room,IF,IF/01034.png,pilot_development
+1170343e25f5ba56595a,03376,"a blackboard with text 'Gracious' on it ,Times New Roman font",SDXL-Turbo,SDXL-Turbo/03376.png,pilot_development
+2c5589fee40f54e94293,00914,"chanterelle mushroom, pen and ink drawing, drawn by hand, cozy, natural colors, textured paper",SDXL,SDXL/00914.png,pilot_development
+eaa891ff0f31e20e2e94,03164,"The water monster is between the astronaut, and the water monster is larger than the astronaut.",Dreamina_v2.0Pro,Dreamina_v2.0Pro/03164.png,pilot_development
+7052c987578f61509915,02717,"Dog chases ball, Medium shot",SDXL-Turbo,SDXL-Turbo/02717.png,pilot_development
+02efcee3e6d77901eb80,00032,3 d watercolor nature logo on white background,SD_v2.1,SD_v2.1/00032_1.png,pilot_development
+2261f947fb6668c8474b,03434,"a blackboard with text 'Nature' on it ,Regular script font",LCM-SDXL,LCM-SDXL/03434.png,pilot_development
+5f588a7fe3e97c07f0fd,03571,"a vase at a mountain peak, watercolor, on a sunny day, at sunrise",SDXL-Lightning,SDXL-Lightning/03571.png,pilot_development
+a663958bc5c4772983c7,01812,tilt shift photograph of an ant playing basketball,SDXL-Turbo,SDXL-Turbo/01812.png,pilot_development
+0d5ea40188405ee0772b,02788,"Jellyfish stings swimmer, Low-angle shot",Midjourney_v6.1,Midjourney_v6.1/02788.png,pilot_development
+97b3d62c888aaad17ad0,01279,"illustration, scientific prediction of the future",SDXL,SDXL/01279.png,pilot_development
+534c14c4cbfeb0fdb1cd,02095,A Bee is guarding a human and the Bee is smaller than the guard.,SSD1B,SSD1B/02095.png,pilot_development
+8a2f6724753c8c1dfbd6,01418,modern patterns and paint splatters viewed from above,Playground_v2.5,Playground_v2.5/01418.png,pilot_development
+92a9e66586c80d157e2a,02935,"Real estate broker advises clients, Panorama",Dreamina_v2.0Pro,Dreamina_v2.0Pro/02935.png,pilot_development
+8a91584ba8de0793eeb5,02201,"A construction worker at a brook, sticker style",LCM-SDXL,LCM-SDXL/02201.png,pilot_development
+362f1c75e69f518bc6b3,01476,our father thou who art in heaven,LCM-PixArt,LCM-PixArt/01476.png,pilot_development
+0565bec0d88b9118628b,02258,"A horse is beside a tent, and the horse is taller than the tent",Dreamina_v2.0Pro,Dreamina_v2.0Pro/02258.png,pilot_development
+bbd0b4281002f99cfd09,02433,"A shell at Buckingham Palace, American-style manga, sunny, morning",LCM-SSD1B,LCM-SSD1B/02433.png,pilot_development
+53345e6db2398e0e516d,02986,Several Water monster and 1 reporter,Kandinsky3,Kandinsky3/02986.png,pilot_development
+51d8ab910bfcc4812dd2,01310,interior of nickel factory with machines and turbines and pumps,SD_v2.1,SD_v2.1/01310.png,pilot_development
+351051b27e79603e6118,01461,"old man standing on a rock overlooking the savanna, high detailed, super high resolution, realistic, concept art, artistic, octane render, masterpiece fine details",SD_v1.2,SD_v1.2/01461.png,pilot_development
+a5a39f7a08bc7344b54f,03015,Some Airplane and Many Handbag,Midjourney_v6.1,Midjourney_v6.1/03015.png,pilot_development
+383208163deb52a9d1f2,01249,human face girl 24yo studio light,LCM-SSD1B,LCM-SSD1B/01249.png,pilot_development
+57374c8eb3100bcb04ba,02077,6 Lobster and 6 Swim ring,Dreamina_v2.0Pro,Dreamina_v2.0Pro/02077.png,pilot_development
+8636a58167294233652b,03767,"lawyer defends client, Dutch angle shot",Midjourney_v6.1,Midjourney_v6.1/03767.png,pilot_development
+a70889ceb8d686f723d9,00498,"a head and shoulders portrait painting of an anthropomorphic amazon milk frog wearing a black colonial outfit without a hat looking off camera, a character portrait, romanticism, oil on canvas, visible hatched brushstrokes, intense color",SSD1B,SSD1B/00498.png,pilot_development
+58a77f460ea60c9a741d,02999,"Shell protects animal, Wide shot",LCM-SDXL,LCM-SDXL/02999.png,pilot_development
+b8b0b407cee5cdab40ad,01511,photograph of a kitchen counter piled with dirty dishes. dirty plates and dirty cups stack three or four dishes high. dirty forks knives and spoons are standing up in a clear dirty glass in the pile of dirty dishes,Playground_v2.5,Playground_v2.5/01511.png,pilot_development
+1995448dd516b2dcafb2,00958,colorful architecture skyline and cityscape illustrations,SD_v1.2,SD_v1.2/00958.png,pilot_development
+855462089264361b3cbe,00450,a face made of black cast iron on a black background. gothic baroque. low poly. symmetry. epic. ominous shapes. hyper detailed.,LCM-SSD1B,LCM-SSD1B/00450.png,pilot_development
+ce595ac5dbae4005c7c2,02899,Peach plastic computer and Mustard stainless steel microwave,SDXL-Turbo,SDXL-Turbo/02899.png,pilot_development
+225b061374f37c8fd439,00293,Trapped in a dream,SDXL,SDXL/00293_1.png,pilot_development
+e638e48cd4d415eee36e,03358,"a blackboard with text 'Faith' on it ,Times New Roman font",SD_v2.1,SD_v2.1/03358.png,pilot_development
+0cb990b9d3f3afb8a3e6,01075,"empty remote wilderness, aerial footage, mechanical vehicles",SDXL-Lightning,SDXL-Lightning/01075.png,pilot_development
+7416e8a04a82cc10f145,02270,A large quantity Earrings and Many Oven,LCM-SSD1B,LCM-SSD1B/02270.png,pilot_development
+e05bd63d29455de4eea0,03596,"auto mechanic repairs car, Overhead shot",Dreamina_v2.0Pro,Dreamina_v2.0Pro/03596.png,pilot_development
+c6ecf4ec0f1f2b283185,03488,"a blackboard with text 'Supportive' on it ,Portrait orientation",LCM-PixArt,LCM-PixArt/03488.png,pilot_development
+f77629a513372b1e3e34,02350,"A nun at a ranch, hand-drawn, sunny weather, morning",Midjourney_v6.1,Midjourney_v6.1/02350.png,pilot_development
+fbf4da1a8be0b06c296a,00974,"coral life nuanced shading stunning extravagant rocky sea floor glimmering thin contours mixed media aged fresco, abandoned scuba visor moustache",SDXL-Lightning,SDXL-Lightning/00974.png,pilot_development
+668af024af349f7efcc4,00824,"beautiful cat with a mullet hairdo, 8 k, movie still",LCM-SSD1B,LCM-SSD1B/00824.png,pilot_development
+5d63a939ff230e217fae,00946,"close view of a delicious sweet and perfect marijuana cheesecake piece, award winning, 4 k, beautiful",LCM-SSD1B,LCM-SSD1B/00946.png,pilot_development
+ea48d98657d95f371664,01714,"tattoo of macron, caricature, silly, mad magazine style",Playground_v2.5,Playground_v2.5/01714.png,pilot_development
+07e4d417b2674a064e74,02481,"A swim ring on a farm, Gothic style, foggy morning",SD_v1.5,SD_v1.5/02481.png,pilot_development
+0c23809cab8d3d81953a,03476,"a blackboard with text 'Spectacular' on it ,Landscape orientation",SD3,SD3/03476.png,pilot_development
+0eb6b77a71cb6e512b7b,00105,"A photograph of Basil growing in a jar, on a windowsill,",IF,IF/00105.png,pilot_development
+a1053f31e24ed36603d2,02169,"A buyer on a city street, Impressionism, rainy, early evening",Dreamina_v2.0Pro,Dreamina_v2.0Pro/02169.png,pilot_development
+414a9fb5de5185d06fc8,03132,"The postman is on top of the pigeon, and the postman is taller than the pigeon.",SDXL-Lightning,SDXL-Lightning/03132.png,pilot_development
+bfcab7a021d273d030f3,02234,"A fashion designer at the Grand Canyon, Photography style, misty morning during spring.",SSD1B,SSD1B/02234.png,pilot_development
+404ff97913556824161e,01578,raining cats and dogs,LCM-PixArt,LCM-PixArt/01578_1.png,pilot_development
+a32ec875c04575811cd2,00250,Picture of a Math problem on a school blackboard,Kandinsky3,Kandinsky3/00250.png,pilot_development
+642cdcfcbd554911a5f4,02360,"A pair of gloves in a shopping mall, 3D CGI, sunny, afternoon",SD_v1.5,SD_v1.5/02360.png,pilot_development
+db623ccd0838f075f7be,02665,"Butcher cuts meat, Overhead shot",Kolors,Kolors/02665.png,pilot_development
+1b5535f90cb77c6e4f51,02219,"A director at the Grand Canyon, Photography style, on a clear autumn day, during sunset",LCM-PixArt,LCM-PixArt/02219.png,pilot_development
+b7bc900678668c597dd5,01062,"early 1900s photograph of the devil with horns, blurry, blurry, faded",SDXL,SDXL/01062.png,pilot_development
+7cc8ff9d84e1a6289c09,03188,"Vinyl record is in front of Helicopter, and the Vinyl record is rounder than the Helicopter",SD_v1.5,SD_v1.5/03188.png,pilot_development
+8f122621b4aeab3364f1,00100,"A new, never before seen vegetable, nature photograph, nature lighting, realistic, close up, 8k ultra high detail.",SD_v1.5,SD_v1.5/00100.png,pilot_development
+e41c3f873e8c83b46b5f,00434,a depiction of 🧑🎨,Kandinsky3,Kandinsky3/00434_1.png,pilot_development
+322f8a75eef35727e875,03560,"a postal worker is on the top of a baseball, and the postal worker is bigger than the baseball",SSD1B,SSD1B/03560.png,pilot_development
+9b13b2538dda8d9289f0,02679,Chocolate Cashmere Shawl and Transparent Leather Wallet,Midjourney_v6.1,Midjourney_v6.1/02679.png,pilot_development
+c12914eb48aa85889fcb,01295,infinitely long playground slide in the dark,Kandinsky3,Kandinsky3/01295_1.png,pilot_development
+e3380f97f4669408dbdc,03504,"a blackboard with text 'Warmth' on it ,Portrait orientation",SD_v1.5,SD_v1.5/03504.png,pilot_development
+9f5c513474472b734204,01513,photograph of a room full of mountain dew cans,SDXL-Lightning,SDXL-Lightning/01513.png,pilot_development
+62a0f2ef234423ceb377,01430,"multiple eyes as a 3 d render, matte oil painting, colorful concept art, award - winning, extremely detailed, sharp focus",Playground_v2.5,Playground_v2.5/01430.png,pilot_development
+b3e6d440a88f8cfc5070,01517,"photograph of two F-35s glued together, cinematic, award winning",SSD1B,SSD1B/01517.png,pilot_development
+248628678c4d66d10640,03907,"skydiver jumps from plane, Eye-level shot",Playground_v2.5,Playground_v2.5/03907.png,pilot_development
+74d79990980530caa50f,01769,the long red heart of a strawberry outsider art oil on paper,SD_v2.1,SD_v2.1/01769.png,pilot_development
+a6f54d6acd91cfe7075a,03629,"bus driver greets passenger, Low-angle shot",Dreamina_v2.0Pro,Dreamina_v2.0Pro/03629.png,pilot_development
+d3a764ee63a4ccd80df5,01018,detailed minimalist oil portrait of floating - w 1 0 2 4,LCM-SSD1B,LCM-SSD1B/01018.png,pilot_development
+e4afe39714772ad89088,01468,"onyx sculpture of three beautiful sensual obese black long-haired deities caressing each other in ecstasy, museum artifact",Playground_v2.5,Playground_v2.5/01468.png,pilot_development
+5a84786a4ba86be7a9f8,00101,"A nice lion, Anthropomorphized, portrait, highly detailed, colorful, illustration, smooth and clean vector curves, no jagged lines, vector art, smooth",SD_v2.1,SD_v2.1/00101_1.png,pilot_development
+6d4d1f8a48d755493d34,02991,Several masseuse and 0 Frog,Kolors,Kolors/02991.png,pilot_development
+2398187fde507b6ec317,00335,"a beautiful illustration of a white deer in a forest, fantasy, morning light, mist, dreamy atmosphere, cinematic shot, high definition, detailed",IF,IF/00335.png,pilot_development
+6fde7d04799fec6243a5,00001,"! dream a terrified and shocked lemon, cute cartoon style",SDXL,SDXL/00001.png,pilot_development
+56105cd82bebb9955316,03701,"doctor examines patient, Extreme close-up",Dreamina_v2.0Pro,Dreamina_v2.0Pro/03701.png,pilot_development
+5e0a92485c272c3f5c55,01954,"“ alien ideogram alphabet, each letter evenly spaced, stamped in black ink on off white paper, set type, manuscript ”",LCM-SDXL,LCM-SDXL/01954.png,pilot_development
+5b39977a9aad6ebd034e,02835,Many Receptionist and 1 Trousers,LCM-PixArt,LCM-PixArt/02835.png,pilot_development
+1149a5b6c9e4e9a67e98,00107,A pizza that fell on the red tiled floor,SDXL,SDXL/00107.png,pilot_development
+99b82a6cfc48a8412286,00891,can of worms,SDXL-Lightning,SDXL-Lightning/00891.png,pilot_development
+bd7f11da7c6802ff7634,00615,a resort leading to a view of the beach,Playground_v2.5,Playground_v2.5/00615.png,pilot_development
+22a60415ea4fa0ce07ca,01924,"wide angle view of an elegant metro hotel lobby, modern anime style, official anime still",Playground_v2.5,Playground_v2.5/01924.png,pilot_development
+0a197a26857ca6c3f415,03961,"veterinary examines dog, Extreme close-up",LCM-SSD1B,LCM-SSD1B/03961.png,pilot_development
+7b29dc11fcf3384caeca,00347,"a being composed of nothing but an imperceptible endless void of time and space, dark matter incarnate, colorful fantasy illustration",SDXL,SDXL/00347.png,pilot_development
+d7cbc32136c582504771,02461,"A speedboat at a coral reef, sticker style, under a clear blue sky, during the sunny afternoon.",LCM-PixArt,LCM-PixArt/02461.png,pilot_development
+50b35ecade1d6d09b6c2,03303,"a blackboard with text 'Calmness' on it ,Regular script font",SD_v2.1,SD_v2.1/03303.png,pilot_development
+27828d49852e2d2bd5a7,01877,view of gasworks park from an overlook,SD_v2.1,SD_v2.1/01877.png,pilot_development
+53e212e40700fde0ee1d,00515,a illustration of a icon in the shape of camera,PixArt-Sigma,PixArt-Sigma/00515.png,pilot_development
+b96960574667cd8fcb9e,02724,"Eagle spots prey, Eye-level shot",SD_v1.2,SD_v1.2/02724.png,pilot_development
+5c127383eda2317d1eb0,02819,"Lobster eats seaweed, Eye-level shot",LCM-SDXL,LCM-SDXL/02819.png,pilot_development
+d271350005e83f39949a,00679,a vibrant painting of giant geese in a field of daisies,SDXL-Lightning,SDXL-Lightning/00679.png,pilot_development
+21a948af9a7f6a80eef6,02121,"A Surveying Technician at a mountain peak, Chinese style, during a foggy morning in spring",SDXL-Lightning,SDXL-Lightning/02121.png,pilot_development
+e074a6b17126bfe36d0d,02547,"An Oiler (human) is down the fisherman (human), and the Oiler (human) is shorter than the fisherman (human)",Kandinsky3,Kandinsky3/02547.png,pilot_development
+aaf7c967239e45f6bd96,00364,a book cover for a book with the title lated dreams,PixArt-alpha,PixArt-alpha/00364.png,pilot_development
+d8ffb529adc8916c1211,00952,coffee buzz hyper hyper hyper coffee buzz coffee coffee zoom zoom coffee zip zap coffee espresso zoom,SDXL-Turbo,SDXL-Turbo/00952.png,pilot_development
+02a88ee396ca57b9cfd5,02564,"An airplane in a gym, 2D style, rainy night",IF,IF/02564.png,pilot_development
+0a861ca4d50aae501339,01782,"the remnants of a broken robot in an underground laboratory, foliage, dark somber melancholic matte painting, highly detailed oil painting, liminal space, 8k, stillness, solitude, sorrowful and awe-inspiring atmosphere, shallow depth of field, masterpiece",LCM-SSD1B,LCM-SSD1B/01782_1.png,pilot_development
+2d71edd411c93bab20a9,01796,the undead minions of the evil king pursue the ghost into the cave,PixArt-alpha,PixArt-alpha/01796.png,pilot_development
+1e057affd9dad3b02176,02766,Green metallic Van and Gold wooden Chair,SD_v2.1,SD_v2.1/02766.png,pilot_development
+1f8de3d472fac2127b20,00976,corridors that go on forever,SD_v2.1,SD_v2.1/00976_1.png,pilot_development
+8755985620950c1d29b5,03653,"chemist analyzes compounds, Eye-level shot",SSD1B,SSD1B/03653.png,pilot_development
+fd1d7e0d236dbdb7ce31,02393,"A professor on a snow-capped mountain, Gothic style, during a foggy winter night",IF,IF/02393.png,pilot_development
+f483b159712282e27bab,01719,telling of the big fish tale,SDXL-Lightning,SDXL-Lightning/01719.png,pilot_development
+9b10a10a593c3b53e9b8,00312,"a 2 d character design, vector art, female singer, digital art, portrait, 4 k, 8 k, sharp focus, smooth, illustration, concept art",SSD1B,SSD1B/00312.png,pilot_development
+d0cec9f996f06574e18f,02389,"A priest in the Forbidden City, oil painting style, on a foggy winter morning",Dreamina_v2.0Pro,Dreamina_v2.0Pro/02389.png,pilot_development
+ca65ef3393997599783e,03225,"a blackboard with text ' (' on it ,Landscape orientation",SD3,SD3/03225.png,pilot_development
+f1f806d948c28ff07eb0,02345,"A musician at a ranch, in the style of American comics, with sunny weather, in the afternoon.",IF,IF/02345.png,pilot_development
+63f4140bd030c3fe990b,01617,scientific botanical illustration of a green plant with eyeballs instead of flowers,LCM-SDXL,LCM-SDXL/01617.png,pilot_development
+4a3a310740002e176431,01697,"style sheets, portraits of stunningly beautiful eyes, 🙈 🙈 : see _ no _ evil :",LCM-SSD1B,LCM-SSD1B/01697.png,pilot_development
+9c92915613fc446d398b,02770,Hairdryer is Up Book and the Hairdryer is larger than the Book,PixArt-Sigma,PixArt-Sigma/02770.png,pilot_development
+f42cc07adc6d698fd7ea,03077,The Ship is Up the pilot and the Ship is large the pilot.,SD3,SD3/03077.png,pilot_development
+0f39e745c58cc26c4d4a,02050,4 Trousers and 6 Taxi,SSD1B,SSD1B/02050.png,pilot_development
+abb9137bd7e2fae6b975,02749,Firemen is on the edge of a director and the Firemen is taller than the director,Playground_v2.5,Playground_v2.5/02749.png,pilot_development
+61cff0c178ab38013a8d,00827,"beautiful night view of a town from a hill, award - winning digital art, anime",LCM-PixArt,LCM-PixArt/00827.png,pilot_development
+c7de9805ab0b2eaac04c,00576,a pencil drawing of an abyss 1970s,SD_v2.1,SD_v2.1/00576_1.png,pilot_development
+5bafdd6efc68dd2993e0,01896,watering your mouth,SDXL-Lightning,SDXL-Lightning/01896_1.png,pilot_development
+f43eef3d1464fe820414,02706,Cyan plastic rice cooker and dark-skinned metal lobster,Midjourney_v6.1,Midjourney_v6.1/02706.png,pilot_development
+1a2db76cd592b49f5873,03898,"secretary writes report, Wide shot",LCM-SDXL,LCM-SDXL/03898.png,pilot_development
+ba08c76e1d9509cd473d,02822,Magenta hardworking ant and Violet robust tractor,SDXL,SDXL/02822.png,pilot_development
+8cd1abda1dd9240677aa,02012,1 fisherman and Several veterinary,SD_v2.1,SD_v2.1/02012.png,pilot_development
+51f8d70e7637fdc9c10a,00793,apple of god,LCM-SSD1B,LCM-SSD1B/00793.png,pilot_development
+e1fc6130bafcc3e1b875,02220,"A director at the Pyramids, Japanese anime, sunny, morning",PixArt-alpha,PixArt-alpha/02220.png,pilot_development
+4149d67f438233a9db21,02056,5 Anemone and 3 Handbag,Midjourney_v6.1,Midjourney_v6.1/02056.png,pilot_development
+f66e02b76b75cd5360f0,00622,a sea landscape with a boat in sunset acrylic paint,SDXL,SDXL/00622_1.png,pilot_development
+54e21629644d20c3cb3d,01025,detonation of bread,LCM-SDXL,LCM-SDXL/01025.png,pilot_development
+875121a5d38c8c59ab11,00957,"colored pencil drawing, iguana wearing yellow sunglasses",SDXL,SDXL/00957.png,pilot_development
+b5e7673993c34bcdb6e0,01506,photo of ugly newborn baby with giant forehead,IF,IF/01506.png,pilot_development
+ab2868ff478e732e8119,00409,a coherent sentence,SDXL,SDXL/00409.png,pilot_development
+b77dea37beadba1cf40a,00880,bring home the bacon,SSD1B,SSD1B/00880.png,pilot_development
+5bd5ce3000cb9b1c474b,02771,Helicopter up Television and the Helicopter larger the Television,PixArt-alpha,PixArt-alpha/02771.png,pilot_development
+d6fb5751638f02f08047,02693,"Crab finds shell, Wide shot",LCM-PixArt,LCM-PixArt/02693.png,pilot_development
+985fc60c5c8b0308db81,02053,4 photographer and 4 sailor,SDXL,SDXL/02053.png,pilot_development
+31d733930b6ef34b8aac,01162,"gaming logo vectorized, white",SDXL-Turbo,SDXL-Turbo/01162_1.png,pilot_development
+00927a4296b1c37eefd5,00885,burly hairy manly strongmen sleeping together,SDXL-Turbo,SDXL-Turbo/00885.png,pilot_development
+ad4f1042491f0e4ce7ee,03666,"construction worker builds house, Low-angle shot",SSD1B,SSD1B/03666.png,pilot_development
+40f1b1a332098e81be18,03175,"Trailer is beside Signed CD, and the Trailer is larger than the Signed CD",IF,IF/03175.png,pilot_development
+26fb259b9a37c83534be,00065,"A baroque oil-painting of a bunch of humans under trees, in a realistic background. Ancient.",Kandinsky3,Kandinsky3/00065.png,pilot_development
+28d7b6761773da1b5f3f,01806,"thin cloud trails loops in cursive on clear blue sky, skywriting",SD_v2.1,SD_v2.1/01806_1.png,pilot_development
+c064907a7daff9d65945,02440,"A signed CD in a church, oil painting style, on a rainy morning.",Kolors,Kolors/02440.png,pilot_development
+0a0b644895d90aaf1c5b,01148,fresco fabled ( 1 9 9 0 ) | book cover artwork,SDXL-Lightning,SDXL-Lightning/01148.png,pilot_development
+9045dcd86708bd5ad346,03675,"crew fixes ship, Aerial shot",SDXL-Turbo,SDXL-Turbo/03675.png,pilot_development
+4e90c866e5743b45ccf9,01164,generate a python snippet that prints hello world,PixArt-Sigma,PixArt-Sigma/01164.png,pilot_development
+48307cc453ab2985f79a,00841,"black and white illustration creative design, cat, body horror",PixArt-Sigma,PixArt-Sigma/00841.png,pilot_development
+3849f7d630d56a407dd7,00165,City-sized car,Kandinsky3,Kandinsky3/00165.png,pilot_development
+6137bb7ffa46d9104095,02824,Magenta velvet Saber-toothed tiger and Midnight Blue metallic Taxi,Midjourney_v6.1,Midjourney_v6.1/02824.png,pilot_development
+a96d9ae4996707576f84,03868,"programmer writes code, Medium shot",LCM-PixArt,LCM-PixArt/03868.png,pilot_development
+59e9472af03e3d01a2ee,03240,"a blackboard with text ' / \' on it ,Regular script font",Dreamina_v2.0Pro,Dreamina_v2.0Pro/03240.png,pilot_development
+0b0c5574690e72abc5ab,03937,"the broker is up the blacksmith, and the broker is taller than the blacksmith",Dreamina_v2.0Pro,Dreamina_v2.0Pro/03937.png,pilot_development
+d3a3a5e68882726e1091,01236,"holographic green lichen - like material flowing through a forest at night, detailed, cinematic, concept art",SD_v2.1,SD_v2.1/01236.png,pilot_development
+1d8110552402d0b11b7e,01667,sprinkle some dust on him and he's fine,SDXL-Turbo,SDXL-Turbo/01667_1.png,pilot_development
+591f7c2a3fd7ea396c8b,00745,an artwork from the 1 9 6 0 s,LCM-SDXL,LCM-SDXL/00745.png,pilot_development
+85a5d3b8368eb3234afd,03302,"a blackboard with text 'Calmness' on it ,Portrait orientation",Kolors,Kolors/03302.png,pilot_development
+c800549d412aa1792c2e,02980,Several Pearl and Some masseuse,Midjourney_v6.1,Midjourney_v6.1/02980.png,pilot_development
+4881c6bb23ead0a13743,01280,"illustration, violet crocodile with sunglasses, surfing",Kandinsky3,Kandinsky3/01280.png,pilot_development
+4862238d3c88b4dc9cdc,03577,"an Associate Professor is down the Ring, and the Associate Professor is taller than the Ring",SDXL-Lightning,SDXL-Lightning/03577.png,pilot_development
+3cb110aab2795f6b3baf,03871,"repairman fixes vehicle, Long shot",SSD1B,SSD1B/03871.png,pilot_development
+55f62a3acf1865f4e9d1,01254,"hybrid of cat, fish",SDXL-Lightning,SDXL-Lightning/01254.png,pilot_development
+9ed82a97f304b7f513d0,02666,"Butcher cuts meat, Panorama",Playground_v2.5,Playground_v2.5/02666.png,pilot_development
+ef85a118cd18e1dc3dd4,01106,fat monkey sitting on a tree,LCM-PixArt,LCM-PixArt/01106.png,pilot_development
+6af27ddbbe033f06a0dc,00710,aerial photo of the tallest tree in the world,SD_v1.2,SD_v1.2/00710.png,pilot_development
+83773aaa20296bd54542,03779,"masseuse massages client, Overhead shot",Dreamina_v2.0Pro,Dreamina_v2.0Pro/03779.png,pilot_development
+f5586b5fb3155e3b5179,03695,"designer creates logo, Medium shot",SD3,SD3/03695.png,pilot_development
+d42de72fc96943276189,00863,"book illustration of a chocolate bar crying because he has been split in half, book illustration, monochromatic, white background, black and white image",PixArt-Sigma,PixArt-Sigma/00863.png,pilot_development
+78995f90fef7cef332e7,00206,"High-Quality realist painting of an orthodox monastery on top of a mountain at dawn, peaceful, very detailed, digital art.",SDXL-Turbo,SDXL-Turbo/00206.png,pilot_development
+dd5dd23e3d001103b8d8,02494,"A trailer at noon, sticker style, clear weather, midday",Kolors,Kolors/02494.png,pilot_development
+24150bab220a8c33ec25,02067,5 cartoonist and 5 teacher,Midjourney_v6.1,Midjourney_v6.1/02067.png,pilot_development
+2a30b348070da4a0b62f,02833,Many Oiler and 4 Car Truck,Kolors,Kolors/02833.png,pilot_development
+c5356540a196a0ec1b08,02906,Periwinkle plastic mop and periwinkle shell turtle,SSD1B,SSD1B/02906.png,pilot_development
+9b0fb9acfb80879fea6a,02645,"Boxer punches opponent, Eye-level shot",LCM-SSD1B,LCM-SSD1B/02645.png,pilot_development
+c684d170d9349cf40e90,01127,"flamethrower assembly guide, highly detailed diagram",SDXL,SDXL/01127_1.png,pilot_development
+6fd8da674fb043422fd9,01728,that really rustled my jimmies,SDXL-Turbo,SDXL-Turbo/01728.png,pilot_development
+b228a76d10364fa91dbf,02101,"A Diamond in a Church, Impressionism, sunny, afternoon",Kandinsky3,Kandinsky3/02101.png,pilot_development
+0fac1992de1440b3b7a4,02692,"Crab catches fish, Wide shot",Dreamina_v2.0Pro,Dreamina_v2.0Pro/02692.png,pilot_development
+3eae21a0b6df9d8835fd,02407,"A saber-toothed tiger in a galaxy, cyberpunk, neon-lit night, with a backdrop of digital rain.",LCM-PixArt,LCM-PixArt/02407.png,pilot_development
+f4f26e7e94d9aa353d87,02943,"Receptionist assists guest, Aerial shot",Midjourney_v6.1,Midjourney_v6.1/02943.png,pilot_development
+dfa8dfabb78560b3d98b,02691,Coral sleek saber-toothed tiger and Bronze shiny vacuum cleaner,Dreamina_v2.0Pro,Dreamina_v2.0Pro/02691.png,pilot_development
+490fc5cd2cde899b2045,03050,"Tablet is Back Soldier, and the Tablet is larger than the Soldier",SDXL-Turbo,SDXL-Turbo/03050.png,pilot_development
+4c929354a1361858e40b,01786,the sands of time,SD_v1.2,SD_v1.2/01786.png,pilot_development
+622f3356fc89e51ef622,02521,"A writer is on the edge of a wallet, and the writer is larger than the wallet.",LCM-PixArt,LCM-PixArt/02521.png,pilot_development
+cdfed9b12e564ea66972,01232,"highly detailed realistic photo of a water lake formed in moon craters, award winning masterpiece art, hyper realistic, concept art, 8 k detail post - processing",SD_v2.1,SD_v2.1/01232.png,pilot_development
+5e28f05f295e724775b7,03785,"mechanic repairs car, Panorama",SSD1B,SSD1B/03785.png,pilot_development
+bda828c3e2b0753e9471,03021,Some Real estate broker and 4 Motorcycle,SDXL-Lightning,SDXL-Lightning/03021.png,pilot_development
+916d70080760ce92d0b1,03573,"actor films movie, Eye-level shot",LCM-PixArt,LCM-PixArt/03573.png,pilot_development
+b5be47e2259ec386192a,00376,a cactus with cat whiskers instead of thorns,PixArt-alpha,PixArt-alpha/00376.png,pilot_development
+ab601cfd9996d60fd160,00783,anatomy of a carrot n 9,SDXL,SDXL/00783.png,pilot_development
+b5c0f60fdf482c29a5ce,02594,"An impressionist style painting of a human veterinary in a grassland, during a sunny spring afternoon",Dreamina_v2.0Pro,Dreamina_v2.0Pro/02594.png,pilot_development
+60744a2c9d6b87ba3afe,03926,"television producer discusses script, Eye-level shot",IF,IF/03926.png,pilot_development
+60276749c298ad5774ba,00874,"bottle of wine drinking itself, pencil sketch, black and white",LCM-SSD1B,LCM-SSD1B/00874.png,pilot_development
+25ffc2804a7ce1197591,03683,"dancer performs at the theater, Dutch angle shot",SDXL-Lightning,SDXL-Lightning/03683.png,pilot_development
+d0f289eb43a49ecb58f1,02253,"A handbag at a fountain, American comics, sunny afternoon",Midjourney_v6.1,Midjourney_v6.1/02253.png,pilot_development
+589bcec95e93abd8d4bd,01707,swirling maze fractal paisley marbled multicolor,SD_v1.5,SD_v1.5/01707.png,pilot_development
+289d52c7f49a2f403b79,03111,"The front of the electrician is in front of the trailer, and the electrician is taller than the trailer.",Midjourney_v6.1,Midjourney_v6.1/03111.png,pilot_development
+86b88f57215d6f6102e4,01090,"extraterrestrials abducting a human from his bedroom,",LCM-SDXL,LCM-SDXL/01090.png,pilot_development
+2ef30eec0edf722ebce2,01549,portrait photo of the person holding a sign with the famous quote from the famous speech,Playground_v2.5,Playground_v2.5/01549_1.png,pilot_development
+f162133cfbb02990f074,00495,"a gummy bear walking on the moon staring back at a tiny earth, photorealistic, over the shoulder perspective, we can see earth far out in the distance",LCM-SDXL,LCM-SDXL/00495.png,pilot_development
+a04ff13445648d72a5a9,01633,shiny dripping glazed pastel pink donut with silver star star sprinkles,SDXL,SDXL/01633.png,pilot_development
+fdf4c76e3616bdbb263c,03971,"welder repairs machine, Medium shot",Kandinsky3,Kandinsky3/03971.png,pilot_development
+d913b9de9d05eae3fd6d,02241,"A football under a waterfall, Gothic style, during a stormy night",Midjourney_v6.1,Midjourney_v6.1/02241.png,pilot_development
+647b4f057072b56d6618,01177,go - pro drone shot of big foot crossing a stream,SDXL-Lightning,SDXL-Lightning/01177.png,pilot_development
+ea41d26021119d424723,01096,"eyeball with blue iris, black background, 3 d, render",PixArt-Sigma,PixArt-Sigma/01096.png,pilot_development
+600155304a0ebc977353,00561,"a neoclassical painting of a huge infinite warehouse, classicism, oil painting",PixArt-alpha,PixArt-alpha/00561.png,pilot_development
+fe7f1ff24b42aa98f6b9,00658,a tall robot action figure with dark grey and yellow armor n -9,PixArt-Sigma,PixArt-Sigma/00658.png,pilot_development
+16a3935b136159454b79,00459,"a film still from style wars, 1 9 8 3,",SD_v1.5,SD_v1.5/00459.png,pilot_development
+8530503a3a6f1b447d67,00141,"An infinite desert with dunes, ripples, a single dead tree atop a dune, fantasy painting",SDXL,SDXL/00141_1.png,pilot_development
+2adad4f927b5cb0add22,01902,"wealthy humanoid cats driving luxury cars, digital art",IF,IF/01902.png,pilot_development
+628b859d1d920ace33ea,01772,the mark of cain,SDXL-Turbo,SDXL-Turbo/01772.png,pilot_development
+6fb9e0055ce3c57c42f5,01088,explosion made of cotton flowers,Playground_v2.5,Playground_v2.5/01088_1.png,pilot_development
+9d315e79d5b4081ceeec,01391,"maple leaf pattern wallpaper, vector, symmetrical, fall colors, 4 k",SD_v2.1,SD_v2.1/01391_1.png,pilot_development
+31e3bd6a701f196a336c,02818,"Lobster eats fish, Medium shot",LCM-SDXL,LCM-SDXL/02818.png,pilot_development
+3431c1c52d6a91342f23,01313,"intricate detailed full-page comic book cover illustration of a cyborg punk street kid with a pet dinosaur, no speech bubbles, cyberpunk",PixArt-alpha,PixArt-alpha/01313.png,pilot_development
+b9c621f5a419c34a768c,02662,"Bus is on the left of announcer, and the Bus is larger than the announcer",SDXL,SDXL/02662.png,pilot_development
+d8c58338e581550b1488,00375,a cactus plant on a lonely dessert 1 2 3 4 5 6 7 8,SDXL,SDXL/00375_1.png,pilot_development
+2dd88b64dcf2f13143fd,03626,"bus driver assists passenger, Close-up",Kolors,Kolors/03626.png,pilot_development
+2df5031af35e5af86a6f,03586,"architect designs building, Panorama",SD_v2.1,SD_v2.1/03586.png,pilot_development
+fc05ef8a720f3ed6cee7,03832,"photographer captures landscape, Dutch angle shot",SSD1B,SSD1B/03832.png,pilot_development
+be597b46f9414fc509b8,00478,a giant birthday cake with plenty of birthday balloons surrounding it,SSD1B,SSD1B/00478.png,pilot_development
+c5642cedc6ac707ba897,02616,Antique European furniture is on the edge of the Mermaid and the Antique European furniture is intricate than the Mermaid,SD_v1.2,SD_v1.2/02616.png,pilot_development
+e8de1f6538993de7fc2a,02945,"Receptionist is on top of a Plush toy, and the Receptionist is taller than the Plush toy",SDXL-Turbo,SDXL-Turbo/02945.png,pilot_development
+6837cec9cced71fe1f84,00424,a cute cat riding a bike,SD_v1.5,SD_v1.5/00424.png,pilot_development
+78622466c3d5f2a9d2fe,00256,"Realistic Cute Marshmallow in the forest sitting on a rock crying sad, raining, movie shot, studio shot, studio lighting, 8k",LCM-PixArt,LCM-PixArt/00256.png,pilot_development
+1fc159f573090cd21ded,02246,"A geologist at a ranch, hand-drawn, on a sunny day in the morning",Kolors,Kolors/02246.png,pilot_development
+a9a1dd55902ca8b8c206,03960,"typist writes documents, Extreme close-up",Midjourney_v6.1,Midjourney_v6.1/03960.png,pilot_development
+002b105bfbc01bbd05eb,03191,Violet gelatinous Jellyfish and Red metallic Bicycle,LCM-PixArt,LCM-PixArt/03191.png,pilot_development
+b0401744085c3ae31b32,00641,"a spaceship flying above a cup of coffee, realistic, manipulation",SDXL-Lightning,SDXL-Lightning/00641.png,pilot_development
+b0581b52121c89cb4ed9,00449,"a drone shot of the inside of a massive warehouse that goes on forever, liminal space, eerie, slightly foggy, grainy footage,",SD_v2.1,SD_v2.1/00449_1.png,pilot_development
+e1aa1b508f0cd935c137,00116,A slit-scan photo of a car moving fast by Ted Kinsman,Kandinsky3,Kandinsky3/00116.png,pilot_development
+7074a6ead33580f9d8d3,01442,nothing breaks like a heart,SSD1B,SSD1B/01442.png,pilot_development
+209169ef738728f87dc0,01521,"pictorial, design, vector art, digital art, sharp focus, smooth, illustration, concept art",PixArt-alpha,PixArt-alpha/01521.png,pilot_development
+f52225b0d26b3dad0c4a,00977,"cotton Candy grenade, centered, product shot, airy, iridescent lighting, gradient background",PixArt-alpha,PixArt-alpha/00977.png,pilot_development
+169d869c61169062c315,03170,"Tourist guide explains monument, Close-up",Midjourney_v6.1,Midjourney_v6.1/03170.png,pilot_development
+141adb0749d30bd009b6,03784,"mechanic repairs car, Eye-level shot",LCM-SSD1B,LCM-SSD1B/03784.png,pilot_development
+cfc389798b234aa98f80,01914,where's the beef,Kandinsky3,Kandinsky3/01914.png,pilot_development
+b400b17e55b7e97543e9,00717,alien landscape with space ship in the middle,Kandinsky3,Kandinsky3/00717_1.png,pilot_development
+00f80e3a9a70fdebbf27,00202,"Ground view of the surface of the Sun, sharp, endless horizon, award winning photography",PixArt-Sigma,PixArt-Sigma/00202.png,pilot_development
+8d91bf1a4bf34df012e9,00186,Fiat 124,SDXL,SDXL/00186.png,pilot_development
+058efe0eaf087d081c39,01184,"gorgeous graceful graphite gesture drawing of a ballerina dancing through time and space, highly detailed, smooth, focus",SDXL-Turbo,SDXL-Turbo/01184.png,pilot_development
+2f4557e6d40447b17650,03772,"magician conjures rabbit, Medium shot",Kolors,Kolors/03772.png,pilot_development
+1738c33eaeaf7aac1633,01658,"someone blowing out a birthday cake, photorealistic, 3 5 degree shot, movie still",PixArt-alpha,PixArt-alpha/01658.png,pilot_development
+c82e2cb34a0b35358ff4,01185,goth girl reading a book under an apple tree in summer. folk horror,SDXL,SDXL/01185_1.png,pilot_development
+f1e1d7f5cbf6c0a6e258,03116,"The lawyer is to the right of the boat, and the lawyer is shorter than the boat",IF,IF/03116.png,pilot_development
+b04499cf3a32aa74e38f,03505,"a blackboard with text 'Warmth' on it ,Regular script font",PixArt-Sigma,PixArt-Sigma/03505.png,pilot_development
+1d86fc26d5d4a65caddd,03101,The dancer is at the bottom of the trailer and the dancer is slender the trailer,SD_v1.2,SD_v1.2/03101.png,pilot_development
+faeb69d639d8dcbc42ca,01293,infected mushroom font,SD_v1.5,SD_v1.5/01293.png,pilot_development
+cd380154f3d1e53a8144,03592,"auto mechanic fixes car, Panorama",SDXL-Turbo,SDXL-Turbo/03592.png,pilot_development
+3f49595eb5e482ca0222,01824,too many trees around me,SD_v2.1,SD_v2.1/01824_1.png,pilot_development
+3bc43c431ffc5f570671,02649,Bronze metallic crocodile and Midnight Blue canvas backpack,SDXL-Turbo,SDXL-Turbo/02649.png,pilot_development
+48abd52bf55836cc88ff,00728,"an academical professional black ink pen liner drawing sketch of a 1 9 2 0 s car, with crosshatching, by gnomon senior concept artist",SDXL,SDXL/00728_1.png,pilot_development
+0f40cd7fd84f0c785345,03562,"a professor is near a movie poster, and the professor is taller than the movie poster",Playground_v2.5,Playground_v2.5/03562.png,pilot_development
+c523eb57cbf90c24eddc,00730,an acrylic painting of a sunlit dining room,SDXL,SDXL/00730_1.png,pilot_development
+cf5be8a0fa13dc3a6780,01583,"read books be kind stay weird, vector",PixArt-Sigma,PixArt-Sigma/01583.png,pilot_development
+b90ed2d64a18c595e142,01050,dream text with exclamation mark,Kandinsky3,Kandinsky3/01050.png,pilot_development
+3b28cc29e82a31dd9282,01731,the best church in the world,SSD1B,SSD1B/01731_1.png,pilot_development
+69521e77c85e638e1f10,01365,"low angle shot, destroyed tank in front of the new york skyline, reflections, award winning photograph, sunset, desolate, atmospheric",Playground_v2.5,Playground_v2.5/01365_1.png,pilot_development
+ab100800377e6d8ec4ce,02806,Lime cotton dress and dark-skinned leather trousers,LCM-SSD1B,LCM-SSD1B/02806.png,pilot_development
+01a5ed9278dda3ffe35b,03397,"a blackboard with text 'Joy' on it ,Portrait orientation",SD_v1.2,SD_v1.2/03397.png,pilot_development
+d589a64ca71c5fb65e46,00963,"comic illustration of three princes wearing flowing royal robes, color pop photo",SSD1B,SSD1B/00963.png,pilot_development
+637942bb3134340a9177,01745,the firmament from the bible 8 k,SDXL-Turbo,SDXL-Turbo/01745_1.png,pilot_development
+582c1c03c0abe0c118f8,00294,"View from the surface of the Sun, sharp, detailed, hot, endless horizon, award winning photography",SD_v1.5,SD_v1.5/00294.png,pilot_development
+c6f88d2f5c8a87277ec7,02277,A large quantity Vinyl record and none one repairman,Midjourney_v6.1,Midjourney_v6.1/02277.png,pilot_development
+ec22e6bbdefe5ebd5398,01541,poems written with blue ink on ham slices,SDXL-Turbo,SDXL-Turbo/01541.png,pilot_development
+252edea6211fad64c659,01881,vintage watercolor illustration style of a boy running,SD_v2.1,SD_v2.1/01881_2.png,pilot_development
+9769097e7f5e78953676,02182,"A cartoonist is at the back of a scarf, and the cartoonist is taller than the scarf",Midjourney_v6.1,Midjourney_v6.1/02182.png,pilot_development
+e189b9e445d34981aa81,02340,"A motorcycle partially obstructs a hairdryer, and the motorcycle is larger than the hairdryer.",Midjourney_v6.1,Midjourney_v6.1/02340.png,pilot_development
+4b09e0f01a7e471edb20,03084,"The air conditioner is up the buyer, and the air conditioner is larger than the buyer.",PixArt-Sigma,PixArt-Sigma/03084.png,pilot_development
+55a4c0041206656ab994,02984,Several Segway and 0 Helicopter,Kandinsky3,Kandinsky3/02984.png,pilot_development
+98637122b0f94e12aded,03366,"a blackboard with text 'Friendly' on it ,Regular script font",LCM-PixArt,LCM-PixArt/03366.png,pilot_development
+2a8d170093489585bf7e,01382,"man caressing a banana, oil painting, 1 6 6 9, high quality, high resolution",LCM-SDXL,LCM-SDXL/01382.png,pilot_development
+02450df92b1b95b7b635,01207,"half black character, illustration, portrait",Playground_v2.5,Playground_v2.5/01207.png,pilot_development
+00797181ff7480d1979c,02620,"Antique coins at a ranch, sculptural style, sunny, afternoon",Playground_v2.5,Playground_v2.5/02620.png,pilot_development
+d9b67d48c0a099580123,01863,unique artwork of the atmospheric indie music album titled :'road down the coast '.,SD_v1.2,SD_v1.2/01863.png,pilot_development
+31beea85c79a4a7dbe52,00829,beauty is in the eye of the beholder,SDXL,SDXL/00829_1.png,pilot_development
+663cc8bcbd1ddf3d8379,01927,"wide shot of an empty newsroom 1970, marble, cinematic, eerie",SDXL,SDXL/01927_1.png,pilot_development
+8516e2edaeccb4fc06d8,01958,"“ luxurious cocktail bar table, under dimmed lights with four classic cocktails of different style, in the middle of table is small snack plate of olives and glasses of chilled water on every corner ”",PixArt-alpha,PixArt-alpha/01958.png,pilot_development
+d464db24aacf9db0cc93,01147,free as a bird,SSD1B,SSD1B/01147.png,pilot_development
+bebadc8c416b975f2493,00218,Illustration of a dog saying meow,Kandinsky3,Kandinsky3/00218_1.png,pilot_development
+32f7801110783d93705f,02375,"A pill on a city street, sculptural style, rainy, night",SSD1B,SSD1B/02375.png,pilot_development
+ae28f37c3a296b25b8f1,01423,moon prism give me strength. drawing with felt - tip pens,LCM-PixArt,LCM-PixArt/01423.png,pilot_development
+22f9949d2e25bd681828,00789,another one bites the dust,SD_v2.1,SD_v2.1/00789.png,pilot_development
+c344d6b0326d7e0aab8e,00185,"F1 racetrack over pools of bright blue water, birds eye view",SD_v2.1,SD_v2.1/00185_1.png,pilot_development
+96e47397cc7dae39a477,00263,"Security Cam Video, the living room",PixArt-alpha,PixArt-alpha/00263.png,pilot_development
+492b499c26f4fd6c412a,03936,"the baseball player is inside the sailor, and the baseball player is taller than the sailor",Dreamina_v2.0Pro,Dreamina_v2.0Pro/03936.png,pilot_development
+788b9347b451c6a12f2d,00500,"a high angle cinematic shot of a stormy ocean, fog, foam, large rolling waves",SD_v2.1,SD_v2.1/00500.png,pilot_development
+9695ace97b34f347c135,02364,"A pair of sneakers in a cave, 3D CGI, misty, early morning",SD_v1.5,SD_v1.5/02364.png,pilot_development
+4dc6173a7dce6a501d2d,02454,"A smartwatch in the American West, Japanese anime style, stormy weather, early morning.",Dreamina_v2.0Pro,Dreamina_v2.0Pro/02454.png,pilot_development
+4f9fd5739c744868dba7,00170,Cover art for an album title 'The Eternal Now'.,SD_v1.5,SD_v1.5/00170.png,pilot_development
+8e3a833e5c3df8457430,00381,a calico cat piloting a red biplane photorealist,SDXL,SDXL/00381.png,pilot_development
+88b9837c34e76a84d7f4,02618,"Antique coins are behind a Camera, and the Antique coins are smaller than the Camera",SD_v2.1,SD_v2.1/02618.png,pilot_development
+a2af0fb6c05ecc13a27e,03526,"a dentist is in front of a Signed CD, and the dentist is taller than the Signed CD",LCM-PixArt,LCM-PixArt/03526.png,pilot_development
+d0218a676c8e57115aed,00204,"HELLO CITIZEN, PLEASE SUBMIT YOUR PAPERS OR FACE IMMEDIATE ANNIHILATION, AND HAVE A GOOD DAY.",SDXL,SDXL/00204_2.png,pilot_development
+39f104d0bba48221182f,03845,"planner organizes schedule, Long shot",SD_v1.2,SD_v1.2/03845.png,pilot_development
+a8325b6cd9b7c5f25345,00033,3 dimensional cube made of blue raw meat,SD_v1.5,SD_v1.5/00033.png,pilot_development
+fe6944b6523cd2a4e404,00681,a vintage illustration of the astral plane,SDXL-Lightning,SDXL-Lightning/00681_1.png,pilot_development
+423ab6ab114ea28578eb,01994,0 florist and 6 artist,SDXL-Lightning,SDXL-Lightning/01994.png,pilot_development
+207fff60f75f9367f2f4,03134,"The repairman is behind the ring, and the repairman is larger than the ring.",Dreamina_v2.0Pro,Dreamina_v2.0Pro/03134.png,pilot_development
+ffade7afd88f49dffdec,03623,"budget preparer reviews document, Dutch angle shot",Kolors,Kolors/03623.png,pilot_development
+2f7cf89ae8cef9fe6e23,01709,taco bell in my living room,IF,IF/01709.png,pilot_development
+ba28cbecf5696a1b8ea2,00420,"a crowded subway with balloons, matte painting",Playground_v2.5,Playground_v2.5/00420.png,pilot_development
+420d1ecf56f108d9230d,01804,"thick purple and blue metallic drink, swirling with sparkling colors, mystical cocktail",SDXL,SDXL/01804_1.png,pilot_development
+bbecc4739fd7f9e1419e,01413,mirror mirror on the wall,SDXL-Turbo,SDXL-Turbo/01413_1.png,pilot_development
+2aa9f9aa02b623d3944c,03042,"Surveying Technician maps terrain, Extreme close-up",SDXL-Lightning,SDXL-Lightning/03042.png,pilot_development
+56aa10dbc1f130adbc61,02439,"A signed CD at a farm, cyberpunk style, during a rainy night",LCM-PixArt,LCM-PixArt/02439.png,pilot_development
+1a3a569715fd45b8fd78,02757,Gloves are inside a Mermaid and the Gloves are smaller than the Mermaid,SD_v1.5,SD_v1.5/02757.png,pilot_development
+51a19fda94ea3bc9eb30,01033,"distant monk sitting inside a peaceful temple while being illuminated by a ray of light, blissful, digital oil painting",IF,IF/01033.png,pilot_development
+48e1a4e9b90057ab033b,00212,"I need to fall asleep but I'm too fascinated to stop generating images, oil-on-canvas, surrealist artwork, help me",LCM-PixArt,LCM-PixArt/00212.png,pilot_development
+02557433bf023f4154e5,03169,"Tourist guide explains landmarks, Long shot",PixArt-alpha,PixArt-alpha/03169.png,pilot_development
+43b49da662bf5dfee075,01562,psychedelic oil painting of man on the moon,Playground_v2.5,Playground_v2.5/01562_1.png,pilot_development
+0a17256e0596e50d5da8,03977,"writer inspires reader, Low-angle shot",SD_v2.1,SD_v2.1/03977.png,pilot_development
+12aabac2e2ce7bd8ff65,01997,0 salesperson and 2 Ship,SD3,SD3/01997.png,pilot_development
+f4927b9c73f08197b15d,03874,reporter is inside Helicopter and the reporter is tall.,LCM-SDXL,LCM-SDXL/03874.png,pilot_development
+b2b748d5eeaa0d73b003,03647,"chef prepares meal, Panorama",Playground_v2.5,Playground_v2.5/03647.png,pilot_development
+2d683844ccfaee1a3122,01818,to whom the bell tolls,SD_v2.1,SD_v2.1/01818_1.png,pilot_development
+7568eba8fa8f3cff9163,00319,a Titian painting of the inside of a on old church that is decorated with flowers and lakes in the background,LCM-SSD1B,LCM-SSD1B/00319.png,pilot_development
+a03f743f1a146958af89,03029,Some movie star and Several Yoga ball,Dreamina_v2.0Pro,Dreamina_v2.0Pro/03029.png,pilot_development
+50f3d27849be4eb398bc,02786,"Jellyfish encounter a diver, Overhead shot",HunyuanDiT,HunyuanDiT/02786.png,pilot_development
+c230c950c71a263826a1,02261,"A housekeeper in a city street, Photography style, during a rainy evening in autumn.",SD3,SD3/02261.png,pilot_development
+e727fe676a433c9775cf,02761,"Goldfish swims in water, Long shot",SD3,SD3/02761.png,pilot_development
+47c26c2c70d9dee1d1a1,00627,"a shapeless cosmic entity collapsing reality as it walks across it, oil on canvas",Kandinsky3,Kandinsky3/00627.png,pilot_development
+8bd2eda971db9e73c278,00546,a meme with the text potato,SSD1B,SSD1B/00546.png,pilot_development
+5cc97c1a486bf9f2ea06,02118,"A Speaker in a Black Hole, Photography style, stormy, night",Dreamina_v2.0Pro,Dreamina_v2.0Pro/02118.png,pilot_development
+8c3f4348373fb5362353,01742,"the end of the world, by john martin",LCM-PixArt,LCM-PixArt/01742_1.png,pilot_development
+272fd342a160514dd3a5,01437,"new york futuristic city view from movie the fifth element, skyscrapers and flying cars, panoramic, perspective, horizon",SD_v2.1,SD_v2.1/01437.png,pilot_development
+7b7bcaa979c0c1b95e7e,01255,"hyper realistic cyberpunk cityscape,neon,rain,blade runner, looming surreal sky, stars,moon, cinematic lighting, detailed oil painting, 8k",SD_v1.2,SD_v1.2/01255.png,pilot_development
+93e665965569cdde1372,02719,"Dog chases cat., Long shot",LCM-PixArt,LCM-PixArt/02719.png,pilot_development
+0b9a559be835b2bcf063,02392,"A professor in a laboratory, sculptural style, on a gloomy autumn afternoon",SD_v1.2,SD_v1.2/02392.png,pilot_development
+8e389521b2d74da1975c,00318,a Star Destroyer over New York City. Photorealistic.,SD_v1.2,SD_v1.2/00318.png,pilot_development
+c121f50ffcfcaad590eb,00481,"a giant potato riding a motorcycle through the jungle, low angle with rain and lightning",SD_v1.2,SD_v1.2/00481.png,pilot_development
+6242a2c04941dd14d95e,01767,"the lighthouse in the middle of the galaxy , wide angle shot, diffuse lighting, fantasy, intricate, elegant, highly detailed, lifelike, photorealistic, digital painting, illustration, concept art, smooth, sharp focus, A24!film cinematography",LCM-PixArt,LCM-PixArt/01767.png,pilot_development
+663526423dd2e1ce82c3,02502,"A typist in the American West, sculptural style, during a dry summer afternoon",SD_v1.2,SD_v1.2/02502.png,pilot_development
+889c7c1c06c23fee8d49,01386,"man of sorrows, 1 5 6 7",SDXL,SDXL/01386_1.png,pilot_development
+140004cc12cc7b0752a8,00073,"A car from 2020, award winning photo",Kandinsky3,Kandinsky3/00073.png,pilot_development
+63fcdd08c1367ad140f5,01171,"giant robot fights against fantasy dragon, dragon breathing fire, robot shooting gun, background in space, oil painting",Playground_v2.5,Playground_v2.5/01171.png,pilot_development
+329305782b04c43ac030,00908,cedar planked salmon with ice cream on top,SDXL-Turbo,SDXL-Turbo/00908.png,pilot_development
+dbd141042404f50f92ed,00353,a blank canvas,LCM-SDXL,LCM-SDXL/00353.png,pilot_development
+dded1d96a9c50af21d6f,01941,world war 2 top down stealth game,IF,IF/01941.png,pilot_development
+aa0c44c51f4e1221b0eb,00338,a beautiful oil painting of a hotdog on a silver plate. colorful. masterpiece.,SD_v1.5,SD_v1.5/00338.png,pilot_development
+07d0088ad05c87382d8a,03435,"a blackboard with text 'Noble' on it ,Times New Roman font",PixArt-alpha,PixArt-alpha/03435.png,pilot_development
+986cfe780ff58886ffab,02779,"Interpreters are to the left of a Long skirt, and the Interpreters are taller than the Long skirt.",Midjourney_v6.1,Midjourney_v6.1/02779.png,pilot_development
+78f92930f6bf29544f19,00864,"book illustration of a sloth holding balloons, book illustration, monochromatic, white background, black and white image",SD_v1.2,SD_v1.2/00864.png,pilot_development
+b11cc82236fa006cd836,00931,cinematic areal shot of a fighter jet exploding from the energy wave concept art,Kandinsky3,Kandinsky3/00931.png,pilot_development
+3edf32dcf8089eb2e5cd,03497,"a blackboard with text 'Tranquil' on it ,Times New Roman font",SD_v2.1,SD_v2.1/03497.png,pilot_development
+3cdfc5990aad433486bf,00190,Fly fisherman at birthday party,Kandinsky3,Kandinsky3/00190.png,pilot_development
+47fc0222470f8779b80b,02813,"Lobster catches fish, Overhead shot",Dreamina_v2.0Pro,Dreamina_v2.0Pro/02813.png,pilot_development
+ae08f51cdd9e29374389,01463,"ominous cybernetic humanoid figure with dark red matte metallic thick block armor plates as skin, dragon head, epic fantasy artwork, evil, gritty, matte, burning scene in the background",SDXL,SDXL/01463_1.png,pilot_development
+c4486ff73990efee84b1,02994,"Shampoo is on top of a Facial cleanser, and the Shampoo is taller than the Facial cleanser",Dreamina_v2.0Pro,Dreamina_v2.0Pro/02994.png,pilot_development
+72ea588371a9c51b7914,01846,two boys riding a tandem bike,Playground_v2.5,Playground_v2.5/01846.png,pilot_development
+ef3b4712faa4d08abb46,00055,"A 38 year old tree, fantasy painting, lots of detail",SD_v2.1,SD_v2.1/00055_1.png,pilot_development
+2d9a59fc3043f9c8c461,03467,"a blackboard with text 'Revered' on it ,Portrait orientation",Kolors,Kolors/03467.png,pilot_development
+e8de107e65b75e0afb5a,00275,Surrealist zombie-sunflowers roaming the world looking for sun rays.,Playground_v2.5,Playground_v2.5/00275.png,pilot_development
+4c47289b4edd808afc34,03598,"baker bakes bread, Low-angle shot",LCM-SSD1B,LCM-SSD1B/03598.png,pilot_development
+9106798c9721b85ea318,00986,cubicle full of stacks of papers,SD_v2.1,SD_v2.1/00986_1.png,pilot_development
+7af5ca62c934da6a1431,03963,"waiter serves customer, Close-up",Kolors,Kolors/03963.png,pilot_development
+001c86fca1084f912796,00556,a movie poster for Back to The Future part 96: the revenge starring Mickey Mouse,SDXL-Turbo,SDXL-Turbo/00556.png,pilot_development
+a7e11ea4f1030a3b9aa0,00886,bus covered in white sticky milk goo,LCM-SDXL,LCM-SDXL/00886.png,pilot_development
+1950e57a2fa913b1686e,02154,"A broker at a Glacier, Photography style, under a cloudy sky, during sunset",Dreamina_v2.0Pro,Dreamina_v2.0Pro/02154.png,pilot_development
+f1134004802e6a2a3205,00738,"an alien with a face that looks like a fuzzy peach the peach is fuzzy pink warm and ripe the alien has horns and a mean smile, 4k, highly detailed, high quality, amazing",SDXL,SDXL/00738_1.png,pilot_development
+7fc3e113e93b434c4493,02634,"Between an architect and a spider, and the architect is taller than the spider.",IF,IF/02634.png,pilot_development
+6bc5a8c59d01015ca1ff,02530,An American comic-style salesperson in the Forbidden City on a sunny spring day at noon.,Dreamina_v2.0Pro,Dreamina_v2.0Pro/02530.png,pilot_development
+61c97b4b909b291127fd,02583,"An auto mechanic at the river, Impressionist style, during a sunny spring afternoon.",LCM-SSD1B,LCM-SSD1B/02583.png,pilot_development
+446bc6770cc671fc324b,02663,"Butcher chops meat, Panorama",Kandinsky3,Kandinsky3/02663.png,pilot_development
+62b960094aae2d1f3ae7,03147,The statistician is down the slippers and the statistician is taller than the slippers,SDXL-Turbo,SDXL-Turbo/03147.png,pilot_development
+b85bcee367be45cd3c20,00214,"If a potato Got into government The world would change And if that potato Became Prime Minister It would be more than strange, it would be",IF,IF/00214.png,pilot_development
+f8dac2dfd38dc50bec28,02473,"A sunscreen is nearby another sunscreen, and the sunscreen is larger than the other sunscreen.",Midjourney_v6.1,Midjourney_v6.1/02473.png,pilot_development
+5067cf5224f4a88146c0,00456,"a farmers tractor transforming into a Transformers robot, oil painting",SDXL-Turbo,SDXL-Turbo/00456.png,pilot_development
+981beaaa887d5fde1910,01903,web illustration of a casino wheel seen from top in a neon style,LCM-SDXL,LCM-SDXL/01903.png,pilot_development
+58e565093ebf7d660bd9,02305,"A lobster in a grassland, American comics style, under a bright sunny sky, in the middle of the afternoon.",SD_v2.1,SD_v2.1/02305.png,pilot_development
+c9c69d2d305921774788,02291,"A lawyer in a Kitchen, 2D style, rainy day, evening",PixArt-alpha,PixArt-alpha/02291.png,pilot_development
+29af844e7f57ed738fb3,02447,"A skateboard is nearby a cartoonist, and the skateboard is smaller than the cartoonist.",SDXL-Lightning,SDXL-Lightning/02447.png,pilot_development
+845a71a297a05ca38e7a,03847,"police arrest criminal, Wide shot",HunyuanDiT,HunyuanDiT/03847.png,pilot_development
+c4044887e673ed852522,01966,“a dog talking the hind leg off a donkey”,SDXL,SDXL/01966.png,pilot_development
+07b928ce72bb262f8706,01353,"long distance photo of snowy mountain range rising from forested plains, award winning landscape photography",LCM-SSD1B,LCM-SSD1B/01353.png,pilot_development
+38ffd127ee743d0b945f,03861,"president addresses nation, Wide shot",LCM-PixArt,LCM-PixArt/03861.png,pilot_development
+c91910d30a5b0923f8ec,00664,"a tiny elephant sitting on top of a huge panda, oil on canvas",Kandinsky3,Kandinsky3/00664.png,pilot_development
+fa74d3948bc048dc6d47,00302,"Woman in a summery pink dress and sunglasses walking off the beach towards the point of view, digital art, blue sky with lenticular clouds",Playground_v2.5,Playground_v2.5/00302.png,pilot_development
+ebd29ffe34b32205c514,03184,"Unicorn discovers treasure, Dutch angle shot",Dreamina_v2.0Pro,Dreamina_v2.0Pro/03184.png,pilot_development
+40eb345c17056166cc07,02338,"A motorcycle is behind a statistician, and the motorcycle is larger than the statistician",SD_v1.2,SD_v1.2/02338.png,pilot_development
+f1ee6d38db9ba8cbdc92,02187,"A chef in a bustling city kitchen, American comics, clear skies, early evening",Midjourney_v6.1,Midjourney_v6.1/02187.png,pilot_development
+7eb270184891727b55d5,00303,[Poster! of a medieval illustration of Terminally Online cat],SD_v1.2,SD_v1.2/00303.png,pilot_development
+a61c4f99568e82227f49,01439,"nighttime close photograph of mahogany van with the text free candy on the side, free candy van, cinematic composition, moonlight",LCM-PixArt,LCM-PixArt/01439.png,pilot_development
+e160dcb60772b62b9ef5,00313,"a 3 d pastel painting of a symbol of world peace, hospitality and international cooperation. vivid composition, by a mysterious artist",SD_v1.2,SD_v1.2/00313.png,pilot_development

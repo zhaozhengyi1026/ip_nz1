@@ -1,0 +1,33 @@
+# Local tooling and caches
+.tools/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# External repositories and raw/large datasets
+external/
+data/
+
+# Model caches, credentials, and local environment files
+.cache/
+models/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+.env
+.env.*
+*token*
+*.pem
+*.key
+
+# Runtime outputs
+/artifacts/
+slurm-*.out
+slurm-*.err
+research/artifacts/*hidden_labels*.csv
+
+# Large intermediate slide reconstruction workspace
+human_on_demand_defense/

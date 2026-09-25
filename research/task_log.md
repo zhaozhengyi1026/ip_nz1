@@ -1,0 +1,737 @@
+# 项目任务记录
+
+项目：有限人工预算下的 T2I 评估器错误审核
+时区：Asia/Shanghai（UTC+08:00）
+日志建立时间：2026-09-25 21:16:56
+
+## 记录规则
+
+每次实质性工作完成后追加一条记录，包含：
+
+- 时间：能够确认时记录到分钟；补记的早期工作仅记录日期和先后顺序，避免伪造精确时间。
+- 工作：实际执行了什么，不把尚未执行的计划写成成果。
+- 证据：产生或检查的文件、代码版本、论文或数据来源。
+- 成果：可以复核的发现、决定或产物。
+- 限制/问题：尚未确认的内容和可能影响结论的风险。
+- 下一步：紧接着要做的工作；它不是“已完成成果”。
+
+---
+
+## 2026-09-25 21:48–21:55 — 阅读 SuperPOD 规则并完成账户/资源只读预检
+
+### 工作
+
+- 阅读 HKUST HPC 官方 Quick Start、Python 与 Enroot/Pyxis 文档，确认登录节点仅用于轻量操作与提交任务，SuperPOD 推荐容器化运行，正式计算必须经 Slurm。
+- 使用 `zzhaodn@superpod.ust.hk` 登录，核验身份、项目组、项目存储目录和 Slurm 工具链。
+- 加载 `slurm` 模块后运行 `squota`、`squeue`、`savail -p normal`、`savail -p cpu` 与 `sinfo`。
+- 全程只执行只读检查；未在登录节点启动计算、安装依赖或下载模型。
+
+### 证据
+
+- 官方 Quick Start：https://hkust-hpc-docs.readthedocs.io/latest/quick-start/index.html
+- 官方 Python Ecosystems：https://hkust-hpc-docs.readthedocs.io/latest/software/python/index.html
+- 官方 Enroot/Pyxis 知识库：https://hkust-hpc-docs.readthedocs.io/latest/kb/enroot/
+- 登录节点：`slogin-01`；用户：`zzhaodn`；项目组：`mscbdtspod2026`。
+- 项目路径：`/project/mscbdtspod2026`、`/scratch/mscbdtspod2026`，均为项目组可写目录。
+
+### 成果
+
+- 2026-09-01 至 2026-09-25 个人使用量为 0，个人上限为 160 GPU-hours；账户具备 `normal` GPU 分区与 `cpu` 分区权限。
+- 检查时 `normal` 分区有 3 台完全空闲节点（`dgx-04`、`dgx-39`、`dgx-46`），每台 8/8 GPU 可用；另有多台节点存在空闲 GPU。
+- `cpu` 分区有 1 台完全空闲节点 `intel-02`。
+- `/home`、`/project`、`/scratch` 文件系统均可访问；全局可用空间分别约 200 GB、2.7 PB、182 TB。全局 `df` 不能替代个人/项目配额，后续仍以 `squota` 和目录实际权限为准。
+- 非交互 SSH 会话需要先加载登录环境与 `slurm` 模块；新版 `savail` 必须显式给出 `-p normal` 或 `-p cpu`。
+
+### 限制/问题
+
+- 尚未创建远端项目子目录或传输文件。
+- 尚未确认计算节点上的 CUDA/PyTorch、容器运行时、外网访问及 Hugging Face 认证状态。
+- Gemma 3 为 gated 模型；必须在不泄露 token 的前提下验证账号已接受许可。
+
+### 下一步
+
+1. 在 `/scratch/mscbdtspod2026/zzhaodn/benchmark-drift-audit` 创建隔离工作目录，并用 `rsync` 仅同步代码、manifest 与小型元数据。
+2. 生成并提交一个 5–10 分钟、单 H800 的 Slurm 预检作业，验证 GPU、CUDA、PyTorch/bfloat16 与容器能力。
+3. 在预检通过后检查 Hugging Face 身份和三个候选 checkpoint 的访问权限，再决定模型与 EvalMuse 图像的下载方案。
+
+---
+
+## 2026-09-25（补记 1）— 项目材料核对
+
+### 工作
+
+- 阅读根目录 `plan.md`。
+- 检查答辩 PDF 的页数、页面结构和内嵌图像。
+- 对照 PDF、答辩讲稿 `speech.md` 和幻灯片大纲 `outline.md`。
+
+### 证据
+
+- `plan.md`
+- `human_on_demand_defense_codexppt_final/MSBD6910A-1 Proposal ZHAO Zhengyi Addressing benchmark drifting in T2I.pdf`
+- `human_on_demand_defense_codexppt_final/speech.md`
+- `human_on_demand_defense/outline.md`
+- PDF 共 13 页，每页是单张整页图像；对应目录中也有 13 张幻灯片原图。
+
+### 成果
+
+- 确认 PDF 与 `plan.md` 描述的是同一个研究项目。
+- 确认 PDF 是 `plan.md` 的答辩摘要版，不是另一项独立研究。
+- 识别出 PDF 文件名中的 “Addressing benchmark drifting in T2I” 与实际封面题目不一致；实际内容是 budgeted human auditing of T2I judge errors。
+- 明确 `plan.md` 应作为实验实施规范，PDF 仅用于答辩表达。
+
+### 限制/问题
+
+- PDF 是图像型文档，没有可直接抽取的正文文本；内容核对主要依靠页面图像、讲稿和大纲。
+
+### 下一步
+
+- 开始第一阶段直接近邻查新和数据可行性审计。
+
+---
+
+## 2026-09-25（补记 2）— 第一轮直接近邻查新
+
+### 工作
+
+- 检索并阅读 GenEval 2、Active Testing、Metric Match 和 EvalMuse 的论文/官方仓库信息。
+- 核对这些工作的研究目标、人工预算、选择信号、迁移设置与本项目的重合程度。
+- 建立直接近邻研究记录。
+
+### 证据
+
+- `research/phase1_direct_neighbors.md`
+- GenEval 2 论文：https://arxiv.org/abs/2512.16853
+- GenEval 2 官方仓库：https://github.com/facebookresearch/GenEval2
+- Active Testing：https://proceedings.mlr.press/v139/kossen21a.html
+- Metric Match：https://arxiv.org/abs/2606.15029
+- EvalMuse 官方仓库：https://github.com/DYEvaLab/EvalMuse
+
+### 成果
+
+- 确认 GenEval 2 已经研究自动 T2I evaluator 随新生成模型出现而发生的人类一致性漂移。
+- 确认 GenEval 2 已比较 holistic VQAScore 与 atomic TIFA/Soft-TIFA，并报告跨多个 T2I 模型和多个 VQA 后端的结果。
+- 因此排除以下潜在主张：首次发现 benchmark drift、首次比较 holistic/atomic 人类一致性、首次证明 atomic 方法跨生成模型更稳健。
+- 暂未发现 GenEval 2 做过固定人工预算的 top-B 个例选择，也未发现其以 Error Recall@B 或 Captured Error Mass@B 为目标。
+- 将候选贡献收缩为：holistic–atomic discrepancy 是否能在固定人工预算下补充分歧采样，发现更多 evaluator 个例错误。
+- 初步决策为“谨慎继续”，而不是确认新颖性已经成立。
+
+### 限制/问题
+
+- 尚未完成所有后续引用和 2026 年并发工作的排查。
+- “没有发现”目前只能作为阶段性结论，不能写成最终的首次性声明。
+
+### 下一步
+
+- 检查官方代码中是否存在论文摘要未明确说明的预算化选样实验。
+- 扩大检索到 T2I failure discovery、VLM judge auditing 和 per-instance reliability。
+
+---
+
+## 2026-09-25（补记 3）— EvalMuse 在线数据审计
+
+### 工作
+
+- 检查 EvalMuse 下载脚本、数据处理脚本、Hugging Face 数据卡和许可信息。
+- 核对公开预览中的字段、生成模型信息、标注形式和数据体积。
+
+### 证据
+
+- EvalMuse 下载脚本：`scripts/download.sh`
+- EvalMuse 处理脚本：`process/process_train.py`
+- 数据集页面：https://huggingface.co/datasets/DY-Evalab/EvalMuse
+- 审计结论已写入 `research/phase1_direct_neighbors.md`。
+
+### 成果
+
+- 数据集总体积约 54.6 GB，因此决定暂不在本地下载完整图片。
+- 公开字段包括 `prompt_id`、`prompt`、`img_path`、`total_score`、`element_score` 等。
+- `total_score` 保留三位标注者的评分数组，能够作为整体人工参考评分。
+- `img_path` 包含生成器目录名；预览中出现 SDXL-Turbo、Playground v2.5、Kandinsky 3、IF、PixArt-Sigma、PixArt-alpha、SSD-1B、SDXL、SD 1.5 和 SD 1.2，因而具备 generator holdout 的初步条件。
+- 同一个 `prompt_id` 对应多个生成器输出，确认正式划分必须按 prompt 分组。
+- Hugging Face 数据查看器当前因 `element_score` 异构结构而生成失败；后续必须直接读取原始 JSON。
+- 明确禁止选择器使用 human `element_score`，否则会发生人工标签泄漏。
+
+### 限制/问题
+
+- GitHub 仓库标示 Apache-2.0，而 Hugging Face 数据卡标示 BSD-3-Clause；图片自身的上游权利仍需单独确认。
+- 数据卡写明 `test.json` 标注稍后发布，当前可用的人类标签可能主要集中在训练 JSON。
+- `total_score` 和 `element_score` 来自同一标注任务，认知层面未必完全独立；这一点需要在论文局限中说明。
+
+### 下一步
+
+- 只获取轻量仓库和元数据，不下载图片压缩包。
+- 编写 JSON schema 审计与样本 manifest 工具。
+
+---
+
+## 2026-09-25 21:10–21:16 — 官方仓库核查与第二轮检索
+
+### 工作
+
+- 浅克隆 EvalMuse 与 GenEval 2 官方仓库到 `external/`。
+- 记录仓库提交版本。
+- 在 GenEval 2 代码中检索 budget、acquisition、subset、top-k、recall、disagreement 和 audit 等术语。
+- 阅读 EvalMuse 的 dataset loader 和配置。
+- 补充检索 T2I error discovery、multimodal judge subset selection 和 shared errors。
+- 初步评估可用于预实验的开放 VLM 候选。
+
+### 证据
+
+- `external/EvalMuse`，commit `45c8bb4af5d8c0d1d9f3733156177cc67ad9b7e5`
+- `external/GenEval2`，commit `a6e82d2289e8d418f27f0adee77908b07060eea3`
+- `external/EvalMuse/lavis/datasets/datasets/align_datasets.py`
+- `external/EvalMuse/lavis/configs/datasets/alignment/defaults.yaml`
+- `external/GenEval2/evaluation.py`
+- `external/GenEval2/soft_tifa_analysis.py`
+- FailureAtlas：https://arxiv.org/abs/2509.21995
+- Qwen3-VL 官方仓库：https://github.com/QwenLM/Qwen3-VL
+- Gemma 3 12B 官方模型卡：https://huggingface.co/google/gemma-3-12b-it
+
+### 成果
+
+- 在当前 GenEval 2 官方代码中未找到预算化样本选择、top-B human review、Error Recall@B 或 disagreement/discrepancy acquisition 的实现。
+- EvalMuse loader 直接读取 `ann['total_score']` 的均值；代码中虽然存在将 element score 转为训练样本的注释逻辑，但默认路径使用整体评分。
+- 找到 FailureAtlas 这一重要相邻工作：它研究在查询预算下主动探索 T2I 生成模型的失败概念，但目标是生成模型 failure landscape，不是审计自动 evaluator 的错误。因此必须引用，但不与本项目完全重复。
+- 模型候选方面，Qwen3-VL-8B 可作为一个 judge；InternVL3.5-8B 的语言骨干包含 Qwen 系列成分，不宜简单称为完全独立家族。
+- 为减少同源性，第二个 judge 优先考虑 Gemma 3 12B，而不是直接用 InternVL 与 Qwen 配对。
+- Gemma 3 模型需要用户在 Hugging Face 接受 Google 使用条款，这可能是后续需要用户操作的权限点。
+
+### 限制/问题
+
+- 尚未在真实 GPU 上验证 Qwen3-VL 与 Gemma 3 的显存、吞吐和稳定评分输出。
+- 两个通用 VLM 的数字评分需要设计可校准提示词；直接生成 1–5 分可能存在离散化和自报置信度问题。
+- FailureAtlas 与本项目的目标差异仍需阅读正文和实验细节后正式写入差异表。
+
+### 下一步
+
+1. 把 FailureAtlas、per-instance judge reliability 和其他并发工作加入直接近邻表。
+2. 创建轻量数据审计脚本，输入 EvalMuse 原始 JSON 后输出字段、评分、prompt 和 generator 统计。
+3. 制定 300–500 样本 pilot manifest 的确定性抽样规则。
+4. 在请求 SuperPOD 前给出明确的模型、显存、存储和权限清单。
+
+---
+
+## 2026-09-25 21:17–21:21 — 下载轻量元数据并完成首版审计工具
+
+### 工作
+
+- 通过 Hugging Face API 获取 EvalMuse 仓库文件清单和精确文件大小。
+- 仅下载 `train_list.json`（44,634,196 bytes）和 `prompt_t2i.json`（80,095 bytes），没有下载 54.6 GB 图片压缩包。
+- 新建 `scripts/audit_evalmuse.py`，实现字段审计、生成器解析、人工评分统计、重复项统计、源文件哈希和确定性 pilot manifest 生成。
+- 对完整 `train_list.json` 运行审计并生成 400 样本 pilot manifest。
+- 发现首版抽样聚集在 42 个 prompt 后，修改为 prompt-group round-robin 抽样，并限制每个 prompt 的最大样本数。
+- 重新运行并用 `py_compile` 检查脚本语法。
+
+### 证据
+
+- `data/raw/evalmuse/train_list.json`
+- `data/raw/evalmuse/prompt_t2i.json`
+- `scripts/audit_evalmuse.py`
+- `research/artifacts/evalmuse_audit.json`
+- `research/artifacts/evalmuse_pilot_400.csv`
+- `train_list.json` SHA-256：`a3ea6941fd5f727a81fc2bbdd6d2360726c6fdd3d8546213b6a43ae46a26bf86`
+
+### 成果
+
+- 确认元数据含 32,717 个 prompt-image 样本、2,991 个 prompt 组和 20 个生成器。
+- 所有样本都包含所需字段和有效 `total_score`；没有缺失整体人工分数。
+- 25,071 个样本有 3 位评分者，7,646 个样本有 6 位评分者。
+- 整体人工评分范围为 1–5，样本均分的全数据均值为 2.822839。
+- 每个 prompt 组包含 5–30 个图像样本，最常见的是 7 或 15 个；数据不是独立同分布的单行表，统计时必须按 prompt 聚类。
+- 检测到 5,125 个超出首条的多图 prompt-generator 记录；后续核查确认这些记录具有不同 `img_path`，是同一生成器针对同一 prompt 的多个图像变体，不是重复行。因此不能把 `(prompt, generator)` 当唯一键。
+- 修正后的 400 样本 pilot 覆盖 400 个不同 prompt，最大每 prompt 1 个样本；比首版仅覆盖 42 个 prompt 的设计具有更合理的聚类有效样本量。
+- pilot 覆盖全部 20 个生成器，但分布不是严格均衡；正式 pilot 是否需要 generator-stratified 抽样仍需根据实验目标决定。
+
+### 限制/问题
+
+- 当前 pilot manifest 暂时包含人工评分列，适合数据审计但不符合最终盲选协议。正式管线必须拆成 selector-visible manifest 与隐藏标签文件。
+- 还没有本地图像，无法验证 400 条 `img_path` 是否都能从压缩包正确解出。
+- 元数据中 `fidelity_label` 的中文内容显示编码损坏；主实验当前不依赖此字段。
+
+### 下一步
+
+1. 将 pilot manifest 拆成无标签输入表和独立 hidden-label 表。
+2. 增加 generator-stratified、prompt-disjoint、generator-holdout 的正式划分工具及一致性检查。
+3. 阅读 FailureAtlas 正文并继续收紧与主动 failure discovery 的边界。
+4. 形成 SuperPOD 所需存储和 GPU 规格清单。
+
+---
+
+## 2026-09-25 21:21–21:22 — 实现盲选标签隔离并补充自动测试
+
+### 工作
+
+- 修改 EvalMuse 审计工具，将 pilot 输出拆分为 selector 可见 manifest 与独立 hidden-label 文件。
+- 增加对生成器路径解析、多图 prompt-generator 检测、prompt 优先抽样、generator holdout 和标签隔离的单元测试。
+- 运行全部测试和 Python 语法检查。
+
+### 证据
+
+- `scripts/audit_evalmuse.py`
+- `tests/test_audit_evalmuse.py`
+- `research/artifacts/evalmuse_pilot_400_manifest.csv`
+- `research/artifacts/evalmuse_pilot_400_hidden_labels.csv`
+- 测试命令：`python -m unittest discover -s tests -v`
+
+### 成果
+
+- selector manifest 现在只包含 `sample_id`、prompt 分组、prompt、generator、图片路径和 split，不含任何人工分数。
+- hidden-label 文件只包含 `sample_id`、整体人工分数和评分者数量。
+- 两个文件均为 400 行，`sample_id` 集合完全一致；自动检查确认 manifest 没有人工标签字段。
+- 5 项单元测试全部通过。
+
+### 限制/问题
+
+- 当前文件隔离是逻辑隔离，不是操作系统权限隔离；正式测试时还需要让选择脚本的接口根本不接受 label 文件。
+- 旧的 `evalmuse_pilot_400.csv` 是早期审计产物，仍包含标签，不能用于盲选实验。
+
+### 下一步
+
+- 实现正式 split/selection/evaluation 三段式接口，确保测试选择阶段不读取 hidden labels。
+- 继续直接近邻查新并确定模型推理协议。
+
+---
+
+## 2026-09-25 21:23–21:26 — 完成无标签选样与隐藏标签评估接口
+
+### 工作
+
+- 新建独立选样程序，支持 random、disagreement、complexity、atomic-only、discrepancy-only 和 disagreement+discrepancy。
+- 对 combined 方法实现带平均并列名次的百分位归一化与固定权重组合。
+- 新建隐藏标签评估程序，计算 Error Recall、Precision、Captured Error Mass 和未选区域平均误差。
+- 增加标签字段拒绝检查、唯一 ID 检查、非有限数检查和池一致性检查。
+- 修正人工 1–5 分与自动分数 [0,1] 的尺度问题：hidden labels 同时保存原始均分和 `(score-1)/4` 归一化分数；评估器只使用归一化分数。
+- 新增 6 项管线测试，并与原有 5 项测试一起执行。
+
+### 证据
+
+- `scripts/select_for_audit.py`
+- `scripts/evaluate_audit_selection.py`
+- `tests/test_audit_pipeline.py`
+- `tests/test_audit_evalmuse.py`
+- 测试命令：`python -m unittest discover -s tests -v`
+
+### 成果
+
+- 选样阶段的程序接口不接受标签文件，并会拒绝包含已知人工标签字段的特征 CSV。
+- 评估阶段要求 automatic features、hidden labels 和 selection 三份文件的 ID 严格匹配。
+- 显著错误严格按 `e > delta` 定义，分母为全池显著错误事件数；无错误事件时 Recall 返回空值而不是伪造 0。
+- Captured Error Mass 使用全池连续绝对误差作为分母。
+- random 方法由固定 seed 决定；非随机方法通过 `sample_id` 解决同分排序，保证复现。
+- 11 项自动测试全部通过。
+
+### 限制/问题
+
+- 当前尚未生成真实 automatic feature 文件，因此这里只验证了接口和指标逻辑，没有实验结果。
+- uncertainty 方法暂未加入，因为尚未确定可从两个 judge 获得哪一种可解释且可校准的不确定性信号。
+- 共同错误发现率尚未实现；它需要保留两个 judge 的独立分数和方向性错误定义。
+- prompt-cluster bootstrap 尚未实现。
+
+### 下一步
+
+1. 扩展评估器以计算低分歧共同错误和 prompt-cluster bootstrap 置信区间。
+2. 定义 automatic feature schema 和冻结的 holistic/atomic 提示模板。
+3. 完成模型与 SuperPOD 资源需求清单，然后请求用户提供必要连接信息。
+
+---
+
+## 2026-09-25 21:26–21:28 — 补齐共同错误指标与 prompt 聚类 bootstrap
+
+### 工作
+
+- 扩展评估器，按预先定义的低分歧、两位 judge 均超过误差阈值、错误同向来识别共同错误。
+- 新建 paired prompt-cluster bootstrap 程序，用于比较两个选样方法的指标差值和 95% percentile interval。
+- 增加共同错误和聚类 bootstrap 测试。
+- 发现 bootstrap 程序直接作为脚本运行时的导入路径问题，修复后同时验证 CLI 和单元测试。
+
+### 证据
+
+- `scripts/evaluate_audit_selection.py`
+- `scripts/bootstrap_audit_difference.py`
+- `tests/test_audit_pipeline.py`
+- CLI 检查：`python scripts/bootstrap_audit_difference.py --help`
+- 测试：`python -m unittest discover -s tests -v`
+
+### 成果
+
+- 共同错误现在严格要求：`|s1-s2| <= tau`、`|s1-y| > delta`、`|s2-y| > delta`，且 `(s1-y)(s2-y) > 0`。
+- 输出 agreement region 大小、共同错误事件数、被选中的共同错误数和共同错误召回率。
+- paired bootstrap 以 `prompt_group` 为抽样单位，每次有放回抽取完整 prompt cluster，避免把同 prompt 图片视为独立样本。
+- bootstrap 同时报告 Error Recall、Precision 和 Captured Error Mass 的方法 A、方法 B、A−B、95% 区间、有效及跳过的 replicate 数。
+- 默认 replicate 数为计划规定的 2,000，随机种子固定可复现。
+- 13 项自动测试全部通过，直接 CLI 调用可用。
+
+### 限制/问题
+
+- 当前 bootstrap 固定已生成的 selection 集合后重采样评估单位；它衡量给定池上方法差值的不确定性，不会在每个 replicate 内重新拟合校准器或重新选 top-B。
+- 这符合冻结选择器后的配对评估，但开发阶段调参不确定性需通过独立开发/测试划分控制，不能由该区间替代。
+- 随机基线的不同 seed 波动仍需与 prompt bootstrap 分开统计。
+
+### 下一步
+
+1. 写 automatic feature schema 和运行协议，冻结字段、尺度及失败处理。
+2. 设计随机基线 100 seeds 的汇总程序。
+3. 确定两位 holistic judges、atomic backend 与 SuperPOD 最低硬件要求。
+
+---
+
+## 2026-09-25 21:28–21:29 — 起草冻结推理协议与模型候选
+
+### 工作
+
+- 起草预实验推理协议，明确模型角色、输入隔离、holistic/atomic 打分、校准、失败处理和成本日志。
+- 对候选模型家族关系进行约束，避免把共享 Qwen 语言组件的不同 checkpoint 描述为完全独立家族。
+- 定义 selector-visible automatic feature schema。
+- 列出运行前 10 图 smoke test 和 SuperPOD 所需信息。
+
+### 证据
+
+- `research/inference_protocol_v0.md`
+- Qwen3-VL 官方仓库：https://github.com/QwenLM/Qwen3-VL
+- Gemma 3 12B 官方模型卡：https://huggingface.co/google/gemma-3-12b-it
+- GenEval 2 官方 Soft-TIFA 实现：`external/GenEval2/evaluation.py`
+
+### 成果
+
+- holistic judge A 候选为 Qwen3-VL-8B-Instruct，judge B 候选为 Gemma 3 12B IT，atomic backend 候选为 Qwen3-VL-8B-Instruct。
+- 明确不优先采用 InternVL3.5 与 Qwen3-VL 作为所谓“独立家族”组合，因为 InternVL3.5 使用 Qwen 系列语言组件。
+- 决定使用 Yes/No 下一 token 概率并在 Yes/No 集合内归一化，不使用模型自报 1–5 分或自报置信度。
+- Atomic questions 只能从 prompt 自动生成并按 `prompt_group` 缓存；不得读取 human `element_score` 的键或值。
+- 自动特征表明确保留两个 judge 的原始/校准分数、q、d、atomic score、c、复杂度、失败标记和成本字段。
+- 确立先做 10 图 smoke test，再跑 400 图 pilot 的门槛。
+
+### 限制/问题
+
+- 模型尚未在目标 GPU 上加载，Yes/No token variants、显存、吞吐和批处理一致性都未验证。
+- Gemma 3 需要在 Hugging Face 接受 Google 使用条款。
+- v0 是冻结候选而非最终冻结协议；只能根据不涉及测试标签的 smoke test 和开发数据修改。
+
+### 下一步
+
+- 获取 SuperPOD 硬件、登录、调度、存储和 Hugging Face 权限信息。
+- 在 SuperPOD 上创建环境并执行两个模型的 10 图 smoke test。
+- 同时继续实现随机基线 seed 汇总和运行配置校验。
+
+---
+
+## 2026-09-25 21:30–21:31 — 完成 100-seed 随机基线与 CLI 集成验证
+
+### 工作
+
+- 新建随机基线汇总程序，默认运行 100 个固定连续种子。
+- 将 random seed 波动与 prompt-cluster bootstrap 明确分成两个输出过程。
+- 新增完整 CLI 集成测试，在临时目录构造合成自动特征和隐藏标签，并依次运行选样、评估、paired bootstrap 和随机基线汇总。
+- 运行全部单元和集成测试。
+
+### 证据
+
+- `scripts/summarize_random_baseline.py`
+- `tests/test_cli_integration.py`
+- `tests/test_audit_pipeline.py`
+- 测试命令：`python -m unittest discover -s tests -v`
+
+### 成果
+
+- 随机基线输出每个 seed 的完整指标，以及跨 seed 的 mean、sample standard deviation、min/max 和 2.5%/97.5% empirical quantiles。
+- 支持 Error Recall、Precision、Captured Error Mass、未选区域平均误差和共同错误召回率。
+- seed 范围、预算、错误阈值和一致阈值全部记录在输出 JSON 中。
+- CLI 集成测试证明以下真实脚本入口能够串联运行，而不只是内部函数通过测试：
+  1. `select_for_audit.py`
+  2. `evaluate_audit_selection.py`
+  3. `bootstrap_audit_difference.py`
+  4. `summarize_random_baseline.py`
+- 当前共 15 项测试全部通过，其中 1 项为多进程 CLI 级端到端测试。
+
+### 限制/问题
+
+- 集成验证使用合成 automatic features；真实分数仍需 SuperPOD 模型推理生成。
+- SuperPOD 登录、GPU、调度、存储与 Hugging Face 权限信息尚未收到，因此不能进行真实 10 图 smoke test。
+
+### 下一步
+
+- 收到 SuperPOD 信息后部署最小环境并运行 10 图 smoke test。
+- 等待期间继续完善近邻查新记录和推理输出校验器。
+
+---
+
+## 2026-09-25 21:32–21:33 — 自动特征防泄漏校验与 FailureAtlas 边界核查
+
+### 工作
+
+- 新建 automatic feature validator，在任何选样前检查字段、标签泄漏、ID、数值范围和派生量一致性。
+- 增加 4 项校验器测试并运行全部测试。
+- 阅读 FailureAtlas 正文中的研究目标、主动搜索、优先器、预算和人类验证部分。
+- 将 FailureAtlas 加入直接近邻表并明确研究对象差异。
+
+### 证据
+
+- `scripts/validate_automatic_features.py`
+- `tests/test_validate_features.py`
+- `research/phase1_direct_neighbors.md`
+- FailureAtlas：https://arxiv.org/abs/2509.21995
+- 测试命令：`python -m unittest discover -s tests -v`
+
+### 成果
+
+- 校验器会拒绝 human score、label 和 error 等标签派生字段。
+- 校验器检查 `q=(s1+s2)/2`、`d=|s1-s2|`、`c=|q-a|` 和 `atomic_risk=1-a` 是否在容差内成立。
+- 校验器检查必需字段、唯一且非空的 sample ID、prompt group、有限数值、[0,1] 分数范围及非负复杂度。
+- 当前测试总数增加到 19 项，全部通过。
+- FailureAtlas 确实在有限计算预算下优先发现 T2I 错误，并报告约 2 倍发现加速；因此本项目不能宽泛宣称首次做 budgeted T2I error discovery。
+- 明确差异：FailureAtlas 主动构造 prompt、生成新图片并寻找生成器 failure slices；本项目冻结已有图片池，揭示有限人工标签并寻找 evaluator errors。
+
+### 限制/问题
+
+- 当前 feature validator 假设所有样本均有完整有效分数；推理失败样本的缺失值策略仍需另设 failure manifest，不能把空值硬塞进主特征表。
+- SuperPOD 信息仍未收到，真实推理验证尚未开始。
+
+### 下一步
+
+- 设计独立 inference failure manifest 和预选排除规则。
+- 收到 SuperPOD 信息后立即执行 10 图 smoke test。
+
+---
+
+## 2026-09-25 21:34–21:35 — 生成 prompt-disjoint 与 generator-holdout 正式大分区
+
+### 工作
+
+- 统计 20 个生成器各自覆盖的独立 prompt 数和与其他生成器的 prompt 重叠。
+- 新建确定性数据划分程序，按 prompt group 哈希进行开发/测试划分，并完整留出指定生成器。
+- 选择 Dreamina v2.0 Pro 作为首个 generator-holdout 候选并生成全量 manifest、hidden labels 和划分摘要。
+- 增加 prompt 泄漏、holdout 泄漏及标签归一化测试。
+
+### 证据
+
+- `scripts/build_evalmuse_splits.py`
+- `tests/test_build_splits.py`
+- `research/artifacts/evalmuse_full_manifest.csv`
+- `research/artifacts/evalmuse_full_hidden_labels.csv`
+- `research/artifacts/evalmuse_split_summary.json`
+- 测试命令：`python -m unittest discover -s tests -v`
+
+### 成果
+
+- 所有生成器的 prompt 均与至少一个其他生成器重叠，没有 holdout-only prompt；因此可以在相同 prompt 分布上比较留出生成器和已见生成器。
+- Dreamina v2.0 Pro 覆盖 1,496 个 prompt，约占全数据 50%，且全部与其他生成器有重叠，适合作为强 generator-holdout 候选。
+- 使用 seed 6910 和请求的 20% prompt 开发比例生成：572 个开发 prompt、2,419 个测试 prompt，实际开发比例 19.12%。
+- 行级分区为：6,025 个 development 样本、25,196 个 seen-generator test 样本、1,216 个 held-out-generator test 样本，以及 280 个因属于开发 prompt 而明确排除的 holdout-generator 样本。
+- 开发/测试 prompt overlap 为 0；Dreamina 样本不会进入 development。
+- full manifest 不含人工标签，hidden-label 文件通过 sample ID 独立对应。
+- 当前测试总数为 22 项，全部通过。
+
+### 限制/问题
+
+- Dreamina 被选为首个候选是基于覆盖度、prompt 重叠和较高人工分数；仍需确认其发布时间/生成设置元数据，避免把其他数据收集差异误认为 generator shift。
+- 全量分区大于计划的 2,000–4,000 正式池；还需要从各分区确定性抽取规模合适且生成器分布透明的实验池。
+- 图片仍未下载，manifest 路径存在性尚未验证。
+
+### 下一步
+
+1. 从大分区构造 400 样本开发池、seen-generator 主测试池和 heldout-generator 迁移池。
+2. 输出每个池的 prompt、generator 和人工分数分布审计，但选择抽样规则不使用人工分数。
+3. 收到 SuperPOD 信息后同步数据和运行 10 图 smoke test。
+
+---
+
+## 2026-09-25 21:35–21:37 — 冻结 3,000 样本实验池并构造留出配对
+
+### 工作
+
+- 新建 label-blind 实验池抽样程序，从全量大分区中选择开发、已见生成器测试和留出生成器测试样本。
+- 对开发与已见生成器池采用每 prompt 一张图、生成器计数优先的贪心平衡抽样。
+- 先选择 600 个 Dreamina 留出 prompt，再强制为每个留出 prompt 选择一个已见生成器对应样本，构造 prompt-matched transfer 子集。
+- 生成正式 3,000 样本 manifest、hidden labels 和池摘要。
+- 增加实验池规模、prompt 隔离、配对和标签 ID 一致性测试。
+
+### 证据
+
+- `scripts/build_experiment_pools.py`
+- `tests/test_build_experiment_pools.py`
+- `research/artifacts/evalmuse_experiment_manifest_3000.csv`
+- `research/artifacts/evalmuse_experiment_hidden_labels_3000.csv`
+- `research/artifacts/evalmuse_experiment_pool_summary.json`
+- 测试命令：`python -m unittest discover -s tests -v`
+
+### 成果
+
+- 正式池共 3,000 张图：400 development、2,000 seen-generator test、600 Dreamina generator-holdout test。
+- 开发池包含 400 个独立 prompt；测试池包含 2,000 个独立 prompt；开发/测试 prompt overlap 为 0。
+- 600 个留出生成器 prompt 在已见生成器测试池中都有 prompt-matched 对应样本，可区分 prompt 难度与 generator shift。
+- 开发池在 19 个已见生成器间高度平衡，每个生成器 21–22 张。
+- 已见生成器测试池在 19 个生成器间高度平衡，每个生成器 104–106 张。
+- 抽样决策只读取无标签 manifest；人工标签在样本 ID 冻结后单独连接。
+- 23 项测试全部通过。
+
+### 限制/问题
+
+- 当前“平衡”是图像数量平衡，不保证 prompt 类型、复杂度或人工难度在生成器间完全一致；后续需审计而不能据此假定平衡。
+- 600 对 prompt-matched 图像来自不同生成器但不一定共享相同随机种子或构图，适合分布迁移分析，不是逐像素配对。
+- 图片路径存在性仍待完整数据下载后检查。
+
+### 下一步
+
+1. 在已冻结样本 ID 后审计三个池的人工分数、评分者数和 prompt 类型分布。
+2. 生成 10 图 smoke manifest，覆盖两个已见生成器、Dreamina、低/高复杂度候选和不同分辨率（图片到位后确认）。
+3. 收到 SuperPOD 信息后部署真实推理。
+
+---
+
+## 2026-09-25 21:37–21:39 — 冻结后标签审计与 10 图 smoke manifest
+
+### 工作
+
+- 新建冻结后实验池审计程序，仅在样本 ID 固定之后连接 hidden labels。
+- 统计三个池的人工分数分布、评分者数量、分生成器分布和 600 组 prompt-matched holdout/seen 分数差。
+- 新建 10 图 smoke manifest 生成程序，选择 3 组 seen/holdout 同 prompt 配对和 4 个不同开发生成器样本。
+- 增加冻结后审计和 smoke manifest 结构测试。
+
+### 证据
+
+- `scripts/audit_experiment_pools.py`
+- `scripts/build_smoke_manifest.py`
+- `tests/test_pool_audit_and_smoke.py`
+- `research/artifacts/evalmuse_experiment_label_audit.json`
+- `research/artifacts/evalmuse_smoke_manifest_10.csv`
+- 测试命令：`python -m unittest discover -s tests -v`
+
+### 成果
+
+- 开发池 human score [0,1] 均值 0.4404，中位数 0.4167。
+- 已见生成器测试池均值 0.4552，中位数 0.4167，与开发池接近。
+- Dreamina 留出池均值 0.6539，中位数 0.7083，明显高于已见生成器池。
+- 在 600 组同 prompt 配对中，Dreamina 相对已见生成器的人类分数平均高 0.2009，中位数高 0.1667；差值范围为 -0.5 到 0.9167。
+- 这一结果是重要混杂因素：留出生成器不仅“未见”，而且整体生成质量显著更高，可能导致错误事件更少、Recall 分母和错误类型发生变化。迁移结果必须同时报告事件数、基础错误率和 paired prompt 分析，不能只比较 Recall。
+- 10 图 smoke manifest 已生成：3 组同 prompt seen/Dreamina 配对，加 Playground v2.5、SDXL、SD 1.5、IF 四个开发样本。
+- 当前测试总数为 25 项，全部通过。
+
+### 限制/问题
+
+- smoke manifest 尚未验证图片文件存在、尺寸或损坏情况，因为 54.6 GB 图片尚未下载。
+- 留出组明显更高质量说明单一 Dreamina holdout 不能代表任意生成器迁移；正式结论必须限制适用范围，资源允许时应考虑第二个 holdout 或跨数据集验证。
+- 当前审计是描述性统计，尚未对 matched difference 做置信区间；它用于揭示数据结构，不是项目主结果。
+
+### 下一步
+
+1. 下载或在 SuperPOD 上挂载 EvalMuse 图片，验证 3,000 个路径和 10 个 smoke 图像。
+2. 运行真实模型 smoke test，并根据无标签运行行为冻结失败处理和 token variants。
+3. 在结果设计中加入各池错误事件数和基础错误率，避免迁移指标被不同难度误导。
+
+---
+
+## 2026-09-25 21:39–21:40 — 候选 judge 训练数据重叠风险审计
+
+### 工作
+
+- 核查 Qwen3-VL 官方仓库和 Gemma 3 12B 官方模型卡的发布时间、训练数据披露和运行要求。
+- 对比 EvalMuse 的公开时间，评估 benchmark contamination 能否通过时间顺序排除。
+- 将风险和候选时间控制写入推理协议。
+
+### 证据
+
+- Qwen3-VL 官方仓库：https://github.com/QwenLM/Qwen3-VL
+- Gemma 3 12B 官方模型卡：https://huggingface.co/google/gemma-3-12b-it
+- `research/inference_protocol_v0.md`
+
+### 成果
+
+- EvalMuse 于 2024 年 12 月公开；Qwen3-VL-8B 于 2025 年 10 月发布，Gemma 3 也发布于 2025 年。发布时间无法排除它们接触公开 EvalMuse 的可能性。
+- Gemma 3 模型卡只披露广义 web/text/code/math/images 来源，没有足够细的训练数据清单来证明排除 EvalMuse。
+- 已检查的 Qwen3-VL 官方材料也没有提供 EvalMuse-specific exclusion 证据。
+- 因此正式研究只能写“训练数据重叠未知”，不能声称 clean zero-shot evaluator audit。
+- 增加 Qwen2-VL-7B-Instruct 作为小规模时间控制候选：它于 2024 年 8 月、早于 EvalMuse 公开发布，但这只能降低直接 benchmark publication contamination 风险，仍不能证明底层图片或 prompt 未进入预训练。
+
+### 限制/问题
+
+- 无法仅依靠公开模型卡完成数据成员级去污染验证。
+- 增加第三个时间控制模型会增加计算成本，应先完成两主模型 smoke test，再决定是否对 100–400 样本运行。
+
+### 下一步
+
+- 在 SuperPOD smoke test 中记录精确 checkpoint revision，而不是只记录模型名称。
+- 论文和报告中把数据重叠列为明确限制，并避免把结果推广为完全未见数据上的能力。
+
+---
+
+## 2026-09-25 21:40–21:41 — 准备 SuperPOD 可复现部署与预检包
+
+### 工作
+
+- 新建 SuperPOD 部署说明、smoke-test 依赖清单、计算节点预检脚本和 Hugging Face 模型访问/tokenizer 检查脚本。
+- 将 GPU、CUDA、PyTorch、bfloat16、磁盘、调度环境和模型 revision 设置为必须保存的运行证据。
+- 将环境变量记录限制为明确的安全白名单，避免意外写出 token、SSH 凭证或其他秘密。
+- 检查 Python 脚本语法并重新运行全部测试。
+
+### 证据
+
+- `superpod/README.md`
+- `superpod/requirements-smoke.txt`
+- `superpod/preflight.sh`
+- `superpod/inspect_model_access.py`
+- `python -m py_compile superpod/inspect_model_access.py`
+- `python -m unittest discover -s tests -v`
+
+### 成果
+
+- 预检脚本会在实际计算节点保存 GPU 型号/UUID/显存/驱动、CUDA 与 cuDNN 版本、PyTorch 版本、bf16 支持、存储空间和安全的调度变量。
+- 模型访问脚本会认证 Hugging Face、记录三个候选模型的精确 commit revision，并逐个记录 `Yes/No` 大小写与前导空格变体的 token ID、token 文本及是否为单 token。
+- 设定硬门槛：Qwen3-VL 和 gated Gemma 3 均可访问、revision 已保存、Yes/No tokenization 已验证后，才允许启动图像推理。
+- 初始资源申请建议为单张至少 40 GB GPU；80 GB A100/H100/H800 类 GPU 更有余量。这只是待实测的申请建议，不作为已验证显存需求。
+- 25 项现有测试继续全部通过。
+
+### 限制/问题
+
+- 当前 Windows 环境尝试 `bash -n` 时因 WSL 实例创建权限被拒，未能本地执行 Bash 语法检查；脚本必须在 SuperPOD Linux 节点上先运行 `bash -n superpod/preflight.sh`。
+- 依赖版本只设最低约束，需在首次成功 smoke 后把完整 `pip freeze` 和实际 checkpoint revisions 冻结。
+- 模型访问脚本需要 Hugging Face token，且 Gemma 条款必须由用户账号接受。
+
+### 下一步
+
+- 收到连接信息后在 SuperPOD 计算节点运行预检包，先验证权限和环境，不直接提交长任务。
+- 根据预检结果生成 scheduler job script 和精确锁定环境。
+
+---
+
+## 2026-09-25 22:28–22:44 — 建立 SuperPOD 工作区并提交首个 GPU 预检
+
+### 工作
+
+- 在 `/scratch/mscbdtspod2026/zzhaodn/benchmark-drift-audit` 建立组可写、setgid 的隔离工作目录。
+- 因本机最初没有 `rsync` 且 WSL 无法启动，下载并解压 cwRsync 便携客户端；验证 SuperPOD 主机指纹后，复用现有 SSH 密钥与 `known_hosts`。
+- 用 `rsync` 同步约 6.9 MB 的代码、测试、计划与 manifest；没有同步 EvalMuse 图像、模型权重或密钥。
+- 在远端运行 Bash 语法检查和 SHA-256 校验，生成 10 分钟、1 GPU、28 CPU 的 `normal` 分区预检作业。
+- 提交 Slurm 作业 `613385`，使用 `nvcr.io#nvidia/pytorch:25.08-py3` 容器。
+
+### 成果
+
+- `rsync` 传输成功，远端 `preflight.sh`、`preflight_job.sbatch` 与 smoke manifest 均有固定 SHA-256。
+- 两个 Bash 文件均通过 `bash -n`；`sbatch --test-only` 证明资源请求可调度。
+- Pyxis 成功拉取并导入 NVIDIA PyTorch 25.08 容器，说明计算节点具有容器仓库访问与 Enroot/Pyxis 能力。
+- 作业 `613385` 最终 `FAILED`，退出码 127；原因是容器内当前目录不同于宿主机工作目录，相对路径 `superpod/preflight.sh` 不存在。GPU/PyTorch 预检主体尚未执行。
+- 已将脚本改为调用挂载目录中的绝对路径；这次失败是可复现的启动路径缺陷，不是 GPU、CUDA、账户或容器权限故障。
+
+### 下一步
+
+1. 重新同步修复后的作业脚本并提交第二次 10 分钟预检。
+2. 成功后检查 GPU 型号、显存、CUDA、PyTorch、bf16 与安全环境记录。
+3. 再验证 Hugging Face 身份及 gated Gemma 3 访问权。
+
+---
+
+## 2026-09-25 22:44–22:48 — 初始化 GitHub 代码同步
+
+### 工作
+
+- 确认 `https://github.com/zhaozhengyi1026/ip_nz1.git` 是空仓库，并在本地初始化 `main` 分支和 `origin`。
+- 新建 README、`.gitignore` 与 `.gitattributes`，明确代码/manifest 与大数据/秘密/运行产物的边界。
+- 运行敏感字符串扫描和 25 项测试；未发现实际 token、密码或私钥，测试全部通过。
+
+### 成果
+
+- 将提交研究计划、研究日志、推理协议、数据审计与抽样脚本、测试、SuperPOD 作业文件、小型非秘密 manifest，以及 proposal PDF/PPT。
+- 明确排除 `.tools/`、`data/`、`external/`、模型权重与缓存、Slurm 输出、PPT 中间重建目录和 `*hidden_labels*.csv`。
+- GitHub 将作为代码与小型配置的同步源；EvalMuse 图片和模型继续驻留 SuperPOD `/scratch`，避免仓库膨胀和秘密泄露。
+
+### 下一步
+
+- 完成首次提交和推送，再让 SuperPOD 工作目录切换为 Git 克隆/拉取工作流。

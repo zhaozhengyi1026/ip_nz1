@@ -1,0 +1,60 @@
+{
+  "seed": 6910,
+  "pool_counts": {
+    "development": 400,
+    "test_heldout_generator": 600,
+    "test_seen_generators": 2000
+  },
+  "generator_counts": {
+    "development": {
+      "HunyuanDiT": 21,
+      "IF": 21,
+      "Kandinsky3": 21,
+      "Kolors": 21,
+      "LCM-PixArt": 21,
+      "LCM-SDXL": 21,
+      "LCM-SSD1B": 21,
+      "Midjourney_v6.1": 22,
+      "PixArt-Sigma": 21,
+      "PixArt-alpha": 21,
+      "Playground_v2.5": 21,
+      "SD3": 21,
+      "SDXL": 21,
+      "SDXL-Lightning": 21,
+      "SDXL-Turbo": 21,
+      "SD_v1.2": 21,
+      "SD_v1.5": 21,
+      "SD_v2.1": 21,
+      "SSD1B": 21
+    },
+    "test_heldout_generator": {
+      "Dreamina_v2.0Pro": 600
+    },
+    "test_seen_generators": {
+      "HunyuanDiT": 105,
+      "IF": 105,
+      "Kandinsky3": 105,
+      "Kolors": 104,
+      "LCM-PixArt": 105,
+      "LCM-SDXL": 105,
+      "LCM-SSD1B": 105,
+      "Midjourney_v6.1": 106,
+      "PixArt-Sigma": 105,
+      "PixArt-alpha": 106,
+      "Playground_v2.5": 105,
+      "SD3": 104,
+      "SDXL": 106,
+      "SDXL-Lightning": 106,
+      "SDXL-Turbo": 106,
+      "SD_v1.2": 105,
+      "SD_v1.5": 105,
+      "SD_v2.1": 106,
+      "SSD1B": 106
+    }
+  },
+  "development_unique_prompts": 400,
+  "test_unique_prompts": 2000,
+  "development_test_prompt_overlap": 0,
+  "heldout_paired_prompt_count": 600,
+  "selected_total": 3000
+}

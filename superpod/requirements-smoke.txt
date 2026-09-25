@@ -1,0 +1,9 @@
+# Freeze exact versions after the first successful compute-node preflight.
+torch
+transformers>=4.57.0
+accelerate
+huggingface_hub
+Pillow
+qwen-vl-utils==0.0.14
+safetensors
+
