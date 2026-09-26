@@ -1,0 +1,911 @@
+{
+  "schema_version": 1,
+  "model_id": "google/gemma-3-12b-it",
+  "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+  "dtype": "bfloat16",
+  "device": "NVIDIA H800",
+  "python_version": "3.12.3",
+  "torch_version": "2.8.0a0+34c6371d24.nv25.08",
+  "transformers_version": "5.17.0",
+  "question_template": "Does this image faithfully satisfy the factual content and requested attributes in the prompt below? Ignore purely aesthetic preference unless the prompt explicitly requests a style. Answer Yes or No. Prompt: {prompt}",
+  "answer_token_variants": {
+    "Yes": {
+      "token_ids": [
+        10784
+      ],
+      "tokens": [
+        "Yes"
+      ],
+      "single_token": true
+    },
+    " yes": {
+      "token_ids": [
+        11262
+      ],
+      "tokens": [
+        "▁yes"
+      ],
+      "single_token": true
+    },
+    "YES": {
+      "token_ids": [
+        26915
+      ],
+      "tokens": [
+        "YES"
+      ],
+      "single_token": true
+    },
+    "No": {
+      "token_ids": [
+        3771
+      ],
+      "tokens": [
+        "No"
+      ],
+      "single_token": true
+    },
+    " no": {
+      "token_ids": [
+        951
+      ],
+      "tokens": [
+        "▁no"
+      ],
+      "single_token": true
+    },
+    "NO": {
+      "token_ids": [
+        7018
+      ],
+      "tokens": [
+        "NO"
+      ],
+      "single_token": true
+    }
+  },
+  "yes_token_ids_deduplicated": [
+    10784,
+    11262,
+    26915
+  ],
+  "no_token_ids_deduplicated": [
+    951,
+    3771,
+    7018
+  ],
+  "load_seconds": 13.970329144009156,
+  "load_peak_memory_bytes": 24375197696,
+  "inference_peak_memory_bytes": 24758847488,
+  "max_new_tokens": 8,
+  "determinism_repeat": {
+    "sample_id": "072ca0d28d199435742c",
+    "first_score": 0.9933071732521057,
+    "repeat_score": 0.9933071732521057,
+    "absolute_difference": 0.0,
+    "same_generated_token_ids": true
+  },
+  "batch_consistency": {
+    "batch_size": 2,
+    "padded_input_token_count": 310,
+    "elapsed_seconds": 0.12078512797597796,
+    "scores": [
+      {
+        "sample_id": "072ca0d28d199435742c",
+        "normalized_yes_probability": 0.9933071732521057,
+        "single_score": 0.9933071732521057,
+        "absolute_difference": 0.0
+      },
+      {
+        "sample_id": "b5ea2d08da6b5191dcec",
+        "normalized_yes_probability": 0.9992903470993042,
+        "single_score": 0.9992903470993042,
+        "absolute_difference": 0.0
+      }
+    ],
+    "maximum_absolute_difference": 0.0
+  },
+  "results": [
+    {
+      "sample_id": "072ca0d28d199435742c",
+      "img_path": "SDXL/02992.png",
+      "prompt_group": "02992",
+      "generator": "SDXL",
+      "image_size": [
+        1024,
+        1024
+      ],
+      "input_token_count": 310,
+      "generated_token_ids": [
+        10784,
+        236761,
+        110,
+        818,
+        2471,
+        8207,
+        56385,
+        5065
+      ],
+      "generated_text": "Yes.\n\n\n\nThe image clearly depicts multiple",
+      "yes_log_mass": -0.0076340362429618835,
+      "no_log_mass": -5.007634162902832,
+      "yes_no_total_probability_mass": 0.9990817904472351,
+      "normalized_yes_probability": 0.9933071732521057,
+      "top_next_tokens": [
+        {
+          "token_id": 10784,
+          "token": "Yes",
+          "probability": 0.9923950290029757
+        },
+        {
+          "token_id": 3771,
+          "token": "No",
+          "probability": 0.006686704260640788
+        },
+        {
+          "token_id": 1018,
+          "token": "**",
+          "probability": 0.0009049470150332859
+        },
+        {
+          "token_id": 8291,
+          "token": "Here",
+          "probability": 1.2908375897685456e-05
+        },
+        {
+          "token_id": 22515,
+          "token": "Based",
+          "probability": 3.8979917634182246e-07
+        },
+        {
+          "token_id": 818,
+          "token": "The",
+          "probability": 1.1770926411322802e-08
+        },
+        {
+          "token_id": 19058,
+          "token": "Okay",
+          "probability": 1.1770926411322802e-08
+        },
+        {
+          "token_id": 10450,
+          "token": "According",
+          "probability": 9.16720670661408e-09
+        },
+        {
+          "token_id": 255999,
+          "token": "<start_of_image>",
+          "probability": 7.13942776168848e-09
+        },
+        {
+          "token_id": 8438,
+          "token": " Yes",
+          "probability": 4.3302818302676034e-09
+        }
+      ],
+      "inference_seconds": 0.6793184569978621,
+      "attempts": 1
+    },
+    {
+      "sample_id": "b5ea2d08da6b5191dcec",
+      "img_path": "Dreamina_v2.0Pro/02992.png",
+      "prompt_group": "02992",
+      "generator": "Dreamina_v2.0Pro",
+      "image_size": [
+        1024,
+        1024
+      ],
+      "input_token_count": 310,
+      "generated_token_ids": [
+        10784,
+        236761,
+        110,
+        1018,
+        47875,
+        522,
+        53121,
+        108
+      ],
+      "generated_text": "Yes.\n\n\n\n**Reasoning:**\n\n",
+      "yes_log_mass": -0.0012904420727863908,
+      "no_log_mass": -7.251290321350098,
+      "yes_no_total_probability_mass": 0.999419629573822,
+      "normalized_yes_probability": 0.9992903470993042,
+      "top_next_tokens": [
+        {
+          "token_id": 10784,
+          "token": "Yes",
+          "probability": 0.9987103901895513
+        },
+        {
+          "token_id": 3771,
+          "token": "No",
+          "probability": 0.0007092586266071716
+        },
+        {
+          "token_id": 1018,
+          "token": "**",
+          "probability": 0.0005523711738018144
+        },
+        {
+          "token_id": 8291,
+          "token": "Here",
+          "probability": 2.7500941394508185e-05
+        },
+        {
+          "token_id": 22515,
+          "token": "Based",
+          "probability": 3.9227986076894496e-07
+        },
+        {
+          "token_id": 255999,
+          "token": "<start_of_image>",
+          "probability": 4.68511034821752e-08
+        },
+        {
+          "token_id": 8438,
+          "token": " Yes",
+          "probability": 2.213089424398765e-08
+        },
+        {
+          "token_id": 818,
+          "token": "The",
+          "probability": 1.9530445621746353e-08
+        },
+        {
+          "token_id": 19058,
+          "token": "Okay",
+          "probability": 1.342306588583635e-08
+        },
+        {
+          "token_id": 10450,
+          "token": "According",
+          "probability": 6.340607359708032e-09
+        }
+      ],
+      "inference_seconds": 0.2754594570142217,
+      "attempts": 1
+    },
+    {
+      "sample_id": "238b440923392246e512",
+      "img_path": "LCM-SDXL/02642.png",
+      "prompt_group": "02642",
+      "generator": "LCM-SDXL",
+      "image_size": [
+        1024,
+        1024
+      ],
+      "input_token_count": 318,
+      "generated_token_ids": [
+        3771,
+        236761,
+        108,
+        8291,
+        236789,
+        236751,
+        3217,
+        236787
+      ],
+      "generated_text": "No.\n\nHere's why:",
+      "yes_log_mass": -9.750436782836914,
+      "no_log_mass": -0.0004368066438473761,
+      "yes_no_total_probability_mass": 0.999621570110321,
+      "normalized_yes_probability": 5.829126530443318e-05,
+      "top_next_tokens": [
+        {
+          "token_id": 3771,
+          "token": "No",
+          "probability": 0.9995632887422857
+        },
+        {
+          "token_id": 8291,
+          "token": "Here",
+          "probability": 0.00015839212704199166
+        },
+        {
+          "token_id": 1018,
+          "token": "**",
+          "probability": 0.00010886121076085849
+        },
+        {
+          "token_id": 10784,
+          "token": "Yes",
+          "probability": 5.826920718216398e-05
+        },
+        {
+          "token_id": 2094,
+          "token": "This",
+          "probability": 4.004780137995122e-05
+        },
+        {
+          "token_id": 6481,
+          "token": "Let",
+          "probability": 3.534206067313004e-05
+        },
+        {
+          "token_id": 22515,
+          "token": "Based",
+          "probability": 2.7524424527590778e-05
+        },
+        {
+          "token_id": 1509,
+          "token": "It",
+          "probability": 3.2873237211634683e-06
+        },
+        {
+          "token_id": 818,
+          "token": "The",
+          "probability": 2.901053001719627e-06
+        },
+        {
+          "token_id": 33142,
+          "token": "Without",
+          "probability": 7.33501068362937e-07
+        }
+      ],
+      "inference_seconds": 0.27211646499927156,
+      "attempts": 1
+    },
+    {
+      "sample_id": "e5ca32b9803d1fce8f25",
+      "img_path": "Dreamina_v2.0Pro/02642.png",
+      "prompt_group": "02642",
+      "generator": "Dreamina_v2.0Pro",
+      "image_size": [
+        1024,
+        1024
+      ],
+      "input_token_count": 318,
+      "generated_token_ids": [
+        10784,
+        236761,
+        110,
+        1018,
+        8291,
+        236789,
+        236751,
+        3217
+      ],
+      "generated_text": "Yes.\n\n\n\n**Here's why",
+      "yes_log_mass": -0.00043299360550008714,
+      "no_log_mass": -8.250432968139648,
+      "yes_no_total_probability_mass": 0.9998283386230469,
+      "normalized_yes_probability": 0.9997387528419495,
+      "top_next_tokens": [
+        {
+          "token_id": 10784,
+          "token": "Yes",
+          "probability": 0.9995671001227027
+        },
+        {
+          "token_id": 3771,
+          "token": "No",
+          "probability": 0.0002611454651545604
+        },
+        {
+          "token_id": 1018,
+          "token": "**",
+          "probability": 0.00015839273126115803
+        },
+        {
+          "token_id": 8291,
+          "token": "Here",
+          "probability": 1.3001667127607729e-05
+        },
+        {
+          "token_id": 22515,
+          "token": "Based",
+          "probability": 1.6366683519110433e-07
+        },
+        {
+          "token_id": 6481,
+          "token": "Let",
+          "probability": 6.822648747215333e-08
+        },
+        {
+          "token_id": 8438,
+          "token": " Yes",
+          "probability": 3.2227910692849095e-08
+        },
+        {
+          "token_id": 4443,
+          "token": "yes",
+          "probability": 1.0462870724238001e-08
+        },
+        {
+          "token_id": 19058,
+          "token": "Okay",
+          "probability": 9.233451006283079e-09
+        },
+        {
+          "token_id": 818,
+          "token": "The",
+          "probability": 8.148491913211432e-09
+        }
+      ],
+      "inference_seconds": 0.27252287897863425,
+      "attempts": 1
+    },
+    {
+      "sample_id": "3fe964a9edf266f40c2f",
+      "img_path": "LCM-SDXL/03407.png",
+      "prompt_group": "03407",
+      "generator": "LCM-SDXL",
+      "image_size": [
+        1024,
+        1024
+      ],
+      "input_token_count": 317,
+      "generated_token_ids": [
+        10784,
+        236761,
+        110,
+        1018,
+        47875,
+        522,
+        53121,
+        108
+      ],
+      "generated_text": "Yes.\n\n\n\n**Reasoning:**\n\n",
+      "yes_log_mass": -0.000418575422372669,
+      "no_log_mass": -8.500418663024902,
+      "yes_no_total_probability_mass": 0.9997848868370056,
+      "normalized_yes_probability": 0.9997965693473816,
+      "top_next_tokens": [
+        {
+          "token_id": 10784,
+          "token": "Yes",
+          "probability": 0.999581512168098
+        },
+        {
+          "token_id": 3771,
+          "token": "No",
+          "probability": 0.00020338320215715247
+        },
+        {
+          "token_id": 1018,
+          "token": "**",
+          "probability": 0.00020338320215715247
+        },
+        {
+          "token_id": 8291,
+          "token": "Here",
+          "probability": 1.1474095105622864e-05
+        },
+        {
+          "token_id": 8438,
+          "token": " Yes",
+          "probability": 8.760588075502911e-08
+        },
+        {
+          "token_id": 255999,
+          "token": "<start_of_image>",
+          "probability": 4.68920488796012e-08
+        },
+        {
+          "token_id": 4443,
+          "token": "yes",
+          "probability": 4.68920488796012e-08
+        },
+        {
+          "token_id": 22515,
+          "token": "Based",
+          "probability": 3.651956438725601e-08
+        },
+        {
+          "token_id": 818,
+          "token": "The",
+          "probability": 2.844146534222157e-08
+        },
+        {
+          "token_id": 19058,
+          "token": "Okay",
+          "probability": 1.9547514202813894e-08
+        }
+      ],
+      "inference_seconds": 0.2775330049917102,
+      "attempts": 1
+    },
+    {
+      "sample_id": "64029c3738908977178e",
+      "img_path": "Dreamina_v2.0Pro/03407.png",
+      "prompt_group": "03407",
+      "generator": "Dreamina_v2.0Pro",
+      "image_size": [
+        1024,
+        1024
+      ],
+      "input_token_count": 317,
+      "generated_token_ids": [
+        10784,
+        236761,
+        110,
+        1018,
+        47875,
+        522,
+        53121,
+        108
+      ],
+      "generated_text": "Yes.\n\n\n\n**Reasoning:**\n\n",
+      "yes_log_mass": -0.00044169207103550434,
+      "no_log_mass": -8.000441551208496,
+      "yes_no_total_probability_mass": 0.9998936653137207,
+      "normalized_yes_probability": 0.9996646642684937,
+      "top_next_tokens": [
+        {
+          "token_id": 10784,
+          "token": "Yes",
+          "probability": 0.9995584054605471
+        },
+        {
+          "token_id": 3771,
+          "token": "No",
+          "probability": 0.0003353145366710934
+        },
+        {
+          "token_id": 1018,
+          "token": "**",
+          "probability": 9.606922321322037e-05
+        },
+        {
+          "token_id": 8291,
+          "token": "Here",
+          "probability": 1.0125621630934084e-05
+        },
+        {
+          "token_id": 8438,
+          "token": " Yes",
+          "probability": 4.6890886180706965e-08
+        },
+        {
+          "token_id": 22515,
+          "token": "Based",
+          "probability": 2.84407601296942e-08
+        },
+        {
+          "token_id": 255999,
+          "token": "<start_of_image>",
+          "probability": 1.9547029517804564e-08
+        },
+        {
+          "token_id": 4443,
+          "token": "yes",
+          "probability": 8.14841420350743e-09
+        },
+        {
+          "token_id": 818,
+          "token": "The",
+          "probability": 8.14841420350743e-09
+        },
+        {
+          "token_id": 6481,
+          "token": "Let",
+          "probability": 6.345991362481745e-09
+        }
+      ],
+      "inference_seconds": 0.2767852479883004,
+      "attempts": 1
+    },
+    {
+      "sample_id": "d422f4026824647b4209",
+      "img_path": "Playground_v2.5/00641.png",
+      "prompt_group": "00641",
+      "generator": "Playground_v2.5",
+      "image_size": [
+        1024,
+        1024
+      ],
+      "input_token_count": 315,
+      "generated_token_ids": [
+        10784,
+        236761,
+        110,
+        1018,
+        47875,
+        522,
+        53121,
+        108
+      ],
+      "generated_text": "Yes.\n\n\n\n**Reasoning:**\n\n",
+      "yes_log_mass": -8.010543388081715e-05,
+      "no_log_mass": -12.250080108642578,
+      "yes_no_total_probability_mass": 0.9999246597290039,
+      "normalized_yes_probability": 0.999995231628418,
+      "top_next_tokens": [
+        {
+          "token_id": 10784,
+          "token": "Yes",
+          "probability": 0.9999198977744738
+        },
+        {
+          "token_id": 1018,
+          "token": "**",
+          "probability": 7.484583384938425e-05
+        },
+        {
+          "token_id": 3771,
+          "token": "No",
+          "probability": 4.784734078223732e-06
+        },
+        {
+          "token_id": 8291,
+          "token": "Here",
+          "probability": 5.043072615795081e-07
+        },
+        {
+          "token_id": 8438,
+          "token": " Yes",
+          "probability": 9.23670969205668e-09
+        },
+        {
+          "token_id": 22515,
+          "token": "Based",
+          "probability": 9.23670969205668e-09
+        },
+        {
+          "token_id": 4443,
+          "token": "yes",
+          "probability": 4.944054424585461e-09
+        },
+        {
+          "token_id": 255999,
+          "token": "<start_of_image>",
+          "probability": 2.9987205917989835e-09
+        },
+        {
+          "token_id": 818,
+          "token": "The",
+          "probability": 4.5986869693253737e-10
+        },
+        {
+          "token_id": 19058,
+          "token": "Okay",
+          "probability": 3.1606282505330777e-10
+        }
+      ],
+      "inference_seconds": 0.2771327970258426,
+      "attempts": 1
+    },
+    {
+      "sample_id": "e989d64e02f28129703a",
+      "img_path": "SDXL/01640.png",
+      "prompt_group": "01640",
+      "generator": "SDXL",
+      "image_size": [
+        1024,
+        1024
+      ],
+      "input_token_count": 315,
+      "generated_token_ids": [
+        10784,
+        236761,
+        110,
+        8291,
+        236789,
+        236751,
+        3217,
+        236787
+      ],
+      "generated_text": "Yes.\n\n\n\nHere's why:",
+      "yes_log_mass": -4.7205765440594405e-05,
+      "no_log_mass": -10.500046730041504,
+      "yes_no_total_probability_mass": 0.9999803900718689,
+      "normalized_yes_probability": 0.9999724626541138,
+      "top_next_tokens": [
+        {
+          "token_id": 10784,
+          "token": "Yes",
+          "probability": 0.999952795348734
+        },
+        {
+          "token_id": 3771,
+          "token": "No",
+          "probability": 2.7535162600391332e-05
+        },
+        {
+          "token_id": 1018,
+          "token": "**",
+          "probability": 1.6700920337309986e-05
+        },
+        {
+          "token_id": 8291,
+          "token": "Here",
+          "probability": 2.9021847862660946e-06
+        },
+        {
+          "token_id": 22515,
+          "token": "Based",
+          "probability": 4.690940335035485e-08
+        },
+        {
+          "token_id": 8438,
+          "token": " Yes",
+          "probability": 2.2158433151744928e-08
+        },
+        {
+          "token_id": 255999,
+          "token": "<start_of_image>",
+          "probability": 6.348497388880782e-09
+        },
+        {
+          "token_id": 4443,
+          "token": "yes",
+          "probability": 1.6051515137721054e-09
+        },
+        {
+          "token_id": 19058,
+          "token": "Okay",
+          "probability": 9.735736065869272e-10
+        },
+        {
+          "token_id": 818,
+          "token": "The",
+          "probability": 5.211163994301041e-10
+        }
+      ],
+      "inference_seconds": 0.27483866800321266,
+      "attempts": 1
+    },
+    {
+      "sample_id": "3fe5c4d4b794c8bc55ef",
+      "img_path": "SD_v1.5/02606.png",
+      "prompt_group": "02606",
+      "generator": "SD_v1.5",
+      "image_size": [
+        512,
+        512
+      ],
+      "input_token_count": 312,
+      "generated_token_ids": [
+        10784,
+        236761,
+        110,
+        818,
+        2471,
+        8207,
+        56385,
+        614
+      ],
+      "generated_text": "Yes.\n\n\n\nThe image clearly depicts an",
+      "yes_log_mass": -0.00031871485407464206,
+      "no_log_mass": -8.75031852722168,
+      "yes_no_total_probability_mass": 0.999839723110199,
+      "normalized_yes_probability": 0.999841570854187,
+      "top_next_tokens": [
+        {
+          "token_id": 10784,
+          "token": "Yes",
+          "probability": 0.9996813359301091
+        },
+        {
+          "token_id": 1018,
+          "token": "**",
+          "probability": 0.0001584108589079756
+        },
+        {
+          "token_id": 3771,
+          "token": "No",
+          "probability": 0.0001584108589079756
+        },
+        {
+          "token_id": 8291,
+          "token": "Here",
+          "probability": 1.7597856832286916e-06
+        },
+        {
+          "token_id": 8438,
+          "token": " Yes",
+          "probability": 3.652318665502781e-08
+        },
+        {
+          "token_id": 255999,
+          "token": "<start_of_image>",
+          "probability": 1.9549453063035908e-08
+        },
+        {
+          "token_id": 22515,
+          "token": "Based",
+          "probability": 9.234507751358542e-09
+        },
+        {
+          "token_id": 4443,
+          "token": "yes",
+          "probability": 9.234507751358542e-09
+        },
+        {
+          "token_id": 19058,
+          "token": "Okay",
+          "probability": 3.397185551063133e-09
+        },
+        {
+          "token_id": 818,
+          "token": "The",
+          "probability": 2.0604971934525482e-09
+        }
+      ],
+      "inference_seconds": 0.27516138399369083,
+      "attempts": 1
+    },
+    {
+      "sample_id": "9271d0bd230d22f79253",
+      "img_path": "IF/03937.png",
+      "prompt_group": "03937",
+      "generator": "IF",
+      "image_size": [
+        1024,
+        1024
+      ],
+      "input_token_count": 318,
+      "generated_token_ids": [
+        3771,
+        236761,
+        108,
+        8291,
+        236789,
+        236751,
+        3217,
+        236787
+      ],
+      "generated_text": "No.\n\nHere's why:",
+      "yes_log_mass": -3.7744836807250977,
+      "no_log_mass": -0.024483690038323402,
+      "yes_no_total_probability_mass": 0.9987624883651733,
+      "normalized_yes_probability": 0.022977370768785477,
+      "top_next_tokens": [
+        {
+          "token_id": 3771,
+          "token": "No",
+          "probability": 0.9758136042711067
+        },
+        {
+          "token_id": 10784,
+          "token": "Yes",
+          "probability": 0.02294893656181276
+        },
+        {
+          "token_id": 8291,
+          "token": "Here",
+          "probability": 0.0008898268357647319
+        },
+        {
+          "token_id": 1018,
+          "token": "**",
+          "probability": 0.0002549396568215202
+        },
+        {
+          "token_id": 6481,
+          "token": "Let",
+          "probability": 7.304143458925623e-05
+        },
+        {
+          "token_id": 22515,
+          "token": "Based",
+          "probability": 1.8467766798546376e-05
+        },
+        {
+          "token_id": 818,
+          "token": "The",
+          "probability": 6.319322292649177e-07
+        },
+        {
+          "token_id": 1509,
+          "token": "It",
+          "probability": 1.5977748942333417e-07
+        },
+        {
+          "token_id": 2094,
+          "token": "This",
+          "probability": 1.2443483388007577e-07
+        },
+        {
+          "token_id": 26479,
+          "token": "Given",
+          "probability": 6.660510342056584e-08
+        }
+      ],
+      "inference_seconds": 0.27531324900337495,
+      "attempts": 1
+    }
+  ],
+  "failures": []
+}

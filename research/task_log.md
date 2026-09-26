@@ -859,3 +859,44 @@
 1. 实现并运行 Gemma 3 12B IT 的同模板 next-token smoke 评分，检查其 Yes/No 质量、显存、速度、重复性与输出格式。
 2. 为 Qwen3-VL 增加小批量/逐张一致性门槛；如果 processor padding 或视觉网格导致差异，先固定批处理协议再扩展到 400 图。
 3. 两个整体 judge 均通过后，实现 prompt-only atomic question JSON 生成、缓存与人工抽查，不接触图像或 hidden labels。
+
+---
+
+## 2026-09-26 17:00–17:09 — 通过 Gemma 3 第二 judge 与批量一致性门槛
+
+### 工作
+
+- 依据 Hugging Face 官方 Gemma 3 Transformers 文档，将同一整体评分脚本扩展到 `Gemma3ForConditionalGeneration`；未改变评分问题、精度或 Yes/No 归一化定义。
+- 固定 `google/gemma-3-12b-it` revision `96b6f1eccf38110c56df3a15bffe176da04bfd80`，提交作业 `614660` 完成首次权重下载和 10 图 smoke。
+- 为推理脚本增加 batch size 2 与逐张结果对照；明确设置 tokenizer 左侧 padding，并为每个模型保存最大绝对差。
+- 利用已缓存权重顺序提交 Qwen3-VL 作业 `614666` 和 Gemma 3 作业 `614667`；账号 QOS 只允许一个并发作业，因此第二个作业自动等待而未同时占卡。
+
+### 证据
+
+- Gemma 首次 smoke：`614660`，`COMPLETED`，退出码 0，耗时 1 分 56 秒。
+- Qwen3-VL 批量复跑：`614666`，`COMPLETED`，退出码 0，耗时 1 分 34 秒。
+- Gemma 3 批量复跑：`614667`，`COMPLETED`，退出码 0，耗时 1 分 33 秒。
+- 最终 Qwen 报告：`research/artifacts/qwen3vl-holistic-smoke-614666.json`。
+- 最终 Gemma 报告：`research/artifacts/gemma3-holistic-smoke-614667.json`。
+
+### 成果
+
+- Gemma 3 10/10 成功、无持久失败；Yes/No 候选总概率质量范围 0.998762–0.999980，next-token 二元评分位置通过。
+- Gemma 归一化 Yes 分数范围 0.000058–0.999995；首样本重复运行的分数差为 0，生成 token 序列相同。
+- Gemma 初次加载约 49.69 秒，热启动后九图平均约 0.2708 秒/图；加载峰值显存约 24.38 GB，单图推理峰值约 24.59 GB。
+- Qwen3-VL batch size 2 对前两图的分数与逐张推理完全相同，最大绝对差 0；批量峰值显存约 18.27 GB。
+- Gemma 3 batch size 2 对前两图的分数与逐张推理完全相同，最大绝对差 0；批量峰值显存约 24.76 GB。
+- 两个不同家族整体 judge 均通过访问、图像加载、token 质量、确定性、失败率、显存和小批量一致性工程门槛，可以进入 atomic 流程 smoke。
+- 10 图上存在明显跨 judge 分歧，例如同一图一个模型接近 0、另一个接近 1；目前不读取人工标签，也不把 smoke 分歧解释为谁对谁错。
+
+### 限制/问题
+
+- Transformers 5.17 在批量调用时输出一条关于 processor kwargs 包装方式的警告，但作业成功、输入长度与结果均已记录；扩展规模前应消除或确认该警告不改变预处理。
+- 批量一致性只覆盖前两张同尺寸图；400 图正式运行前应加入不同分辨率混合批次，或按视觉网格/分辨率分桶。
+- Gemma 的生成文本会在首个 Yes/No 后继续解释；当前分数仅使用第一个生成位置，正式大规模评分无需生成后续 7 个 token，可改为单次 forward 或 `max_new_tokens=1` 降低无关成本。
+
+### 下一步
+
+1. 对 smoke manifest 的 7 个唯一 prompt 运行 prompt-only 原子问题生成，严格校验 JSON、类型、问题上限与预期答案；缓存按 `prompt_group` 复用。
+2. 不看图像和标签地人工审查问题是否遗漏显式对象、数量、属性、关系、活动和样式，以及是否引入 prompt 外事实。
+3. 用 Qwen3-VL 对有效问题做图像问答 next-token 评分，形成首个 holistic–atomic discrepancy smoke 表。
