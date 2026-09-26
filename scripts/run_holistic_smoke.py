@@ -42,6 +42,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--revision", default=DEFAULT_REVISION)
     parser.add_argument("--max-new-tokens", type=int, default=8)
     parser.add_argument("--repeat-first", action="store_true")
+    parser.add_argument("--batch-check-size", type=int, default=0)
     return parser.parse_args()
 
 
@@ -159,6 +160,66 @@ def score_one(
     }
 
 
+def score_batch(
+    model: Any,
+    processor: AutoProcessor,
+    rows: list[dict[str, str]],
+    image_root: Path,
+    yes_ids: list[int],
+    no_ids: list[int],
+) -> dict[str, Any]:
+    conversations: list[list[dict[str, Any]]] = []
+    for row in rows:
+        image_path = safe_image_path(image_root, row["img_path"])
+        with Image.open(image_path) as opened:
+            image = opened.convert("RGB")
+        conversations.append(
+            [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "image", "image": image},
+                        {"type": "text", "text": QUESTION.format(prompt=row["prompt"])},
+                    ],
+                }
+            ]
+        )
+    inputs = processor.apply_chat_template(
+        conversations,
+        tokenize=True,
+        add_generation_prompt=True,
+        padding=True,
+        return_dict=True,
+        return_tensors="pt",
+    ).to(model.device)
+    torch.cuda.synchronize()
+    started = time.perf_counter()
+    with torch.inference_mode():
+        generated = model.generate(
+            **inputs,
+            max_new_tokens=1,
+            do_sample=False,
+            return_dict_in_generate=True,
+            output_scores=True,
+            use_cache=True,
+        )
+    torch.cuda.synchronize()
+    logits = generated.scores[0].float()
+    log_probs = torch.log_softmax(logits, dim=-1)
+    yes_log_mass = torch.logsumexp(log_probs[:, yes_ids], dim=1)
+    no_log_mass = torch.logsumexp(log_probs[:, no_ids], dim=1)
+    scores = torch.softmax(torch.stack((yes_log_mass, no_log_mass), dim=1), dim=1)[:, 0]
+    return {
+        "batch_size": len(rows),
+        "padded_input_token_count": int(inputs["input_ids"].shape[-1]),
+        "elapsed_seconds": time.perf_counter() - started,
+        "scores": [
+            {"sample_id": row["sample_id"], "normalized_yes_probability": float(score)}
+            for row, score in zip(rows, scores.tolist())
+        ],
+    }
+
+
 def load_model(model_id: str, revision: str) -> Any:
     common = {
         "revision": revision,
@@ -182,6 +243,7 @@ def main() -> None:
 
     load_started = time.perf_counter()
     processor = AutoProcessor.from_pretrained(args.model, revision=args.revision)
+    processor.tokenizer.padding_side = "left"
     model = load_model(args.model, args.revision)
     torch.cuda.synchronize()
     load_seconds = time.perf_counter() - load_started
@@ -247,6 +309,28 @@ def main() -> None:
             ),
         }
 
+    batch_check: dict[str, Any] | None = None
+    if args.batch_check_size:
+        if args.batch_check_size < 2 or args.batch_check_size > len(rows):
+            raise ValueError("--batch-check-size must be between 2 and the manifest size")
+        batch_check = score_batch(
+            model,
+            processor,
+            rows[: args.batch_check_size],
+            args.image_root,
+            yes_ids,
+            no_ids,
+        )
+        single_scores = {item["sample_id"]: item["normalized_yes_probability"] for item in results}
+        for item in batch_check["scores"]:
+            item["single_score"] = single_scores[item["sample_id"]]
+            item["absolute_difference"] = abs(
+                item["normalized_yes_probability"] - item["single_score"]
+            )
+        batch_check["maximum_absolute_difference"] = max(
+            item["absolute_difference"] for item in batch_check["scores"]
+        )
+
     artifact = {
         "schema_version": 1,
         "model_id": args.model,
@@ -265,6 +349,7 @@ def main() -> None:
         "inference_peak_memory_bytes": torch.cuda.max_memory_allocated(),
         "max_new_tokens": args.max_new_tokens,
         "determinism_repeat": repeat_check,
+        "batch_consistency": batch_check,
         "results": results,
         "failures": failures,
     }

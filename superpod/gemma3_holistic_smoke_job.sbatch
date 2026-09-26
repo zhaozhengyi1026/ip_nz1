@@ -24,4 +24,4 @@ mkdir -p artifacts "$base_dir/huggingface"
 srun \
   --container-image "$container_image" \
   --container-mounts "$base_dir:$base_dir" \
-  bash -lc "export HF_HOME='$base_dir/huggingface'; source '$env_dir/bin/activate'; python '$work_dir/scripts/run_holistic_smoke.py' --manifest '$work_dir/research/artifacts/evalmuse_smoke_manifest_10.csv' --image-root '$work_dir/data/evalmuse_smoke/images' --output '$output' --model 'google/gemma-3-12b-it' --revision '96b6f1eccf38110c56df3a15bffe176da04bfd80' --repeat-first"
+  bash -lc "export HF_HOME='$base_dir/huggingface'; source '$env_dir/bin/activate'; python '$work_dir/scripts/run_holistic_smoke.py' --manifest '$work_dir/research/artifacts/evalmuse_smoke_manifest_10.csv' --image-root '$work_dir/data/evalmuse_smoke/images' --output '$output' --model 'google/gemma-3-12b-it' --revision '96b6f1eccf38110c56df3a15bffe176da04bfd80' --repeat-first --batch-check-size 2"
