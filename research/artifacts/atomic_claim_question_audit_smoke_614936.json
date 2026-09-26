@@ -1,0 +1,23 @@
+{
+  "source_artifact": "qwen3vl-atomic-claim-questions-smoke-614936.json",
+  "review_scope": "prompt text, repaired claims/questions, and captured repair failure raw output only",
+  "image_or_human_label_used": false,
+  "pipeline_gate_pass": false,
+  "review_status_by_prompt_group": {
+    "02992": {"pass": true, "notes": "Presence, plurality, and absence polarity are correct and separate."},
+    "02642": {"pass": true, "notes": "Two object presences and two relations are unique and separate."},
+    "03407": {"pass": false, "notes": "After two repair attempts the model retained text presence but dropped exact quoted content; raw output was captured."},
+    "00641": {"pass": true, "notes": "All visual requirements are separate; manipulation remains invalid and unscored."},
+    "01640": {"pass": true, "notes": "All seven visual style/object requirements are valid and separate."},
+    "02606": {"pass": true, "notes": "Both objects and all attributes are separate."},
+    "03937": {"pass": true, "notes": "Both objects and both relations are separate."}
+  },
+  "summary": {
+    "prompt_groups_reviewed": 7,
+    "pass_count": 6,
+    "failure_count": 1,
+    "records_generated": 6,
+    "structural_generation_failures": 1,
+    "decision": "Use deterministic, prompt-derived quoted-text expansion instead of additional generic LLM repair loops."
+  }
+}

@@ -1,6 +1,11 @@
 import unittest
 
-from scripts.atomic_claims import source_coverage, validate_claims, validate_questions
+from scripts.atomic_claims import (
+    expand_quoted_text_claims,
+    source_coverage,
+    validate_claims,
+    validate_questions,
+)
 
 
 class AtomicClaimTests(unittest.TestCase):
@@ -94,6 +99,15 @@ class AtomicClaimTests(unittest.TestCase):
             enforce_semantic_contract=False,
         )
         self.assertEqual(len(initial), 1)
+
+    def test_deterministically_expands_quoted_text_contract(self):
+        prompt = "a sign saying 'GO'"
+        value = {"claims": [{"id": "c01", "source_text": "saying 'GO'", "claim": "Text is present on the sign.", "answer": "Yes", "type": "text", "visually_verifiable": True, "invalid_reason": ""}]}
+        expanded, repairs = expand_quoted_text_claims(prompt, value)
+        claims = validate_claims(prompt, expanded)
+        self.assertEqual(len(claims), 2)
+        self.assertEqual(repairs, ["added exact-text claim for 'GO'"])
+        self.assertEqual([claim["id"] for claim in claims], ["c01", "c02"])
 
 
 if __name__ == "__main__":

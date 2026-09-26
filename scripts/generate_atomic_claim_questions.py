@@ -15,10 +15,15 @@ import transformers
 from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
 
 try:
-    from scripts.atomic_claims import source_coverage, validate_claims, validate_questions
+    from scripts.atomic_claims import (
+        expand_quoted_text_claims,
+        source_coverage,
+        validate_claims,
+        validate_questions,
+    )
     from scripts.generate_atomic_questions import parse_json_object, unique_prompts
 except ModuleNotFoundError:  # Direct execution sets sys.path[0] to scripts/.
-    from atomic_claims import source_coverage, validate_claims, validate_questions
+    from atomic_claims import expand_quoted_text_claims, source_coverage, validate_claims, validate_questions
     from generate_atomic_questions import parse_json_object, unique_prompts
 
 
@@ -156,6 +161,7 @@ def generate_one(
     repair_generations: list[dict[str, Any]] = []
     validation_feedback: str | None = None
     claims: list[dict[str, Any]] | None = None
+    deterministic_repairs: list[str] = []
     for repair_attempt in range(2):
         repair_input = json.dumps(
             {
@@ -175,8 +181,12 @@ def generate_one(
         repair_generations.append(
             {key: value for key, value in repair_generation.items() if key != "value"}
         )
+        expanded_value, attempt_repairs = expand_quoted_text_claims(
+            prompt, repair_generation["value"]
+        )
         try:
-            claims = validate_claims(prompt, repair_generation["value"])
+            claims = validate_claims(prompt, expanded_value)
+            deterministic_repairs = attempt_repairs
             break
         except Exception as error:
             if repair_attempt == 1:
@@ -213,6 +223,7 @@ def generate_one(
         "questions": questions,
         "claim_generation": {key: value for key, value in claim_generation.items() if key != "value"},
         "claim_repair_generations": repair_generations,
+        "deterministic_repairs": deterministic_repairs,
         "question_generation": {key: value for key, value in question_generation.items() if key != "value"},
     }
 
@@ -283,7 +294,7 @@ def main() -> None:
         }
 
     artifact = {
-        "schema_version": 5,
+        "schema_version": 6,
         "pipeline": "prompt_to_source_grounded_claims_to_questions",
         "model_id": args.model,
         "revision": args.revision,

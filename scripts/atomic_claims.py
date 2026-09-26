@@ -10,6 +10,51 @@ ALLOWED_TYPES = {"object", "count", "attribute", "relation", "activity", "text",
 NEGATION_PATTERN = re.compile(r"\b(?:no|not|none|without|absent|missing|lacks?|lacking)\b", re.IGNORECASE)
 
 
+def expand_quoted_text_claims(
+    prompt: str, value: dict[str, Any]
+) -> tuple[dict[str, Any], list[str]]:
+    """Deterministically ensure separate presence/content claims for quoted visible text."""
+    if set(value) != {"claims"} or not isinstance(value["claims"], list):
+        return value, []
+    claims = [dict(item) for item in value["claims"]]
+    repairs: list[str] = []
+    for match in re.finditer(r"(['\"])(.+?)\1", prompt):
+        quoted = match.group(0)
+        content = match.group(2)
+        text_claims = [item for item in claims if item.get("type") == "text"]
+        has_content = any(content.casefold() in str(item.get("claim", "")).casefold() for item in text_claims)
+        has_presence = any(content.casefold() not in str(item.get("claim", "")).casefold() for item in text_claims)
+        if not has_presence:
+            claims.append(
+                {
+                    "id": "",
+                    "source_text": quoted,
+                    "claim": "Visible text is present.",
+                    "answer": "Yes",
+                    "type": "text",
+                    "visually_verifiable": True,
+                    "invalid_reason": "",
+                }
+            )
+            repairs.append(f"added text-presence claim for {quoted}")
+        if not has_content:
+            claims.append(
+                {
+                    "id": "",
+                    "source_text": quoted,
+                    "claim": f"The visible text reads {quoted}.",
+                    "answer": "Yes",
+                    "type": "text",
+                    "visually_verifiable": True,
+                    "invalid_reason": "",
+                }
+            )
+            repairs.append(f"added exact-text claim for {quoted}")
+    for index, item in enumerate(claims, start=1):
+        item["id"] = f"c{index:02d}"
+    return {"claims": claims}, repairs
+
+
 def validate_claims(
     prompt: str,
     value: dict[str, Any],

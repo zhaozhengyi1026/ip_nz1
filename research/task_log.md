@@ -991,7 +991,7 @@
 
 ---
 
-## 2026-09-26 23:15–23:26 — 两阶段真实模型 smoke 首轮失败分析与 schema v3 修复
+## 2026-09-26 23:15–23:23 — 两阶段真实模型 smoke 首轮失败分析与 schema v3 修复
 
 ### 工作
 
@@ -1019,7 +1019,7 @@
 
 ---
 
-## 2026-09-26 23:26–23:34 — schema v3 smoke：关键修复生效但严格门槛仍失败
+## 2026-09-26 23:23–23:28 — schema v3 smoke：关键修复生效但严格门槛仍失败
 
 ### 工作与证据
 
@@ -1044,7 +1044,7 @@
 
 ---
 
-## 2026-09-26 23:34–23:39 — schema v4 首跑暴露 repair 独立上下文缺失
+## 2026-09-26 23:28–23:33 — schema v4 首跑暴露 repair 独立上下文缺失
 
 ### 工作与证据
 
@@ -1061,7 +1061,7 @@
 
 ---
 
-## 2026-09-26 23:39–23:49 — 完整 schema 的 repair 首次可评估运行
+## 2026-09-26 23:33–23:38 — 完整 schema 的 repair 首次可评估运行
 
 ### 工作与证据
 
@@ -1085,7 +1085,7 @@
 
 ---
 
-## 2026-09-26 23:49–23:56 — schema v5 达到 6/7，修正 initial/final 校验阶段
+## 2026-09-26 23:38–23:43 — schema v5 达到 6/7，修正 initial/final 校验阶段
 
 ### 工作与证据
 
@@ -1101,3 +1101,21 @@
 - `01640` 正确保留并拆分 simple、detailed 两个有效 style claim；其余三个已通过 prompt 也保持通过。
 - 修复校验阶段：initial claims 只做 JSON、字段、source span 等基础合法性检查；repair 后 claims 才执行去重、正向极性和 quoted-text 拆分契约。
 - 修复后本地测试 35/35 通过。下一次仍是相同 7-prompt 最终 smoke，不读取图像或标签。
+
+---
+
+## 2026-09-26 23:43–23:48 — repair 对 quoted text 不稳定，改用确定性展开
+
+### 工作与证据
+
+- 提交 SuperPOD 作业 `614936`；终态 `FAILED`，退出码 2，耗时 2 分 38 秒。
+- 产物：`research/artifacts/qwen3vl-atomic-claim-questions-smoke-614936.json`；6 records、1 failure。
+- `03407` 已正确进入 repair，但两次 repair 仍未同时保留 text presence 与 exact content；最终 raw 输出保留 presence、丢失 `Laughing` 内容。
+- 其他 6 个 prompt 的 repaired claims/questions 与 `614934` 一致并通过 prompt-only 审查；审查产物为 `atomic_claim_question_audit_smoke_614936.json`。
+
+### 决定与实现
+
+- 不再增加通用 LLM repair 轮数。新增 `expand_quoted_text_claims`：从 prompt 的精确引号 span 确定性检查并补齐 text-presence/exact-content 两类 claim，随后重新编号并通过同一严格验证器。
+- 每次确定性补充的内容写入 artifact 的 `deterministic_repairs`，不会静默修改模型结果。
+- 该规则面向任意 quoted visible text，不包含 `Laughing` 特例；source_text 仍必须是 prompt 的精确连续子串。
+- 新增测试后，本地测试 36/36 通过。下一步再次只跑相同 7-prompt 门槛。
