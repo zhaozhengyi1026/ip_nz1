@@ -15,7 +15,11 @@ from typing import Any
 import torch
 import transformers
 from PIL import Image
-from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
+from transformers import (
+    AutoProcessor,
+    Gemma3ForConditionalGeneration,
+    Qwen3VLForConditionalGeneration,
+)
 
 
 DEFAULT_MODEL = "Qwen/Qwen3-VL-8B-Instruct"
@@ -80,7 +84,7 @@ def unique_ids(variant_map: dict[str, dict[str, Any]], variants: tuple[str, ...]
 
 
 def score_one(
-    model: Qwen3VLForConditionalGeneration,
+    model: Any,
     processor: AutoProcessor,
     row: dict[str, str],
     image_path: Path,
@@ -155,6 +159,19 @@ def score_one(
     }
 
 
+def load_model(model_id: str, revision: str) -> Any:
+    common = {
+        "revision": revision,
+        "dtype": torch.bfloat16,
+        "device_map": "cuda:0",
+    }
+    if model_id.startswith("Qwen/Qwen3-VL-"):
+        return Qwen3VLForConditionalGeneration.from_pretrained(model_id, **common).eval()
+    if model_id.startswith("google/gemma-3-"):
+        return Gemma3ForConditionalGeneration.from_pretrained(model_id, **common).eval()
+    raise ValueError(f"unsupported model family: {model_id}")
+
+
 def main() -> None:
     args = parse_args()
     if not torch.cuda.is_available():
@@ -165,12 +182,7 @@ def main() -> None:
 
     load_started = time.perf_counter()
     processor = AutoProcessor.from_pretrained(args.model, revision=args.revision)
-    model = Qwen3VLForConditionalGeneration.from_pretrained(
-        args.model,
-        revision=args.revision,
-        dtype=torch.bfloat16,
-        device_map="cuda:0",
-    ).eval()
+    model = load_model(args.model, args.revision)
     torch.cuda.synchronize()
     load_seconds = time.perf_counter() - load_started
     load_peak_bytes = torch.cuda.max_memory_allocated()
