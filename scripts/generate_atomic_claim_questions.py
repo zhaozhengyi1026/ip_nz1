@@ -46,8 +46,17 @@ reinterpret claims. Phrase each question so its correct answer is exactly the su
 when answer is No, ask a positive presence/property question and do not copy absence or negation into the
 question. Preserve claim_id. Avoid ambiguous pronouns and vague phrases. Return exactly one
 JSON object with no markdown:
-{"questions":[{"id":"a01","claim_id":"c01","question":"Is the fox red?"}]}
-Use sequential question ids a01, a02, ... in the same order as the claims."""
+{"questions":[{"claim_id":"c01","question":"Is the fox red?"}]}
+Keep questions in the same order as the claims. Do not generate question ids; they are assigned by code."""
+CLAIM_REPAIR_SYSTEM_PROMPT = """Audit and repair an extracted claim list against its original text-to-image
+prompt. Return the complete corrected claim list, not a patch. Enforce all rules: every named object has its
+own presence claim even if used in another claim; object presence is separate from count/plurality; text
+presence is separate from exact text content; every conjunction or multi-attribute phrase is split into one
+condition per claim; relations and activities are separate; every prompt requirement is retained. The same
+exact source_text may support multiple claims. Explicit absence is a positive presence proposition with
+answer No. Non-pixel-verifiable requirements stay in the list with visually_verifiable=false and a reason;
+never invent a proxy. Each source_text is an exact case-sensitive contiguous prompt substring.
+Return exactly one JSON object with no markdown using the same schema and sequential c01, c02, ... ids."""
 
 
 def parse_args() -> argparse.Namespace:
@@ -113,7 +122,36 @@ def generate_one(
         f"Text-to-image prompt:\n{prompt}",
         max_claim_tokens,
     )
-    claims = validate_claims(prompt, claim_generation["value"])
+    initial_claims = validate_claims(prompt, claim_generation["value"])
+    repair_input = json.dumps(
+        {
+            "prompt": prompt,
+            "initial_claims": [
+                {
+                    key: claim[key]
+                    for key in (
+                        "id",
+                        "source_text",
+                        "claim",
+                        "answer",
+                        "type",
+                        "visually_verifiable",
+                        "invalid_reason",
+                    )
+                }
+                for claim in initial_claims
+            ],
+        },
+        ensure_ascii=False,
+    )
+    repair_generation = generate_json(
+        model,
+        processor,
+        CLAIM_REPAIR_SYSTEM_PROMPT,
+        repair_input,
+        max_claim_tokens,
+    )
+    claims = validate_claims(prompt, repair_generation["value"])
     coverage = source_coverage(prompt, claims)
     question_input = json.dumps(
         [
@@ -132,10 +170,14 @@ def generate_one(
     )
     questions = validate_questions(question_generation["value"], claims)
     return {
+        "initial_claims": initial_claims,
         "claims": claims,
         "source_coverage": coverage,
         "questions": questions,
         "claim_generation": {key: value for key, value in claim_generation.items() if key != "value"},
+        "claim_repair_generation": {
+            key: value for key, value in repair_generation.items() if key != "value"
+        },
         "question_generation": {key: value for key, value in question_generation.items() if key != "value"},
     }
 
@@ -197,7 +239,7 @@ def main() -> None:
         }
 
     artifact = {
-        "schema_version": 3,
+        "schema_version": 4,
         "pipeline": "prompt_to_source_grounded_claims_to_questions",
         "model_id": args.model,
         "revision": args.revision,
@@ -207,6 +249,7 @@ def main() -> None:
         "torch_version": torch.__version__,
         "transformers_version": transformers.__version__,
         "claim_system_prompt": CLAIM_SYSTEM_PROMPT,
+        "claim_repair_system_prompt": CLAIM_REPAIR_SYSTEM_PROMPT,
         "question_system_prompt": QUESTION_SYSTEM_PROMPT,
         "load_seconds": load_seconds,
         "inference_peak_memory_bytes": torch.cuda.max_memory_allocated(),

@@ -1,0 +1,28 @@
+{
+  "source_artifact": "qwen3vl-atomic-claim-questions-smoke-614926.json",
+  "review_scope": "prompt text, source-grounded claims, and generated questions only",
+  "image_or_human_label_used": false,
+  "pipeline_gate_pass": false,
+  "review_status_by_prompt_group": {
+    "02992": {"pass": false, "notes": "Absence polarity is fixed, but postman presence and plurality remain merged."},
+    "02642": {"pass": false, "notes": "Both relations are covered, but blush and mathematician presence are not separate claims."},
+    "03407": {"pass": false, "notes": "Blackboard and font are separate, but text presence and exact text content are merged."},
+    "00641": {"pass": true, "notes": "Both objects, activity, relation, and style are separately covered; manipulation is retained as one invalid claim and receives no question."},
+    "01640": {"pass": false, "notes": "Strict validation rejected the record because the model-generated first question id was not a01."},
+    "02606": {"pass": true, "notes": "Object presence, orange shell, truck presence, yellow color, and metal material are separate."},
+    "03937": {"pass": true, "notes": "Broker and blacksmith presence plus both relations are separately represented."}
+  },
+  "summary": {
+    "prompt_groups_reviewed": 7,
+    "pass_count": 3,
+    "failure_count": 4,
+    "records_generated": 6,
+    "structural_generation_failures": 1,
+    "improvements_over_614925": [
+      "absence answer polarity fixed",
+      "non-visual manipulation claim excluded from questions",
+      "compound truck attributes split",
+      "blacksmith object presence recovered"
+    ]
+  }
+}

@@ -1016,3 +1016,28 @@
 - 但高字符覆盖率不等于高语义质量：`manipulation` 仍被直接变成不可回答问题；`yellow and metal`、`simple yet detailed` 未拆分；关系中的对象存在性不总是单独表达。
 - `02992` 暴露更严重的极性错误：claim 的 expected answer 为 No，但问题写成 `Is there no housewife?`，正确语义答案应为 Yes。若不修复会系统性反转 absence 得分。
 - 因此当前仍不满足扩大到 400 图的门槛；下一步只重跑同一 7-prompt schema v3 smoke。
+
+---
+
+## 2026-09-26 23:26–23:34 — schema v3 smoke：关键修复生效但严格门槛仍失败
+
+### 工作与证据
+
+- 提交 SuperPOD 作业 `614926`；终态 `FAILED`，退出码 2，耗时 2 分 01 秒。失败是脚本按协议在 7 个 prompt 中发现 1 个结构错误后主动非零退出，不是节点或模型崩溃。
+- 产物：`research/artifacts/qwen3vl-atomic-claim-questions-smoke-614926.json`；6 个完整 records、1 个 failure。
+- prompt-only 审查：`research/artifacts/atomic_claim_question_audit_smoke_614926.json`；严格门槛 3/7 通过。
+- 本轮没有查看图像或人工标签。
+
+### 成果
+
+- `02992` 的 absence 极性已正确：claim 为正向 `A housewife is present.`、expected answer 为 No，问题为 `Is a housewife present?`。
+- `00641` 将 `manipulation` 保留为 invalid claim，原因是不能仅从像素验证；该项没有生成问题，其他两个对象、活动、关系和 realistic style 均单独覆盖。
+- `02606` 现拆成 turtle presence、orange shell、truck presence、yellow、metal 五项。
+- `03937` 现包含 broker presence、blacksmith presence、垂直关系和高度比较四项。
+
+### 剩余失败与决定
+
+- `01640` 因模型生成的 question id 不符合 `a01` 被拒绝；ID 本身不含研究语义，下一版改由程序确定性分配。
+- `02992` 仍把 postman presence 与 plurality 合并；`02642` 仍缺独立对象存在 claim；`03407` 仍合并 text presence 与 exact content。
+- 仅继续加强单次提示已出现收益递减，因此 schema v4 增加 claim completeness audit/repair 调用，保留 initial/final claims 供审计，再进入问题生成。
+- schema v4 本地测试 33/33 通过；仍不扩大到 400 图。

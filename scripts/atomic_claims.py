@@ -116,16 +116,19 @@ def validate_questions(
     seen: set[str] = set()
     questions: list[dict[str, str]] = []
     for index, item in enumerate(items, start=1):
-        if not isinstance(item, dict) or set(item) != {"id", "claim_id", "question"}:
+        if not isinstance(item, dict) or set(item) != {"claim_id", "question"}:
             raise ValueError(f"question {index} has invalid keys")
         expected_id = f"a{index:02d}"
-        if item["id"] != expected_id:
-            raise ValueError(f"question {index} id must be {expected_id}")
         claim_id = item["claim_id"]
         if claim_id in invalid_ids:
             raise ValueError(f"question {index} references invalid claim: {claim_id}")
         if claim_id not in claims_by_id:
             raise ValueError(f"question {index} references unknown claim: {claim_id}")
+        expected_claim_id = valid_claims[index - 1]["id"]
+        if claim_id != expected_claim_id:
+            raise ValueError(
+                f"question {index} must reference {expected_claim_id}, got {claim_id}"
+            )
         if claim_id in seen:
             raise ValueError(f"claim is mapped more than once: {claim_id}")
         if not isinstance(item["question"], str) or not item["question"].strip().endswith("?"):

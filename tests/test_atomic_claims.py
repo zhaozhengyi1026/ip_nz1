@@ -17,8 +17,8 @@ class AtomicClaimTests(unittest.TestCase):
         )
         questions = validate_questions(
             {"questions": [
-                {"id": "a01", "claim_id": "c01", "question": "Is the fox red?"},
-                {"id": "a02", "claim_id": "c02", "question": "Is the fox above a log?"},
+                {"claim_id": "c01", "question": "Is the fox red?"},
+                {"claim_id": "c02", "question": "Is the fox above a log?"},
             ]},
             claims,
         )
@@ -41,11 +41,11 @@ class AtomicClaimTests(unittest.TestCase):
                 {"id": "c02", "source_text": "dog", "claim": "There is a dog.", "answer": "Yes", "type": "object", "visually_verifiable": True, "invalid_reason": ""},
             ]},
         )
-        with self.assertRaisesRegex(ValueError, "mapped more than once"):
+        with self.assertRaisesRegex(ValueError, "must reference c02"):
             validate_questions(
                 {"questions": [
-                    {"id": "a01", "claim_id": "c01", "question": "Is there a cat?"},
-                    {"id": "a02", "claim_id": "c01", "question": "Is a cat visible?"},
+                    {"claim_id": "c01", "question": "Is there a cat?"},
+                    {"claim_id": "c01", "question": "Is a cat visible?"},
                 ]},
                 claims,
             )
@@ -59,7 +59,7 @@ class AtomicClaimTests(unittest.TestCase):
             ]},
         )
         questions = validate_questions(
-            {"questions": [{"id": "a01", "claim_id": "c01", "question": "Is there a fox?"}]},
+            {"questions": [{"claim_id": "c01", "question": "Is there a fox?"}]},
             claims,
         )
         coverage = source_coverage("a fox, manipulation", claims)
