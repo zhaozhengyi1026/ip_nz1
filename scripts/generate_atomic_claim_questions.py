@@ -138,7 +138,9 @@ def generate_one(
         max_claim_tokens,
     )
     try:
-        initial_claims = validate_claims(prompt, claim_generation["value"])
+        initial_claims = validate_claims(
+            prompt, claim_generation["value"], enforce_semantic_contract=False
+        )
     except Exception as error:
         raise StageValidationError("initial_claims", claim_generation["raw_generation"], error) from error
     claim_keys = (

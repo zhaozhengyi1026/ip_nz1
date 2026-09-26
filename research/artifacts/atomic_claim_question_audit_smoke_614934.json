@@ -1,0 +1,23 @@
+{
+  "source_artifact": "qwen3vl-atomic-claim-questions-smoke-614934.json",
+  "review_scope": "prompt text, initial claims, repaired claims, questions, and captured failure raw output only",
+  "image_or_human_label_used": false,
+  "pipeline_gate_pass": false,
+  "review_status_by_prompt_group": {
+    "02992": {"pass": true, "notes": "Feedback repair leaves exactly postman presence, plurality, and positive housewife-presence/No claims."},
+    "02642": {"pass": true, "notes": "Unique blush and mathematician presence claims plus both relations are present."},
+    "03407": {"pass": false, "notes": "Initial output merges text presence/content and was rejected before it could reach repair; raw output was captured."},
+    "00641": {"pass": true, "notes": "Five visual requirements are separate; manipulation is retained invalid and not questioned."},
+    "01640": {"pass": true, "notes": "Simple and detailed are now valid separate style claims; pictogram and all other components remain covered."},
+    "02606": {"pass": true, "notes": "Both objects and all attributes are separate."},
+    "03937": {"pass": true, "notes": "Both objects and both relations are separate."}
+  },
+  "summary": {
+    "prompt_groups_reviewed": 7,
+    "pass_count": 6,
+    "failure_count": 1,
+    "records_generated": 6,
+    "structural_generation_failures": 1,
+    "blocking_issue": "Strict semantic validation was applied before the repair stage instead of after it."
+  }
+}

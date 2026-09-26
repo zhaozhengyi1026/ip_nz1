@@ -10,7 +10,12 @@ ALLOWED_TYPES = {"object", "count", "attribute", "relation", "activity", "text",
 NEGATION_PATTERN = re.compile(r"\b(?:no|not|none|without|absent|missing|lacks?|lacking)\b", re.IGNORECASE)
 
 
-def validate_claims(prompt: str, value: dict[str, Any], max_claims: int = 20) -> list[dict[str, Any]]:
+def validate_claims(
+    prompt: str,
+    value: dict[str, Any],
+    max_claims: int = 20,
+    enforce_semantic_contract: bool = True,
+) -> list[dict[str, Any]]:
     if set(value) != {"claims"} or not isinstance(value["claims"], list):
         raise ValueError("JSON root must contain only a claims list")
     items = value["claims"]
@@ -43,12 +48,12 @@ def validate_claims(prompt: str, value: dict[str, Any], max_claims: int = 20) ->
         if not isinstance(item["claim"], str) or not item["claim"].strip():
             raise ValueError(f"claim {index} normalized claim is empty")
         normalized_claim = item["claim"].strip()
-        if NEGATION_PATTERN.search(normalized_claim):
+        if enforce_semantic_contract and NEGATION_PATTERN.search(normalized_claim):
             raise ValueError(
                 f"claim {index} contains explicit negation; use a positive proposition and encode polarity in answer"
             )
         dedup_key = re.sub(r"\W+", " ", normalized_claim.casefold()).strip()
-        if dedup_key in normalized_claims:
+        if enforce_semantic_contract and dedup_key in normalized_claims:
             raise ValueError(f"claim {index} duplicates an earlier normalized claim")
         normalized_claims.add(dedup_key)
         if item["answer"] not in {"Yes", "No"}:
@@ -78,7 +83,7 @@ def validate_claims(prompt: str, value: dict[str, Any], max_claims: int = 20) ->
             }
         )
     quoted_text = re.findall(r"(['\"])(.+?)\1", prompt)
-    if quoted_text:
+    if enforce_semantic_contract and quoted_text:
         text_claims = [claim for claim in claims if claim["type"] == "text"]
         if len(text_claims) < 2:
             raise ValueError(

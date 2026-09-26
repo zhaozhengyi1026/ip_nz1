@@ -88,6 +88,12 @@ class AtomicClaimTests(unittest.TestCase):
                 "a sign saying 'GO'",
                 {"claims": [{"id": "c01", "source_text": "saying 'GO'", "claim": "The sign says GO.", "answer": "Yes", "type": "text", "visually_verifiable": True, "invalid_reason": ""}]},
             )
+        initial = validate_claims(
+            "a sign saying 'GO'",
+            {"claims": [{"id": "c01", "source_text": "saying 'GO'", "claim": "The sign says GO.", "answer": "Yes", "type": "text", "visually_verifiable": True, "invalid_reason": ""}]},
+            enforce_semantic_contract=False,
+        )
+        self.assertEqual(len(initial), 1)
 
 
 if __name__ == "__main__":

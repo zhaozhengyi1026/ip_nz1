@@ -1082,3 +1082,22 @@
 - schema v5 拒绝 normalized claim 中的显式否定词、重复 normalized claims，以及带引号文本却少于两条 text claims 的输出；问题中也禁止显式否定，极性只由 expected answer 表达。
 - repair prompt 明确常见 style/aesthetic 词属于可视觉验证要求，并允许在第一次修复验证失败后携带具体错误再修一次。
 - 新增对应测试后，本地测试 35/35 通过；下一步仍只重跑 7-prompt smoke。
+
+---
+
+## 2026-09-26 23:49–23:56 — schema v5 达到 6/7，修正 initial/final 校验阶段
+
+### 工作与证据
+
+- 提交 SuperPOD 作业 `614934`；终态 `FAILED`，退出码 2，耗时 2 分 34 秒。
+- 产物：`research/artifacts/qwen3vl-atomic-claim-questions-smoke-614934.json`；6 records、1 failure，失败包含 stage、底层原因和完整 raw generation。
+- prompt-only 审查：`research/artifacts/atomic_claim_question_audit_smoke_614934.json`；6/7 prompt 通过。
+- 失败的 `03407` raw generation 正是“quoted text presence 与 exact content 合并”的初始输出；它被严格语义校验在 repair 前拒绝，因此没有获得修复机会。
+
+### 成果
+
+- 第二次 feedback repair 对 `02992` 生效：删除了重复/否定 absence，只保留 postman presence、plurality、housewife presence/No 三条。
+- `02642` 删除重复对象 claim，保留两个对象存在和两个关系。
+- `01640` 正确保留并拆分 simple、detailed 两个有效 style claim；其余三个已通过 prompt 也保持通过。
+- 修复校验阶段：initial claims 只做 JSON、字段、source span 等基础合法性检查；repair 后 claims 才执行去重、正向极性和 quoted-text 拆分契约。
+- 修复后本地测试 35/35 通过。下一次仍是相同 7-prompt 最终 smoke，不读取图像或标签。
