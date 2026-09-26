@@ -811,3 +811,51 @@
 2. 校验 10 个 `img_path`、图像可解码性、尺寸与 SHA-256。
 3. 实现两个 holistic judge 的下一 token Yes/No 概率推理，先单图，再跑 10 图 smoke，并记录峰值显存、延迟与失败模式。
 4. smoke 通过后再实现 prompt-only atomic question 生成与缓存；不读取 hidden labels。
+
+---
+
+## 2026-09-26 16:32–17:00 — 定向获取 EvalMuse smoke 图像并通过首个真实 VLM 推理门槛
+
+### 工作
+
+- 检查 EvalMuse 官方下载脚本和 Hugging Face 数据仓库，确认图像以一个约 54.51 GB 的 ZIP64 文件发布，并拆成五个 10 GiB 分卷和一个约 788 MiB 分卷。
+- 通过最后一个分卷的 HTTP Range 响应读取 ZIP64 尾记录和 5,030,699 字节中央目录；在 43,534 个归档条目中精确定位 smoke manifest 的 10 张图。
+- 实现 `scripts/fetch_evalmuse_members.py`：跨远程分卷读取局部压缩数据、解压、校验未压缩尺寸与 CRC32，并输出逐文件 SHA-256 报告；不需要下载完整图像归档。
+- 本地端到端抽取并用 Pillow 校验 10 张 PNG；经 GitHub 和增量 Git bundle/rsync 将工具同步到 SuperPOD。
+- 提交 CPU 下载作业 `614653`；该作业在脚本启动前以 signal 53 失败且没有日志。随后在已验证的 `normal` 分区提交单 H800 作业 `614654`。
+- 固定 Qwen3-VL 官方 revision、整体评分问题、bf16 精度、贪心解码和 tokenizer 动态 Yes/No token 映射，实现 `scripts/run_holistic_smoke.py` 与对应 Slurm 作业。
+- 提交真实 Qwen3-VL 整体评分作业 `614658`；保存每图首 token 概率、Yes/No 总质量、归一化 Yes 分数、生成文本、top-10 token、耗时、版本、显存和重复性检查。
+
+### 证据
+
+- 官方数据 revision：`fd2087b4bde6486ee1358a4ee546e3ee6c1860a6`。
+- 本地抽取报告：`research/artifacts/evalmuse_smoke_download_local.json`。
+- SuperPOD 图像抽取作业：`614654`，`COMPLETED`，退出码 0，耗时 38 秒；远端报告 `artifacts/evalmuse-smoke-download-614654.json`。
+- Qwen3-VL 作业：`614658`，`COMPLETED`，退出码 0，Slurm 主作业耗时 1 分 53 秒。
+- 推理报告：`research/artifacts/qwen3vl-holistic-smoke-614658.json`。
+- Qwen3-VL revision：`0c351dd01ed87e9c1b53cbc748cba10e6187ff3b`。
+
+### 成果
+
+- 10 张图未压缩后合计 13,989,027 字节；Range 工具实际传输 18,495,390 字节，仅为完整 54,513,618,570 字节归档的约 0.034%，避免了约 54.5 GB 的无关下载。
+- 10/10 路径存在；本地与 SuperPOD 的逐图 SHA-256 完全一致；10/10 PNG 通过结构校验。九张为 1024×1024，一张 SD v1.5 图为 512×512。
+- Qwen3-VL 10/10 推理成功、无持久失败；生成文本全部严格为 `Yes` 或 `No`。
+- Yes/No 候选总概率质量范围为 0.999964–1.000000，说明 chat template 后的 next-token 位置与二元评分假设在这 10 图上成立。
+- 归一化 Yes 分数范围为 0.000075–0.999877，未出现常数输出或明显数值退化。
+- 首样本重复推理的分数绝对差为 0，生成 token 序列相同，初步确定性检查通过。
+- 冷启动模型加载约 40.65 秒；第一图约 1.08 秒，之后九图热启动平均约 0.0888 秒/图。
+- 模型加载峰值显存约 17.53 GB，包含推理后的峰值约 17.93 GB；单张 H800 有充分余量。
+- 实际环境为 Python 3.12.3、PyTorch `2.8.0a0+34c6371d24.nv25.08`、Transformers 5.17.0；真实图像推理证明当前 API 组合对 Qwen3-VL 可用。
+
+### 限制/问题
+
+- CPU 分区的 `614653` 与此前 `613403` 一样在用户脚本启动前被 signal 53 杀死；纯 CPU 小任务暂时也只能借用 `normal` 分区，需在成本记录中披露这部分非模型 GPU 占用。
+- 当前只验证 batch size 1 的重复确定性，尚未完成协议要求的批量与逐张分数一致性检查。
+- smoke 样本用于工程门槛，不用于选择正式测试阈值，也不能据此估计研究效应或读取 hidden labels。
+- 推理脚本当前只实现 Qwen3-VL 类；Gemma 3 的 processor/model API 与图像 tokenization 仍需独立验证。
+
+### 下一步
+
+1. 实现并运行 Gemma 3 12B IT 的同模板 next-token smoke 评分，检查其 Yes/No 质量、显存、速度、重复性与输出格式。
+2. 为 Qwen3-VL 增加小批量/逐张一致性门槛；如果 processor padding 或视觉网格导致差异，先固定批处理协议再扩展到 400 图。
+3. 两个整体 judge 均通过后，实现 prompt-only atomic question JSON 生成、缓存与人工抽查，不接触图像或 hidden labels。
