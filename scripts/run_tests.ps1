@@ -9,7 +9,7 @@ $env:TMP = $testTemp
 
 Push-Location $repoRoot
 try {
-    python -m pytest tests -q
+    python -m unittest discover -s tests -v
 }
 finally {
     Pop-Location

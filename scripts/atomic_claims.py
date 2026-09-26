@@ -1,0 +1,112 @@
+"""Pure validation helpers for source-grounded atomic claim/question generation."""
+
+from __future__ import annotations
+
+import re
+from typing import Any
+
+
+ALLOWED_TYPES = {"object", "count", "attribute", "relation", "activity", "text", "style", "other"}
+
+
+def validate_claims(prompt: str, value: dict[str, Any], max_claims: int = 20) -> list[dict[str, Any]]:
+    if set(value) != {"claims"} or not isinstance(value["claims"], list):
+        raise ValueError("JSON root must contain only a claims list")
+    items = value["claims"]
+    if not 1 <= len(items) <= max_claims:
+        raise ValueError(f"claim count outside [1, {max_claims}]: {len(items)}")
+
+    claims: list[dict[str, Any]] = []
+    for index, item in enumerate(items, start=1):
+        required = {"id", "source_text", "claim", "answer", "type"}
+        if not isinstance(item, dict) or set(item) != required:
+            raise ValueError(f"claim {index} has invalid keys")
+        expected_id = f"c{index:02d}"
+        if item["id"] != expected_id:
+            raise ValueError(f"claim {index} id must be {expected_id}")
+        source = item["source_text"]
+        if not isinstance(source, str) or not source:
+            raise ValueError(f"claim {index} source_text is empty")
+        start = prompt.find(source)
+        if start < 0:
+            raise ValueError(f"claim {index} source_text is not an exact prompt substring: {source!r}")
+        if not isinstance(item["claim"], str) or not item["claim"].strip():
+            raise ValueError(f"claim {index} normalized claim is empty")
+        if item["answer"] not in {"Yes", "No"}:
+            raise ValueError(f"claim {index} answer is not Yes or No")
+        if item["type"] not in ALLOWED_TYPES:
+            raise ValueError(f"claim {index} has unsupported type: {item['type']}")
+        claims.append(
+            {
+                "id": expected_id,
+                "source_text": source,
+                "source_start": start,
+                "source_end": start + len(source),
+                "claim": item["claim"].strip(),
+                "answer": item["answer"],
+                "type": item["type"],
+            }
+        )
+    return claims
+
+
+def source_coverage(prompt: str, claims: list[dict[str, Any]]) -> dict[str, Any]:
+    covered = [False] * len(prompt)
+    for claim in claims:
+        for index in range(claim["source_start"], claim["source_end"]):
+            covered[index] = True
+
+    meaningful = [index for index, char in enumerate(prompt) if char.isalnum()]
+    covered_count = sum(covered[index] for index in meaningful)
+    fragments = [
+        match.group(0).strip(" ,.;:-_")
+        for match in re.finditer(r"[^,;]+", prompt)
+        if any(char.isalnum() and not covered[index] for index, char in enumerate(prompt[match.start():match.end()], match.start()))
+    ]
+    return {
+        "meaningful_character_count": len(meaningful),
+        "covered_meaningful_character_count": covered_count,
+        "meaningful_character_coverage": covered_count / len(meaningful) if meaningful else 1.0,
+        "uncovered_fragments": [fragment for fragment in fragments if fragment],
+    }
+
+
+def validate_questions(
+    value: dict[str, Any], claims: list[dict[str, Any]]
+) -> list[dict[str, str]]:
+    if set(value) != {"questions"} or not isinstance(value["questions"], list):
+        raise ValueError("JSON root must contain only a questions list")
+    items = value["questions"]
+    if len(items) != len(claims):
+        raise ValueError(f"question count {len(items)} does not match claim count {len(claims)}")
+    claims_by_id = {claim["id"]: claim for claim in claims}
+    seen: set[str] = set()
+    questions: list[dict[str, str]] = []
+    for index, item in enumerate(items, start=1):
+        if not isinstance(item, dict) or set(item) != {"id", "claim_id", "question"}:
+            raise ValueError(f"question {index} has invalid keys")
+        expected_id = f"a{index:02d}"
+        if item["id"] != expected_id:
+            raise ValueError(f"question {index} id must be {expected_id}")
+        claim_id = item["claim_id"]
+        if claim_id not in claims_by_id:
+            raise ValueError(f"question {index} references unknown claim: {claim_id}")
+        if claim_id in seen:
+            raise ValueError(f"claim is mapped more than once: {claim_id}")
+        if not isinstance(item["question"], str) or not item["question"].strip().endswith("?"):
+            raise ValueError(f"question {index} is not a non-empty question")
+        seen.add(claim_id)
+        claim = claims_by_id[claim_id]
+        questions.append(
+            {
+                "id": expected_id,
+                "claim_id": claim_id,
+                "question": item["question"].strip(),
+                "answer": claim["answer"],
+                "type": claim["type"],
+            }
+        )
+    missing = set(claims_by_id) - seen
+    if missing:
+        raise ValueError(f"claims without questions: {sorted(missing)}")
+    return questions

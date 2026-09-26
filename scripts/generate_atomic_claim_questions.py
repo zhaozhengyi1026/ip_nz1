@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""Generate source-grounded claims, then one atomic question per claim."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import platform
+import time
+from pathlib import Path
+from typing import Any
+
+import torch
+import transformers
+from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
+
+try:
+    from scripts.atomic_claims import source_coverage, validate_claims, validate_questions
+    from scripts.generate_atomic_questions import parse_json_object, unique_prompts
+except ModuleNotFoundError:  # Direct execution sets sys.path[0] to scripts/.
+    from atomic_claims import source_coverage, validate_claims, validate_questions
+    from generate_atomic_questions import parse_json_object, unique_prompts
+
+
+DEFAULT_MODEL = "Qwen/Qwen3-VL-8B-Instruct"
+DEFAULT_REVISION = "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+CLAIM_SYSTEM_PROMPT = """Extract every explicit, visually checkable requirement from a text-to-image prompt.
+Use only the prompt. Do not infer image content. Include objects, absence, counts or plurality, attributes,
+spatial/comparative relations, activities, visible text, medium, and every style tag. Awkward grammar must
+be represented by its closest literal visual meaning, not silently dropped. Each source_text must be a
+non-empty, case-sensitive, character-for-character contiguous substring copied from the prompt. A source
+span may support multiple distinct claims. Each claim must express one checkable condition. Use answer No
+for an explicitly prohibited or absent element and Yes otherwise.
+Return exactly one JSON object with no markdown:
+{"claims":[{"id":"c01","source_text":"red fox","claim":"The fox is red.","answer":"Yes","type":"attribute"}]}
+Allowed types: object, count, attribute, relation, activity, text, style, other.
+Use sequential ids c01, c02, ... and at most 20 claims."""
+QUESTION_SYSTEM_PROMPT = """Convert each supplied source-grounded claim into exactly one concrete,
+visually answerable yes/no question. Do not add, omit, merge, split, or reinterpret claims. Preserve the
+claim_id. Avoid ambiguous pronouns and vague phrases such as 'Is there manipulation?'. Return exactly one
+JSON object with no markdown:
+{"questions":[{"id":"a01","claim_id":"c01","question":"Is the fox red?"}]}
+Use sequential question ids a01, a02, ... in the same order as the claims."""
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--revision", default=DEFAULT_REVISION)
+    parser.add_argument("--max-claim-tokens", type=int, default=1536)
+    parser.add_argument("--max-question-tokens", type=int, default=1536)
+    parser.add_argument("--repeat-first", action="store_true")
+    return parser.parse_args()
+
+
+def generate_json(
+    model: Qwen3VLForConditionalGeneration,
+    processor: AutoProcessor,
+    system_prompt: str,
+    user_text: str,
+    max_new_tokens: int,
+) -> dict[str, Any]:
+    messages = [
+        {"role": "system", "content": [{"type": "text", "text": system_prompt}]},
+        {"role": "user", "content": [{"type": "text", "text": user_text}]},
+    ]
+    inputs = processor.apply_chat_template(
+        messages,
+        tokenize=True,
+        add_generation_prompt=True,
+        return_dict=True,
+        return_tensors="pt",
+    ).to(model.device)
+    torch.cuda.synchronize()
+    started = time.perf_counter()
+    with torch.inference_mode():
+        generated = model.generate(
+            **inputs, max_new_tokens=max_new_tokens, do_sample=False, use_cache=True
+        )
+    torch.cuda.synchronize()
+    elapsed = time.perf_counter() - started
+    generated_ids = generated[0, inputs["input_ids"].shape[-1] :]
+    raw = processor.tokenizer.decode(generated_ids, skip_special_tokens=True)
+    return {
+        "value": parse_json_object(raw),
+        "raw_generation": raw,
+        "input_token_count": int(inputs["input_ids"].shape[-1]),
+        "generated_token_count": int(generated_ids.shape[-1]),
+        "inference_seconds": elapsed,
+    }
+
+
+def generate_one(
+    model: Qwen3VLForConditionalGeneration,
+    processor: AutoProcessor,
+    prompt: str,
+    max_claim_tokens: int,
+    max_question_tokens: int,
+) -> dict[str, Any]:
+    claim_generation = generate_json(
+        model,
+        processor,
+        CLAIM_SYSTEM_PROMPT,
+        f"Text-to-image prompt:\n{prompt}",
+        max_claim_tokens,
+    )
+    claims = validate_claims(prompt, claim_generation["value"])
+    coverage = source_coverage(prompt, claims)
+    question_input = json.dumps(
+        [{key: claim[key] for key in ("id", "source_text", "claim", "answer", "type")} for claim in claims],
+        ensure_ascii=False,
+    )
+    question_generation = generate_json(
+        model,
+        processor,
+        QUESTION_SYSTEM_PROMPT,
+        f"Claims:\n{question_input}",
+        max_question_tokens,
+    )
+    questions = validate_questions(question_generation["value"], claims)
+    return {
+        "claims": claims,
+        "source_coverage": coverage,
+        "questions": questions,
+        "claim_generation": {key: value for key, value in claim_generation.items() if key != "value"},
+        "question_generation": {key: value for key, value in question_generation.items() if key != "value"},
+    }
+
+
+def main() -> None:
+    args = parse_args()
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA is required")
+    torch.manual_seed(0)
+    torch.cuda.manual_seed_all(0)
+    prompts = unique_prompts(args.manifest)
+    load_started = time.perf_counter()
+    processor = AutoProcessor.from_pretrained(args.model, revision=args.revision)
+    model = Qwen3VLForConditionalGeneration.from_pretrained(
+        args.model,
+        revision=args.revision,
+        dtype=torch.bfloat16,
+        device_map="cuda:0",
+    ).eval()
+    torch.cuda.synchronize()
+    load_seconds = time.perf_counter() - load_started
+    torch.cuda.reset_peak_memory_stats()
+
+    records: list[dict[str, Any]] = []
+    failures: list[dict[str, Any]] = []
+    for index, item in enumerate(prompts):
+        try:
+            generated = generate_one(
+                model,
+                processor,
+                item["prompt"],
+                args.max_claim_tokens,
+                args.max_question_tokens,
+            )
+            records.append({**item, **generated})
+            print(
+                f"{index + 1}/{len(prompts)} group={item['prompt_group']} "
+                f"claims={len(generated['claims'])} coverage="
+                f"{generated['source_coverage']['meaningful_character_coverage']:.3f}",
+                flush=True,
+            )
+        except Exception as error:
+            failures.append({**item, "error": repr(error)})
+            print(f"FAILED group={item['prompt_group']}: {error!r}", flush=True)
+
+    repeat_check: dict[str, Any] | None = None
+    if args.repeat_first and records:
+        repeated = generate_one(
+            model,
+            processor,
+            records[0]["prompt"],
+            args.max_claim_tokens,
+            args.max_question_tokens,
+        )
+        repeat_check = {
+            "prompt_group": records[0]["prompt_group"],
+            "same_claims": repeated["claims"] == records[0]["claims"],
+            "same_questions": repeated["questions"] == records[0]["questions"],
+        }
+
+    artifact = {
+        "schema_version": 2,
+        "pipeline": "prompt_to_source_grounded_claims_to_questions",
+        "model_id": args.model,
+        "revision": args.revision,
+        "dtype": "bfloat16",
+        "device": torch.cuda.get_device_name(0),
+        "python_version": platform.python_version(),
+        "torch_version": torch.__version__,
+        "transformers_version": transformers.__version__,
+        "claim_system_prompt": CLAIM_SYSTEM_PROMPT,
+        "question_system_prompt": QUESTION_SYSTEM_PROMPT,
+        "load_seconds": load_seconds,
+        "inference_peak_memory_bytes": torch.cuda.max_memory_allocated(),
+        "determinism_repeat": repeat_check,
+        "records": records,
+        "failures": failures,
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(artifact, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"wrote {args.output}: records={len(records)}, failures={len(failures)}", flush=True)
+    if failures:
+        raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()

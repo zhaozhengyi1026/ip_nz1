@@ -955,3 +955,36 @@
 - 当前没有运行中或排队中的 SuperPOD 作业；最近作业 `614683` 已成功结束。
 - 恢复时从“生成 uncalibrated smoke feature CSV，并设计带 source-span 覆盖检查的两阶段 atomic question 流程”继续。
 - 在用户明确要求继续前，不提交新作业、不扩展到 400 图、不读取 hidden labels。
+
+---
+
+## 2026-09-26 23:08–23:15 — 恢复研究、固化 smoke 特征并实现 source-grounded 两阶段骨架
+
+### 工作
+
+- 用户明确发出“继续”后，从暂停断点恢复；未读取任何 hidden labels。
+- 执行 `scripts/build_smoke_features.py`，将 Qwen3-VL、Gemma 3 两个 holistic 产物与 atomic scoring 产物按 `sample_id` 合并为未校准诊断表。
+- 加强特征构建器：检查三个产物的样本集合和 `prompt_group`、`generator`、`img_path` 是否一致，拒绝 NaN、无穷值和超出 `[0,1]` 的概率，并按 `sample_id` 稳定排序。
+- 新增 smoke 特征单元测试；将 `scripts/run_tests.ps1` 改为不依赖 pytest 的标准库 `unittest` discovery，仍将 `TEMP`/`TMP` 固定在仓库内 `Temp/`。
+- 新增纯验证模块 `scripts/atomic_claims.py`：要求 claim 引用 prompt 中大小写敏感的精确连续原文，计算 source-span 字符覆盖，且要求每条 claim 恰好映射到一个问题。
+- 新增 GPU 生成入口 `scripts/generate_atomic_claim_questions.py`，把流程拆成 `prompt -> source-grounded claims -> one question per claim` 两次确定性生成；问题的 expected answer 与 type 从已验证 claim 继承，第二阶段不能自行更改。
+
+### 证据
+
+- 新产物：`research/artifacts/evalmuse_smoke_features_uncalibrated.csv`，10 行。
+- 独立检查确认：10 个 `sample_id` 唯一且稳定排序；所有七个概率/差异字段均为有限 `[0,1]` 数值。
+- 最大未校准 holistic–atomic discrepancy：`0.3585249621980135`。
+- 测试：`scripts/run_tests.ps1`，32/32 通过；三个新增脚本通过 `py_compile`；`git diff --check` 无错误。
+
+### 结果与解释边界
+
+- smoke 特征现可端到端、可重复生成，且不会在元数据错配时静默拼接错误样本。
+- 跨 judge disagreement 与 holistic–atomic discrepancy 在这 10 图中明显不是同一个排序信号；这支持保留两个独立选择臂，但不构成有效性或优越性证据。
+- 所有值仍是 raw/uncalibrated 工程诊断量；没有读取人工标签，不能据此判断模型对错或选择正式阈值。
+- source-span 两阶段骨架已通过本地结构测试，但尚未在真实模型上运行；原文字符覆盖率只能暴露明显遗漏，不能单独证明语义覆盖完整。
+
+### 下一步
+
+1. 将本次代码增量同步到 SuperPOD，在同一固定 Qwen3-VL revision 上对 7 个 smoke prompt 运行两阶段生成。
+2. 仅基于 prompt 和生成产物审查 claim 语义覆盖、精确 source span、问题可回答性和确定性；不看图、不读人工标签。
+3. 若 7-prompt 门槛通过，再估算 400 图开发 pilot 的问题调用数、H800 时长与缓存规模；若失败，先按失败类型修复结构，不扩大样本。
