@@ -1,0 +1,50 @@
+{
+  "source_artifact": "qwen3vl-atomic-claim-questions-smoke-614925.json",
+  "review_scope": "prompt text, source-grounded claims, and generated questions only",
+  "image_or_human_label_used": false,
+  "pipeline_gate_pass": false,
+  "review_status_by_prompt_group": {
+    "02992": {
+      "pass": false,
+      "notes": "Absence was retained, but the question 'Is there no housewife?' conflicts with inherited answer No; object presence and plurality were also merged."
+    },
+    "02642": {
+      "pass": false,
+      "notes": "Both relations are present, including the previously omitted down/below relation, but named-object presence claims are not separate."
+    },
+    "03407": {
+      "pass": true,
+      "notes": "Blackboard, text presence, exact visible text, and font are separately covered and answerable."
+    },
+    "00641": {
+      "pass": false,
+      "notes": "Objects, activity, relation, and realistic style are covered, but manipulation remains a vague non-pixel-operational question and must be retained as invalid rather than scored."
+    },
+    "01640": {
+      "pass": false,
+      "notes": "The previously omitted pictogram is recovered, but simple and detailed remain merged into one question."
+    },
+    "02606": {
+      "pass": false,
+      "notes": "Both objects are present, but object presence and attributes are merged; yellow and metal are combined in one question."
+    },
+    "03937": {
+      "pass": false,
+      "notes": "Both relations are represented, but blacksmith presence is not a separate atomic claim."
+    }
+  },
+  "summary": {
+    "prompt_groups_reviewed": 7,
+    "pass_count": 1,
+    "failure_count": 6,
+    "claims_generated": 24,
+    "structural_generation_failures": 0,
+    "old_omissions_recovered": ["02642: down/below relation", "01640: pictogram"],
+    "blocking_failure_types": [
+      "negative-question answer inversion",
+      "vague non-visual requirement treated as scoreable",
+      "compound conditions not split",
+      "named objects in relations not separately represented"
+    ]
+  }
+}

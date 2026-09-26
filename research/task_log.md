@@ -988,3 +988,31 @@
 1. 将本次代码增量同步到 SuperPOD，在同一固定 Qwen3-VL revision 上对 7 个 smoke prompt 运行两阶段生成。
 2. 仅基于 prompt 和生成产物审查 claim 语义覆盖、精确 source span、问题可回答性和确定性；不看图、不读人工标签。
 3. 若 7-prompt 门槛通过，再估算 400 图开发 pilot 的问题调用数、H800 时长与缓存规模；若失败，先按失败类型修复结构，不扩大样本。
+
+---
+
+## 2026-09-26 23:15–23:26 — 两阶段真实模型 smoke 首轮失败分析与 schema v3 修复
+
+### 工作
+
+- 将提交 `919bba8` 和可复现 Slurm 作业脚本同步到 SuperPOD；同步只使用增量 Git bundle 与 rsync。
+- 提交 H800 作业 `614925`，在固定 Qwen3-VL revision 上对 7 个唯一 smoke prompt 执行 `prompt -> source-grounded claims -> questions`。
+- 用 rsync 拉回模型产物并逐条做 prompt-only 人工审查；未查看图像，未读取人工标签。
+- 保存首轮审查产物 `atomic_claim_question_audit_smoke_614925.json`，明确将该轮判为未通过，不用结构成功掩盖语义失败。
+- 将 schema 升级为 v3：所有 requirement 都保留，但不可从像素回答的 claim 必须标为 `visually_verifiable=false` 并给出原因；第二阶段只为有效 claim 出题。
+- 加强生成契约：每个命名对象单独建立存在性 claim；复合属性拆分；显式缺席规范化为“正向存在命题 + expected answer No”；问题不得把否定词复制进去造成答案翻转。
+
+### 证据
+
+- SuperPOD 作业 `614925`：`COMPLETED`，退出码 0，主作业耗时 2 分 12 秒。
+- 首轮模型产物：`research/artifacts/qwen3vl-atomic-claim-questions-smoke-614925.json`；7/7 结构成功、0 failures、24 claims，首 prompt 重复生成的 claims/questions 完全一致。
+- source-span meaningful-character coverage 为 0.952–1.000；峰值显存 17,660,271,616 bytes，模型加载约 17.14 秒。
+- 首轮人工门槛仅 1/7 prompt 通过；详细失败分类已写入审查 JSON。
+- schema v3 修改后本地测试 33/33 通过，相关脚本通过 `py_compile` 与 `git diff --check`。
+
+### 成果与失败分析
+
+- 旧版遗漏的 `down`/below 关系和 `pictogram` 已恢复，说明显式 source span 能改善可见遗漏。
+- 但高字符覆盖率不等于高语义质量：`manipulation` 仍被直接变成不可回答问题；`yellow and metal`、`simple yet detailed` 未拆分；关系中的对象存在性不总是单独表达。
+- `02992` 暴露更严重的极性错误：claim 的 expected answer 为 No，但问题写成 `Is there no housewife?`，正确语义答案应为 Yes。若不修复会系统性反转 absence 得分。
+- 因此当前仍不满足扩大到 400 图的门槛；下一步只重跑同一 7-prompt schema v3 smoke。

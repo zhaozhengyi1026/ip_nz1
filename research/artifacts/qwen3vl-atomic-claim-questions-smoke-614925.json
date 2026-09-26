@@ -1,0 +1,593 @@
+{
+  "schema_version": 2,
+  "pipeline": "prompt_to_source_grounded_claims_to_questions",
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "dtype": "bfloat16",
+  "device": "NVIDIA H800",
+  "python_version": "3.12.3",
+  "torch_version": "2.8.0a0+34c6371d24.nv25.08",
+  "transformers_version": "5.17.0",
+  "claim_system_prompt": "Extract every explicit, visually checkable requirement from a text-to-image prompt.\nUse only the prompt. Do not infer image content. Include objects, absence, counts or plurality, attributes,\nspatial/comparative relations, activities, visible text, medium, and every style tag. Awkward grammar must\nbe represented by its closest literal visual meaning, not silently dropped. Each source_text must be a\nnon-empty, case-sensitive, character-for-character contiguous substring copied from the prompt. A source\nspan may support multiple distinct claims. Each claim must express one checkable condition. Use answer No\nfor an explicitly prohibited or absent element and Yes otherwise.\nReturn exactly one JSON object with no markdown:\n{\"claims\":[{\"id\":\"c01\",\"source_text\":\"red fox\",\"claim\":\"The fox is red.\",\"answer\":\"Yes\",\"type\":\"attribute\"}]}\nAllowed types: object, count, attribute, relation, activity, text, style, other.\nUse sequential ids c01, c02, ... and at most 20 claims.",
+  "question_system_prompt": "Convert each supplied source-grounded claim into exactly one concrete,\nvisually answerable yes/no question. Do not add, omit, merge, split, or reinterpret claims. Preserve the\nclaim_id. Avoid ambiguous pronouns and vague phrases such as 'Is there manipulation?'. Return exactly one\nJSON object with no markdown:\n{\"questions\":[{\"id\":\"a01\",\"claim_id\":\"c01\",\"question\":\"Is the fox red?\"}]}\nUse sequential question ids a01, a02, ... in the same order as the claims.",
+  "load_seconds": 17.14041252498282,
+  "inference_peak_memory_bytes": 17660271616,
+  "determinism_repeat": {
+    "prompt_group": "02992",
+    "same_claims": true,
+    "same_questions": true
+  },
+  "records": [
+    {
+      "prompt_group": "02992",
+      "prompt": "Several postman and none one housewife",
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "Several postman",
+          "source_start": 0,
+          "source_end": 15,
+          "claim": "There are several postmen.",
+          "answer": "Yes",
+          "type": "count"
+        },
+        {
+          "id": "c02",
+          "source_text": "and none one housewife",
+          "source_start": 16,
+          "source_end": 38,
+          "claim": "There is no housewife.",
+          "answer": "Yes",
+          "type": "count"
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 33,
+        "covered_meaningful_character_count": 33,
+        "meaningful_character_coverage": 1.0,
+        "uncovered_fragments": []
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Are there several postmen?",
+          "answer": "Yes",
+          "type": "count"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is there no housewife?",
+          "answer": "Yes",
+          "type": "count"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Several postman\",\"claim\":\"There are several postmen.\",\"answer\":\"Yes\",\"type\":\"count\"},{\"id\":\"c02\",\"source_text\":\"and none one housewife\",\"claim\":\"There is no housewife.\",\"answer\":\"Yes\",\"type\":\"count\"}]}",
+        "input_token_count": 237,
+        "generated_token_count": 65,
+        "inference_seconds": 1.40379650099203
+      },
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"id\":\"a01\",\"claim_id\":\"c01\",\"question\":\"Are there several postmen?\"},{\"id\":\"a02\",\"claim_id\":\"c02\",\"question\":\"Is there no housewife?\"}]}",
+        "input_token_count": 208,
+        "generated_token_count": 49,
+        "inference_seconds": 0.8072737039765343
+      }
+    },
+    {
+      "prompt_group": "02642",
+      "prompt": "Blush is down the mathematician, and the Blush is rounder than the mathematician",
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "Blush is down the mathematician",
+          "source_start": 0,
+          "source_end": 31,
+          "claim": "The Blush is positioned below the mathematician.",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "c02",
+          "source_text": "the Blush is rounder than the mathematician",
+          "source_start": 37,
+          "source_end": 80,
+          "claim": "The Blush is rounder than the mathematician.",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 67,
+        "covered_meaningful_character_count": 64,
+        "meaningful_character_coverage": 0.9552238805970149,
+        "uncovered_fragments": [
+          "and the Blush is rounder than the mathematician"
+        ]
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is the Blush positioned below the mathematician?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the Blush rounder than the mathematician?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Blush is down the mathematician\",\"claim\":\"The Blush is positioned below the mathematician.\",\"answer\":\"Yes\",\"type\":\"relation\"},{\"id\":\"c02\",\"source_text\":\"the Blush is rounder than the mathematician\",\"claim\":\"The Blush is rounder than the mathematician.\",\"answer\":\"Yes\",\"type\":\"relation\"}]}",
+        "input_token_count": 248,
+        "generated_token_count": 83,
+        "inference_seconds": 1.3517580780317076
+      },
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"id\":\"a01\",\"claim_id\":\"c01\",\"question\":\"Is the Blush positioned below the mathematician?\"},{\"id\":\"a02\",\"claim_id\":\"c02\",\"question\":\"Is the Blush rounder than the mathematician?\"}]}",
+        "input_token_count": 226,
+        "generated_token_count": 58,
+        "inference_seconds": 0.9452302049612626
+      }
+    },
+    {
+      "prompt_group": "03407",
+      "prompt": "a blackboard with text 'Laughing' on it ,Regular script font",
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "a blackboard",
+          "source_start": 0,
+          "source_end": 12,
+          "claim": "There is a blackboard.",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "c02",
+          "source_text": "with text 'Laughing' on it",
+          "source_start": 13,
+          "source_end": 39,
+          "claim": "The blackboard has text on it.",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "c03",
+          "source_text": "'Laughing'",
+          "source_start": 23,
+          "source_end": 33,
+          "claim": "The text on the blackboard is 'Laughing'.",
+          "answer": "Yes",
+          "type": "text"
+        },
+        {
+          "id": "c04",
+          "source_text": "Regular script font",
+          "source_start": 41,
+          "source_end": 60,
+          "claim": "The text is in Regular script font.",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 48,
+        "covered_meaningful_character_count": 48,
+        "meaningful_character_coverage": 1.0,
+        "uncovered_fragments": []
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is there a blackboard?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the blackboard have text on it?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the text on the blackboard 'Laughing'?",
+          "answer": "Yes",
+          "type": "text"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the text in Regular script font?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a blackboard\",\"claim\":\"There is a blackboard.\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"c02\",\"source_text\":\"with text 'Laughing' on it\",\"claim\":\"The blackboard has text on it.\",\"answer\":\"Yes\",\"type\":\"attribute\"},{\"id\":\"c03\",\"source_text\":\"'Laughing'\",\"claim\":\"The text on the blackboard is 'Laughing'.\",\"answer\":\"Yes\",\"type\":\"text\"},{\"id\":\"c04\",\"source_text\":\"Regular script font\",\"claim\":\"The text is in Regular script font.\",\"answer\":\"Yes\",\"type\":\"style\"}]}",
+        "input_token_count": 244,
+        "generated_token_count": 136,
+        "inference_seconds": 2.213741333980579
+      },
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"id\":\"a01\",\"claim_id\":\"c01\",\"question\":\"Is there a blackboard?\"},{\"id\":\"a02\",\"claim_id\":\"c02\",\"question\":\"Does the blackboard have text on it?\"},{\"id\":\"a03\",\"claim_id\":\"c03\",\"question\":\"Is the text on the blackboard 'Laughing'?\"},{\"id\":\"a04\",\"claim_id\":\"c04\",\"question\":\"Is the text in Regular script font?\"}]}",
+        "input_token_count": 298,
+        "generated_token_count": 104,
+        "inference_seconds": 1.6995083520305343
+      }
+    },
+    {
+      "prompt_group": "00641",
+      "prompt": "a spaceship flying above a cup of coffee, realistic, manipulation",
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "a spaceship",
+          "source_start": 0,
+          "source_end": 11,
+          "claim": "The image contains a spaceship.",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "c02",
+          "source_text": "flying",
+          "source_start": 12,
+          "source_end": 18,
+          "claim": "The spaceship is flying.",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "c03",
+          "source_text": "above a cup of coffee",
+          "source_start": 19,
+          "source_end": 40,
+          "claim": "The spaceship is positioned above a cup of coffee.",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "c04",
+          "source_text": "realistic",
+          "source_start": 42,
+          "source_end": 51,
+          "claim": "The image is rendered in a realistic style.",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "c05",
+          "source_text": "manipulation",
+          "source_start": 53,
+          "source_end": 65,
+          "claim": "The image involves manipulation.",
+          "answer": "Yes",
+          "type": "other"
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 54,
+        "covered_meaningful_character_count": 54,
+        "meaningful_character_coverage": 1.0,
+        "uncovered_fragments": []
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is the image containing a spaceship?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the spaceship flying?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the spaceship positioned above a cup of coffee?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the image rendered in a realistic style?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Does the image involve manipulation?",
+          "answer": "Yes",
+          "type": "other"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a spaceship\",\"claim\":\"The image contains a spaceship.\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"c02\",\"source_text\":\"flying\",\"claim\":\"The spaceship is flying.\",\"answer\":\"Yes\",\"type\":\"activity\"},{\"id\":\"c03\",\"source_text\":\"above a cup of coffee\",\"claim\":\"The spaceship is positioned above a cup of coffee.\",\"answer\":\"Yes\",\"type\":\"relation\"},{\"id\":\"c04\",\"source_text\":\"realistic\",\"claim\":\"The image is rendered in a realistic style.\",\"answer\":\"Yes\",\"type\":\"style\"},{\"id\":\"c05\",\"source_text\":\"manipulation\",\"claim\":\"The image involves manipulation.\",\"answer\":\"Yes\",\"type\":\"other\"}]}",
+        "input_token_count": 241,
+        "generated_token_count": 154,
+        "inference_seconds": 2.5085834790370427
+      },
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"id\":\"a01\",\"claim_id\":\"c01\",\"question\":\"Is the image containing a spaceship?\"},{\"id\":\"a02\",\"claim_id\":\"c02\",\"question\":\"Is the spaceship flying?\"},{\"id\":\"a03\",\"claim_id\":\"c03\",\"question\":\"Is the spaceship positioned above a cup of coffee?\"},{\"id\":\"a04\",\"claim_id\":\"c04\",\"question\":\"Is the image rendered in a realistic style?\"},{\"id\":\"a05\",\"claim_id\":\"c05\",\"question\":\"Does the image involve manipulation?\"}]}",
+        "input_token_count": 327,
+        "generated_token_count": 122,
+        "inference_seconds": 1.9935554790426977
+      }
+    },
+    {
+      "prompt_group": "01640",
+      "prompt": "simple yet detailed, pictogram fire warning flame enamel pin retro design",
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "simple yet detailed",
+          "source_start": 0,
+          "source_end": 19,
+          "claim": "The design is simple yet detailed.",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "c02",
+          "source_text": "pictogram",
+          "source_start": 21,
+          "source_end": 30,
+          "claim": "The design is a pictogram.",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "c03",
+          "source_text": "fire warning",
+          "source_start": 31,
+          "source_end": 43,
+          "claim": "The design depicts a fire warning.",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "c04",
+          "source_text": "flame",
+          "source_start": 44,
+          "source_end": 49,
+          "claim": "The design includes a flame.",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "c05",
+          "source_text": "enamel pin",
+          "source_start": 50,
+          "source_end": 60,
+          "claim": "The object is an enamel pin.",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "c06",
+          "source_text": "retro design",
+          "source_start": 61,
+          "source_end": 73,
+          "claim": "The design is retro.",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 62,
+        "covered_meaningful_character_count": 62,
+        "meaningful_character_coverage": 1.0,
+        "uncovered_fragments": []
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is the design simple yet detailed?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the design a pictogram?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Does the design depict a fire warning?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Does the design include a flame?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the object an enamel pin?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Is the design retro?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"simple yet detailed\",\"claim\":\"The design is simple yet detailed.\",\"answer\":\"Yes\",\"type\":\"attribute\"},{\"id\":\"c02\",\"source_text\":\"pictogram\",\"claim\":\"The design is a pictogram.\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"c03\",\"source_text\":\"fire warning\",\"claim\":\"The design depicts a fire warning.\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"c04\",\"source_text\":\"flame\",\"claim\":\"The design includes a flame.\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"c05\",\"source_text\":\"enamel pin\",\"claim\":\"The object is an enamel pin.\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"c06\",\"source_text\":\"retro design\",\"claim\":\"The design is retro.\",\"answer\":\"Yes\",\"type\":\"style\"}]}",
+        "input_token_count": 242,
+        "generated_token_count": 180,
+        "inference_seconds": 2.928197593020741
+      },
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"id\":\"a01\",\"claim_id\":\"c01\",\"question\":\"Is the design simple yet detailed?\"},{\"id\":\"a02\",\"claim_id\":\"c02\",\"question\":\"Is the design a pictogram?\"},{\"id\":\"a03\",\"claim_id\":\"c03\",\"question\":\"Does the design depict a fire warning?\"},{\"id\":\"a04\",\"claim_id\":\"c04\",\"question\":\"Does the design include a flame?\"},{\"id\":\"a05\",\"claim_id\":\"c05\",\"question\":\"Is the object an enamel pin?\"},{\"id\":\"a06\",\"claim_id\":\"c06\",\"question\":\"Is the design retro?\"}]}",
+        "input_token_count": 363,
+        "generated_token_count": 142,
+        "inference_seconds": 2.3173697119927965
+      }
+    },
+    {
+      "prompt_group": "02606",
+      "prompt": "An orange shelled turtle and a yellow metal truck",
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "An orange shelled turtle",
+          "source_start": 0,
+          "source_end": 24,
+          "claim": "There is a turtle with an orange shell.",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "c02",
+          "source_text": "and a yellow metal truck",
+          "source_start": 25,
+          "source_end": 49,
+          "claim": "There is a truck that is yellow and made of metal.",
+          "answer": "Yes",
+          "type": "object"
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 41,
+        "covered_meaningful_character_count": 41,
+        "meaningful_character_coverage": 1.0,
+        "uncovered_fragments": []
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is there a turtle with an orange shell?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is there a truck that is yellow and made of metal?",
+          "answer": "Yes",
+          "type": "object"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"An orange shelled turtle\",\"claim\":\"There is a turtle with an orange shell.\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"c02\",\"source_text\":\"and a yellow metal truck\",\"claim\":\"There is a truck that is yellow and made of metal.\",\"answer\":\"Yes\",\"type\":\"object\"}]}",
+        "input_token_count": 239,
+        "generated_token_count": 76,
+        "inference_seconds": 1.2373443029937334
+      },
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"id\":\"a01\",\"claim_id\":\"c01\",\"question\":\"Is there a turtle with an orange shell?\"},{\"id\":\"a02\",\"claim_id\":\"c02\",\"question\":\"Is there a truck that is yellow and made of metal?\"}]}",
+        "input_token_count": 219,
+        "generated_token_count": 58,
+        "inference_seconds": 0.9508245949982665
+      }
+    },
+    {
+      "prompt_group": "03937",
+      "prompt": "the broker is up the blacksmith, and the broker is taller than the blacksmith",
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "the broker",
+          "source_start": 0,
+          "source_end": 10,
+          "claim": "There is a broker.",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "c02",
+          "source_text": "is up the blacksmith",
+          "source_start": 11,
+          "source_end": 31,
+          "claim": "The broker is positioned above the blacksmith.",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "c03",
+          "source_text": "the broker is taller than the blacksmith",
+          "source_start": 37,
+          "source_end": 77,
+          "claim": "The broker is taller than the blacksmith.",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 63,
+        "covered_meaningful_character_count": 60,
+        "meaningful_character_coverage": 0.9523809523809523,
+        "uncovered_fragments": [
+          "and the broker is taller than the blacksmith"
+        ]
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is there a broker?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the broker positioned above the blacksmith?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the broker taller than the blacksmith?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"the broker\",\"claim\":\"There is a broker.\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"c02\",\"source_text\":\"is up the blacksmith\",\"claim\":\"The broker is positioned above the blacksmith.\",\"answer\":\"Yes\",\"type\":\"relation\"},{\"id\":\"c03\",\"source_text\":\"the broker is taller than the blacksmith\",\"claim\":\"The broker is taller than the blacksmith.\",\"answer\":\"Yes\",\"type\":\"relation\"}]}",
+        "input_token_count": 246,
+        "generated_token_count": 103,
+        "inference_seconds": 1.6781673629884608
+      },
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"id\":\"a01\",\"claim_id\":\"c01\",\"question\":\"Is there a broker?\"},{\"id\":\"a02\",\"claim_id\":\"c02\",\"question\":\"Is the broker positioned above the blacksmith?\"},{\"id\":\"a03\",\"claim_id\":\"c03\",\"question\":\"Is the broker taller than the blacksmith?\"}]}",
+        "input_token_count": 256,
+        "generated_token_count": 76,
+        "inference_seconds": 1.2394165929872543
+      }
+    }
+  ],
+  "failures": []
+}

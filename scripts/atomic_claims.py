@@ -18,7 +18,15 @@ def validate_claims(prompt: str, value: dict[str, Any], max_claims: int = 20) ->
 
     claims: list[dict[str, Any]] = []
     for index, item in enumerate(items, start=1):
-        required = {"id", "source_text", "claim", "answer", "type"}
+        required = {
+            "id",
+            "source_text",
+            "claim",
+            "answer",
+            "type",
+            "visually_verifiable",
+            "invalid_reason",
+        }
         if not isinstance(item, dict) or set(item) != required:
             raise ValueError(f"claim {index} has invalid keys")
         expected_id = f"c{index:02d}"
@@ -36,6 +44,15 @@ def validate_claims(prompt: str, value: dict[str, Any], max_claims: int = 20) ->
             raise ValueError(f"claim {index} answer is not Yes or No")
         if item["type"] not in ALLOWED_TYPES:
             raise ValueError(f"claim {index} has unsupported type: {item['type']}")
+        if not isinstance(item["visually_verifiable"], bool):
+            raise ValueError(f"claim {index} visually_verifiable is not boolean")
+        if not isinstance(item["invalid_reason"], str):
+            raise ValueError(f"claim {index} invalid_reason is not a string")
+        reason = item["invalid_reason"].strip()
+        if item["visually_verifiable"] and reason:
+            raise ValueError(f"claim {index} is valid but has an invalid_reason")
+        if not item["visually_verifiable"] and not reason:
+            raise ValueError(f"claim {index} is invalid but has no invalid_reason")
         claims.append(
             {
                 "id": expected_id,
@@ -45,16 +62,23 @@ def validate_claims(prompt: str, value: dict[str, Any], max_claims: int = 20) ->
                 "claim": item["claim"].strip(),
                 "answer": item["answer"],
                 "type": item["type"],
+                "visually_verifiable": item["visually_verifiable"],
+                "invalid_reason": reason,
             }
         )
     return claims
 
 
 def source_coverage(prompt: str, claims: list[dict[str, Any]]) -> dict[str, Any]:
-    covered = [False] * len(prompt)
-    for claim in claims:
-        for index in range(claim["source_start"], claim["source_end"]):
-            covered[index] = True
+    def mask(selected: list[dict[str, Any]]) -> list[bool]:
+        result = [False] * len(prompt)
+        for claim in selected:
+            for index in range(claim["source_start"], claim["source_end"]):
+                result[index] = True
+        return result
+
+    covered = mask(claims)
+    valid_covered = mask([claim for claim in claims if claim["visually_verifiable"]])
 
     meaningful = [index for index, char in enumerate(prompt) if char.isalnum()]
     covered_count = sum(covered[index] for index in meaningful)
@@ -67,7 +91,12 @@ def source_coverage(prompt: str, claims: list[dict[str, Any]]) -> dict[str, Any]
         "meaningful_character_count": len(meaningful),
         "covered_meaningful_character_count": covered_count,
         "meaningful_character_coverage": covered_count / len(meaningful) if meaningful else 1.0,
+        "valid_claim_meaningful_character_coverage": (
+            sum(valid_covered[index] for index in meaningful) / len(meaningful) if meaningful else 1.0
+        ),
         "uncovered_fragments": [fragment for fragment in fragments if fragment],
+        "valid_claim_count": sum(claim["visually_verifiable"] for claim in claims),
+        "invalid_claim_count": sum(not claim["visually_verifiable"] for claim in claims),
     }
 
 
@@ -77,9 +106,13 @@ def validate_questions(
     if set(value) != {"questions"} or not isinstance(value["questions"], list):
         raise ValueError("JSON root must contain only a questions list")
     items = value["questions"]
-    if len(items) != len(claims):
-        raise ValueError(f"question count {len(items)} does not match claim count {len(claims)}")
-    claims_by_id = {claim["id"]: claim for claim in claims}
+    valid_claims = [claim for claim in claims if claim["visually_verifiable"]]
+    if len(items) != len(valid_claims):
+        raise ValueError(
+            f"question count {len(items)} does not match valid claim count {len(valid_claims)}"
+        )
+    claims_by_id = {claim["id"]: claim for claim in valid_claims}
+    invalid_ids = {claim["id"] for claim in claims if not claim["visually_verifiable"]}
     seen: set[str] = set()
     questions: list[dict[str, str]] = []
     for index, item in enumerate(items, start=1):
@@ -89,6 +122,8 @@ def validate_questions(
         if item["id"] != expected_id:
             raise ValueError(f"question {index} id must be {expected_id}")
         claim_id = item["claim_id"]
+        if claim_id in invalid_ids:
+            raise ValueError(f"question {index} references invalid claim: {claim_id}")
         if claim_id not in claims_by_id:
             raise ValueError(f"question {index} references unknown claim: {claim_id}")
         if claim_id in seen:

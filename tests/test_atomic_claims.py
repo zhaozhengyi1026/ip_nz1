@@ -10,8 +10,8 @@ class AtomicClaimTests(unittest.TestCase):
             prompt,
             {
                 "claims": [
-                    {"id": "c01", "source_text": "red fox", "claim": "A fox is red.", "answer": "Yes", "type": "attribute"},
-                    {"id": "c02", "source_text": "above a log", "claim": "The fox is above a log.", "answer": "Yes", "type": "relation"},
+                    {"id": "c01", "source_text": "red fox", "claim": "A fox is red.", "answer": "Yes", "type": "attribute", "visually_verifiable": True, "invalid_reason": ""},
+                    {"id": "c02", "source_text": "above a log", "claim": "The fox is above a log.", "answer": "Yes", "type": "relation", "visually_verifiable": True, "invalid_reason": ""},
                 ]
             },
         )
@@ -30,15 +30,15 @@ class AtomicClaimTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exact prompt substring"):
             validate_claims(
                 "a scarlet fox",
-                {"claims": [{"id": "c01", "source_text": "red fox", "claim": "A fox is red.", "answer": "Yes", "type": "attribute"}]},
+                {"claims": [{"id": "c01", "source_text": "red fox", "claim": "A fox is red.", "answer": "Yes", "type": "attribute", "visually_verifiable": True, "invalid_reason": ""}]},
             )
 
     def test_rejects_duplicate_or_missing_claim_mapping(self):
         claims = validate_claims(
             "cat and dog",
             {"claims": [
-                {"id": "c01", "source_text": "cat", "claim": "There is a cat.", "answer": "Yes", "type": "object"},
-                {"id": "c02", "source_text": "dog", "claim": "There is a dog.", "answer": "Yes", "type": "object"},
+                {"id": "c01", "source_text": "cat", "claim": "There is a cat.", "answer": "Yes", "type": "object", "visually_verifiable": True, "invalid_reason": ""},
+                {"id": "c02", "source_text": "dog", "claim": "There is a dog.", "answer": "Yes", "type": "object", "visually_verifiable": True, "invalid_reason": ""},
             ]},
         )
         with self.assertRaisesRegex(ValueError, "mapped more than once"):
@@ -49,6 +49,23 @@ class AtomicClaimTests(unittest.TestCase):
                 ]},
                 claims,
             )
+
+    def test_invalid_claim_is_retained_but_not_questioned(self):
+        claims = validate_claims(
+            "a fox, manipulation",
+            {"claims": [
+                {"id": "c01", "source_text": "a fox", "claim": "A fox is present.", "answer": "Yes", "type": "object", "visually_verifiable": True, "invalid_reason": ""},
+                {"id": "c02", "source_text": "manipulation", "claim": "The image involves manipulation.", "answer": "Yes", "type": "other", "visually_verifiable": False, "invalid_reason": "Not defined as a pixel-observable condition."},
+            ]},
+        )
+        questions = validate_questions(
+            {"questions": [{"id": "a01", "claim_id": "c01", "question": "Is there a fox?"}]},
+            claims,
+        )
+        coverage = source_coverage("a fox, manipulation", claims)
+        self.assertEqual(len(questions), 1)
+        self.assertEqual(coverage["invalid_claim_count"], 1)
+        self.assertLess(coverage["valid_claim_meaningful_character_coverage"], 1.0)
 
 
 if __name__ == "__main__":

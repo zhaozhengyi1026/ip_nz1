@@ -24,20 +24,27 @@ except ModuleNotFoundError:  # Direct execution sets sys.path[0] to scripts/.
 
 DEFAULT_MODEL = "Qwen/Qwen3-VL-8B-Instruct"
 DEFAULT_REVISION = "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
-CLAIM_SYSTEM_PROMPT = """Extract every explicit, visually checkable requirement from a text-to-image prompt.
-Use only the prompt. Do not infer image content. Include objects, absence, counts or plurality, attributes,
-spatial/comparative relations, activities, visible text, medium, and every style tag. Awkward grammar must
-be represented by its closest literal visual meaning, not silently dropped. Each source_text must be a
-non-empty, case-sensitive, character-for-character contiguous substring copied from the prompt. A source
-span may support multiple distinct claims. Each claim must express one checkable condition. Use answer No
-for an explicitly prohibited or absent element and Yes otherwise.
+CLAIM_SYSTEM_PROMPT = """Extract every explicit requirement from a text-to-image prompt.
+Use only the prompt. Do not infer image content. Include every named object, absence, count or plurality,
+attribute, spatial/comparative relation, activity, visible text, medium, and style tag. Create a separate
+object-presence claim for every named object even when it also appears in a relation. Split conjunctions
+and compound descriptions into one claim per condition; the same source_text may support multiple claims.
+For explicit absence, normalize the claim as a positive presence proposition and set answer to No (for
+example, source 'no dog' -> claim 'A dog is present.', answer 'No'). All other claims use answer Yes.
+Awkward grammar must be represented by its closest literal visual meaning, not silently dropped.
+Each source_text must be a non-empty, case-sensitive, character-for-character contiguous substring copied
+from the prompt. Set visually_verifiable=false for vague or non-visual requirements that cannot be answered
+from pixels alone, retain them in the list, and explain why in invalid_reason. Never invent a visual proxy.
+For valid claims set visually_verifiable=true and invalid_reason to an empty string.
 Return exactly one JSON object with no markdown:
-{"claims":[{"id":"c01","source_text":"red fox","claim":"The fox is red.","answer":"Yes","type":"attribute"}]}
+{"claims":[{"id":"c01","source_text":"red fox","claim":"The fox is red.","answer":"Yes","type":"attribute","visually_verifiable":true,"invalid_reason":""}]}
 Allowed types: object, count, attribute, relation, activity, text, style, other.
 Use sequential ids c01, c02, ... and at most 20 claims."""
 QUESTION_SYSTEM_PROMPT = """Convert each supplied source-grounded claim into exactly one concrete,
-visually answerable yes/no question. Do not add, omit, merge, split, or reinterpret claims. Preserve the
-claim_id. Avoid ambiguous pronouns and vague phrases such as 'Is there manipulation?'. Return exactly one
+visually answerable yes/no question. Only valid claims are supplied. Do not add, omit, merge, split, or
+reinterpret claims. Phrase each question so its correct answer is exactly the supplied answer. In particular,
+when answer is No, ask a positive presence/property question and do not copy absence or negation into the
+question. Preserve claim_id. Avoid ambiguous pronouns and vague phrases. Return exactly one
 JSON object with no markdown:
 {"questions":[{"id":"a01","claim_id":"c01","question":"Is the fox red?"}]}
 Use sequential question ids a01, a02, ... in the same order as the claims."""
@@ -109,7 +116,11 @@ def generate_one(
     claims = validate_claims(prompt, claim_generation["value"])
     coverage = source_coverage(prompt, claims)
     question_input = json.dumps(
-        [{key: claim[key] for key in ("id", "source_text", "claim", "answer", "type")} for claim in claims],
+        [
+            {key: claim[key] for key in ("id", "source_text", "claim", "answer", "type")}
+            for claim in claims
+            if claim["visually_verifiable"]
+        ],
         ensure_ascii=False,
     )
     question_generation = generate_json(
@@ -186,7 +197,7 @@ def main() -> None:
         }
 
     artifact = {
-        "schema_version": 2,
+        "schema_version": 3,
         "pipeline": "prompt_to_source_grounded_claims_to_questions",
         "model_id": args.model,
         "revision": args.revision,
