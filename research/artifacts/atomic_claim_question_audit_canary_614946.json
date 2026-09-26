@@ -1,0 +1,25 @@
+{
+  "source_artifact": "qwen3vl-atomic-claim-questions-replacement-canary-614946.json",
+  "review_scope": "first 20 replacement prompts and generated claim/question artifacts only",
+  "image_or_human_label_used": false,
+  "pipeline_gate_pass": false,
+  "strict_pass_count": 13,
+  "strict_failure_count": 7,
+  "structural_failure_count": 1,
+  "failure_notes": {
+    "03266": "Repair emitted unsupported type text_content; otherwise the raw claims retain blackboard, text content, and style.",
+    "00247": "Ordinary descriptive phrase 'for the ultimate mousetrap' was hallucinated as visible text.",
+    "01641": "Requested phrase/text and the physical salting action were incorrectly marked non-visual.",
+    "00273": "Many trees/plants lacked separate count claims and futuristic was incorrectly marked non-visual.",
+    "00578": "Added a vague meta-claim that a person's view is present.",
+    "02383": "Waterfall presence was generated, but the postman-at-waterfall relation was not directly tested.",
+    "01260": "The phrase was classified as text but simultaneously marked non-pixel-verifiable; classification is internally inconsistent."
+  },
+  "summary": {
+    "records_generated": 19,
+    "valid_questions": 86,
+    "invalid_claims": 7,
+    "mean_claims_per_successful_prompt": 4.894736842105263,
+    "decision": "Do not expand to 400; revise only label-free semantic contracts and rerun the same canary."
+  }
+}

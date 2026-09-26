@@ -8,6 +8,11 @@ from typing import Any
 
 ALLOWED_TYPES = {"object", "count", "attribute", "relation", "activity", "text", "style", "other"}
 NEGATION_PATTERN = re.compile(r"\b(?:no|not|none|without|absent|missing|lacks?|lacking)\b", re.IGNORECASE)
+PLURALITY_PATTERN = re.compile(
+    r"\b(?:several|many|some|multiple|numerous)\b|\ba\s+(?:pair|large quantity)\b",
+    re.IGNORECASE,
+)
+TYPE_ALIASES = {"text_content": "text", "text_presence": "text"}
 
 
 def expand_quoted_text_claims(
@@ -18,6 +23,11 @@ def expand_quoted_text_claims(
         return value, []
     claims = [dict(item) for item in value["claims"]]
     repairs: list[str] = []
+    for item in claims:
+        original_type = item.get("type")
+        if original_type in TYPE_ALIASES:
+            item["type"] = TYPE_ALIASES[original_type]
+            repairs.append(f"normalized type {original_type} to {item['type']}")
     for match in re.finditer(r"(['\"])(.+?)\1", prompt):
         quoted = match.group(0)
         content = match.group(2)
@@ -134,6 +144,17 @@ def validate_claims(
             raise ValueError(
                 "prompt with quoted visible text requires separate text-presence and exact-content claims"
             )
+    if enforce_semantic_contract:
+        for match in PLURALITY_PATTERN.finditer(prompt):
+            if not any(
+                claim["type"] == "count"
+                and claim["source_start"] <= match.start()
+                and claim["source_end"] >= match.end()
+                for claim in claims
+            ):
+                raise ValueError(
+                    f"explicit plurality {match.group(0)!r} requires a separate count claim"
+                )
     return claims
 
 

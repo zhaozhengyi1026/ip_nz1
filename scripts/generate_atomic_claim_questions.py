@@ -41,6 +41,13 @@ Each source_text must be a non-empty, case-sensitive, character-for-character co
 from the prompt. Set visually_verifiable=false for vague or non-visual requirements that cannot be answered
 from pixels alone, retain them in the list, and explain why in invalid_reason. Never invent a visual proxy.
 For valid claims set visually_verifiable=true and invalid_reason to an empty string.
+Visible text is pixel-verifiable, but create text claims only when the prompt actually requests written words,
+letters, a caption/title/sign, or quoted content; never reinterpret an ordinary descriptive phrase after
+words such as 'for', 'of', or 'about' as visible text. Physical actions are pixel-verifiable. Treat style and
+aesthetic descriptors such as futuristic, realistic, detailed, monochromatic, and camera/viewpoint terms as
+valid visual claims. For viewpoint phrases, describe the camera/view relation directly; do not create a
+meta-claim that a person's view or a shot is 'present'. A subject 'at/by/in' a location needs a separate
+subject-location relation, not merely a claim that the location exists.
 Return exactly one JSON object with no markdown:
 {"claims":[{"id":"c01","source_text":"red fox","claim":"The fox is red.","answer":"Yes","type":"attribute","visually_verifiable":true,"invalid_reason":""}]}
 Allowed types: object, count, attribute, relation, activity, text, style, other.
@@ -64,8 +71,14 @@ never invent a proxy. Each source_text is an exact case-sensitive contiguous pro
 Do not duplicate normalized claims when an object is mentioned more than once. Never put no, not, none,
 without, absent, missing, lack, or lacking in a normalized claim; encode absence only with answer No.
 Style and aesthetic descriptors such as simple, detailed, realistic, and retro are pixel-verifiable and must
-remain valid separate claims. When quoted visible text appears, create both a text-presence claim and a
+remain valid separate claims; futuristic, monochromatic, camera/viewpoint terms, and physical actions are
+also pixel-verifiable. When quoted visible text appears, create both a text-presence claim and a
 separate exact-text-content claim.
+Only create visible-text claims when the prompt explicitly requests written words, letters, a caption/title/
+sign, or quoted content. Do not reinterpret ordinary descriptive phrases after 'for', 'of', or 'about' as
+text. For viewpoint phrases, encode the camera relation directly and remove meta-presence claims. A subject
+at/by/in a location requires its own subject-location relation. Every explicit plurality word requires a
+separate count claim in addition to object presence.
 Return exactly one JSON object with no markdown and no root keys other than claims:
 {"claims":[{"id":"c01","source_text":"red fox","claim":"A fox is present.","answer":"Yes","type":"object","visually_verifiable":true,"invalid_reason":""}]}
 Use sequential c01, c02, ... ids and at most 20 claims."""

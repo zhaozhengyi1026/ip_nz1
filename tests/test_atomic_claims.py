@@ -109,6 +109,23 @@ class AtomicClaimTests(unittest.TestCase):
         self.assertEqual(repairs, ["added exact-text claim for 'GO'"])
         self.assertEqual([claim["id"] for claim in claims], ["c01", "c02"])
 
+    def test_normalizes_safe_text_alias_and_requires_plurality_count(self):
+        prompt = "text 'GO'"
+        value = {"claims": [
+            {"id": "c01", "source_text": "text 'GO'", "claim": "Visible text is present.", "answer": "Yes", "type": "text_presence", "visually_verifiable": True, "invalid_reason": ""},
+            {"id": "c02", "source_text": "'GO'", "claim": "The visible text reads 'GO'.", "answer": "Yes", "type": "text_content", "visually_verifiable": True, "invalid_reason": ""},
+        ]}
+        expanded, repairs = expand_quoted_text_claims(prompt, value)
+        claims = validate_claims(prompt, expanded)
+        self.assertEqual([claim["type"] for claim in claims], ["text", "text"])
+        self.assertEqual(len(repairs), 2)
+
+        with self.assertRaisesRegex(ValueError, "requires a separate count claim"):
+            validate_claims(
+                "many trees",
+                {"claims": [{"id": "c01", "source_text": "many trees", "claim": "Trees are present.", "answer": "Yes", "type": "object", "visually_verifiable": True, "invalid_reason": ""}]},
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1153,3 +1153,28 @@
 1. 对 replacement 400 manifest 做 prompt-only claim/question 生成并保存逐 prompt failures；此阶段不需要图像或标签。
 2. 根据成功 question artifact 定向获取 400 张图，再分别运行两个 holistic judges 与 atomic scoring。
 3. 自动特征 CSV 完整验证并冻结哈希后，才单向解封 replacement development labels；test labels 继续封存。
+
+---
+
+## 2026-09-27 00:00–00:05 — replacement 20-prompt canary：结构 19/20，语义约 13/20
+
+### 工作与证据
+
+- 为生成脚本增加只改变输入规模、不改变评分语义的 `--limit`，提交 replacement manifest 前 20 个 prompt 的 canary 作业 `614946`。
+- 作业终态 `FAILED`，退出码 2，耗时 5 分 05 秒；产物包含 19 records、1 个带 raw generation 的结构失败。
+- 结构失败 `03266` 使用了未允许但语义明确的类型别名 `text_content`。
+- 19 个成功记录合计 93 claims、86 valid questions、7 invalid claims；prompt-only 严格审查估计 13/20 通过，详见 `atomic_claim_question_audit_canary_614946.json`。
+- 全程只读取 replacement 无标签 manifest 和模型产物，未读取 replacement 或 test labels。
+
+### 新失败类型
+
+- 普通描述短语被误当 visible text；显式 text/physical action 被错标不可视觉验证。
+- `many` 等 plurality 没有独立 count claim；`futuristic` 被错标不可视觉验证。
+- 产生“person's view is present”元描述问题；主体–地点关系退化为仅地点存在。
+
+### 决定与实现
+
+- 不扩展到 400。安全规范化 `text_content`/`text_presence` 为 `text` 并记录 deterministic repair。
+- 严格验证每个显式 plurality span 必须被独立 `count` claim 覆盖。
+- 加强通用提示：限制 visible-text 触发条件，明确 physical action/style/viewpoint 可视觉验证，禁止元视角存在 claim，并要求主体–地点关系。
+- 修改仅依据 prompt 和生成结果，不使用标签；将重跑相同 20 prompt canary。
