@@ -1178,3 +1178,21 @@
 - 严格验证每个显式 plurality span 必须被独立 `count` claim 覆盖。
 - 加强通用提示：限制 visible-text 触发条件，明确 physical action/style/viewpoint 可视觉验证，禁止元视角存在 claim，并要求主体–地点关系。
 - 修改仅依据 prompt 和生成结果，不使用标签；将重跑相同 20 prompt canary。
+
+---
+
+## 2026-09-27 00:05–00:14 — replacement canary v2 运行完成并回收产物
+
+### 工作与证据
+
+- 继续监控相同 20 个 replacement prompt 的 canary v2 作业 `614956`；远端标准输出显示 20/20 prompt 全部处理完毕，最终写出 20 records、0 failures。
+- 远端产物为 `qwen3vl-atomic-claim-questions-replacement-canary-614956.json`，大小 150,677 bytes，写出时间为 2026-09-27 00:10:53 +08:00。
+- 按数据传输规范使用 rsync 将产物拉回 `research/artifacts/`；本地 SHA-256 为 `57989fab58f0bc81f1af3ec1bd466086b4c988d1e2eec10de4ed879a5b815f43`。
+- 第一次 rsync 因 Windows SSH 与 Cygwin 密钥路径不兼容而挂起；只终止了该次传输启动的进程。随后明确使用 cwRsync 自带 SSH，重试成功。VPN 和 SSH 连接均正常。
+- 本阶段仍只读取无标签 manifest、作业日志和生成产物，未读取 replacement development labels、test labels 或图像。
+
+### 当前判断与边界
+
+- v2 已消除结构失败：`03266` 的类型别名兼容修复生效；`00273` 从上一轮的少量合并 claim 增至 15 claims，表明 plurality/count 约束已触发。
+- 结构成功不等于语义门槛通过。`03189` 从 v1 的 6 claims 降至 v2 的 2 claims，存在覆盖率回退风险；当前不得扩展到 400。
+- 下一步是对 20 条 v2 结果做严格 prompt-only 语义审查，重点复核上一轮 7 类错误及新回退，并将审查结果另存为审计产物后再决定是否需要第三轮 canary。
