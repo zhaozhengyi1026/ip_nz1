@@ -900,3 +900,58 @@
 1. 对 smoke manifest 的 7 个唯一 prompt 运行 prompt-only 原子问题生成，严格校验 JSON、类型、问题上限与预期答案；缓存按 `prompt_group` 复用。
 2. 不看图像和标签地人工审查问题是否遗漏显式对象、数量、属性、关系、活动和样式，以及是否引入 prompt 外事实。
 3. 用 Qwen3-VL 对有效问题做图像问答 next-token 评分，形成首个 holistic–atomic discrepancy smoke 表。
+
+---
+
+## 2026-09-26 17:09–17:25 — 原子问题生成审查、修订与图像问答 smoke
+
+### 工作
+
+- 实现 prompt-only 原子问题生成器：按 `prompt_group` 去重，只读取 prompt 文本，以 Qwen3-VL 贪心生成 JSON，并严格验证根结构、问题上限、顺序 ID、问题形式、Yes/No 答案和类型。
+- 提交首版作业 `614677`，对 7 个唯一 prompt 生成 24 个问题；在不查看图像或人工标签的条件下逐条检查覆盖。
+- 首版虽然 7/7 JSON 合法，但漏掉数量、空间关系、动作/关系和多个风格属性。基于这些 prompt-only 失败加强通用覆盖指令，不对个别结果做隐藏手改。
+- 提交修订作业 `614680`，生成 30 个问题；保留首版产物以记录 prompt 迭代。
+- 建立 `atomic_question_audit_smoke_614680.json`，明确标记 3 个 prompt 仍有覆盖缺口，并将含糊的 `00641/a05` 标为不可回答、从 atomic 均值排除，而不是当作视觉失败计零。
+- 实现 atomic 图像问答评分器：动态解析 Yes/No token，对预期答案（包括预期为 No 的问题）取归一化概率，记录总质量、生成文本、耗时、失败和显存。
+- 提交作业 `614683`，对 10 张图和审核后 39 个有效 image-question 对完成评分。
+- 按用户要求建立仓库内 `Temp/`，加入 Git 忽略，并新增 `scripts/run_tests.ps1` 固定将 `TEMP`/`TMP` 指向该目录；不再占用 C 盘系统临时目录。
+
+### 证据
+
+- 首版问题作业：`614677`，`COMPLETED`，退出码 0，耗时 1 分 26 秒。
+- 修订问题作业：`614680`，`COMPLETED`，退出码 0，耗时 1 分 38 秒。
+- 修订问题产物：`research/artifacts/qwen3vl-atomic-questions-smoke-614680.json`。
+- prompt-only 人工审查：`research/artifacts/atomic_question_audit_smoke_614680.json`。
+- atomic 评分作业：`614683`，`COMPLETED`，退出码 0，耗时 1 分 12 秒。
+- atomic 评分产物：`research/artifacts/qwen3vl-atomic-scoring-smoke-614683.json`。
+- 仓库内临时目录测试：`scripts/run_tests.ps1`，25 项测试全部通过。
+
+### 成果
+
+- 修订问题生成 7/7 成功、0 parser failure；每个 prompt 生成 3–6 个问题；首 prompt 的原始生成和验证后问题重复运行完全一致。
+- 覆盖审查结果为 4/7 prompt 通过、3/7 有缺口：`02642` 漏 `down` 关系，`00641` 的 manipulation 问题不可回答，`01640` 漏 pictogram。
+- atomic 评分 10/10 图成功、39/39 有效问题成功，无推理失败；每图有效问题数为 3–6。
+- atomic mean raw 范围为 0.2631–0.9988；每图 minimum 也被单独保留，未用无效问题补零。
+- 39 次问答的 Yes/No 总概率质量最低为 0.9075，其余 38 次均不低于 0.99989；最低项生成文本仍为 `No`，但应在扩大前监控低质量尾部。
+- atomic 单问热推理平均约 0.0975 秒，峰值显存约 17.92 GB。
+- 未校准 exploratory raw discrepancy 范围约 0.0168–0.3585；这只证明端到端信号可计算，不能替代开发集校准或用于研究结论。
+
+### 限制/问题
+
+- 3/7 prompt 仍有覆盖缺口，说明单轮 LLM 问题生成即使 JSON 合法也不能直接扩到 400 图；需要自动 coverage audit/repair 或更强的结构化 claim 阶段。
+- 当前人工审查只用于 smoke prompt，且明确没有看图或标签；正式流程必须预先规定审查规模和修复规则，避免按结果挑问题。
+- holistic mean 与 atomic mean 尚未用开发标签校准到共同尺度，因此当前 raw discrepancy 只作工程诊断。
+- 本机 C 盘临时空间不足；以后所有项目测试必须通过仓库内 Temp 入口执行。
+
+### 下一步
+
+1. 生成不含“已校准”含义的 smoke feature CSV，核对 disagreement、atomic-only 和 raw discrepancy 排序是否可计算。
+2. 设计两阶段 `prompt -> explicit claims with source spans -> questions` 和覆盖验证，减少遗漏并保留无效计数。
+3. atomic 生成门槛稳定后，再估算 400 图开发 pilot 的问题数、GPU 时间和缓存规模，不提前读取开发 hidden labels。
+
+### 暂停断点
+
+- 2026-09-26 17:25，用户要求记录进度并暂停。
+- 当前没有运行中或排队中的 SuperPOD 作业；最近作业 `614683` 已成功结束。
+- 恢复时从“生成 uncalibrated smoke feature CSV，并设计带 source-span 覆盖检查的两阶段 atomic question 流程”继续。
+- 在用户明确要求继续前，不提交新作业、不扩展到 400 图、不读取 hidden labels。
