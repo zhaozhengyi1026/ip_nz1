@@ -88,6 +88,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-claim-tokens", type=int, default=1536)
     parser.add_argument("--max-question-tokens", type=int, default=1536)
     parser.add_argument("--repeat-first", action="store_true")
+    parser.add_argument("--limit", type=int, default=None)
     return parser.parse_args()
 
 
@@ -235,6 +236,10 @@ def main() -> None:
     torch.manual_seed(0)
     torch.cuda.manual_seed_all(0)
     prompts = unique_prompts(args.manifest)
+    if args.limit is not None:
+        if args.limit <= 0:
+            raise ValueError("--limit must be positive")
+        prompts = prompts[: args.limit]
     load_started = time.perf_counter()
     processor = AutoProcessor.from_pretrained(args.model, revision=args.revision)
     model = Qwen3VLForConditionalGeneration.from_pretrained(
