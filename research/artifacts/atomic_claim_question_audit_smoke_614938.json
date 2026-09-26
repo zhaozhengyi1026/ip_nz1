@@ -1,0 +1,24 @@
+{
+  "source_artifact": "qwen3vl-atomic-claim-questions-smoke-614938.json",
+  "review_scope": "prompt text, initial/repaired claims, deterministic repair records, and questions only",
+  "image_or_human_label_used": false,
+  "pipeline_gate_pass": true,
+  "review_status_by_prompt_group": {
+    "02992": {"pass": true, "notes": "Postman presence, plurality, and positive housewife-presence/No are separate and polarity-consistent."},
+    "02642": {"pass": true, "notes": "Unique blush and mathematician presence claims plus below and rounder relations are separate."},
+    "03407": {"pass": true, "notes": "Blackboard, exact Laughing content, visible-text presence, and font are represented; one generic text-presence claim was added by the recorded deterministic quoted-text rule."},
+    "00641": {"pass": true, "notes": "Five visual requirements are separate; manipulation is retained as one invalid claim and receives no question."},
+    "01640": {"pass": true, "notes": "Simple, detailed, pictogram, fire warning, flame, enamel pin, and retro are seven valid separate claims."},
+    "02606": {"pass": true, "notes": "Turtle/truck presence and orange/yellow/metal attributes are separate."},
+    "03937": {"pass": true, "notes": "Broker/blacksmith presence and both relations are separate."}
+  },
+  "summary": {
+    "prompt_groups_reviewed": 7,
+    "pass_count": 7,
+    "failure_count": 0,
+    "valid_question_count": 32,
+    "invalid_claim_count": 1,
+    "deterministic_repair_count": 1,
+    "determinism_repeat_pass": true
+  }
+}

@@ -1119,3 +1119,37 @@
 - 每次确定性补充的内容写入 artifact 的 `deterministic_repairs`，不会静默修改模型结果。
 - 该规则面向任意 quoted visible text，不包含 `Laughing` 特例；source_text 仍必须是 prompt 的精确连续子串。
 - 新增测试后，本地测试 36/36 通过。下一步再次只跑相同 7-prompt 门槛。
+
+---
+
+## 2026-09-26 23:48–23:55 — schema v6 通过 7/7、协议冻结与数据隔离补救
+
+### 最终 smoke 门槛
+
+- 提交 SuperPOD 作业 `614938`；`COMPLETED`，退出码 0，耗时 2 分 33 秒。
+- 最终产物：`research/artifacts/qwen3vl-atomic-claim-questions-smoke-614938.json`；7/7 records、0 failures、32 个有效问题、1 个保留但不出题的 invalid claim。
+- prompt-only 审查：`research/artifacts/atomic_claim_question_audit_smoke_614938.json`；7/7 通过，未查看图像或人工标签。
+- `03407` 触发一条有记录的确定性修复：补充 quoted text presence；exact `Laughing` 内容仍来自模型 claim 和精确 source span。
+- 首 prompt 的 final claims/questions 重复运行完全一致；峰值显存 17,750,743,552 bytes，模型加载约 10.33 秒。
+- 将 schema v6 记为 automatic feature protocol freeze v1，详见 `research/protocol_freeze_v1.md`。
+
+### 数据隔离事故与补救
+
+- 在统计 400-pilot 的行数、prompt 数和生成器分布时，先读取了正确的无标签 `evalmuse_pilot_400_manifest.csv`，随后误执行了对旧文件 `evalmuse_pilot_400.csv` 的显示；该文件包含 `human_total_score`，导致原 400 个开发 prompt 的标签暴露。
+- 未使用这些标签做统计、阈值、模型选择或方法修改；但为消除认知污染，永久禁止原 400 prompt 用于开发、校准和开发性能报告。
+- 新增纯 label-blind 构建器 `scripts/build_replacement_development.py`；它不接收标签文件，只从可见 development split 选择并排除所有受污染 prompt。
+- 以 seed `17011` 生成 `evalmuse_replacement_development_400_manifest.csv`：400 行、400 唯一 prompt、与受污染 prompt overlap=0、与 test prompt overlap=0、无 human/score/label 字段。
+- replacement manifest SHA-256：`353c41324790684b3656f18b4508787d5621c0d97664a347eac3e3fa1e00c26d`；replacement labels 尚未提取或打开。
+- 新增测试后全套测试 37/37 通过。
+
+### 资源估算
+
+- `614938` 的 7 个主 prompt 推理合计 67.95 秒，平均 9.71 秒/prompt；400 prompt 点估计 raw generation 为 64.7 分钟，保守预算 1.5–2.5 H800 小时。
+- 预计约 1,829 个有效 image-question 调用，smoke 范围投影为 1,200–2,800；加 holistic judges、图像加载和失败重试，首个 replacement pilot 建议总预算约 3 H800 小时并拆成独立 batch jobs。
+- 预计定向传输约 0.74 GB、解码图像约 0.56 GB；详细假设见 `research/pilot_resource_estimate.md`。
+
+### 下一步
+
+1. 对 replacement 400 manifest 做 prompt-only claim/question 生成并保存逐 prompt failures；此阶段不需要图像或标签。
+2. 根据成功 question artifact 定向获取 400 张图，再分别运行两个 holistic judges 与 atomic scoring。
+3. 自动特征 CSV 完整验证并冻结哈希后，才单向解封 replacement development labels；test labels 继续封存。

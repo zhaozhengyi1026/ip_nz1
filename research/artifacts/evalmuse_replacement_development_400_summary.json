@@ -1,0 +1,30 @@
+{
+  "seed": 17011,
+  "target": 400,
+  "selected_rows": 400,
+  "selected_unique_prompts": 400,
+  "contaminated_prompt_groups_excluded": 400,
+  "prompt_overlap_with_contaminated": 0,
+  "generator_counts": {
+    "HunyuanDiT": 21,
+    "IF": 21,
+    "Kandinsky3": 21,
+    "Kolors": 20,
+    "LCM-PixArt": 22,
+    "LCM-SDXL": 21,
+    "LCM-SSD1B": 21,
+    "Midjourney_v6.1": 22,
+    "PixArt-Sigma": 21,
+    "PixArt-alpha": 21,
+    "Playground_v2.5": 21,
+    "SD3": 21,
+    "SDXL": 21,
+    "SDXL-Lightning": 21,
+    "SDXL-Turbo": 21,
+    "SD_v1.2": 21,
+    "SD_v1.5": 21,
+    "SD_v2.1": 21,
+    "SSD1B": 21
+  },
+  "selection_used_human_labels": false
+}
