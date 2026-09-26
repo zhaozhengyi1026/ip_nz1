@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "dtype": "bfloat16",
+  "device": "NVIDIA H800",
+  "python_version": "3.12.3",
+  "torch_version": "2.8.0a0+34c6371d24.nv25.08",
+  "transformers_version": "5.17.0",
+  "system_prompt": "You decompose a text-to-image prompt into atomic, visually verifiable yes/no questions.\nUse only facts explicitly stated in the prompt. Do not see or infer anything about an image.\nCover explicit objects, counts, attributes, relations, activities, visible text, and requested style.\nEach question should test one condition whenever possible. Expected answers may be Yes or No.\nReturn exactly one JSON object and no markdown or explanation, with this schema:\n{\"questions\":[{\"id\":\"a01\",\"question\":\"Is there a puffin?\",\"answer\":\"Yes\",\"type\":\"object\"}]}\nAllowed type values: object, count, attribute, relation, activity, text, style, other.\nUse sequential ids a01, a02, ... and at most 12 questions.",
+  "max_new_tokens": 768,
+  "load_seconds": 11.682992004003609,
+  "inference_peak_memory_bytes": 17617278464,
+  "determinism_repeat": {
+    "prompt_group": "02992",
+    "same_raw_generation": true,
+    "same_validated_questions": true
+  },
+  "records": [
+    {
+      "prompt_group": "02992",
+      "prompt": "Several postman and none one housewife",
+      "questions": [
+        {
+          "id": "a01",
+          "question": "Is there a postman?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "question": "Is there a housewife?",
+          "answer": "No",
+          "type": "object"
+        }
+      ],
+      "raw_generation": "{\"questions\":[{\"id\":\"a01\",\"question\":\"Is there a postman?\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"a02\",\"question\":\"Is there a housewife?\",\"answer\":\"No\",\"type\":\"object\"}]}",
+      "input_token_count": 181,
+      "generated_token_count": 51,
+      "inference_seconds": 1.1721641779877245
+    },
+    {
+      "prompt_group": "02642",
+      "prompt": "Blush is down the mathematician, and the Blush is rounder than the mathematician",
+      "questions": [
+        {
+          "id": "a01",
+          "question": "Is there a blush?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "question": "Is there a mathematician?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "question": "Is the blush rounder than the mathematician?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "raw_generation": "{\"questions\":[{\"id\":\"a01\",\"question\":\"Is there a blush?\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"a02\",\"question\":\"Is there a mathematician?\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"a03\",\"question\":\"Is the blush rounder than the mathematician?\",\"answer\":\"Yes\",\"type\":\"attribute\"}]}",
+      "input_token_count": 192,
+      "generated_token_count": 77,
+      "inference_seconds": 1.279210035019787
+    },
+    {
+      "prompt_group": "03407",
+      "prompt": "a blackboard with text 'Laughing' on it ,Regular script font",
+      "questions": [
+        {
+          "id": "a01",
+          "question": "Is there a blackboard?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "question": "Is the text on the blackboard 'Laughing'?",
+          "answer": "Yes",
+          "type": "text"
+        },
+        {
+          "id": "a03",
+          "question": "Is the font style Regular script?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "raw_generation": "{\"questions\":[{\"id\":\"a01\",\"question\":\"Is there a blackboard?\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"a02\",\"question\":\"Is the text on the blackboard 'Laughing'?\",\"answer\":\"Yes\",\"type\":\"text\"},{\"id\":\"a03\",\"question\":\"Is the font style Regular script?\",\"answer\":\"Yes\",\"type\":\"attribute\"}]}",
+      "input_token_count": 188,
+      "generated_token_count": 80,
+      "inference_seconds": 1.3211396080150735
+    },
+    {
+      "prompt_group": "00641",
+      "prompt": "a spaceship flying above a cup of coffee, realistic, manipulation",
+      "questions": [
+        {
+          "id": "a01",
+          "question": "Is there a spaceship?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "question": "Is there a cup of coffee?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "question": "Is the style realistic?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a04",
+          "question": "Is there manipulation?",
+          "answer": "Yes",
+          "type": "other"
+        }
+      ],
+      "raw_generation": "{\"questions\":[{\"id\":\"a01\",\"question\":\"Is there a spaceship?\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"a02\",\"question\":\"Is there a cup of coffee?\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"a03\",\"question\":\"Is the style realistic?\",\"answer\":\"Yes\",\"type\":\"style\"},{\"id\":\"a04\",\"question\":\"Is there manipulation?\",\"answer\":\"Yes\",\"type\":\"other\"}]}",
+      "input_token_count": 185,
+      "generated_token_count": 94,
+      "inference_seconds": 1.5534573899931274
+    },
+    {
+      "prompt_group": "01640",
+      "prompt": "simple yet detailed, pictogram fire warning flame enamel pin retro design",
+      "questions": [
+        {
+          "id": "a01",
+          "question": "Is there a flame?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "question": "Is it a pin?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "question": "Is the design retro?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "raw_generation": "{\"questions\":[{\"id\":\"a01\",\"question\":\"Is there a flame?\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"a02\",\"question\":\"Is it a pin?\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"a03\",\"question\":\"Is the design retro?\",\"answer\":\"Yes\",\"type\":\"style\"}]}",
+      "input_token_count": 186,
+      "generated_token_count": 71,
+      "inference_seconds": 1.1756773029919714
+    },
+    {
+      "prompt_group": "02606",
+      "prompt": "An orange shelled turtle and a yellow metal truck",
+      "questions": [
+        {
+          "id": "a01",
+          "question": "Is there a turtle?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "question": "Is the turtle's shell orange?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "question": "Is there a truck?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a04",
+          "question": "Is the truck metal?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a05",
+          "question": "Is the truck yellow?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "raw_generation": "{\"questions\":[{\"id\":\"a01\",\"question\":\"Is there a turtle?\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"a02\",\"question\":\"Is the turtle's shell orange?\",\"answer\":\"Yes\",\"type\":\"attribute\"},{\"id\":\"a03\",\"question\":\"Is there a truck?\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"a04\",\"question\":\"Is the truck metal?\",\"answer\":\"Yes\",\"type\":\"attribute\"},{\"id\":\"a05\",\"question\":\"Is the truck yellow?\",\"answer\":\"Yes\",\"type\":\"attribute\"}]}",
+      "input_token_count": 183,
+      "generated_token_count": 117,
+      "inference_seconds": 1.9317845420155209
+    },
+    {
+      "prompt_group": "03937",
+      "prompt": "the broker is up the blacksmith, and the broker is taller than the blacksmith",
+      "questions": [
+        {
+          "id": "a01",
+          "question": "Is there a broker?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "question": "Is there a blacksmith?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "question": "Is the broker up the blacksmith?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "question": "Is the broker taller than the blacksmith?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "raw_generation": "{\"questions\":[{\"id\":\"a01\",\"question\":\"Is there a broker?\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"a02\",\"question\":\"Is there a blacksmith?\",\"answer\":\"Yes\",\"type\":\"object\"},{\"id\":\"a03\",\"question\":\"Is the broker up the blacksmith?\",\"answer\":\"Yes\",\"type\":\"relation\"},{\"id\":\"a04\",\"question\":\"Is the broker taller than the blacksmith?\",\"answer\":\"Yes\",\"type\":\"relation\"}]}",
+      "input_token_count": 190,
+      "generated_token_count": 101,
+      "inference_seconds": 1.667667251022067
+    }
+  ],
+  "failures": []
+}

@@ -20,10 +20,16 @@ from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
 DEFAULT_MODEL = "Qwen/Qwen3-VL-8B-Instruct"
 DEFAULT_REVISION = "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
 ALLOWED_TYPES = {"object", "count", "attribute", "relation", "activity", "text", "style", "other"}
-SYSTEM_PROMPT = """You decompose a text-to-image prompt into atomic, visually verifiable yes/no questions.
+SYSTEM_PROMPT = """You exhaustively decompose a text-to-image prompt into atomic, visually verifiable yes/no questions.
 Use only facts explicitly stated in the prompt. Do not see or infer anything about an image.
-Cover explicit objects, counts, attributes, relations, activities, visible text, and requested style.
-Each question should test one condition whenever possible. Expected answers may be Yes or No.
+Cover every explicit object and every count, color, material, attribute, spatial relation, comparison,
+activity, visible text, medium, and style modifier. Treat comma-separated style tags as requirements.
+Include a count question for explicit or vague plurality such as "two", "several", or "many".
+For awkward grammar, use the closest literal visual interpretation and do not silently drop a clause.
+Avoid vague questions such as "Is there manipulation?"; turn a tag into a concrete visual/style check.
+Before answering, silently map every meaningful prompt phrase to at least one question and check for omissions.
+Each question should test one condition whenever possible and should not use an ambiguous pronoun.
+Expected answers may be Yes or No.
 Return exactly one JSON object and no markdown or explanation, with this schema:
 {"questions":[{"id":"a01","question":"Is there a puffin?","answer":"Yes","type":"object"}]}
 Allowed type values: object, count, attribute, relation, activity, text, style, other.
