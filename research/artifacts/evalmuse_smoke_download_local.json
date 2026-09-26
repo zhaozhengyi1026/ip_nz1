@@ -1,0 +1,91 @@
+{
+  "dataset_repo": "DY-Evalab/EvalMuse",
+  "revision": "fd2087b4bde6486ee1358a4ee546e3ee6c1860a6",
+  "archive_total_bytes": 54513618570,
+  "archive_entry_count": 43534,
+  "http_bytes_downloaded": 18495390,
+  "manifest": "research\\artifacts\\evalmuse_smoke_manifest_10.csv",
+  "output_dir": "data\\evalmuse_smoke\\images",
+  "files": [
+    {
+      "sample_id": "072ca0d28d199435742c",
+      "img_path": "SDXL/02992.png",
+      "archive_name": "dataset/images/SDXL/02992.png",
+      "bytes": 1568896,
+      "crc32": "e88641e8",
+      "sha256": "41e028a5476a9938c509d4157d98c795c9973ce8df63eac6328cbb13488402f6"
+    },
+    {
+      "sample_id": "b5ea2d08da6b5191dcec",
+      "img_path": "Dreamina_v2.0Pro/02992.png",
+      "archive_name": "dataset/images/Dreamina_v2.0Pro/02992.png",
+      "bytes": 2130420,
+      "crc32": "6c5dda70",
+      "sha256": "f9da55d4ed8dd17d7d25fd8a11e0c797230b1f82ff14ac1e733337129aeacacc"
+    },
+    {
+      "sample_id": "238b440923392246e512",
+      "img_path": "LCM-SDXL/02642.png",
+      "archive_name": "dataset/images/LCM-SDXL/02642.png",
+      "bytes": 1002801,
+      "crc32": "7c786db6",
+      "sha256": "daca1bbc1f3d06f1cccc2d3fbe1308b5f0705403d1364a98b81cccc258c2de3d"
+    },
+    {
+      "sample_id": "e5ca32b9803d1fce8f25",
+      "img_path": "Dreamina_v2.0Pro/02642.png",
+      "archive_name": "dataset/images/Dreamina_v2.0Pro/02642.png",
+      "bytes": 1686598,
+      "crc32": "25dbf0d6",
+      "sha256": "7d034154f61f910615594708cd5d2267df40eb59426f1d22ff57028f745954ef"
+    },
+    {
+      "sample_id": "3fe964a9edf266f40c2f",
+      "img_path": "LCM-SDXL/03407.png",
+      "archive_name": "dataset/images/LCM-SDXL/03407.png",
+      "bytes": 1490551,
+      "crc32": "547dc286",
+      "sha256": "4fcf011c588a5635ffdc653f441b1f766cf7467ba7f78f2233835849d78abc4e"
+    },
+    {
+      "sample_id": "64029c3738908977178e",
+      "img_path": "Dreamina_v2.0Pro/03407.png",
+      "archive_name": "dataset/images/Dreamina_v2.0Pro/03407.png",
+      "bytes": 1822039,
+      "crc32": "de1e7985",
+      "sha256": "5a80ef09b70497a7a300cb3d168aaf33fd4fcf871b89237adbe9368c384a7d88"
+    },
+    {
+      "sample_id": "d422f4026824647b4209",
+      "img_path": "Playground_v2.5/00641.png",
+      "archive_name": "dataset/images/Playground_v2.5/00641.png",
+      "bytes": 1234198,
+      "crc32": "bdadf9e3",
+      "sha256": "06140431b4d13532f60b9bc0661bc7d377bd88db258687599ad92e78fc85b58e"
+    },
+    {
+      "sample_id": "e989d64e02f28129703a",
+      "img_path": "SDXL/01640.png",
+      "archive_name": "dataset/images/SDXL/01640.png",
+      "bytes": 837181,
+      "crc32": "a0622214",
+      "sha256": "e30799fe9563474b7e23a3fddcfc96e9fe16e69fc3ddd8e57a4c739f9929f407"
+    },
+    {
+      "sample_id": "3fe5c4d4b794c8bc55ef",
+      "img_path": "SD_v1.5/02606.png",
+      "archive_name": "dataset/images/SD_v1.5/02606.png",
+      "bytes": 535705,
+      "crc32": "3be5663e",
+      "sha256": "ef0f708de93b15d0eee7bbf050e3ae339220ab158a0e8cf8801114e2dd9da408"
+    },
+    {
+      "sample_id": "9271d0bd230d22f79253",
+      "img_path": "IF/03937.png",
+      "archive_name": "dataset/images/IF/03937.png",
+      "bytes": 1680638,
+      "crc32": "4ad2cd83",
+      "sha256": "ed6deb8456c8304f11f6428295fbe30a7ab6bf0bb78b0a3912b5f4fd8872819c"
+    }
+  ]
+}
