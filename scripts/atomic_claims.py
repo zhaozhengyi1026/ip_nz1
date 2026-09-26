@@ -7,6 +7,7 @@ from typing import Any
 
 
 ALLOWED_TYPES = {"object", "count", "attribute", "relation", "activity", "text", "style", "other"}
+NEGATION_PATTERN = re.compile(r"\b(?:no|not|none|without|absent|missing|lacks?|lacking)\b", re.IGNORECASE)
 
 
 def validate_claims(prompt: str, value: dict[str, Any], max_claims: int = 20) -> list[dict[str, Any]]:
@@ -17,6 +18,7 @@ def validate_claims(prompt: str, value: dict[str, Any], max_claims: int = 20) ->
         raise ValueError(f"claim count outside [1, {max_claims}]: {len(items)}")
 
     claims: list[dict[str, Any]] = []
+    normalized_claims: set[str] = set()
     for index, item in enumerate(items, start=1):
         required = {
             "id",
@@ -40,6 +42,15 @@ def validate_claims(prompt: str, value: dict[str, Any], max_claims: int = 20) ->
             raise ValueError(f"claim {index} source_text is not an exact prompt substring: {source!r}")
         if not isinstance(item["claim"], str) or not item["claim"].strip():
             raise ValueError(f"claim {index} normalized claim is empty")
+        normalized_claim = item["claim"].strip()
+        if NEGATION_PATTERN.search(normalized_claim):
+            raise ValueError(
+                f"claim {index} contains explicit negation; use a positive proposition and encode polarity in answer"
+            )
+        dedup_key = re.sub(r"\W+", " ", normalized_claim.casefold()).strip()
+        if dedup_key in normalized_claims:
+            raise ValueError(f"claim {index} duplicates an earlier normalized claim")
+        normalized_claims.add(dedup_key)
         if item["answer"] not in {"Yes", "No"}:
             raise ValueError(f"claim {index} answer is not Yes or No")
         if item["type"] not in ALLOWED_TYPES:
@@ -59,13 +70,20 @@ def validate_claims(prompt: str, value: dict[str, Any], max_claims: int = 20) ->
                 "source_text": source,
                 "source_start": start,
                 "source_end": start + len(source),
-                "claim": item["claim"].strip(),
+                "claim": normalized_claim,
                 "answer": item["answer"],
                 "type": item["type"],
                 "visually_verifiable": item["visually_verifiable"],
                 "invalid_reason": reason,
             }
         )
+    quoted_text = re.findall(r"(['\"])(.+?)\1", prompt)
+    if quoted_text:
+        text_claims = [claim for claim in claims if claim["type"] == "text"]
+        if len(text_claims) < 2:
+            raise ValueError(
+                "prompt with quoted visible text requires separate text-presence and exact-content claims"
+            )
     return claims
 
 
@@ -133,6 +151,10 @@ def validate_questions(
             raise ValueError(f"claim is mapped more than once: {claim_id}")
         if not isinstance(item["question"], str) or not item["question"].strip().endswith("?"):
             raise ValueError(f"question {index} is not a non-empty question")
+        if NEGATION_PATTERN.search(item["question"]):
+            raise ValueError(
+                f"question {index} contains explicit negation; expected-answer polarity must stay in answer"
+            )
         seen.add(claim_id)
         claim = claims_by_id[claim_id]
         questions.append(

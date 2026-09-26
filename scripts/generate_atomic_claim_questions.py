@@ -56,6 +56,11 @@ condition per claim; relations and activities are separate; every prompt require
 exact source_text may support multiple claims. Explicit absence is a positive presence proposition with
 answer No. Non-pixel-verifiable requirements stay in the list with visually_verifiable=false and a reason;
 never invent a proxy. Each source_text is an exact case-sensitive contiguous prompt substring.
+Do not duplicate normalized claims when an object is mentioned more than once. Never put no, not, none,
+without, absent, missing, lack, or lacking in a normalized claim; encode absence only with answer No.
+Style and aesthetic descriptors such as simple, detailed, realistic, and retro are pixel-verifiable and must
+remain valid separate claims. When quoted visible text appears, create both a text-presence claim and a
+separate exact-text-content claim.
 Return exactly one JSON object with no markdown and no root keys other than claims:
 {"claims":[{"id":"c01","source_text":"red fox","claim":"A fox is present.","answer":"Yes","type":"object","visually_verifiable":true,"invalid_reason":""}]}
 Use sequential c01, c02, ... ids and at most 20 claims."""
@@ -136,38 +141,49 @@ def generate_one(
         initial_claims = validate_claims(prompt, claim_generation["value"])
     except Exception as error:
         raise StageValidationError("initial_claims", claim_generation["raw_generation"], error) from error
-    repair_input = json.dumps(
-        {
-            "prompt": prompt,
-            "initial_claims": [
-                {
-                    key: claim[key]
-                    for key in (
-                        "id",
-                        "source_text",
-                        "claim",
-                        "answer",
-                        "type",
-                        "visually_verifiable",
-                        "invalid_reason",
-                    )
-                }
-                for claim in initial_claims
-            ],
-        },
-        ensure_ascii=False,
+    claim_keys = (
+        "id",
+        "source_text",
+        "claim",
+        "answer",
+        "type",
+        "visually_verifiable",
+        "invalid_reason",
     )
-    repair_generation = generate_json(
-        model,
-        processor,
-        CLAIM_REPAIR_SYSTEM_PROMPT,
-        repair_input,
-        max_claim_tokens,
-    )
-    try:
-        claims = validate_claims(prompt, repair_generation["value"])
-    except Exception as error:
-        raise StageValidationError("claim_repair", repair_generation["raw_generation"], error) from error
+    candidate_claims: Any = [{key: claim[key] for key in claim_keys} for claim in initial_claims]
+    repair_generations: list[dict[str, Any]] = []
+    validation_feedback: str | None = None
+    claims: list[dict[str, Any]] | None = None
+    for repair_attempt in range(2):
+        repair_input = json.dumps(
+            {
+                "prompt": prompt,
+                "claims_to_repair": candidate_claims,
+                "validation_error_to_fix": validation_feedback,
+            },
+            ensure_ascii=False,
+        )
+        repair_generation = generate_json(
+            model,
+            processor,
+            CLAIM_REPAIR_SYSTEM_PROMPT,
+            repair_input,
+            max_claim_tokens,
+        )
+        repair_generations.append(
+            {key: value for key, value in repair_generation.items() if key != "value"}
+        )
+        try:
+            claims = validate_claims(prompt, repair_generation["value"])
+            break
+        except Exception as error:
+            if repair_attempt == 1:
+                raise StageValidationError(
+                    "claim_repair", repair_generation["raw_generation"], error
+                ) from error
+            validation_feedback = str(error)
+            candidate_claims = repair_generation["value"].get("claims", candidate_claims)
+    assert claims is not None
     coverage = source_coverage(prompt, claims)
     question_input = json.dumps(
         [
@@ -194,9 +210,7 @@ def generate_one(
         "source_coverage": coverage,
         "questions": questions,
         "claim_generation": {key: value for key, value in claim_generation.items() if key != "value"},
-        "claim_repair_generation": {
-            key: value for key, value in repair_generation.items() if key != "value"
-        },
+        "claim_repair_generations": repair_generations,
         "question_generation": {key: value for key, value in question_generation.items() if key != "value"},
     }
 
@@ -267,7 +281,7 @@ def main() -> None:
         }
 
     artifact = {
-        "schema_version": 4,
+        "schema_version": 5,
         "pipeline": "prompt_to_source_grounded_claims_to_questions",
         "model_id": args.model,
         "revision": args.revision,

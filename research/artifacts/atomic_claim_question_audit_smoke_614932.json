@@ -1,0 +1,23 @@
+{
+  "source_artifact": "qwen3vl-atomic-claim-questions-smoke-614932.json",
+  "review_scope": "prompt text, initial claims, repaired claims, and generated questions only",
+  "image_or_human_label_used": false,
+  "pipeline_gate_pass": false,
+  "review_status_by_prompt_group": {
+    "02992": {"pass": false, "notes": "Presence and plurality were split, but absence was duplicated as both positive-presence/No and negated-presence/Yes claims."},
+    "02642": {"pass": false, "notes": "Object presence and both relations were recovered, but repeated mentions produced duplicate blush and mathematician presence claims."},
+    "03407": {"pass": false, "notes": "Text presence and exact quoted content remain merged into one claim."},
+    "00641": {"pass": true, "notes": "Valid visual requirements are separate; manipulation is retained as invalid and receives no question."},
+    "01640": {"pass": false, "notes": "Pictogram and other components are present, but simple and detailed were incorrectly marked non-pixel-verifiable."},
+    "02606": {"pass": true, "notes": "Both object presences and all color/material attributes are separate."},
+    "03937": {"pass": true, "notes": "Both object presences and both relations are separate without duplicates."}
+  },
+  "summary": {
+    "prompt_groups_reviewed": 7,
+    "pass_count": 3,
+    "failure_count": 4,
+    "records_generated": 7,
+    "structural_generation_failures": 0,
+    "repair_effect": "Repair recovered missing decompositions but also introduced detectable duplication and polarity errors."
+  }
+}

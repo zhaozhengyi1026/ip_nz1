@@ -1,0 +1,1208 @@
+{
+  "schema_version": 4,
+  "pipeline": "prompt_to_source_grounded_claims_to_questions",
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "dtype": "bfloat16",
+  "device": "NVIDIA H800",
+  "python_version": "3.12.3",
+  "torch_version": "2.8.0a0+34c6371d24.nv25.08",
+  "transformers_version": "5.17.0",
+  "claim_system_prompt": "Extract every explicit requirement from a text-to-image prompt.\nUse only the prompt. Do not infer image content. Include every named object, absence, count or plurality,\nattribute, spatial/comparative relation, activity, visible text, medium, and style tag. Create a separate\nobject-presence claim for every named object even when it also appears in a relation. Split conjunctions\nand compound descriptions into one claim per condition; the same source_text may support multiple claims.\nFor explicit absence, normalize the claim as a positive presence proposition and set answer to No (for\nexample, source 'no dog' -> claim 'A dog is present.', answer 'No'). All other claims use answer Yes.\nAwkward grammar must be represented by its closest literal visual meaning, not silently dropped.\nEach source_text must be a non-empty, case-sensitive, character-for-character contiguous substring copied\nfrom the prompt. Set visually_verifiable=false for vague or non-visual requirements that cannot be answered\nfrom pixels alone, retain them in the list, and explain why in invalid_reason. Never invent a visual proxy.\nFor valid claims set visually_verifiable=true and invalid_reason to an empty string.\nReturn exactly one JSON object with no markdown:\n{\"claims\":[{\"id\":\"c01\",\"source_text\":\"red fox\",\"claim\":\"The fox is red.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}\nAllowed types: object, count, attribute, relation, activity, text, style, other.\nUse sequential ids c01, c02, ... and at most 20 claims.",
+  "claim_repair_system_prompt": "Audit and repair an extracted claim list against its original text-to-image\nprompt. Return the complete corrected claim list, not a patch. Enforce all rules: every named object has its\nown presence claim even if used in another claim; object presence is separate from count/plurality; text\npresence is separate from exact text content; every conjunction or multi-attribute phrase is split into one\ncondition per claim; relations and activities are separate; every prompt requirement is retained. The same\nexact source_text may support multiple claims. Explicit absence is a positive presence proposition with\nanswer No. Non-pixel-verifiable requirements stay in the list with visually_verifiable=false and a reason;\nnever invent a proxy. Each source_text is an exact case-sensitive contiguous prompt substring.\nReturn exactly one JSON object with no markdown and no root keys other than claims:\n{\"claims\":[{\"id\":\"c01\",\"source_text\":\"red fox\",\"claim\":\"A fox is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}\nUse sequential c01, c02, ... ids and at most 20 claims.",
+  "question_system_prompt": "Convert each supplied source-grounded claim into exactly one concrete,\nvisually answerable yes/no question. Only valid claims are supplied. Do not add, omit, merge, split, or\nreinterpret claims. Phrase each question so its correct answer is exactly the supplied answer. In particular,\nwhen answer is No, ask a positive presence/property question and do not copy absence or negation into the\nquestion. Preserve claim_id. Avoid ambiguous pronouns and vague phrases. Return exactly one\nJSON object with no markdown:\n{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is the fox red?\"}]}\nKeep questions in the same order as the claims. Do not generate question ids; they are assigned by code.",
+  "load_seconds": 10.94435743696522,
+  "inference_peak_memory_bytes": 17721488896,
+  "determinism_repeat": {
+    "prompt_group": "02992",
+    "same_claims": true,
+    "same_questions": true
+  },
+  "records": [
+    {
+      "prompt_group": "02992",
+      "prompt": "Several postman and none one housewife",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "Several postman",
+          "source_start": 0,
+          "source_end": 15,
+          "claim": "Several postmen are present.",
+          "answer": "Yes",
+          "type": "count",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "none one housewife",
+          "source_start": 20,
+          "source_end": 38,
+          "claim": "A housewife is present.",
+          "answer": "No",
+          "type": "count",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "Several postman",
+          "source_start": 0,
+          "source_end": 15,
+          "claim": "A postman is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "Several postman",
+          "source_start": 0,
+          "source_end": 15,
+          "claim": "Several postmen are present.",
+          "answer": "Yes",
+          "type": "count",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "none one housewife",
+          "source_start": 20,
+          "source_end": 38,
+          "claim": "A housewife is present.",
+          "answer": "No",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "none one housewife",
+          "source_start": 20,
+          "source_end": 38,
+          "claim": "A housewife is not present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 33,
+        "covered_meaningful_character_count": 30,
+        "meaningful_character_coverage": 0.9090909090909091,
+        "valid_claim_meaningful_character_coverage": 0.9090909090909091,
+        "uncovered_fragments": [
+          "Several postman and none one housewife"
+        ],
+        "valid_claim_count": 4,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a postman present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Are several postmen present?",
+          "answer": "Yes",
+          "type": "count"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is a housewife present?",
+          "answer": "No",
+          "type": "object"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is a housewife not present?",
+          "answer": "Yes",
+          "type": "object"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"Several postman\",\n      \"claim\": \"Several postmen are present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"count\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"none one housewife\",\n      \"claim\": \"A housewife is present.\",\n      \"answer\": \"No\",\n      \"type\": \"count\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 354,
+        "generated_token_count": 137,
+        "inference_seconds": 2.7660619239904918
+      },
+      "claim_repair_generation": {
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Several postman\",\"claim\":\"A postman is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"Several postman\",\"claim\":\"Several postmen are present.\",\"answer\":\"Yes\",\"type\":\"count\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"none one housewife\",\"claim\":\"A housewife is present.\",\"answer\":\"No\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"none one housewife\",\"claim\":\"A housewife is not present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+        "input_token_count": 372,
+        "generated_token_count": 168,
+        "inference_seconds": 2.9275572279584594
+      },
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a postman present?\"},{\"claim_id\":\"c02\",\"question\":\"Are several postmen present?\"},{\"claim_id\":\"c03\",\"question\":\"Is a housewife present?\"},{\"claim_id\":\"c04\",\"question\":\"Is a housewife not present?\"}]}",
+        "input_token_count": 321,
+        "generated_token_count": 70,
+        "inference_seconds": 1.218892575998325
+      }
+    },
+    {
+      "prompt_group": "02642",
+      "prompt": "Blush is down the mathematician, and the Blush is rounder than the mathematician",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "Blush is down the mathematician",
+          "source_start": 0,
+          "source_end": 31,
+          "claim": "A blush is positioned below the mathematician.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "the Blush is rounder than the mathematician",
+          "source_start": 37,
+          "source_end": 80,
+          "claim": "The blush is rounder than the mathematician.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "Blush is down the mathematician",
+          "source_start": 0,
+          "source_end": 31,
+          "claim": "A blush is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "Blush is down the mathematician",
+          "source_start": 0,
+          "source_end": 31,
+          "claim": "A mathematician is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Blush is down the mathematician",
+          "source_start": 0,
+          "source_end": 31,
+          "claim": "The blush is positioned below the mathematician.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "the Blush is rounder than the mathematician",
+          "source_start": 37,
+          "source_end": 80,
+          "claim": "The blush is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "the Blush is rounder than the mathematician",
+          "source_start": 37,
+          "source_end": 80,
+          "claim": "The mathematician is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "the Blush is rounder than the mathematician",
+          "source_start": 37,
+          "source_end": 80,
+          "claim": "The blush is rounder than the mathematician.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 67,
+        "covered_meaningful_character_count": 64,
+        "meaningful_character_coverage": 0.9552238805970149,
+        "valid_claim_meaningful_character_coverage": 0.9552238805970149,
+        "uncovered_fragments": [
+          "and the Blush is rounder than the mathematician"
+        ],
+        "valid_claim_count": 6,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a blush present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a mathematician present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the blush positioned below the mathematician?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the blush present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the mathematician present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Is the blush rounder than the mathematician?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"Blush is down the mathematician\",\n      \"claim\": \"A blush is positioned below the mathematician.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"the Blush is rounder than the mathematician\",\n      \"claim\": \"The blush is rounder than the mathematician.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 365,
+        "generated_token_count": 154,
+        "inference_seconds": 2.6689375339774415
+      },
+      "claim_repair_generation": {
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Blush is down the mathematician\",\"claim\":\"A blush is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"Blush is down the mathematician\",\"claim\":\"A mathematician is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Blush is down the mathematician\",\"claim\":\"The blush is positioned below the mathematician.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the Blush is rounder than the mathematician\",\"claim\":\"The blush is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"the Blush is rounder than the mathematician\",\"claim\":\"The mathematician is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"the Blush is rounder than the mathematician\",\"claim\":\"The blush is rounder than the mathematician.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+        "input_token_count": 400,
+        "generated_token_count": 283,
+        "inference_seconds": 4.881184436031617
+      },
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a blush present?\"},{\"claim_id\":\"c02\",\"question\":\"Is a mathematician present?\"},{\"claim_id\":\"c03\",\"question\":\"Is the blush positioned below the mathematician?\"},{\"claim_id\":\"c04\",\"question\":\"Is the blush present?\"},{\"claim_id\":\"c05\",\"question\":\"Is the mathematician present?\"},{\"claim_id\":\"c06\",\"question\":\"Is the blush rounder than the mathematician?\"}]}",
+        "input_token_count": 434,
+        "generated_token_count": 106,
+        "inference_seconds": 1.8444688619929366
+      }
+    },
+    {
+      "prompt_group": "03407",
+      "prompt": "a blackboard with text 'Laughing' on it ,Regular script font",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "a blackboard",
+          "source_start": 0,
+          "source_end": 12,
+          "claim": "A blackboard is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "with text 'Laughing' on it",
+          "source_start": 13,
+          "source_end": 39,
+          "claim": "The text 'Laughing' is present on the blackboard.",
+          "answer": "Yes",
+          "type": "text",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Regular script font",
+          "source_start": 41,
+          "source_end": 60,
+          "claim": "The text is in Regular script font.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "a blackboard",
+          "source_start": 0,
+          "source_end": 12,
+          "claim": "A blackboard is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "with text 'Laughing' on it",
+          "source_start": 13,
+          "source_end": 39,
+          "claim": "The text 'Laughing' is present on the blackboard.",
+          "answer": "Yes",
+          "type": "text",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Regular script font",
+          "source_start": 41,
+          "source_end": 60,
+          "claim": "The text is in Regular script font.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 48,
+        "covered_meaningful_character_count": 48,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 3,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a blackboard present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the text 'Laughing' present on the blackboard?",
+          "answer": "Yes",
+          "type": "text"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the text in Regular script font?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"a blackboard\",\n      \"claim\": \"A blackboard is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"with text 'Laughing' on it\",\n      \"claim\": \"The text 'Laughing' is present on the blackboard.\",\n      \"answer\": \"Yes\",\n      \"type\": \"text\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"Regular script font\",\n      \"claim\": \"The text is in Regular script font.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 361,
+        "generated_token_count": 213,
+        "inference_seconds": 3.686792124994099
+      },
+      "claim_repair_generation": {
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a blackboard\",\"claim\":\"A blackboard is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"with text 'Laughing' on it\",\"claim\":\"The text 'Laughing' is present on the blackboard.\",\"answer\":\"Yes\",\"type\":\"text\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Regular script font\",\"claim\":\"The text is in Regular script font.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+        "input_token_count": 445,
+        "generated_token_count": 139,
+        "inference_seconds": 2.4024493689648807
+      },
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a blackboard present?\"},{\"claim_id\":\"c02\",\"question\":\"Is the text 'Laughing' present on the blackboard?\"},{\"claim_id\":\"c03\",\"question\":\"Is the text in Regular script font?\"}]}",
+        "input_token_count": 293,
+        "generated_token_count": 62,
+        "inference_seconds": 1.0798850480350666
+      }
+    },
+    {
+      "prompt_group": "00641",
+      "prompt": "a spaceship flying above a cup of coffee, realistic, manipulation",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "a spaceship",
+          "source_start": 0,
+          "source_end": 11,
+          "claim": "A spaceship is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "flying",
+          "source_start": 12,
+          "source_end": 18,
+          "claim": "The spaceship is flying.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "above a cup of coffee",
+          "source_start": 19,
+          "source_end": 40,
+          "claim": "The spaceship is above a cup of coffee.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "a cup of coffee",
+          "source_start": 25,
+          "source_end": 40,
+          "claim": "A cup of coffee is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "realistic",
+          "source_start": 42,
+          "source_end": 51,
+          "claim": "The image is realistic.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "manipulation",
+          "source_start": 53,
+          "source_end": 65,
+          "claim": "The image is a manipulation.",
+          "answer": "Yes",
+          "type": "other",
+          "visually_verifiable": false,
+          "invalid_reason": "Cannot be visually verified from pixels alone."
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "a spaceship",
+          "source_start": 0,
+          "source_end": 11,
+          "claim": "A spaceship is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "flying",
+          "source_start": 12,
+          "source_end": 18,
+          "claim": "The spaceship is flying.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "above a cup of coffee",
+          "source_start": 19,
+          "source_end": 40,
+          "claim": "The spaceship is above a cup of coffee.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "a cup of coffee",
+          "source_start": 25,
+          "source_end": 40,
+          "claim": "A cup of coffee is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "realistic",
+          "source_start": 42,
+          "source_end": 51,
+          "claim": "The image is realistic.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "manipulation",
+          "source_start": 53,
+          "source_end": 65,
+          "claim": "The image is a manipulation.",
+          "answer": "Yes",
+          "type": "other",
+          "visually_verifiable": false,
+          "invalid_reason": "Cannot be visually verified from pixels alone."
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 54,
+        "covered_meaningful_character_count": 54,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 0.7777777777777778,
+        "uncovered_fragments": [],
+        "valid_claim_count": 5,
+        "invalid_claim_count": 1
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a spaceship present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the spaceship flying?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the spaceship above a cup of coffee?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is a cup of coffee present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the image realistic?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"a spaceship\",\n      \"claim\": \"A spaceship is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"flying\",\n      \"claim\": \"The spaceship is flying.\",\n      \"answer\": \"Yes\",\n      \"type\": \"activity\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"above a cup of coffee\",\n      \"claim\": \"The spaceship is above a cup of coffee.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"a cup of coffee\",\n      \"claim\": \"A cup of coffee is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c05\",\n      \"source_text\": \"realistic\",\n      \"claim\": \"The image is realistic.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c06\",\n      \"source_text\": \"manipulation\",\n      \"claim\": \"The image is a manipulation.\",\n      \"answer\": \"Yes\",\n      \"type\": \"other\",\n      \"visually_verifiable\": false,\n      \"invalid_reason\": \"Cannot be visually verified from pixels alone.\"\n    }\n  ]\n}",
+        "input_token_count": 358,
+        "generated_token_count": 397,
+        "inference_seconds": 6.7955334459547885
+      },
+      "claim_repair_generation": {
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a spaceship\",\"claim\":\"A spaceship is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"flying\",\"claim\":\"The spaceship is flying.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"above a cup of coffee\",\"claim\":\"The spaceship is above a cup of coffee.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"a cup of coffee\",\"claim\":\"A cup of coffee is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"realistic\",\"claim\":\"The image is realistic.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"manipulation\",\"claim\":\"The image is a manipulation.\",\"answer\":\"Yes\",\"type\":\"other\",\"visually_verifiable\":false,\"invalid_reason\":\"Cannot be visually verified from pixels alone.\"}]}",
+        "input_token_count": 596,
+        "generated_token_count": 254,
+        "inference_seconds": 4.382278318982571
+      },
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a spaceship present?\"},{\"claim_id\":\"c02\",\"question\":\"Is the spaceship flying?\"},{\"claim_id\":\"c03\",\"question\":\"Is the spaceship above a cup of coffee?\"},{\"claim_id\":\"c04\",\"question\":\"Is a cup of coffee present?\"},{\"claim_id\":\"c05\",\"question\":\"Is the image realistic?\"}]}",
+        "input_token_count": 358,
+        "generated_token_count": 86,
+        "inference_seconds": 1.4830772390123457
+      }
+    },
+    {
+      "prompt_group": "01640",
+      "prompt": "simple yet detailed, pictogram fire warning flame enamel pin retro design",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "simple yet detailed",
+          "source_start": 0,
+          "source_end": 19,
+          "claim": "The design is simple yet detailed.",
+          "answer": "Yes",
+          "type": "other",
+          "visually_verifiable": false,
+          "invalid_reason": "Descriptive of style, not visually verifiable from pixels alone."
+        },
+        {
+          "id": "c02",
+          "source_text": "pictogram",
+          "source_start": 21,
+          "source_end": 30,
+          "claim": "The design is a pictogram.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "fire warning",
+          "source_start": 31,
+          "source_end": 43,
+          "claim": "The design depicts a fire warning.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "flame",
+          "source_start": 44,
+          "source_end": 49,
+          "claim": "The design includes a flame.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "enamel pin",
+          "source_start": 50,
+          "source_end": 60,
+          "claim": "The object is an enamel pin.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "retro design",
+          "source_start": 61,
+          "source_end": 73,
+          "claim": "The design is retro.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "simple yet detailed",
+          "source_start": 0,
+          "source_end": 19,
+          "claim": "The design is simple.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": false,
+          "invalid_reason": "Descriptive of style, not visually verifiable from pixels alone."
+        },
+        {
+          "id": "c02",
+          "source_text": "simple yet detailed",
+          "source_start": 0,
+          "source_end": 19,
+          "claim": "The design is detailed.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": false,
+          "invalid_reason": "Descriptive of style, not visually verifiable from pixels alone."
+        },
+        {
+          "id": "c03",
+          "source_text": "pictogram",
+          "source_start": 21,
+          "source_end": 30,
+          "claim": "The design is a pictogram.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "fire warning",
+          "source_start": 31,
+          "source_end": 43,
+          "claim": "The design depicts a fire warning.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "flame",
+          "source_start": 44,
+          "source_end": 49,
+          "claim": "The design includes a flame.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "enamel pin",
+          "source_start": 50,
+          "source_end": 60,
+          "claim": "The object is an enamel pin.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c07",
+          "source_text": "retro design",
+          "source_start": 61,
+          "source_end": 73,
+          "claim": "The design is retro.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 62,
+        "covered_meaningful_character_count": 62,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 0.7258064516129032,
+        "uncovered_fragments": [],
+        "valid_claim_count": 5,
+        "invalid_claim_count": 2
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c03",
+          "question": "Is the design a pictogram?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c04",
+          "question": "Does the design depict a fire warning?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c05",
+          "question": "Does the design include a flame?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c06",
+          "question": "Is the object an enamel pin?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c07",
+          "question": "Is the design retro?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"simple yet detailed\",\n      \"claim\": \"The design is simple yet detailed.\",\n      \"answer\": \"Yes\",\n      \"type\": \"other\",\n      \"visually_verifiable\": false,\n      \"invalid_reason\": \"Descriptive of style, not visually verifiable from pixels alone.\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"pictogram\",\n      \"claim\": \"The design is a pictogram.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"fire warning\",\n      \"claim\": \"The design depicts a fire warning.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"flame\",\n      \"claim\": \"The design includes a flame.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c05\",\n      \"source_text\": \"enamel pin\",\n      \"claim\": \"The object is an enamel pin.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c06\",\n      \"source_text\": \"retro design\",\n      \"claim\": \"The design is retro.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 359,
+        "generated_token_count": 402,
+        "inference_seconds": 6.906593146035448
+      },
+      "claim_repair_generation": {
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"simple yet detailed\",\"claim\":\"The design is simple.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":false,\"invalid_reason\":\"Descriptive of style, not visually verifiable from pixels alone.\"},{\"id\":\"c02\",\"source_text\":\"simple yet detailed\",\"claim\":\"The design is detailed.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":false,\"invalid_reason\":\"Descriptive of style, not visually verifiable from pixels alone.\"},{\"id\":\"c03\",\"source_text\":\"pictogram\",\"claim\":\"The design is a pictogram.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"fire warning\",\"claim\":\"The design depicts a fire warning.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"flame\",\"claim\":\"The design includes a flame.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"enamel pin\",\"claim\":\"The object is an enamel pin.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c07\",\"source_text\":\"retro design\",\"claim\":\"The design is retro.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+        "input_token_count": 602,
+        "generated_token_count": 309,
+        "inference_seconds": 5.293744586000685
+      },
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c03\",\"question\":\"Is the design a pictogram?\"},{\"claim_id\":\"c04\",\"question\":\"Does the design depict a fire warning?\"},{\"claim_id\":\"c05\",\"question\":\"Does the design include a flame?\"},{\"claim_id\":\"c06\",\"question\":\"Is the object an enamel pin?\"},{\"claim_id\":\"c07\",\"question\":\"Is the design retro?\"}]}",
+        "input_token_count": 357,
+        "generated_token_count": 89,
+        "inference_seconds": 1.5393429610412568
+      }
+    },
+    {
+      "prompt_group": "02606",
+      "prompt": "An orange shelled turtle and a yellow metal truck",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "An orange shelled turtle",
+          "source_start": 0,
+          "source_end": 24,
+          "claim": "A turtle is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "orange shelled turtle",
+          "source_start": 3,
+          "source_end": 24,
+          "claim": "The turtle has an orange shell.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "a yellow metal truck",
+          "source_start": 29,
+          "source_end": 49,
+          "claim": "A truck is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "yellow metal truck",
+          "source_start": 31,
+          "source_end": 49,
+          "claim": "The truck is yellow.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "yellow metal truck",
+          "source_start": 31,
+          "source_end": 49,
+          "claim": "The truck is made of metal.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "An orange shelled turtle",
+          "source_start": 0,
+          "source_end": 24,
+          "claim": "A turtle is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "orange shelled turtle",
+          "source_start": 3,
+          "source_end": 24,
+          "claim": "The turtle has an orange shell.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "a yellow metal truck",
+          "source_start": 29,
+          "source_end": 49,
+          "claim": "A truck is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "yellow metal truck",
+          "source_start": 31,
+          "source_end": 49,
+          "claim": "The truck is yellow.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "yellow metal truck",
+          "source_start": 31,
+          "source_end": 49,
+          "claim": "The truck is made of metal.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 41,
+        "covered_meaningful_character_count": 38,
+        "meaningful_character_coverage": 0.926829268292683,
+        "valid_claim_meaningful_character_coverage": 0.926829268292683,
+        "uncovered_fragments": [
+          "An orange shelled turtle and a yellow metal truck"
+        ],
+        "valid_claim_count": 5,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a turtle present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the turtle have an orange shell?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is a truck present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the truck yellow?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the truck made of metal?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"An orange shelled turtle\",\n      \"claim\": \"A turtle is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"orange shelled turtle\",\n      \"claim\": \"The turtle has an orange shell.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"a yellow metal truck\",\n      \"claim\": \"A truck is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"yellow metal truck\",\n      \"claim\": \"The truck is yellow.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c05\",\n      \"source_text\": \"yellow metal truck\",\n      \"claim\": \"The truck is made of metal.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 356,
+        "generated_token_count": 328,
+        "inference_seconds": 5.66492826101603
+      },
+      "claim_repair_generation": {
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"An orange shelled turtle\",\"claim\":\"A turtle is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"orange shelled turtle\",\"claim\":\"The turtle has an orange shell.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"a yellow metal truck\",\"claim\":\"A truck is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"yellow metal truck\",\"claim\":\"The truck is yellow.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"yellow metal truck\",\"claim\":\"The truck is made of metal.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+        "input_token_count": 535,
+        "generated_token_count": 208,
+        "inference_seconds": 3.591284145019017
+      },
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a turtle present?\"},{\"claim_id\":\"c02\",\"question\":\"Does the turtle have an orange shell?\"},{\"claim_id\":\"c03\",\"question\":\"Is a truck present?\"},{\"claim_id\":\"c04\",\"question\":\"Is the truck yellow?\"},{\"claim_id\":\"c05\",\"question\":\"Is the truck made of metal?\"}]}",
+        "input_token_count": 360,
+        "generated_token_count": 85,
+        "inference_seconds": 1.4726547860191204
+      }
+    },
+    {
+      "prompt_group": "03937",
+      "prompt": "the broker is up the blacksmith, and the broker is taller than the blacksmith",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "the broker",
+          "source_start": 0,
+          "source_end": 10,
+          "claim": "The broker is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "is up the blacksmith",
+          "source_start": 11,
+          "source_end": 31,
+          "claim": "The broker is positioned above the blacksmith.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "the blacksmith",
+          "source_start": 17,
+          "source_end": 31,
+          "claim": "The blacksmith is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "the broker is taller than the blacksmith",
+          "source_start": 37,
+          "source_end": 77,
+          "claim": "The broker is taller than the blacksmith.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "the broker",
+          "source_start": 0,
+          "source_end": 10,
+          "claim": "The broker is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "is up the blacksmith",
+          "source_start": 11,
+          "source_end": 31,
+          "claim": "The broker is positioned above the blacksmith.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "the blacksmith",
+          "source_start": 17,
+          "source_end": 31,
+          "claim": "The blacksmith is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "the broker is taller than the blacksmith",
+          "source_start": 37,
+          "source_end": 77,
+          "claim": "The broker is taller than the blacksmith.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 63,
+        "covered_meaningful_character_count": 60,
+        "meaningful_character_coverage": 0.9523809523809523,
+        "valid_claim_meaningful_character_coverage": 0.9523809523809523,
+        "uncovered_fragments": [
+          "and the broker is taller than the blacksmith"
+        ],
+        "valid_claim_count": 4,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is the broker present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the broker positioned above the blacksmith?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the blacksmith present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the broker taller than the blacksmith?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"the broker\",\n      \"claim\": \"The broker is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"is up the blacksmith\",\n      \"claim\": \"The broker is positioned above the blacksmith.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"the blacksmith\",\n      \"claim\": \"The blacksmith is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"the broker is taller than the blacksmith\",\n      \"claim\": \"The broker is taller than the blacksmith.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 363,
+        "generated_token_count": 273,
+        "inference_seconds": 4.7031576199806295
+      },
+      "claim_repair_generation": {
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"the broker\",\"claim\":\"The broker is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"is up the blacksmith\",\"claim\":\"The broker is positioned above the blacksmith.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"the blacksmith\",\"claim\":\"The blacksmith is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the broker is taller than the blacksmith\",\"claim\":\"The broker is taller than the blacksmith.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+        "input_token_count": 497,
+        "generated_token_count": 176,
+        "inference_seconds": 3.042217957030516
+      },
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is the broker present?\"},{\"claim_id\":\"c02\",\"question\":\"Is the broker positioned above the blacksmith?\"},{\"claim_id\":\"c03\",\"question\":\"Is the blacksmith present?\"},{\"claim_id\":\"c04\",\"question\":\"Is the broker taller than the blacksmith?\"}]}",
+        "input_token_count": 329,
+        "generated_token_count": 74,
+        "inference_seconds": 1.2809781429823488
+      }
+    }
+  ],
+  "failures": []
+}

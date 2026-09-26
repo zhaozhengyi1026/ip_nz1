@@ -1058,3 +1058,27 @@
 
 - `614928` 是接口提示错误导致的全体结构失败，不能用于评价 completeness repair 是否有效。
 - 失败被保留为正式产物，没有重启或覆盖；下一次仍只运行相同 7 个 prompt。
+
+---
+
+## 2026-09-26 23:39–23:49 — 完整 schema 的 repair 首次可评估运行
+
+### 工作与证据
+
+- 提交 SuperPOD 作业 `614932`；`COMPLETED`，退出码 0，耗时 2 分 32 秒。
+- 产物：`research/artifacts/qwen3vl-atomic-claim-questions-smoke-614932.json`；7/7 records、0 failures，首 prompt 的 repaired claims/questions 重复运行完全一致，峰值显存 17,721,488,896 bytes。
+- prompt-only 审查：`research/artifacts/atomic_claim_question_audit_smoke_614932.json`；严格门槛仍为 3/7 通过。
+- 未查看图像，未读取人工标签。
+
+### 成果与新发现
+
+- completeness repair 有真实增益：`02992` 从 2 条扩为 4 条并拆出 presence/plurality；`02642` 从 2 条扩为 6 条并补对象存在；`01640` 从 6 条扩为 7 条。
+- repair 也会引入错误：`02992` 同时生成两种 absence 表达，其中一条为 negated claim + Yes；`02642` 因对象重复提及而生成重复 presence claims。
+- `03407` 的 text presence/exact content 仍未拆分；`01640` 将 simple/detailed 错判为不可视觉验证。
+- 结论：自修复阶段值得保留，但必须由程序验证器约束，不能信任模型自审结论。
+
+### 下一步实现
+
+- schema v5 拒绝 normalized claim 中的显式否定词、重复 normalized claims，以及带引号文本却少于两条 text claims 的输出；问题中也禁止显式否定，极性只由 expected answer 表达。
+- repair prompt 明确常见 style/aesthetic 词属于可视觉验证要求，并允许在第一次修复验证失败后携带具体错误再修一次。
+- 新增对应测试后，本地测试 35/35 通过；下一步仍只重跑 7-prompt smoke。

@@ -67,6 +67,28 @@ class AtomicClaimTests(unittest.TestCase):
         self.assertEqual(coverage["invalid_claim_count"], 1)
         self.assertLess(coverage["valid_claim_meaningful_character_coverage"], 1.0)
 
+    def test_rejects_negated_and_duplicate_normalized_claims(self):
+        with self.assertRaisesRegex(ValueError, "explicit negation"):
+            validate_claims(
+                "no dog",
+                {"claims": [{"id": "c01", "source_text": "no dog", "claim": "A dog is not present.", "answer": "Yes", "type": "object", "visually_verifiable": True, "invalid_reason": ""}]},
+            )
+        with self.assertRaisesRegex(ValueError, "duplicates"):
+            validate_claims(
+                "dog and dog",
+                {"claims": [
+                    {"id": "c01", "source_text": "dog", "claim": "A dog is present.", "answer": "Yes", "type": "object", "visually_verifiable": True, "invalid_reason": ""},
+                    {"id": "c02", "source_text": "dog", "claim": "A dog is present!", "answer": "Yes", "type": "object", "visually_verifiable": True, "invalid_reason": ""},
+                ]},
+            )
+
+    def test_quoted_text_requires_presence_and_content_claims(self):
+        with self.assertRaisesRegex(ValueError, "separate text-presence"):
+            validate_claims(
+                "a sign saying 'GO'",
+                {"claims": [{"id": "c01", "source_text": "saying 'GO'", "claim": "The sign says GO.", "answer": "Yes", "type": "text", "visually_verifiable": True, "invalid_reason": ""}]},
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
