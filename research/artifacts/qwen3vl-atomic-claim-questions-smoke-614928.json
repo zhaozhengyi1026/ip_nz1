@@ -1,0 +1,55 @@
+{
+  "schema_version": 4,
+  "pipeline": "prompt_to_source_grounded_claims_to_questions",
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "dtype": "bfloat16",
+  "device": "NVIDIA H800",
+  "python_version": "3.12.3",
+  "torch_version": "2.8.0a0+34c6371d24.nv25.08",
+  "transformers_version": "5.17.0",
+  "claim_system_prompt": "Extract every explicit requirement from a text-to-image prompt.\nUse only the prompt. Do not infer image content. Include every named object, absence, count or plurality,\nattribute, spatial/comparative relation, activity, visible text, medium, and style tag. Create a separate\nobject-presence claim for every named object even when it also appears in a relation. Split conjunctions\nand compound descriptions into one claim per condition; the same source_text may support multiple claims.\nFor explicit absence, normalize the claim as a positive presence proposition and set answer to No (for\nexample, source 'no dog' -> claim 'A dog is present.', answer 'No'). All other claims use answer Yes.\nAwkward grammar must be represented by its closest literal visual meaning, not silently dropped.\nEach source_text must be a non-empty, case-sensitive, character-for-character contiguous substring copied\nfrom the prompt. Set visually_verifiable=false for vague or non-visual requirements that cannot be answered\nfrom pixels alone, retain them in the list, and explain why in invalid_reason. Never invent a visual proxy.\nFor valid claims set visually_verifiable=true and invalid_reason to an empty string.\nReturn exactly one JSON object with no markdown:\n{\"claims\":[{\"id\":\"c01\",\"source_text\":\"red fox\",\"claim\":\"The fox is red.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}\nAllowed types: object, count, attribute, relation, activity, text, style, other.\nUse sequential ids c01, c02, ... and at most 20 claims.",
+  "claim_repair_system_prompt": "Audit and repair an extracted claim list against its original text-to-image\nprompt. Return the complete corrected claim list, not a patch. Enforce all rules: every named object has its\nown presence claim even if used in another claim; object presence is separate from count/plurality; text\npresence is separate from exact text content; every conjunction or multi-attribute phrase is split into one\ncondition per claim; relations and activities are separate; every prompt requirement is retained. The same\nexact source_text may support multiple claims. Explicit absence is a positive presence proposition with\nanswer No. Non-pixel-verifiable requirements stay in the list with visually_verifiable=false and a reason;\nnever invent a proxy. Each source_text is an exact case-sensitive contiguous prompt substring.\nReturn exactly one JSON object with no markdown using the same schema and sequential c01, c02, ... ids.",
+  "question_system_prompt": "Convert each supplied source-grounded claim into exactly one concrete,\nvisually answerable yes/no question. Only valid claims are supplied. Do not add, omit, merge, split, or\nreinterpret claims. Phrase each question so its correct answer is exactly the supplied answer. In particular,\nwhen answer is No, ask a positive presence/property question and do not copy absence or negation into the\nquestion. Preserve claim_id. Avoid ambiguous pronouns and vague phrases. Return exactly one\nJSON object with no markdown:\n{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is the fox red?\"}]}\nKeep questions in the same order as the claims. Do not generate question ids; they are assigned by code.",
+  "load_seconds": 10.45928507001372,
+  "inference_peak_memory_bytes": 17710596608,
+  "determinism_repeat": null,
+  "records": [],
+  "failures": [
+    {
+      "prompt_group": "02992",
+      "prompt": "Several postman and none one housewife",
+      "error": "ValueError('JSON root must contain only a claims list')"
+    },
+    {
+      "prompt_group": "02642",
+      "prompt": "Blush is down the mathematician, and the Blush is rounder than the mathematician",
+      "error": "ValueError('JSON root must contain only a claims list')"
+    },
+    {
+      "prompt_group": "03407",
+      "prompt": "a blackboard with text 'Laughing' on it ,Regular script font",
+      "error": "ValueError('JSON root must contain only a claims list')"
+    },
+    {
+      "prompt_group": "00641",
+      "prompt": "a spaceship flying above a cup of coffee, realistic, manipulation",
+      "error": "ValueError('JSON root must contain only a claims list')"
+    },
+    {
+      "prompt_group": "01640",
+      "prompt": "simple yet detailed, pictogram fire warning flame enamel pin retro design",
+      "error": "ValueError('JSON root must contain only a claims list')"
+    },
+    {
+      "prompt_group": "02606",
+      "prompt": "An orange shelled turtle and a yellow metal truck",
+      "error": "ValueError('JSON root must contain only a claims list')"
+    },
+    {
+      "prompt_group": "03937",
+      "prompt": "the broker is up the blacksmith, and the broker is taller than the blacksmith",
+      "error": "ValueError('JSON root must contain only a claims list')"
+    }
+  ]
+}

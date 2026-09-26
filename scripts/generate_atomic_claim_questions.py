@@ -56,7 +56,17 @@ condition per claim; relations and activities are separate; every prompt require
 exact source_text may support multiple claims. Explicit absence is a positive presence proposition with
 answer No. Non-pixel-verifiable requirements stay in the list with visually_verifiable=false and a reason;
 never invent a proxy. Each source_text is an exact case-sensitive contiguous prompt substring.
-Return exactly one JSON object with no markdown using the same schema and sequential c01, c02, ... ids."""
+Return exactly one JSON object with no markdown and no root keys other than claims:
+{"claims":[{"id":"c01","source_text":"red fox","claim":"A fox is present.","answer":"Yes","type":"object","visually_verifiable":true,"invalid_reason":""}]}
+Use sequential c01, c02, ... ids and at most 20 claims."""
+
+
+class StageValidationError(ValueError):
+    def __init__(self, stage: str, raw_generation: str, cause: Exception):
+        super().__init__(f"{stage} validation failed: {cause}")
+        self.stage = stage
+        self.raw_generation = raw_generation
+        self.cause = repr(cause)
 
 
 def parse_args() -> argparse.Namespace:
@@ -122,7 +132,10 @@ def generate_one(
         f"Text-to-image prompt:\n{prompt}",
         max_claim_tokens,
     )
-    initial_claims = validate_claims(prompt, claim_generation["value"])
+    try:
+        initial_claims = validate_claims(prompt, claim_generation["value"])
+    except Exception as error:
+        raise StageValidationError("initial_claims", claim_generation["raw_generation"], error) from error
     repair_input = json.dumps(
         {
             "prompt": prompt,
@@ -151,7 +164,10 @@ def generate_one(
         repair_input,
         max_claim_tokens,
     )
-    claims = validate_claims(prompt, repair_generation["value"])
+    try:
+        claims = validate_claims(prompt, repair_generation["value"])
+    except Exception as error:
+        raise StageValidationError("claim_repair", repair_generation["raw_generation"], error) from error
     coverage = source_coverage(prompt, claims)
     question_input = json.dumps(
         [
@@ -168,7 +184,10 @@ def generate_one(
         f"Claims:\n{question_input}",
         max_question_tokens,
     )
-    questions = validate_questions(question_generation["value"], claims)
+    try:
+        questions = validate_questions(question_generation["value"], claims)
+    except Exception as error:
+        raise StageValidationError("questions", question_generation["raw_generation"], error) from error
     return {
         "initial_claims": initial_claims,
         "claims": claims,
@@ -220,7 +239,16 @@ def main() -> None:
                 flush=True,
             )
         except Exception as error:
-            failures.append({**item, "error": repr(error)})
+            failure = {**item, "error": repr(error)}
+            if isinstance(error, StageValidationError):
+                failure.update(
+                    {
+                        "stage": error.stage,
+                        "validation_cause": error.cause,
+                        "raw_generation": error.raw_generation,
+                    }
+                )
+            failures.append(failure)
             print(f"FAILED group={item['prompt_group']}: {error!r}", flush=True)
 
     repeat_check: dict[str, Any] | None = None

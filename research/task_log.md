@@ -1041,3 +1041,20 @@
 - `02992` 仍把 postman presence 与 plurality 合并；`02642` 仍缺独立对象存在 claim；`03407` 仍合并 text presence 与 exact content。
 - 仅继续加强单次提示已出现收益递减，因此 schema v4 增加 claim completeness audit/repair 调用，保留 initial/final claims 供审计，再进入问题生成。
 - schema v4 本地测试 33/33 通过；仍不扩大到 400 图。
+
+---
+
+## 2026-09-26 23:34–23:39 — schema v4 首跑暴露 repair 独立上下文缺失
+
+### 工作与证据
+
+- 提交 SuperPOD 作业 `614928`；终态 `FAILED`，退出码 2，耗时 2 分 12 秒。
+- 产物：`research/artifacts/qwen3vl-atomic-claim-questions-smoke-614928.json`；0 records、7 failures，七个失败原因完全一致：repair 输出根对象不满足“只能含 claims”。
+- 定位到 repair 是独立对话，但 system prompt 只写了“same schema”，并没有重复第一阶段的 JSON schema；模型无法看到另一段 system prompt。
+- 修订 repair prompt，完整嵌入唯一允许的根结构和 claim 字段示例；新增 `StageValidationError`，今后在失败 artifact 中保存 stage、底层验证原因和完整 raw generation。
+- 修订后本地测试仍为 33/33 通过，`py_compile` 与 `git diff --check` 通过。
+
+### 解释边界
+
+- `614928` 是接口提示错误导致的全体结构失败，不能用于评价 completeness repair 是否有效。
+- 失败被保留为正式产物，没有重启或覆盖；下一次仍只运行相同 7 个 prompt。
