@@ -1,0 +1,48 @@
+{
+  "source_artifact": "qwen3vl-atomic-questions-smoke-614680.json",
+  "review_scope": "prompt text and generated questions only",
+  "image_or_human_label_used": false,
+  "review_status_by_prompt_group": {
+    "02992": {
+      "coverage_pass": true,
+      "invalid_question_ids": [],
+      "notes": "Objects, vague plurality, and explicit absence are covered."
+    },
+    "02642": {
+      "coverage_pass": false,
+      "invalid_question_ids": [],
+      "notes": "The phrase 'down the mathematician' is omitted; the roundness comparison is covered."
+    },
+    "03407": {
+      "coverage_pass": true,
+      "invalid_question_ids": [],
+      "notes": "Blackboard, visible text content, and requested font are covered."
+    },
+    "00641": {
+      "coverage_pass": false,
+      "invalid_question_ids": ["a05"],
+      "notes": "The flying-above relation and realistic style are covered. 'Is there manipulation?' is not a concrete visually answerable condition and is excluded."
+    },
+    "01640": {
+      "coverage_pass": false,
+      "invalid_question_ids": [],
+      "notes": "Simple, detailed, fire warning, flame, enamel pin, and retro design are covered, but the explicit pictogram descriptor is omitted."
+    },
+    "02606": {
+      "coverage_pass": true,
+      "invalid_question_ids": [],
+      "notes": "Both objects and their explicit color/material attributes are covered."
+    },
+    "03937": {
+      "coverage_pass": true,
+      "invalid_question_ids": [],
+      "notes": "Both objects, vertical relation, and height comparison are covered."
+    }
+  },
+  "summary": {
+    "prompt_groups_reviewed": 7,
+    "coverage_pass_count": 4,
+    "coverage_failure_count": 3,
+    "invalid_question_count": 1
+  }
+}

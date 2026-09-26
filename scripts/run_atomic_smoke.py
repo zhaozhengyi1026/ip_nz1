@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""Score validated atomic questions against smoke images with Qwen3-VL."""
+
+from __future__ import annotations
+
+import argparse
+import binascii
+import csv
+import json
+import platform
+import time
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+import torch
+import transformers
+from PIL import Image
+from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
+
+
+DEFAULT_MODEL = "Qwen/Qwen3-VL-8B-Instruct"
+DEFAULT_REVISION = "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+YES_VARIANTS = ("Yes", " yes", "YES")
+NO_VARIANTS = ("No", " no", "NO")
+QUESTION_TEMPLATE = "Answer the following question about the image. Answer Yes or No. {question}"
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--image-root", type=Path, required=True)
+    parser.add_argument("--questions", type=Path, required=True)
+    parser.add_argument("--question-audit", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--revision", default=DEFAULT_REVISION)
+    return parser.parse_args()
+
+
+def read_rows(path: Path) -> list[dict[str, str]]:
+    with path.open(newline="", encoding="utf-8-sig") as handle:
+        rows = list(csv.DictReader(handle))
+    required = {"sample_id", "prompt_group", "img_path"}
+    if not rows or not required.issubset(rows[0]):
+        raise ValueError(f"manifest missing required columns: {sorted(required)}")
+    return rows
+
+
+def safe_image_path(root: Path, relative: str) -> Path:
+    path = PurePosixPath(relative.replace("\\", "/"))
+    if path.is_absolute() or ".." in path.parts:
+        raise ValueError(f"unsafe image path: {relative}")
+    result = root.joinpath(*path.parts)
+    if not result.is_file():
+        raise FileNotFoundError(result)
+    return result
+
+
+def load_questions(path: Path) -> dict[str, dict[str, Any]]:
+    artifact = json.loads(path.read_text(encoding="utf-8"))
+    result = {record["prompt_group"]: record for record in artifact["records"]}
+    if len(result) != len(artifact["records"]):
+        raise ValueError("duplicate prompt_group in question artifact")
+    return result
+
+
+def load_audit(path: Path) -> dict[str, dict[str, Any]]:
+    artifact = json.loads(path.read_text(encoding="utf-8"))
+    if artifact.get("image_or_human_label_used") is not False:
+        raise ValueError("question audit must explicitly state that no image or human label was used")
+    return artifact["review_status_by_prompt_group"]
+
+
+def answer_token_ids(tokenizer: Any, variants: tuple[str, ...]) -> list[int]:
+    ids: set[int] = set()
+    for variant in variants:
+        encoded = tokenizer.encode(variant, add_special_tokens=False)
+        if len(encoded) != 1:
+            raise ValueError(f"answer variant is not one token: {variant!r} -> {encoded}")
+        ids.add(encoded[0])
+    return sorted(ids)
+
+
+def score_question(
+    model: Qwen3VLForConditionalGeneration,
+    processor: AutoProcessor,
+    image: Image.Image,
+    question: str,
+    yes_ids: list[int],
+    no_ids: list[int],
+) -> dict[str, Any]:
+    messages = [
+        {
+            "role": "user",
+            "content": [
+                {"type": "image", "image": image},
+                {"type": "text", "text": QUESTION_TEMPLATE.format(question=question)},
+            ],
+        }
+    ]
+    inputs = processor.apply_chat_template(
+        messages,
+        tokenize=True,
+        add_generation_prompt=True,
+        return_dict=True,
+        return_tensors="pt",
+    ).to(model.device)
+    torch.cuda.synchronize()
+    started = time.perf_counter()
+    with torch.inference_mode():
+        generated = model.generate(
+            **inputs,
+            max_new_tokens=4,
+            do_sample=False,
+            return_dict_in_generate=True,
+            output_scores=True,
+            use_cache=True,
+        )
+    torch.cuda.synchronize()
+    elapsed = time.perf_counter() - started
+    log_probs = torch.log_softmax(generated.scores[0][0].float(), dim=-1)
+    yes_log_mass = torch.logsumexp(log_probs[yes_ids], dim=0)
+    no_log_mass = torch.logsumexp(log_probs[no_ids], dim=0)
+    normalized = torch.softmax(torch.stack((yes_log_mass, no_log_mass)), dim=0)
+    total_mass = torch.exp(torch.logsumexp(torch.stack((yes_log_mass, no_log_mass)), dim=0))
+    input_length = inputs["input_ids"].shape[-1]
+    generated_ids = generated.sequences[0, input_length:]
+    return {
+        "normalized_yes_probability": float(normalized[0]),
+        "normalized_no_probability": float(normalized[1]),
+        "yes_no_total_probability_mass": float(total_mass),
+        "generated_text": processor.tokenizer.decode(generated_ids, skip_special_tokens=True),
+        "input_token_count": int(input_length),
+        "inference_seconds": elapsed,
+    }
+
+
+def main() -> None:
+    args = parse_args()
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA is required")
+    rows = read_rows(args.manifest)
+    questions_by_group = load_questions(args.questions)
+    audit_by_group = load_audit(args.question_audit)
+    torch.manual_seed(0)
+    torch.cuda.manual_seed_all(0)
+
+    load_started = time.perf_counter()
+    processor = AutoProcessor.from_pretrained(args.model, revision=args.revision)
+    model = Qwen3VLForConditionalGeneration.from_pretrained(
+        args.model,
+        revision=args.revision,
+        dtype=torch.bfloat16,
+        device_map="cuda:0",
+    ).eval()
+    torch.cuda.synchronize()
+    load_seconds = time.perf_counter() - load_started
+    torch.cuda.reset_peak_memory_stats()
+    yes_ids = answer_token_ids(processor.tokenizer, YES_VARIANTS)
+    no_ids = answer_token_ids(processor.tokenizer, NO_VARIANTS)
+
+    results: list[dict[str, Any]] = []
+    failures: list[dict[str, Any]] = []
+    for row_index, row in enumerate(rows):
+        group = row["prompt_group"]
+        if group not in questions_by_group or group not in audit_by_group:
+            raise KeyError(f"missing question or audit record for prompt_group {group}")
+        invalid_ids = set(audit_by_group[group]["invalid_question_ids"])
+        question_records: list[dict[str, Any]] = []
+        with Image.open(safe_image_path(args.image_root, row["img_path"])) as opened:
+            image = opened.convert("RGB")
+        for question in questions_by_group[group]["questions"]:
+            if question["id"] in invalid_ids:
+                continue
+            try:
+                scored = score_question(
+                    model, processor, image, question["question"], yes_ids, no_ids
+                )
+                expected_probability = (
+                    scored["normalized_yes_probability"]
+                    if question["answer"] == "Yes"
+                    else scored["normalized_no_probability"]
+                )
+                question_records.append(
+                    {**question, **scored, "expected_answer_probability": expected_probability}
+                )
+            except Exception as error:
+                failures.append(
+                    {
+                        "sample_id": row["sample_id"],
+                        "prompt_group": group,
+                        "question_id": question["id"],
+                        "error": repr(error),
+                    }
+                )
+        expected_scores = [item["expected_answer_probability"] for item in question_records]
+        result = {
+            "sample_id": row["sample_id"],
+            "prompt_group": group,
+            "generator": row.get("generator", ""),
+            "img_path": row["img_path"].replace("\\", "/"),
+            "coverage_pass": bool(audit_by_group[group]["coverage_pass"]),
+            "coverage_notes": audit_by_group[group]["notes"],
+            "atomic_question_count": len(question_records),
+            "atomic_invalid_count": len(invalid_ids),
+            "atomic_failure_count": sum(
+                item["sample_id"] == row["sample_id"] for item in failures
+            ),
+            "atomic_mean_raw": sum(expected_scores) / len(expected_scores) if expected_scores else None,
+            "atomic_min_raw": min(expected_scores) if expected_scores else None,
+            "questions": question_records,
+        }
+        results.append(result)
+        print(
+            f"{row_index + 1}/{len(rows)} {row['sample_id']} questions={len(question_records)} "
+            f"mean={result['atomic_mean_raw']} failures={result['atomic_failure_count']}",
+            flush=True,
+        )
+
+    artifact = {
+        "schema_version": 1,
+        "model_id": args.model,
+        "revision": args.revision,
+        "dtype": "bfloat16",
+        "device": torch.cuda.get_device_name(0),
+        "python_version": platform.python_version(),
+        "torch_version": torch.__version__,
+        "transformers_version": transformers.__version__,
+        "question_template": QUESTION_TEMPLATE,
+        "question_artifact": str(args.questions),
+        "question_audit": str(args.question_audit),
+        "yes_token_ids_deduplicated": yes_ids,
+        "no_token_ids_deduplicated": no_ids,
+        "load_seconds": load_seconds,
+        "inference_peak_memory_bytes": torch.cuda.max_memory_allocated(),
+        "results": results,
+        "failures": failures,
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(artifact, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"wrote {args.output}: results={len(results)}, failures={len(failures)}", flush=True)
+    if failures:
+        raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()
