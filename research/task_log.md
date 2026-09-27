@@ -1433,3 +1433,28 @@
 2. 用 rsync 回收完整 JSON 到仓库内 `Temp`，计算 SHA-256，核对 schema=9、输入总数=400、records+failures=400、question/claim 映射与 prompt_group 唯一性。
 3. 将完整产物归档到 `research/artifacts`，生成失败专用无标签 manifest；只做冻结语义下的工程重试，不再调整已冻结提示。
 4. 更新本日志并提交同步；随后解决 CPU 分区启动信号 53 问题，再选择性抽取 400 张图进行两个 holistic judge 与 atomic image scoring。
+
+---
+
+## 2026-09-28 — 回收并验证 400-prompt 全量产物
+
+### 作业终态与产物回收
+
+- 核验 SuperPOD 作业 `615470` 终态为 `FAILED`、退出码 `2:0`、耗时 `01:22:48`；stdout 明确显示全部 `400/400` 已处理并写出 `365 records + 35 failures`，所以终态与管线“存在逐条失败则返回 2”的设计一致，并非整批崩溃。
+- 使用 rsync 将远端产物回收到仓库内 `Temp`，远端和本地 SHA-256 均为 `e237adf0299aa0965a8292e7d6e24fba0cde7f6124cdbed734333a39d26538ed`；随后归档为 `research/artifacts/qwen3vl-atomic-claim-questions-replacement-full-615470.json`。
+- 产物为冻结的 schema v9；365 条成功记录与 35 条显式失败合计恰为 400。全部 400 个 `prompt_group` 唯一、无重复，与冻结 manifest 的组集合和原始 prompt 字符串逐项完全一致。
+- 35 条失败全部发生在 `claim_repair` 严格验证阶段，均保留底层原因和 raw generation；没有缺失记录，也没有图像推理或标签读取。
+
+### 深层验证与可复现重试输入
+
+- 新增 `scripts/prepare_atomic_claim_retry.py`：重新执行每条成功记录的 claim、question、source-coverage 契约验证，检查序列化结果精确一致，并从原始无标签 manifest 按失败组生成保留全部字段和原顺序的重试 manifest。
+- 深层验证通过：365 条记录共 1,624 claims，其中 1,581 条 pixel-valid claims；questions 恰为 1,581，逐一完整映射；平均 meaningful-character coverage 为 `0.9723484679`，最低为 `0.7254901961`。
+- 验证报告保存为 `research/artifacts/qwen3vl_atomic_claim_questions_replacement_full_615470_validation.json`；35 条无标签重试输入保存为 `research/artifacts/evalmuse_replacement_development_400_retry_615470_manifest.csv`。
+- 新增冻结语义的 GPU 重试脚本 `superpod/qwen3vl_atomic_claim_questions_replacement_retry_job.sbatch`。它只更换输入为 35 条失败项，不改变 schema v9 生成代码、模型、revision、提示或验证规则。
+- 新增两项回归测试；当前全套测试 `46/46` 通过。全程未读取 replacement/test 人工标签，亦未查看 replacement 图像。
+
+### 下一节点
+
+1. 提交 35 条失败项的工程重试并回收结果；无论仍有多少失败，都保留完整 lineage，不再利用结果调参。
+2. 将首轮 365 条成功记录与重试成功项合并成单一、可验证的冻结 question artifact，并显式保留最终失败项。
+3. 再次检查 CPU 分区可用性和 signal 53 状况；若集群异常已恢复，则启动 400 张官方图像的选择性抽取，随后进入两个 holistic judge 与 atomic image scoring。
