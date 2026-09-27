@@ -1,0 +1,37 @@
+{
+  "source_artifact": "qwen3vl-atomic-claim-questions-replacement-canary3-615444.json",
+  "review_scope": "replacement manifest prompt offsets 40 through 59 and generated artifacts only",
+  "review_protocol": "minimal independent propositions from atomic_protocol_revision_v2.md",
+  "image_or_human_label_used": false,
+  "structural_success_count": 19,
+  "structural_failure_count": 1,
+  "prompt_exact_pass_count": 12,
+  "prompt_exact_failure_count": 8,
+  "passing_prompt_groups": ["02483", "03466", "00485", "03089", "01197", "01751", "00956", "01462", "01327", "00630", "00559", "02532"],
+  "semantic_failure_notes": {
+    "00585": "Beautiful is omitted and lit-from-above is attached to the room rather than the floating silk.",
+    "01191": "Gray is folded into alien presence and detailed is omitted instead of receiving independent attribute claims.",
+    "01169": "Giant, huge, and immense become three near-duplicate size questions, violating minimal non-redundant propositions.",
+    "02745": "Plural Firemen is weakened to a singular fireman presence proposition.",
+    "03100": "Possessive apostrophes are incorrectly paired as quotation marks, creating two invented visible-text claims.",
+    "01376": "Mage woman is split into two people (mage and woman) rather than one compound person description.",
+    "01308": "Adds a meta-proposition that a view is present, although the inside-view requirement is already represented by the camera relation."
+  },
+  "structural_failure_notes": {
+    "02332": "Initial source_text changes the prompt's initial 'A' to 'the'; semantically complete raw claims are rejected before repair because the span is not exact."
+  },
+  "summary": {
+    "records_generated": 19,
+    "claims": 93,
+    "valid_questions": 91,
+    "invalid_claims": 2,
+    "deterministic_repairs": 1,
+    "mean_claims_per_successful_prompt": 4.894736842105263,
+    "job_id": "615444",
+    "job_state": "FAILED",
+    "job_exit_code": "2:0",
+    "job_elapsed": "00:05:15",
+    "artifact_sha256": "014582fab00fde55bf834e3c834d500e0c1a5dc129aad37943ead2f58facabb0",
+    "decision": "Do not expand yet. Repair quoted-apostrophe parsing, modifier/plurality/compound-person/meta-view instructions, and allow initial structural errors to enter the existing repair stage; validate once on offsets 60 through 79."
+  }
+}

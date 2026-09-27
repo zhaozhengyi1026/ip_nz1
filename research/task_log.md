@@ -1345,3 +1345,43 @@
 - 仍保留验证器对矛盾 polarity 或非完全相同语义的严格拒绝；不会做模糊相似度去重。
 - 新增回归测试覆盖 viewpoint alias 与 exact duplicate removal；全套测试 43/43、`py_compile`、`git diff --check` 通过。
 - 新增 canary3 作业脚本，固定读取 replacement manifest `[40:60]`；不读取图像或标签。
+
+---
+
+## 2026-09-27 18:43–18:59 — v2 独立 canary3：结构 19/20，prompt exact 12/20
+
+### 运行与证据
+
+- 同步提交 `9f7fce0`，远端 `bash -n` 与 `sbatch --test-only` 通过后提交 `[40:60]` 作业 `615444`。
+- 作业终态 `FAILED`、退出码 2、耗时 5分15秒；19 records、1 failure、93 claims、91 valid questions、2 invalid claims。
+- rsync 回收 `qwen3vl-atomic-claim-questions-replacement-canary3-615444.json`，SHA-256 `014582fab00fde55bf834e3c834d500e0c1a5dc129aad37943ead2f58facabb0`。
+- 保存审查 `atomic_claim_question_audit_canary3_615444.json`；未查看图像或标签。
+
+### 结果
+
+- deterministic exact dedup 在 `03089` 正确删除重复 blush presence，并保留 refrigerator、大小和 behind 关系；该机制通过实证。
+- v2 最小命题口径下 12/20 prompts 完整通过；唯一结构失败 `02332` 的 raw claims 语义完整，仅 source_text 将 prompt 的大写 `A` 改为 `the`，但发生在 initial 阶段而无 repair 机会。
+- 主要语义错误：显式 beautiful/detailed/gray 修饰遗漏；Firemen 复数弱化为单数；possessive apostrophe 被误作引号并生成 invented text；`mage woman` 被拆成两个人；`inside view` 产生 meta view-presence；同义 size intensifiers 被重复加权。
+
+### 下一步
+
+- 将 quoted-text 正则限定为真正成对引号，排除单词后的 possessive apostrophe。
+- initial 基础结构错误不再直接终止，而是携带 raw claims 与错误进入既有 repair；最终输出仍必须通过相同严格验证。
+- 强化最小命题提示中的独立 modifier、形态复数、compound person 与 meta-view 规则；用第四组不重叠 slice `[60:80]` 做最后一次小 canary。
+
+---
+
+## 2026-09-27 — canary3 缺陷修复与 canary4 准备
+
+### 完成的工作
+
+- 将 quoted-text 检测改为真正配对的单双引号；单引号两端若连接英文单词则视为 apostrophe，不再把 `officials' ... officials'` 之间的内容误认作可见文字。
+- 增加 possessive-apostrophe 回归测试；真实单引号内容（如 `'GO'`）仍按“文字存在 + 精确内容”协议处理。
+- 初始 claims 即使出现空列表、非精确 source span 等结构错误，也不再直接终止：保留 raw claims 和验证错误，送入第一轮 repair；最终结果仍必须通过同一严格验证器。
+- 消除提取提示里与 v2 最小命题协议冲突的 endpoint-presence 表述；补充独立 adjective、形态复数、compound person、viewpoint meta-claim 与同义 intensifier 合并规则。
+- schema 提升为 v9（v8 已用于并被否决的 semantic-auditor 实验，避免复用）；新增 canary4 作业，固定使用未见过的 replacement slice `[60:80]`。
+
+### 验证结果
+
+- 本地 `py_compile`、`git diff --check` 通过；测试从 43 增至 44，44/44 通过。
+- 所有临时文件仍使用仓库内 `Temp`；未读取 replacement/test 图像或人工标签。

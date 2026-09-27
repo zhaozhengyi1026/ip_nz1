@@ -34,6 +34,8 @@ Use only the prompt. Do not infer image content. Include every named object, abs
 attribute, spatial/comparative relation, activity, visible text, medium, and style tag. Create a separate
 object-presence claim for every standalone or coordinated depicted subject. Split conjunctions and compound
 descriptions into one claim per condition; the same source_text may support multiple claims.
+Preserve grammatical number: a morphologically plural subject such as "firemen" must remain plural. Treat a
+compound person label such as "mage woman" as one person unless the prompt coordinates multiple people.
 An object-presence claim must be bare presence: do not put its color, material, number, style, or other
 modifier in that claim. Make each modifier a separate attribute/count/style claim. A complete relation or
 activity is one minimal proposition and need not duplicate endpoint-presence claims solely for nouns inside
@@ -49,7 +51,8 @@ from pixels alone, retain them in the list, and explain why in invalid_reason. N
 For valid claims set visually_verifiable=true and invalid_reason to an empty string.
 Visible text is pixel-verifiable, but create text claims only when the prompt actually requests written words,
 letters, a caption/title/sign, or quoted content; never reinterpret an ordinary descriptive phrase after
-words such as 'for', 'of', or 'about' as visible text. Physical actions are pixel-verifiable. Treat style and
+words such as 'for', 'of', or 'about' as visible text. A possessive apostrophe is not a quotation mark.
+Physical actions are pixel-verifiable. Treat style and
 aesthetic descriptors such as futuristic, realistic, detailed, monochromatic, and camera/viewpoint terms as
 valid visual claims. For viewpoint phrases, describe the camera/view relation directly; do not create a
 meta-claim that a person's view or a shot is 'present'. A subject 'at/by/in' a location needs a separate
@@ -57,7 +60,8 @@ subject-location relation, not merely a claim that the location exists.
 Sound, volume, smell, taste, intent, and purpose are not answerable from still-image pixels unless the prompt
 also gives an explicit visible representation; retain such requirements as invalid instead of inventing one.
 A presence claim never replaces an explicit relation or activity: "eagle watches prey" requires eagle
-presence, prey presence, and the eagle-watches-prey activity, all three. An illustration for/of/about a named
+presence and the complete eagle-watches-prey activity. The activity itself establishes its target; add prey
+presence only if prey is also independently stated or coordinated. An illustration for/of/about a named
 concrete subject normally requires that subject's presence; do not discard the subject as mere purpose.
 Return exactly one JSON object with no markdown:
 {"claims":[{"id":"c01","source_text":"red fox","claim":"The fox is red.","answer":"Yes","type":"attribute","visually_verifiable":true,"invalid_reason":""}]}
@@ -83,11 +87,16 @@ Do not duplicate normalized claims when an object is mentioned more than once. N
 without, absent, missing, lack, or lacking in a normalized claim; encode absence only with answer No.
 Style and aesthetic descriptors such as simple, detailed, realistic, and retro are pixel-verifiable and must
 remain valid separate claims; futuristic, monochromatic, camera/viewpoint terms, and physical actions are
-also pixel-verifiable. When quoted visible text appears, create both a text-presence claim and a
+also pixel-verifiable. Every explicit adjective modifier gets its own claim unless it is merely a redundant
+synonym; consolidate stacked near-synonymous intensifiers such as giant/huge/immense into one proposition.
+Preserve morphological plurality and never rewrite a plural subject as singular. Treat a compound person
+label such as "mage woman" as one person unless the prompt coordinates multiple people.
+When quoted visible text appears, create both a text-presence claim and a
 separate exact-text-content claim.
 Only create visible-text claims when the prompt explicitly requests written words, letters, a caption/title/
 sign, or quoted content. Do not reinterpret ordinary descriptive phrases after 'for', 'of', or 'about' as
-text. For viewpoint phrases, encode the camera relation directly and remove meta-presence claims. A subject
+text. Possessive apostrophes are not quotation marks. For viewpoint phrases, encode the camera relation
+directly and remove meta-presence claims such as "A view is present." A subject
 at/by/in a location requires its own subject-location relation. Every explicit plurality word requires a
 separate count claim in addition to a bare object-presence claim; never repeat words such as many/several in
 the object-presence claim. Color and material adjectives never count as covered merely because they appear
@@ -175,12 +184,15 @@ def generate_one(
         f"Text-to-image prompt:\n{prompt}",
         max_claim_tokens,
     )
+    initial_claims: list[dict[str, Any]] | None
+    initial_claim_validation_error: str | None = None
     try:
         initial_claims = validate_claims(
             prompt, claim_generation["value"], enforce_semantic_contract=False
         )
     except Exception as error:
-        raise StageValidationError("initial_claims", claim_generation["raw_generation"], error) from error
+        initial_claims = None
+        initial_claim_validation_error = str(error)
     claim_keys = (
         "id",
         "source_text",
@@ -190,9 +202,15 @@ def generate_one(
         "visually_verifiable",
         "invalid_reason",
     )
-    candidate_claims: Any = [{key: claim[key] for key in claim_keys} for claim in initial_claims]
+    if initial_claims is not None:
+        candidate_claims: Any = [
+            {key: claim[key] for key in claim_keys} for claim in initial_claims
+        ]
+    else:
+        raw_claims = claim_generation["value"].get("claims")
+        candidate_claims = raw_claims if isinstance(raw_claims, list) else []
     repair_generations: list[dict[str, Any]] = []
-    validation_feedback: str | None = None
+    validation_feedback: str | None = initial_claim_validation_error
     claims: list[dict[str, Any]] | None = None
     deterministic_repairs: list[str] = []
     for repair_attempt in range(2):
@@ -266,6 +284,7 @@ def generate_one(
         raise StageValidationError("questions", question_generation["raw_generation"], error) from error
     return {
         "initial_claims": initial_claims,
+        "initial_claim_validation_error": initial_claim_validation_error,
         "claims": claims,
         "source_coverage": coverage,
         "questions": questions,
@@ -349,7 +368,7 @@ def main() -> None:
         }
 
     artifact = {
-        "schema_version": 7,
+        "schema_version": 9,
         "pipeline": "prompt_to_source_grounded_claims_to_questions",
         "model_id": args.model,
         "revision": args.revision,

@@ -109,6 +109,16 @@ class AtomicClaimTests(unittest.TestCase):
         self.assertEqual(repairs, ["added exact-text claim for 'GO'"])
         self.assertEqual([claim["id"] for claim in claims], ["c01", "c02"])
 
+    def test_possessive_apostrophes_are_not_quoted_text(self):
+        prompt = "officials' badges beside officials' desks"
+        value = {"claims": [
+            {"id": "c01", "source_text": "officials' badges", "claim": "Officials' badges are present.", "answer": "Yes", "type": "object", "visually_verifiable": True, "invalid_reason": ""},
+        ]}
+        expanded, repairs = expand_quoted_text_claims(prompt, value)
+        self.assertEqual(expanded, value)
+        self.assertEqual(repairs, [])
+        self.assertEqual(len(validate_claims(prompt, expanded)), 1)
+
     def test_normalizes_safe_text_alias_and_requires_plurality_count(self):
         prompt = "text 'GO'"
         value = {"claims": [

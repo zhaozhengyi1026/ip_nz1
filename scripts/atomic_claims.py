@@ -18,6 +18,15 @@ TEXT_PRESENCE_PATTERN = re.compile(
     r"|\b(?:has|contains?|shows?|displays?)\b.*\b(?:text|letters?|words?|caption|title)\b",
     re.IGNORECASE,
 )
+QUOTED_TEXT_PATTERN = re.compile(r'"([^"]+)"|(?<!\w)\'([^\']+)\'(?!\w)')
+
+
+def quoted_text_spans(prompt: str) -> list[tuple[re.Match[str], str]]:
+    """Return paired quote spans, excluding apostrophes attached to words."""
+    return [
+        (match, match.group(1) if match.group(1) is not None else match.group(2))
+        for match in QUOTED_TEXT_PATTERN.finditer(prompt)
+    ]
 
 
 def expand_quoted_text_claims(
@@ -33,9 +42,9 @@ def expand_quoted_text_claims(
         if original_type in TYPE_ALIASES:
             item["type"] = TYPE_ALIASES[original_type]
             repairs.append(f"normalized type {original_type} to {item['type']}")
-    for match in re.finditer(r"(['\"])(.+?)\1", prompt):
+    quoted_spans = quoted_text_spans(prompt)
+    for match, content in quoted_spans:
         quoted = match.group(0)
-        content = match.group(2)
         # A model occasionally labels a generic text-presence proposition as an
         # attribute (for example, "The blackboard has text on it").  Presence is
         # semantic, not type-specific, so consider every claim here.  Exact
@@ -89,7 +98,7 @@ def expand_quoted_text_claims(
         and not re.search(r"['\"]", str(item.get("claim", "")))
         for item in claims
     )
-    if has_exact_unquoted_content and not has_generic_presence and not re.search(r"(['\"])(.+?)\1", prompt):
+    if has_exact_unquoted_content and not has_generic_presence and not quoted_spans:
         source = next(item["source_text"] for item in text_claims)
         claims.append(
             {
@@ -196,7 +205,7 @@ def validate_claims(
                 "invalid_reason": reason,
             }
         )
-    quoted_text = re.findall(r"(['\"])(.+?)\1", prompt)
+    quoted_text = quoted_text_spans(prompt)
     if enforce_semantic_contract and quoted_text:
         for _, content in quoted_text:
             has_content = any(
