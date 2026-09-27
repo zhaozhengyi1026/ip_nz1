@@ -1458,3 +1458,9 @@
 1. 提交 35 条失败项的工程重试并回收结果；无论仍有多少失败，都保留完整 lineage，不再利用结果调参。
 2. 将首轮 365 条成功记录与重试成功项合并成单一、可验证的冻结 question artifact，并显式保留最终失败项。
 3. 再次检查 CPU 分区可用性和 signal 53 状况；若集群异常已恢复，则启动 400 张官方图像的选择性抽取，随后进入两个 holistic judge 与 atomic image scoring。
+
+### 首次重试提交的环境路径错误
+
+- 首次提交重试作业 `615937`；容器启动后发现脚本误用了不存在的旧环境路径 `envs/ip_nz1-smoke`，导致 `transformers` 无法导入。作业在 54 秒后退出码 1，未进入模型推理、未产生 JSON。
+- 与已成功完成 400 条全量运行的脚本逐项对照后，修正为当前实际环境 `envs/pytorch2508`，并统一容器参数写法。该修复只涉及运行环境路径，不改变 manifest、模型、revision、提示、schema 或验证器。
+- 同时新增 `scripts/merge_atomic_claim_retries.py` 及测试：只允许 retry 替换当前失败组，校验 pipeline/model/revision/prompt 一致，按首轮顺序重组 records/failures，并写入文件名、SHA-256 与计数 lineage；全套测试现为 `48/48`。
