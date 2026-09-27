@@ -1,0 +1,3055 @@
+{
+  "schema_version": 9,
+  "pipeline": "prompt_to_source_grounded_claims_to_questions",
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "dtype": "bfloat16",
+  "device": "NVIDIA H800",
+  "python_version": "3.12.3",
+  "torch_version": "2.8.0a0+34c6371d24.nv25.08",
+  "transformers_version": "5.17.0",
+  "claim_system_prompt": "Extract every explicit requirement from a text-to-image prompt.\nUse only the prompt. Do not infer image content. Include every named object, absence, count or plurality,\nattribute, spatial/comparative relation, activity, visible text, medium, and style tag. Create a separate\nobject-presence claim for every standalone or coordinated depicted subject. Split conjunctions and compound\ndescriptions into one claim per condition; the same source_text may support multiple claims.\nPreserve grammatical number: a morphologically plural subject such as \"firemen\" must remain plural. Treat a\ncompound person label such as \"mage woman\" as one person unless the prompt coordinates multiple people.\nAn object-presence claim must be bare presence: do not put its color, material, number, style, or other\nmodifier in that claim. Make each modifier a separate attribute/count/style claim. A complete relation or\nactivity is one minimal proposition and need not duplicate endpoint-presence claims solely for nouns inside\nthat predicate; for example, \"eagle watches prey\" may be represented by eagle presence plus the full\neagle-watches-prey activity. Never weaken a relation/activity by dropping its target. Do not treat possessive\nviewpoint wording such as \"a person's view\" as proof that the person is depicted.\nFor explicit absence, normalize the claim as a positive presence proposition and set answer to No (for\nexample, source 'no dog' -> claim 'A dog is present.', answer 'No'). All other claims use answer Yes.\nAwkward grammar must be represented by its closest literal visual meaning, not silently dropped.\nEach source_text must be a non-empty, case-sensitive, character-for-character contiguous substring copied\nfrom the prompt. Set visually_verifiable=false for vague or non-visual requirements that cannot be answered\nfrom pixels alone, retain them in the list, and explain why in invalid_reason. Never invent a visual proxy.\nFor valid claims set visually_verifiable=true and invalid_reason to an empty string.\nVisible text is pixel-verifiable, but create text claims only when the prompt actually requests written words,\nletters, a caption/title/sign, or quoted content; never reinterpret an ordinary descriptive phrase after\nwords such as 'for', 'of', or 'about' as visible text. A possessive apostrophe is not a quotation mark.\nPhysical actions are pixel-verifiable. Treat style and\naesthetic descriptors such as futuristic, realistic, detailed, monochromatic, and camera/viewpoint terms as\nvalid visual claims. For viewpoint phrases, describe the camera/view relation directly; do not create a\nmeta-claim that a person's view or a shot is 'present'. A subject 'at/by/in' a location needs a separate\nsubject-location relation, not merely a claim that the location exists.\nSound, volume, smell, taste, intent, and purpose are not answerable from still-image pixels unless the prompt\nalso gives an explicit visible representation; retain such requirements as invalid instead of inventing one.\nA presence claim never replaces an explicit relation or activity: \"eagle watches prey\" requires eagle\npresence and the complete eagle-watches-prey activity. The activity itself establishes its target; add prey\npresence only if prey is also independently stated or coordinated. An illustration for/of/about a named\nconcrete subject normally requires that subject's presence; do not discard the subject as mere purpose.\nReturn exactly one JSON object with no markdown:\n{\"claims\":[{\"id\":\"c01\",\"source_text\":\"red fox\",\"claim\":\"The fox is red.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}\nAllowed types: object, count, attribute, relation, activity, text, style, other.\nUse sequential ids c01, c02, ... and at most 20 claims.",
+  "claim_repair_system_prompt": "Audit and repair an extracted claim list against its original text-to-image\nprompt. Return the complete corrected claim list, not a patch. Enforce all rules: every standalone or\ncoordinated depicted subject has a bare presence claim; object presence is separate from count/plurality; text\npresence is separate from exact text content; every conjunction or multi-attribute phrase is split into one\ncondition per claim; relations and activities are separate; every prompt requirement is retained. The same\nexact source_text may support multiple claims. Explicit absence is a positive presence proposition with\nanswer No. Non-pixel-verifiable requirements stay in the list with visually_verifiable=false and a reason;\nnever invent a proxy. Each source_text is an exact case-sensitive contiguous prompt substring.\nDo not duplicate normalized claims when an object is mentioned more than once. Never put no, not, none,\nwithout, absent, missing, lack, or lacking in a normalized claim; encode absence only with answer No.\nStyle and aesthetic descriptors such as simple, detailed, realistic, and retro are pixel-verifiable and must\nremain valid separate claims; futuristic, monochromatic, camera/viewpoint terms, and physical actions are\nalso pixel-verifiable. Every explicit adjective modifier gets its own claim unless it is merely a redundant\nsynonym; consolidate stacked near-synonymous intensifiers such as giant/huge/immense into one proposition.\nPreserve morphological plurality and never rewrite a plural subject as singular. Treat a compound person\nlabel such as \"mage woman\" as one person unless the prompt coordinates multiple people.\nWhen quoted visible text appears, create both a text-presence claim and a\nseparate exact-text-content claim.\nOnly create visible-text claims when the prompt explicitly requests written words, letters, a caption/title/\nsign, or quoted content. Do not reinterpret ordinary descriptive phrases after 'for', 'of', or 'about' as\ntext. Possessive apostrophes are not quotation marks. For viewpoint phrases, encode the camera relation\ndirectly and remove meta-presence claims such as \"A view is present.\" A subject\nat/by/in a location requires its own subject-location relation. Every explicit plurality word requires a\nseparate count claim in addition to a bare object-presence claim; never repeat words such as many/several in\nthe object-presence claim. Color and material adjectives never count as covered merely because they appear\ninside an object name: each gets its own attribute claim. A complete relation/activity need not duplicate\npresence for every endpoint solely because the noun occurs inside that predicate, but its subject, target,\nand predicate must all remain in the same proposition. Possessive viewpoint wording (for example, \"a person's\nview\") does not imply that the person is visible. Sound, loudness, smell, taste, intent, and purpose are\nnon-pixel-verifiable unless an explicit visible representation is requested. Before returning, explicitly\ncheck every independently stated subject, modifier, relation, and activity against the output.\nReturn exactly one JSON object with no markdown and no root keys other than claims:\n{\"claims\":[{\"id\":\"c01\",\"source_text\":\"red fox\",\"claim\":\"A fox is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}\nUse sequential c01, c02, ... ids and at most 20 claims.",
+  "question_system_prompt": "Convert each supplied source-grounded claim into exactly one concrete,\nvisually answerable yes/no question. Only valid claims are supplied. Do not add, omit, merge, split, or\nreinterpret claims. Phrase each question so its correct answer is exactly the supplied answer. In particular,\nwhen answer is No, ask a positive presence/property question and do not copy absence or negation into the\nquestion. Preserve claim_id. Avoid ambiguous pronouns and vague phrases. Return exactly one\nJSON object with no markdown:\n{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is the fox red?\"}]}\nKeep questions in the same order as the claims. Do not generate question ids; they are assigned by code.",
+  "load_seconds": 16.181651816004887,
+  "inference_peak_memory_bytes": 17874584064,
+  "determinism_repeat": null,
+  "records": [
+    {
+      "prompt_group": "03753",
+      "prompt": "hotel porter carries luggage, Eye-level shot",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "hotel porter",
+          "source_start": 0,
+          "source_end": 12,
+          "claim": "A hotel porter is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "carries luggage",
+          "source_start": 13,
+          "source_end": 28,
+          "claim": "The hotel porter carries luggage.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Eye-level shot",
+          "source_start": 30,
+          "source_end": 44,
+          "claim": "The camera is at eye level.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "hotel porter",
+          "source_start": 0,
+          "source_end": 12,
+          "claim": "A hotel porter is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "carries luggage",
+          "source_start": 13,
+          "source_end": 28,
+          "claim": "The hotel porter carries luggage.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Eye-level shot",
+          "source_start": 30,
+          "source_end": 44,
+          "claim": "The camera is at eye level.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 37,
+        "covered_meaningful_character_count": 37,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 3,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a hotel porter present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the hotel porter carry luggage?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the camera at eye level?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"hotel porter\",\n      \"claim\": \"A hotel porter is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"carries luggage\",\n      \"claim\": \"The hotel porter carries luggage.\",\n      \"answer\": \"Yes\",\n      \"type\": \"activity\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"Eye-level shot\",\n      \"claim\": \"The camera is at eye level.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 803,
+        "generated_token_count": 199,
+        "inference_seconds": 3.6448835770133883
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"hotel porter\",\"claim\":\"A hotel porter is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"carries luggage\",\"claim\":\"The hotel porter carries luggage.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Eye-level shot\",\"claim\":\"The camera is at eye level.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 889,
+          "generated_token_count": 125,
+          "inference_seconds": 2.0944347649929114
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"hotel porter\",\"claim\":\"A hotel porter is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"carries luggage\",\"claim\":\"The hotel porter carries luggage.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Eye-level shot\",\"claim\":\"The camera is at eye level.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 958,
+          "generated_token_count": 125,
+          "inference_seconds": 2.1016689620446414
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a hotel porter present?\"},{\"claim_id\":\"c02\",\"question\":\"Does the hotel porter carry luggage?\"},{\"claim_id\":\"c03\",\"question\":\"Is the camera at eye level?\"}]}",
+        "input_token_count": 279,
+        "generated_token_count": 55,
+        "inference_seconds": 0.9529390779789537
+      }
+    },
+    {
+      "prompt_group": "02754",
+      "prompt": "Fuchsia velvet sofa and bronze metallic limousine",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "Fuchsia velvet sofa",
+          "source_start": 0,
+          "source_end": 19,
+          "claim": "A sofa is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "Fuchsia velvet sofa",
+          "source_start": 0,
+          "source_end": 19,
+          "claim": "The sofa is fuchsia.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Fuchsia velvet sofa",
+          "source_start": 0,
+          "source_end": 19,
+          "claim": "The sofa is velvet.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "bronze metallic limousine",
+          "source_start": 24,
+          "source_end": 49,
+          "claim": "A limousine is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "bronze metallic limousine",
+          "source_start": 24,
+          "source_end": 49,
+          "claim": "The limousine is bronze.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "bronze metallic limousine",
+          "source_start": 24,
+          "source_end": 49,
+          "claim": "The limousine is metallic.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "Fuchsia velvet sofa",
+          "source_start": 0,
+          "source_end": 19,
+          "claim": "A sofa is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "Fuchsia velvet sofa",
+          "source_start": 0,
+          "source_end": 19,
+          "claim": "The sofa is fuchsia.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Fuchsia velvet sofa",
+          "source_start": 0,
+          "source_end": 19,
+          "claim": "The sofa is velvet.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "bronze metallic limousine",
+          "source_start": 24,
+          "source_end": 49,
+          "claim": "A limousine is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "bronze metallic limousine",
+          "source_start": 24,
+          "source_end": 49,
+          "claim": "The limousine is bronze.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "bronze metallic limousine",
+          "source_start": 24,
+          "source_end": 49,
+          "claim": "The limousine is metallic.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 43,
+        "covered_meaningful_character_count": 40,
+        "meaningful_character_coverage": 0.9302325581395349,
+        "valid_claim_meaningful_character_coverage": 0.9302325581395349,
+        "uncovered_fragments": [
+          "Fuchsia velvet sofa and bronze metallic limousine"
+        ],
+        "valid_claim_count": 6,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a sofa present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the sofa fuchsia?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the sofa velvet?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is a limousine present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the limousine bronze?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Is the limousine metallic?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"Fuchsia velvet sofa\",\n      \"claim\": \"A sofa is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"Fuchsia velvet sofa\",\n      \"claim\": \"The sofa is fuchsia.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"Fuchsia velvet sofa\",\n      \"claim\": \"The sofa is velvet.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"bronze metallic limousine\",\n      \"claim\": \"A limousine is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c05\",\n      \"source_text\": \"bronze metallic limousine\",\n      \"claim\": \"The limousine is bronze.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c06\",\n      \"source_text\": \"bronze metallic limousine\",\n      \"claim\": \"The limousine is metallic.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 805,
+        "generated_token_count": 401,
+        "inference_seconds": 6.647462934022769
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Fuchsia velvet sofa\",\"claim\":\"A sofa is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"Fuchsia velvet sofa\",\"claim\":\"The sofa is fuchsia.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Fuchsia velvet sofa\",\"claim\":\"The sofa is velvet.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"bronze metallic limousine\",\"claim\":\"A limousine is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"bronze metallic limousine\",\"claim\":\"The limousine is bronze.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"bronze metallic limousine\",\"claim\":\"The limousine is metallic.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1063,
+          "generated_token_count": 258,
+          "inference_seconds": 4.291568001033738
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Fuchsia velvet sofa\",\"claim\":\"A sofa is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"Fuchsia velvet sofa\",\"claim\":\"The sofa is fuchsia.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Fuchsia velvet sofa\",\"claim\":\"The sofa is velvet.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"bronze metallic limousine\",\"claim\":\"A limousine is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"bronze metallic limousine\",\"claim\":\"The limousine is bronze.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"bronze metallic limousine\",\"claim\":\"The limousine is metallic.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1132,
+          "generated_token_count": 258,
+          "inference_seconds": 4.367567470006179
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a sofa present?\"},{\"claim_id\":\"c02\",\"question\":\"Is the sofa fuchsia?\"},{\"claim_id\":\"c03\",\"question\":\"Is the sofa velvet?\"},{\"claim_id\":\"c04\",\"question\":\"Is a limousine present?\"},{\"claim_id\":\"c05\",\"question\":\"Is the limousine bronze?\"},{\"claim_id\":\"c06\",\"question\":\"Is the limousine metallic?\"}]}",
+        "input_token_count": 409,
+        "generated_token_count": 102,
+        "inference_seconds": 1.7118993329931982
+      }
+    },
+    {
+      "prompt_group": "03185",
+      "prompt": "Unicorn explores forest, Close-up",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "Unicorn",
+          "source_start": 0,
+          "source_end": 7,
+          "claim": "A unicorn is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "forest",
+          "source_start": 17,
+          "source_end": 23,
+          "claim": "A forest is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Unicorn explores forest",
+          "source_start": 0,
+          "source_end": 23,
+          "claim": "The unicorn explores the forest.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "Close-up",
+          "source_start": 25,
+          "source_end": 33,
+          "claim": "The image is a close-up.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "Unicorn",
+          "source_start": 0,
+          "source_end": 7,
+          "claim": "A unicorn is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "forest",
+          "source_start": 17,
+          "source_end": 23,
+          "claim": "A forest is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Unicorn explores forest",
+          "source_start": 0,
+          "source_end": 23,
+          "claim": "The unicorn explores the forest.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "Close-up",
+          "source_start": 25,
+          "source_end": 33,
+          "claim": "The image is a close-up.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 28,
+        "covered_meaningful_character_count": 28,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 4,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a unicorn present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a forest present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Does the unicorn explore the forest?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the image a close-up?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"Unicorn\",\n      \"claim\": \"A unicorn is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"forest\",\n      \"claim\": \"A forest is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"Unicorn explores forest\",\n      \"claim\": \"The unicorn explores the forest.\",\n      \"answer\": \"Yes\",\n      \"type\": \"activity\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"Close-up\",\n      \"claim\": \"The image is a close-up.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 802,
+        "generated_token_count": 258,
+        "inference_seconds": 4.2979213510407135
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Unicorn\",\"claim\":\"A unicorn is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"forest\",\"claim\":\"A forest is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Unicorn explores forest\",\"claim\":\"The unicorn explores the forest.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Close-up\",\"claim\":\"The image is a close-up.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 937,
+          "generated_token_count": 161,
+          "inference_seconds": 2.7039634350221604
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Unicorn\",\"claim\":\"A unicorn is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"forest\",\"claim\":\"A forest is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Unicorn explores forest\",\"claim\":\"The unicorn explores the forest.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Close-up\",\"claim\":\"The image is a close-up.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1006,
+          "generated_token_count": 161,
+          "inference_seconds": 2.6870968230068684
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a unicorn present?\"},{\"claim_id\":\"c02\",\"question\":\"Is a forest present?\"},{\"claim_id\":\"c03\",\"question\":\"Does the unicorn explore the forest?\"},{\"claim_id\":\"c04\",\"question\":\"Is the image a close-up?\"}]}",
+        "input_token_count": 314,
+        "generated_token_count": 69,
+        "inference_seconds": 1.1549411080195569
+      }
+    },
+    {
+      "prompt_group": "00245",
+      "prompt": "Painting of a banana with a moustache, sitting on a rock in the sea and catching fish while smoking",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "Painting of a banana with a moustache",
+          "source_start": 0,
+          "source_end": 37,
+          "claim": "A banana is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "with a moustache",
+          "source_start": 21,
+          "source_end": 37,
+          "claim": "The banana has a moustache.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "sitting on a rock",
+          "source_start": 39,
+          "source_end": 56,
+          "claim": "The banana is sitting on a rock.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "in the sea",
+          "source_start": 57,
+          "source_end": 67,
+          "claim": "The rock is in the sea.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "catching fish",
+          "source_start": 72,
+          "source_end": 85,
+          "claim": "The banana is catching fish.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "while smoking",
+          "source_start": 86,
+          "source_end": 99,
+          "claim": "The banana is smoking.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c07",
+          "source_text": "Painting of a banana with a moustache",
+          "source_start": 0,
+          "source_end": 37,
+          "claim": "The image is a painting.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "Painting of a banana with a moustache",
+          "source_start": 0,
+          "source_end": 37,
+          "claim": "A banana is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "with a moustache",
+          "source_start": 21,
+          "source_end": 37,
+          "claim": "The banana has a moustache.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "sitting on a rock",
+          "source_start": 39,
+          "source_end": 56,
+          "claim": "The banana is sitting on a rock.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "in the sea",
+          "source_start": 57,
+          "source_end": 67,
+          "claim": "The rock is in the sea.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "catching fish",
+          "source_start": 72,
+          "source_end": 85,
+          "claim": "The banana is catching fish.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "while smoking",
+          "source_start": 86,
+          "source_end": 99,
+          "claim": "The banana is smoking.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c07",
+          "source_text": "Painting of a banana with a moustache",
+          "source_start": 0,
+          "source_end": 37,
+          "claim": "The image is a painting.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 80,
+        "covered_meaningful_character_count": 77,
+        "meaningful_character_coverage": 0.9625,
+        "valid_claim_meaningful_character_coverage": 0.9625,
+        "uncovered_fragments": [
+          "sitting on a rock in the sea and catching fish while smoking"
+        ],
+        "valid_claim_count": 7,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a banana present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the banana have a moustache?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the banana sitting on a rock?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the rock in the sea?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the banana catching fish?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Is the banana smoking?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a07",
+          "claim_id": "c07",
+          "question": "Is the image a painting?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"Painting of a banana with a moustache\",\n      \"claim\": \"A banana is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"with a moustache\",\n      \"claim\": \"The banana has a moustache.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"sitting on a rock\",\n      \"claim\": \"The banana is sitting on a rock.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"in the sea\",\n      \"claim\": \"The rock is in the sea.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c05\",\n      \"source_text\": \"catching fish\",\n      \"claim\": \"The banana is catching fish.\",\n      \"answer\": \"Yes\",\n      \"type\": \"activity\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c06\",\n      \"source_text\": \"while smoking\",\n      \"claim\": \"The banana is smoking.\",\n      \"answer\": \"Yes\",\n      \"type\": \"activity\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c07\",\n      \"source_text\": \"Painting of a banana with a moustache\",\n      \"claim\": \"The image is a painting.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 818,
+        "generated_token_count": 471,
+        "inference_seconds": 7.788730948988814
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Painting of a banana with a moustache\",\"claim\":\"A banana is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"with a moustache\",\"claim\":\"The banana has a moustache.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"sitting on a rock\",\"claim\":\"The banana is sitting on a rock.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"in the sea\",\"claim\":\"The rock is in the sea.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"catching fish\",\"claim\":\"The banana is catching fish.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"while smoking\",\"claim\":\"The banana is smoking.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c07\",\"source_text\":\"Painting of a banana with a moustache\",\"claim\":\"The image is a painting.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1136,
+          "generated_token_count": 305,
+          "inference_seconds": 5.06535798398545
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Painting of a banana with a moustache\",\"claim\":\"A banana is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"with a moustache\",\"claim\":\"The banana has a moustache.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"sitting on a rock\",\"claim\":\"The banana is sitting on a rock.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"in the sea\",\"claim\":\"The rock is in the sea.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"catching fish\",\"claim\":\"The banana is catching fish.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"while smoking\",\"claim\":\"The banana is smoking.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c07\",\"source_text\":\"Painting of a banana with a moustache\",\"claim\":\"The image is a painting.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1205,
+          "generated_token_count": 305,
+          "inference_seconds": 5.048249215004034
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a banana present?\"},{\"claim_id\":\"c02\",\"question\":\"Does the banana have a moustache?\"},{\"claim_id\":\"c03\",\"question\":\"Is the banana sitting on a rock?\"},{\"claim_id\":\"c04\",\"question\":\"Is the rock in the sea?\"},{\"claim_id\":\"c05\",\"question\":\"Is the banana catching fish?\"},{\"claim_id\":\"c06\",\"question\":\"Is the banana smoking?\"},{\"claim_id\":\"c07\",\"question\":\"Is the image a painting?\"}]}",
+        "input_token_count": 455,
+        "generated_token_count": 121,
+        "inference_seconds": 2.0140798579668626
+      }
+    },
+    {
+      "prompt_group": "02604",
+      "prompt": "An operator at a church, Impressionist style, on a sunny spring morning",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "An operator",
+          "source_start": 0,
+          "source_end": 11,
+          "claim": "An operator is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "at a church",
+          "source_start": 12,
+          "source_end": 23,
+          "claim": "The operator is at a church.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Impressionist style",
+          "source_start": 25,
+          "source_end": 44,
+          "claim": "The image is in Impressionist style.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "on a sunny spring morning",
+          "source_start": 46,
+          "source_end": 71,
+          "claim": "The scene is set on a sunny spring morning.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "An operator",
+          "source_start": 0,
+          "source_end": 11,
+          "claim": "An operator is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "at a church",
+          "source_start": 12,
+          "source_end": 23,
+          "claim": "The operator is at a church.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Impressionist style",
+          "source_start": 25,
+          "source_end": 44,
+          "claim": "The image is in Impressionist style.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "on a sunny spring morning",
+          "source_start": 46,
+          "source_end": 71,
+          "claim": "The scene is set on a sunny spring morning.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 58,
+        "covered_meaningful_character_count": 58,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 4,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is an operator present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the operator at a church?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the image in Impressionist style?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the scene set on a sunny spring morning?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"An operator\",\n      \"claim\": \"An operator is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"at a church\",\n      \"claim\": \"The operator is at a church.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"Impressionist style\",\n      \"claim\": \"The image is in Impressionist style.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"on a sunny spring morning\",\n      \"claim\": \"The scene is set on a sunny spring morning.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 811,
+        "generated_token_count": 271,
+        "inference_seconds": 4.502538198023103
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"An operator\",\"claim\":\"An operator is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"at a church\",\"claim\":\"The operator is at a church.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Impressionist style\",\"claim\":\"The image is in Impressionist style.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"on a sunny spring morning\",\"claim\":\"The scene is set on a sunny spring morning.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 959,
+          "generated_token_count": 174,
+          "inference_seconds": 2.8936255729640834
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"An operator\",\"claim\":\"An operator is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"at a church\",\"claim\":\"The operator is at a church.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Impressionist style\",\"claim\":\"The image is in Impressionist style.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"on a sunny spring morning\",\"claim\":\"The scene is set on a sunny spring morning.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1028,
+          "generated_token_count": 174,
+          "inference_seconds": 2.904600345995277
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is an operator present?\"},{\"claim_id\":\"c02\",\"question\":\"Is the operator at a church?\"},{\"claim_id\":\"c03\",\"question\":\"Is the image in Impressionist style?\"},{\"claim_id\":\"c04\",\"question\":\"Is the scene set on a sunny spring morning?\"}]}",
+        "input_token_count": 327,
+        "generated_token_count": 76,
+        "inference_seconds": 1.2664874350302853
+      }
+    },
+    {
+      "prompt_group": "02157",
+      "prompt": "A broker is in front of a waiter, and the broker is taller than the waiter",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "A broker",
+          "source_start": 0,
+          "source_end": 8,
+          "claim": "The broker is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "a waiter",
+          "source_start": 24,
+          "source_end": 32,
+          "claim": "The waiter is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "A broker is in front of a waiter",
+          "source_start": 0,
+          "source_end": 32,
+          "claim": "The broker is in front of the waiter.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "the broker is taller than the waiter",
+          "source_start": 38,
+          "source_end": 74,
+          "claim": "The broker is taller than the waiter.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "A broker",
+          "source_start": 0,
+          "source_end": 8,
+          "claim": "A broker is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "a waiter",
+          "source_start": 24,
+          "source_end": 32,
+          "claim": "A waiter is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "A broker is in front of a waiter",
+          "source_start": 0,
+          "source_end": 32,
+          "claim": "The broker is in front of the waiter.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "the broker is taller than the waiter",
+          "source_start": 38,
+          "source_end": 74,
+          "claim": "The broker is taller than the waiter.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 58,
+        "covered_meaningful_character_count": 55,
+        "meaningful_character_coverage": 0.9482758620689655,
+        "valid_claim_meaningful_character_coverage": 0.9482758620689655,
+        "uncovered_fragments": [
+          "and the broker is taller than the waiter"
+        ],
+        "valid_claim_count": 4,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a broker present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a waiter present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the broker in front of the waiter?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the broker taller than the waiter?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"A broker\",\n      \"claim\": \"The broker is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"a waiter\",\n      \"claim\": \"The waiter is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"A broker is in front of a waiter\",\n      \"claim\": \"The broker is in front of the waiter.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"the broker is taller than the waiter\",\n      \"claim\": \"The broker is taller than the waiter.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 812,
+        "generated_token_count": 272,
+        "inference_seconds": 4.499014982022345
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A broker\",\"claim\":\"A broker is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"a waiter\",\"claim\":\"A waiter is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"A broker is in front of a waiter\",\"claim\":\"The broker is in front of the waiter.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the broker is taller than the waiter\",\"claim\":\"The broker is taller than the waiter.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 961,
+          "generated_token_count": 175,
+          "inference_seconds": 2.9084427549969405
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A broker\",\"claim\":\"A broker is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"a waiter\",\"claim\":\"A waiter is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"A broker is in front of a waiter\",\"claim\":\"The broker is in front of the waiter.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the broker is taller than the waiter\",\"claim\":\"The broker is taller than the waiter.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1030,
+          "generated_token_count": 175,
+          "inference_seconds": 2.9099412889918312
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a broker present?\"},{\"claim_id\":\"c02\",\"question\":\"Is a waiter present?\"},{\"claim_id\":\"c03\",\"question\":\"Is the broker in front of the waiter?\"},{\"claim_id\":\"c04\",\"question\":\"Is the broker taller than the waiter?\"}]}",
+        "input_token_count": 328,
+        "generated_token_count": 72,
+        "inference_seconds": 1.2007977690082043
+      }
+    },
+    {
+      "prompt_group": "01040",
+      "prompt": "don't push granny in the nettles",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "don't push granny",
+          "source_start": 0,
+          "source_end": 17,
+          "claim": "Granny is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "in the nettles",
+          "source_start": 18,
+          "source_end": 32,
+          "claim": "Granny is in the nettles.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "don't push granny",
+          "source_start": 0,
+          "source_end": 17,
+          "claim": "The action of pushing granny is not to be performed.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": false,
+          "invalid_reason": "Intent or prohibition cannot be visually verified from still image pixels."
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "don't push granny",
+          "source_start": 0,
+          "source_end": 17,
+          "claim": "Granny is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "in the nettles",
+          "source_start": 18,
+          "source_end": 32,
+          "claim": "Granny is in the nettles.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "don't push granny",
+          "source_start": 0,
+          "source_end": 17,
+          "claim": "Pushing granny is an action to be avoided.",
+          "answer": "No",
+          "type": "activity",
+          "visually_verifiable": false,
+          "invalid_reason": "Intent or prohibition cannot be visually verified from still image pixels."
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 26,
+        "covered_meaningful_character_count": 26,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 2,
+        "invalid_claim_count": 1
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is Granny present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is Granny in the nettles?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"don't push granny\",\n      \"claim\": \"Granny is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"in the nettles\",\n      \"claim\": \"Granny is in the nettles.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"don't push granny\",\n      \"claim\": \"The action of pushing granny is not to be performed.\",\n      \"answer\": \"Yes\",\n      \"type\": \"activity\",\n      \"visually_verifiable\": false,\n      \"invalid_reason\": \"Intent or prohibition cannot be visually verified from still image pixels.\"\n    }\n  ]\n}",
+        "input_token_count": 803,
+        "generated_token_count": 220,
+        "inference_seconds": 3.650751870009117
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"don't push granny\",\"claim\":\"Granny is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"in the nettles\",\"claim\":\"Granny is in the nettles.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"don't push granny\",\"claim\":\"The action of pushing granny is not to be performed.\",\"answer\":\"No\",\"type\":\"activity\",\"visually_verifiable\":false,\"invalid_reason\":\"Intent or prohibition cannot be visually verified from still image pixels.\"}]}",
+          "input_token_count": 910,
+          "generated_token_count": 146,
+          "inference_seconds": 2.426004220964387
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"don't push granny\",\"claim\":\"Granny is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"in the nettles\",\"claim\":\"Granny is in the nettles.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"don't push granny\",\"claim\":\"Pushing granny is an action to be avoided.\",\"answer\":\"No\",\"type\":\"activity\",\"visually_verifiable\":false,\"invalid_reason\":\"Intent or prohibition cannot be visually verified from still image pixels.\"}]}",
+          "input_token_count": 927,
+          "generated_token_count": 145,
+          "inference_seconds": 2.409432517015375
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is Granny present?\"},{\"claim_id\":\"c02\",\"question\":\"Is Granny in the nettles?\"}]}",
+        "input_token_count": 243,
+        "generated_token_count": 36,
+        "inference_seconds": 0.6048529699910432
+      }
+    },
+    {
+      "prompt_group": "01908",
+      "prompt": "what is a man? a miserable little pile of secrets.",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "a man",
+          "source_start": 8,
+          "source_end": 13,
+          "claim": "A man is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "a miserable little pile of secrets",
+          "source_start": 15,
+          "source_end": 49,
+          "claim": "The man is described as a miserable little pile of secrets.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": false,
+          "invalid_reason": "Descriptive phrase 'miserable little pile of secrets' is not visually verifiable from pixels alone."
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "a man",
+          "source_start": 8,
+          "source_end": 13,
+          "claim": "A man is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "a miserable little pile of secrets",
+          "source_start": 15,
+          "source_end": 49,
+          "claim": "The man is described as a miserable little pile of secrets.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": false,
+          "invalid_reason": "Descriptive phrase 'miserable little pile of secrets' is not visually verifiable from pixels alone."
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 39,
+        "covered_meaningful_character_count": 33,
+        "meaningful_character_coverage": 0.8461538461538461,
+        "valid_claim_meaningful_character_coverage": 0.10256410256410256,
+        "uncovered_fragments": [
+          "what is a man? a miserable little pile of secrets"
+        ],
+        "valid_claim_count": 1,
+        "invalid_claim_count": 1
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a man present?",
+          "answer": "Yes",
+          "type": "object"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"a man\",\n      \"claim\": \"A man is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"a miserable little pile of secrets\",\n      \"claim\": \"The man is described as a miserable little pile of secrets.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": false,\n      \"invalid_reason\": \"Descriptive phrase 'miserable little pile of secrets' is not visually verifiable from pixels alone.\"\n    }\n  ]\n}",
+        "input_token_count": 807,
+        "generated_token_count": 164,
+        "inference_seconds": 2.7327161200228147
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a man\",\"claim\":\"A man is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"a miserable little pile of secrets\",\"claim\":\"The man is described as a miserable little pile of secrets.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":false,\"invalid_reason\":\"Descriptive phrase 'miserable little pile of secrets' is not visually verifiable from pixels alone.\"}]}",
+          "input_token_count": 867,
+          "generated_token_count": 113,
+          "inference_seconds": 1.8889366639778018
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a man\",\"claim\":\"A man is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"a miserable little pile of secrets\",\"claim\":\"The man is described as a miserable little pile of secrets.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":false,\"invalid_reason\":\"Descriptive phrase 'miserable little pile of secrets' is not visually verifiable from pixels alone.\"}]}",
+          "input_token_count": 936,
+          "generated_token_count": 113,
+          "inference_seconds": 1.8931179320206866
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a man present?\"}]}",
+        "input_token_count": 199,
+        "generated_token_count": 20,
+        "inference_seconds": 0.34300166700268164
+      }
+    },
+    {
+      "prompt_group": "03288",
+      "prompt": "a blackboard with text 'Believe' on it ,Times New Roman font",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "a blackboard",
+          "source_start": 0,
+          "source_end": 12,
+          "claim": "A blackboard is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "text 'Believe'",
+          "source_start": 18,
+          "source_end": 32,
+          "claim": "The text 'Believe' is present.",
+          "answer": "Yes",
+          "type": "text",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Times New Roman font",
+          "source_start": 40,
+          "source_end": 60,
+          "claim": "The text is in Times New Roman font.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "a blackboard",
+          "source_start": 0,
+          "source_end": 12,
+          "claim": "A blackboard is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "text 'Believe'",
+          "source_start": 18,
+          "source_end": 32,
+          "claim": "Visible text is present.",
+          "answer": "Yes",
+          "type": "text",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "'Believe'",
+          "source_start": 23,
+          "source_end": 32,
+          "claim": "The exact text content is 'Believe'.",
+          "answer": "Yes",
+          "type": "text",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "Times New Roman font",
+          "source_start": 40,
+          "source_end": 60,
+          "claim": "The text is in Times New Roman font.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 47,
+        "covered_meaningful_character_count": 39,
+        "meaningful_character_coverage": 0.8297872340425532,
+        "valid_claim_meaningful_character_coverage": 0.8297872340425532,
+        "uncovered_fragments": [
+          "a blackboard with text 'Believe' on it"
+        ],
+        "valid_claim_count": 4,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a blackboard present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is visible text present?",
+          "answer": "Yes",
+          "type": "text"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the exact text content 'Believe'?",
+          "answer": "Yes",
+          "type": "text"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the text in Times New Roman font?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"a blackboard\",\n      \"claim\": \"A blackboard is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"text 'Believe'\",\n      \"claim\": \"The text 'Believe' is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"text\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"Times New Roman font\",\n      \"claim\": \"The text is in Times New Roman font.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 811,
+        "generated_token_count": 207,
+        "inference_seconds": 3.439831015013624
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a blackboard\",\"claim\":\"A blackboard is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"text 'Believe'\",\"claim\":\"Visible text is present.\",\"answer\":\"Yes\",\"type\":\"text\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"'Believe'\",\"claim\":\"The exact text content is 'Believe'.\",\"answer\":\"Yes\",\"type\":\"text_content\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Times New Roman font\",\"claim\":\"The text is in Times New Roman font.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 905,
+          "generated_token_count": 176,
+          "inference_seconds": 2.9259887270163745
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a blackboard\",\"claim\":\"A blackboard is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"text 'Believe'\",\"claim\":\"Visible text is present.\",\"answer\":\"Yes\",\"type\":\"text\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"'Believe'\",\"claim\":\"The exact text content is 'Believe'.\",\"answer\":\"Yes\",\"type\":\"text\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Times New Roman font\",\"claim\":\"The text is in Times New Roman font.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1026,
+          "generated_token_count": 174,
+          "inference_seconds": 2.8985247149830684
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a blackboard present?\"},{\"claim_id\":\"c02\",\"question\":\"Is visible text present?\"},{\"claim_id\":\"c03\",\"question\":\"Is the exact text content 'Believe'?\"},{\"claim_id\":\"c04\",\"question\":\"Is the text in Times New Roman font?\"}]}",
+        "input_token_count": 325,
+        "generated_token_count": 75,
+        "inference_seconds": 1.2533345069969073
+      }
+    },
+    {
+      "prompt_group": "02058",
+      "prompt": "5 Blush and 2 Glasses",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "5 Blush",
+          "source_start": 0,
+          "source_end": 7,
+          "claim": "Five blushes are present.",
+          "answer": "Yes",
+          "type": "count",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "2 Glasses",
+          "source_start": 12,
+          "source_end": 21,
+          "claim": "Two glasses are present.",
+          "answer": "Yes",
+          "type": "count",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "5 Blush",
+          "source_start": 0,
+          "source_end": 7,
+          "claim": "A blush is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "5 Blush",
+          "source_start": 0,
+          "source_end": 7,
+          "claim": "Five blushes are present.",
+          "answer": "Yes",
+          "type": "count",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "2 Glasses",
+          "source_start": 12,
+          "source_end": 21,
+          "claim": "A glass is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "2 Glasses",
+          "source_start": 12,
+          "source_end": 21,
+          "claim": "Two glasses are present.",
+          "answer": "Yes",
+          "type": "count",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 17,
+        "covered_meaningful_character_count": 14,
+        "meaningful_character_coverage": 0.8235294117647058,
+        "valid_claim_meaningful_character_coverage": 0.8235294117647058,
+        "uncovered_fragments": [
+          "5 Blush and 2 Glasses"
+        ],
+        "valid_claim_count": 4,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a blush present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Are five blushes present?",
+          "answer": "Yes",
+          "type": "count"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is a glass present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Are two glasses present?",
+          "answer": "Yes",
+          "type": "count"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"5 Blush\",\n      \"claim\": \"Five blushes are present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"count\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"2 Glasses\",\n      \"claim\": \"Two glasses are present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"count\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 802,
+        "generated_token_count": 134,
+        "inference_seconds": 2.2358690249966457
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"5 Blush\",\"claim\":\"A blush is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"5 Blush\",\"claim\":\"Five blushes are present.\",\"answer\":\"Yes\",\"type\":\"count\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"2 Glasses\",\"claim\":\"A glass is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"2 Glasses\",\"claim\":\"Two glasses are present.\",\"answer\":\"Yes\",\"type\":\"count\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 833,
+          "generated_token_count": 160,
+          "inference_seconds": 2.659612270013895
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"5 Blush\",\"claim\":\"A blush is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"5 Blush\",\"claim\":\"Five blushes are present.\",\"answer\":\"Yes\",\"type\":\"count\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"2 Glasses\",\"claim\":\"A glass is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"2 Glasses\",\"claim\":\"Two glasses are present.\",\"answer\":\"Yes\",\"type\":\"count\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1005,
+          "generated_token_count": 160,
+          "inference_seconds": 2.6653195160324685
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a blush present?\"},{\"claim_id\":\"c02\",\"question\":\"Are five blushes present?\"},{\"claim_id\":\"c03\",\"question\":\"Is a glass present?\"},{\"claim_id\":\"c04\",\"question\":\"Are two glasses present?\"}]}",
+        "input_token_count": 313,
+        "generated_token_count": 66,
+        "inference_seconds": 1.1021542100352235
+      }
+    },
+    {
+      "prompt_group": "00346",
+      "prompt": "a bedroom scene, teal film color",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "a bedroom scene",
+          "source_start": 0,
+          "source_end": 15,
+          "claim": "A bedroom is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "teal film color",
+          "source_start": 17,
+          "source_end": 32,
+          "claim": "The image has a teal film color.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "a bedroom scene",
+          "source_start": 0,
+          "source_end": 15,
+          "claim": "A bedroom is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "teal film color",
+          "source_start": 17,
+          "source_end": 32,
+          "claim": "The image has a teal film color.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 26,
+        "covered_meaningful_character_count": 26,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 2,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a bedroom present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the image have a teal film color?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"a bedroom scene\",\n      \"claim\": \"A bedroom is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"teal film color\",\n      \"claim\": \"The image has a teal film color.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 802,
+        "generated_token_count": 138,
+        "inference_seconds": 2.303201118018478
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a bedroom scene\",\"claim\":\"A bedroom is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"teal film color\",\"claim\":\"The image has a teal film color.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 837,
+          "generated_token_count": 87,
+          "inference_seconds": 1.4587891440023668
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a bedroom scene\",\"claim\":\"A bedroom is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"teal film color\",\"claim\":\"The image has a teal film color.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 906,
+          "generated_token_count": 87,
+          "inference_seconds": 1.458772482990753
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a bedroom present?\"},{\"claim_id\":\"c02\",\"question\":\"Does the image have a teal film color?\"}]}",
+        "input_token_count": 242,
+        "generated_token_count": 39,
+        "inference_seconds": 0.6535534069989808
+      }
+    },
+    {
+      "prompt_group": "02551",
+      "prompt": "An Olympic memorabilia in an office, oil painting style, with bright sunny weather, during the afternoon.",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "An Olympic memorabilia",
+          "source_start": 0,
+          "source_end": 22,
+          "claim": "An Olympic memorabilia is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "in an office",
+          "source_start": 23,
+          "source_end": 35,
+          "claim": "The Olympic memorabilia is in an office.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "oil painting style",
+          "source_start": 37,
+          "source_end": 55,
+          "claim": "The image is in oil painting style.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "with bright sunny weather",
+          "source_start": 57,
+          "source_end": 82,
+          "claim": "The weather is bright and sunny.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "during the afternoon",
+          "source_start": 84,
+          "source_end": 104,
+          "claim": "The scene takes place during the afternoon.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "An Olympic memorabilia",
+          "source_start": 0,
+          "source_end": 22,
+          "claim": "An Olympic memorabilia is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "in an office",
+          "source_start": 23,
+          "source_end": 35,
+          "claim": "The Olympic memorabilia is in an office.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "oil painting style",
+          "source_start": 37,
+          "source_end": 55,
+          "claim": "The image is in oil painting style.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "with bright sunny weather",
+          "source_start": 57,
+          "source_end": 82,
+          "claim": "The weather is bright and sunny.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "during the afternoon",
+          "source_start": 84,
+          "source_end": 104,
+          "claim": "The scene takes place during the afternoon.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 86,
+        "covered_meaningful_character_count": 86,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 5,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is an Olympic memorabilia present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the Olympic memorabilia in an office?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the image in oil painting style?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the weather bright and sunny?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Does the scene take place during the afternoon?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"An Olympic memorabilia\",\n      \"claim\": \"An Olympic memorabilia is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"in an office\",\n      \"claim\": \"The Olympic memorabilia is in an office.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"oil painting style\",\n      \"claim\": \"The image is in oil painting style.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"with bright sunny weather\",\n      \"claim\": \"The weather is bright and sunny.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c05\",\n      \"source_text\": \"during the afternoon\",\n      \"claim\": \"The scene takes place during the afternoon.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 816,
+        "generated_token_count": 336,
+        "inference_seconds": 5.569697496946901
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"An Olympic memorabilia\",\"claim\":\"An Olympic memorabilia is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"in an office\",\"claim\":\"The Olympic memorabilia is in an office.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"oil painting style\",\"claim\":\"The image is in oil painting style.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"with bright sunny weather\",\"claim\":\"The weather is bright and sunny.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"during the afternoon\",\"claim\":\"The scene takes place during the afternoon.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1018,
+          "generated_token_count": 216,
+          "inference_seconds": 3.5955931399948895
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"An Olympic memorabilia\",\"claim\":\"An Olympic memorabilia is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"in an office\",\"claim\":\"The Olympic memorabilia is in an office.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"oil painting style\",\"claim\":\"The image is in oil painting style.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"with bright sunny weather\",\"claim\":\"The weather is bright and sunny.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"during the afternoon\",\"claim\":\"The scene takes place during the afternoon.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1087,
+          "generated_token_count": 216,
+          "inference_seconds": 3.616669496987015
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is an Olympic memorabilia present?\"},{\"claim_id\":\"c02\",\"question\":\"Is the Olympic memorabilia in an office?\"},{\"claim_id\":\"c03\",\"question\":\"Is the image in oil painting style?\"},{\"claim_id\":\"c04\",\"question\":\"Is the weather bright and sunny?\"},{\"claim_id\":\"c05\",\"question\":\"Does the scene take place during the afternoon?\"}]}",
+        "input_token_count": 368,
+        "generated_token_count": 95,
+        "inference_seconds": 1.5878573730005883
+      }
+    },
+    {
+      "prompt_group": "01425",
+      "prompt": "mopping the floor with yours daughters long hair",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "mopping the floor",
+          "source_start": 0,
+          "source_end": 17,
+          "claim": "A person is mopping the floor.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "yours daughters long hair",
+          "source_start": 23,
+          "source_end": 48,
+          "claim": "A daughter's long hair is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "yours daughters long hair",
+          "source_start": 23,
+          "source_end": 48,
+          "claim": "The hair is long.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "yours daughters long hair",
+          "source_start": 23,
+          "source_end": 48,
+          "claim": "The hair belongs to a daughter.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "mopping the floor",
+          "source_start": 0,
+          "source_end": 17,
+          "claim": "A person is mopping the floor.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "yours daughters long hair",
+          "source_start": 23,
+          "source_end": 48,
+          "claim": "A daughter's long hair is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "yours daughters long hair",
+          "source_start": 23,
+          "source_end": 48,
+          "claim": "The hair is long.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "yours daughters long hair",
+          "source_start": 23,
+          "source_end": 48,
+          "claim": "The hair belongs to a daughter.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 41,
+        "covered_meaningful_character_count": 37,
+        "meaningful_character_coverage": 0.9024390243902439,
+        "valid_claim_meaningful_character_coverage": 0.9024390243902439,
+        "uncovered_fragments": [
+          "mopping the floor with yours daughters long hair"
+        ],
+        "valid_claim_count": 4,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a person mopping the floor?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a daughter's long hair present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the hair long?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Does the hair belong to a daughter?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"mopping the floor\",\n      \"claim\": \"A person is mopping the floor.\",\n      \"answer\": \"Yes\",\n      \"type\": \"activity\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"yours daughters long hair\",\n      \"claim\": \"A daughter's long hair is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"yours daughters long hair\",\n      \"claim\": \"The hair is long.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"yours daughters long hair\",\n      \"claim\": \"The hair belongs to a daughter.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 804,
+        "generated_token_count": 273,
+        "inference_seconds": 4.546130655973684
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"mopping the floor\",\"claim\":\"A person is mopping the floor.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"yours daughters long hair\",\"claim\":\"A daughter's long hair is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"yours daughters long hair\",\"claim\":\"The hair is long.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"yours daughters long hair\",\"claim\":\"The hair belongs to a daughter.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 954,
+          "generated_token_count": 176,
+          "inference_seconds": 2.9335319270030595
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"mopping the floor\",\"claim\":\"A person is mopping the floor.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"yours daughters long hair\",\"claim\":\"A daughter's long hair is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"yours daughters long hair\",\"claim\":\"The hair is long.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"yours daughters long hair\",\"claim\":\"The hair belongs to a daughter.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1023,
+          "generated_token_count": 176,
+          "inference_seconds": 2.9455501080374233
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a person mopping the floor?\"},{\"claim_id\":\"c02\",\"question\":\"Is a daughter's long hair present?\"},{\"claim_id\":\"c03\",\"question\":\"Is the hair long?\"},{\"claim_id\":\"c04\",\"question\":\"Does the hair belong to a daughter?\"}]}",
+        "input_token_count": 329,
+        "generated_token_count": 74,
+        "inference_seconds": 1.2530761120142415
+      }
+    },
+    {
+      "prompt_group": "03601",
+      "prompt": "barber cuts hair, Extreme close-up",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "barber",
+          "source_start": 0,
+          "source_end": 6,
+          "claim": "A barber is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "cuts hair",
+          "source_start": 7,
+          "source_end": 16,
+          "claim": "The barber cuts hair.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Extreme close-up",
+          "source_start": 18,
+          "source_end": 34,
+          "claim": "The image is an extreme close-up.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "barber",
+          "source_start": 0,
+          "source_end": 6,
+          "claim": "A barber is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "cuts hair",
+          "source_start": 7,
+          "source_end": 16,
+          "claim": "The barber cuts hair.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Extreme close-up",
+          "source_start": 18,
+          "source_end": 34,
+          "claim": "The image is an extreme close-up.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 28,
+        "covered_meaningful_character_count": 28,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 3,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a barber present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the barber cut hair?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the image an extreme close-up?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"barber\",\n      \"claim\": \"A barber is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"cuts hair\",\n      \"claim\": \"The barber cuts hair.\",\n      \"answer\": \"Yes\",\n      \"type\": \"activity\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"Extreme close-up\",\n      \"claim\": \"The image is an extreme close-up.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 803,
+        "generated_token_count": 197,
+        "inference_seconds": 3.2801632729824632
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"barber\",\"claim\":\"A barber is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"cuts hair\",\"claim\":\"The barber cuts hair.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Extreme close-up\",\"claim\":\"The image is an extreme close-up.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 887,
+          "generated_token_count": 123,
+          "inference_seconds": 2.0596506689907983
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"barber\",\"claim\":\"A barber is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"cuts hair\",\"claim\":\"The barber cuts hair.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Extreme close-up\",\"claim\":\"The image is an extreme close-up.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 956,
+          "generated_token_count": 123,
+          "inference_seconds": 2.059041825006716
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a barber present?\"},{\"claim_id\":\"c02\",\"question\":\"Does the barber cut hair?\"},{\"claim_id\":\"c03\",\"question\":\"Is the image an extreme close-up?\"}]}",
+        "input_token_count": 277,
+        "generated_token_count": 54,
+        "inference_seconds": 0.9029454300180078
+      }
+    },
+    {
+      "prompt_group": "00149",
+      "prompt": "Artistic interpretation of death, painting",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "Artistic interpretation of death",
+          "source_start": 0,
+          "source_end": 32,
+          "claim": "The image is an artistic interpretation of death.",
+          "answer": "Yes",
+          "type": "other",
+          "visually_verifiable": false,
+          "invalid_reason": "Artistic interpretation is a conceptual descriptor, not visually verifiable from pixels alone."
+        },
+        {
+          "id": "c02",
+          "source_text": "painting",
+          "source_start": 34,
+          "source_end": 42,
+          "claim": "The image is a painting.",
+          "answer": "Yes",
+          "type": "other",
+          "visually_verifiable": false,
+          "invalid_reason": "The term 'painting' refers to a medium or style, not a directly pixel-verifiable visual property."
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "Artistic interpretation of death",
+          "source_start": 0,
+          "source_end": 32,
+          "claim": "An artistic interpretation is present.",
+          "answer": "Yes",
+          "type": "other",
+          "visually_verifiable": false,
+          "invalid_reason": "Artistic interpretation is a conceptual descriptor, not visually verifiable from pixels alone."
+        },
+        {
+          "id": "c02",
+          "source_text": "painting",
+          "source_start": 34,
+          "source_end": 42,
+          "claim": "A painting is present.",
+          "answer": "Yes",
+          "type": "other",
+          "visually_verifiable": false,
+          "invalid_reason": "The term 'painting' refers to a medium or style, not a directly pixel-verifiable visual property."
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 37,
+        "covered_meaningful_character_count": 37,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 0.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 0,
+        "invalid_claim_count": 2
+      },
+      "questions": [],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"Artistic interpretation of death\",\n      \"claim\": \"The image is an artistic interpretation of death.\",\n      \"answer\": \"Yes\",\n      \"type\": \"other\",\n      \"visually_verifiable\": false,\n      \"invalid_reason\": \"Artistic interpretation is a conceptual descriptor, not visually verifiable from pixels alone.\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"painting\",\n      \"claim\": \"The image is a painting.\",\n      \"answer\": \"Yes\",\n      \"type\": \"other\",\n      \"visually_verifiable\": false,\n      \"invalid_reason\": \"The term 'painting' refers to a medium or style, not a directly pixel-verifiable visual property.\"\n    }\n  ]\n}",
+        "input_token_count": 802,
+        "generated_token_count": 178,
+        "inference_seconds": 2.9666682759998366
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Artistic interpretation of death\",\"claim\":\"The image is an artistic interpretation of death.\",\"answer\":\"Yes\",\"type\":\"other\",\"visually_verifiable\":false,\"invalid_reason\":\"Artistic interpretation is a conceptual descriptor, not visually verifiable from pixels alone.\"},{\"id\":\"c02\",\"source_text\":\"painting\",\"claim\":\"The image is a painting.\",\"answer\":\"Yes\",\"type\":\"other\",\"visually_verifiable\":false,\"invalid_reason\":\"The term 'painting' refers to a medium or style, not a directly pixel-verifiable visual property.\"}]}",
+          "input_token_count": 877,
+          "generated_token_count": 127,
+          "inference_seconds": 2.122018012974877
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Artistic interpretation of death\",\"claim\":\"An artistic interpretation is present.\",\"answer\":\"Yes\",\"type\":\"other\",\"visually_verifiable\":false,\"invalid_reason\":\"Artistic interpretation is a conceptual descriptor, not visually verifiable from pixels alone.\"},{\"id\":\"c02\",\"source_text\":\"painting\",\"claim\":\"A painting is present.\",\"answer\":\"Yes\",\"type\":\"other\",\"visually_verifiable\":false,\"invalid_reason\":\"The term 'painting' refers to a medium or style, not a directly pixel-verifiable visual property.\"}]}",
+          "input_token_count": 946,
+          "generated_token_count": 123,
+          "inference_seconds": 2.0589484270312823
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[]}",
+        "input_token_count": 161,
+        "generated_token_count": 5,
+        "inference_seconds": 0.0928721809759736
+      }
+    },
+    {
+      "prompt_group": "02044",
+      "prompt": "4 Anemone and Many Airplane",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "4 Anemone",
+          "source_start": 0,
+          "source_end": 9,
+          "claim": "An anemone is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "4 Anemone",
+          "source_start": 0,
+          "source_end": 9,
+          "claim": "There are four anemones.",
+          "answer": "Yes",
+          "type": "count",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Many Airplane",
+          "source_start": 14,
+          "source_end": 27,
+          "claim": "An airplane is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "Many Airplane",
+          "source_start": 14,
+          "source_end": 27,
+          "claim": "There are many airplanes.",
+          "answer": "Yes",
+          "type": "count",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "4 Anemone",
+          "source_start": 0,
+          "source_end": 9,
+          "claim": "An anemone is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "4 Anemone",
+          "source_start": 0,
+          "source_end": 9,
+          "claim": "There are four anemones.",
+          "answer": "Yes",
+          "type": "count",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Many Airplane",
+          "source_start": 14,
+          "source_end": 27,
+          "claim": "An airplane is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "Many Airplane",
+          "source_start": 14,
+          "source_end": 27,
+          "claim": "There are many airplanes.",
+          "answer": "Yes",
+          "type": "count",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 23,
+        "covered_meaningful_character_count": 20,
+        "meaningful_character_coverage": 0.8695652173913043,
+        "valid_claim_meaningful_character_coverage": 0.8695652173913043,
+        "uncovered_fragments": [
+          "4 Anemone and Many Airplane"
+        ],
+        "valid_claim_count": 4,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is an anemone present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Are there four anemones?",
+          "answer": "Yes",
+          "type": "count"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is an airplane present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Are there many airplanes?",
+          "answer": "Yes",
+          "type": "count"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"4 Anemone\",\n      \"claim\": \"An anemone is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"4 Anemone\",\n      \"claim\": \"There are four anemones.\",\n      \"answer\": \"Yes\",\n      \"type\": \"count\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"Many Airplane\",\n      \"claim\": \"An airplane is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"Many Airplane\",\n      \"claim\": \"There are many airplanes.\",\n      \"answer\": \"Yes\",\n      \"type\": \"count\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 803,
+        "generated_token_count": 264,
+        "inference_seconds": 4.384413659980055
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"4 Anemone\",\"claim\":\"An anemone is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"4 Anemone\",\"claim\":\"There are four anemones.\",\"answer\":\"Yes\",\"type\":\"count\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Many Airplane\",\"claim\":\"An airplane is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Many Airplane\",\"claim\":\"There are many airplanes.\",\"answer\":\"Yes\",\"type\":\"count\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 944,
+          "generated_token_count": 167,
+          "inference_seconds": 2.781384419009555
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"4 Anemone\",\"claim\":\"An anemone is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"4 Anemone\",\"claim\":\"There are four anemones.\",\"answer\":\"Yes\",\"type\":\"count\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Many Airplane\",\"claim\":\"An airplane is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Many Airplane\",\"claim\":\"There are many airplanes.\",\"answer\":\"Yes\",\"type\":\"count\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1013,
+          "generated_token_count": 167,
+          "inference_seconds": 2.7900663610198535
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is an anemone present?\"},{\"claim_id\":\"c02\",\"question\":\"Are there four anemones?\"},{\"claim_id\":\"c03\",\"question\":\"Is an airplane present?\"},{\"claim_id\":\"c04\",\"question\":\"Are there many airplanes?\"}]}",
+        "input_token_count": 320,
+        "generated_token_count": 69,
+        "inference_seconds": 1.1529681949759834
+      }
+    },
+    {
+      "prompt_group": "02655",
+      "prompt": "Bronze scaly water monster and Blue luminescent anemone",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "Bronze scaly water monster",
+          "source_start": 0,
+          "source_end": 26,
+          "claim": "A water monster is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "Bronze scaly water monster",
+          "source_start": 0,
+          "source_end": 26,
+          "claim": "The water monster is bronze.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Bronze scaly water monster",
+          "source_start": 0,
+          "source_end": 26,
+          "claim": "The water monster is scaly.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "Blue luminescent anemone",
+          "source_start": 31,
+          "source_end": 55,
+          "claim": "An anemone is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "Blue luminescent anemone",
+          "source_start": 31,
+          "source_end": 55,
+          "claim": "The anemone is blue.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "Blue luminescent anemone",
+          "source_start": 31,
+          "source_end": 55,
+          "claim": "The anemone is luminescent.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "Bronze scaly water monster",
+          "source_start": 0,
+          "source_end": 26,
+          "claim": "A water monster is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "Bronze scaly water monster",
+          "source_start": 0,
+          "source_end": 26,
+          "claim": "The water monster is bronze.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Bronze scaly water monster",
+          "source_start": 0,
+          "source_end": 26,
+          "claim": "The water monster is scaly.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "Blue luminescent anemone",
+          "source_start": 31,
+          "source_end": 55,
+          "claim": "An anemone is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "Blue luminescent anemone",
+          "source_start": 31,
+          "source_end": 55,
+          "claim": "The anemone is blue.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "Blue luminescent anemone",
+          "source_start": 31,
+          "source_end": 55,
+          "claim": "The anemone is luminescent.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 48,
+        "covered_meaningful_character_count": 45,
+        "meaningful_character_coverage": 0.9375,
+        "valid_claim_meaningful_character_coverage": 0.9375,
+        "uncovered_fragments": [
+          "Bronze scaly water monster and Blue luminescent anemone"
+        ],
+        "valid_claim_count": 6,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a water monster present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the water monster bronze?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the water monster scaly?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is an anemone present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the anemone blue?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Is the anemone luminescent?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"Bronze scaly water monster\",\n      \"claim\": \"A water monster is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"Bronze scaly water monster\",\n      \"claim\": \"The water monster is bronze.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"Bronze scaly water monster\",\n      \"claim\": \"The water monster is scaly.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"Blue luminescent anemone\",\n      \"claim\": \"An anemone is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c05\",\n      \"source_text\": \"Blue luminescent anemone\",\n      \"claim\": \"The anemone is blue.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c06\",\n      \"source_text\": \"Blue luminescent anemone\",\n      \"claim\": \"The anemone is luminescent.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 809,
+        "generated_token_count": 415,
+        "inference_seconds": 7.330927887989674
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Bronze scaly water monster\",\"claim\":\"A water monster is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"Bronze scaly water monster\",\"claim\":\"The water monster is bronze.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Bronze scaly water monster\",\"claim\":\"The water monster is scaly.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Blue luminescent anemone\",\"claim\":\"An anemone is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"Blue luminescent anemone\",\"claim\":\"The anemone is blue.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"Blue luminescent anemone\",\"claim\":\"The anemone is luminescent.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1081,
+          "generated_token_count": 272,
+          "inference_seconds": 4.875110167020466
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Bronze scaly water monster\",\"claim\":\"A water monster is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"Bronze scaly water monster\",\"claim\":\"The water monster is bronze.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Bronze scaly water monster\",\"claim\":\"The water monster is scaly.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Blue luminescent anemone\",\"claim\":\"An anemone is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"Blue luminescent anemone\",\"claim\":\"The anemone is blue.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"Blue luminescent anemone\",\"claim\":\"The anemone is luminescent.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1150,
+          "generated_token_count": 272,
+          "inference_seconds": 4.53202601702651
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a water monster present?\"},{\"claim_id\":\"c02\",\"question\":\"Is the water monster bronze?\"},{\"claim_id\":\"c03\",\"question\":\"Is the water monster scaly?\"},{\"claim_id\":\"c04\",\"question\":\"Is an anemone present?\"},{\"claim_id\":\"c05\",\"question\":\"Is the anemone blue?\"},{\"claim_id\":\"c06\",\"question\":\"Is the anemone luminescent?\"}]}",
+        "input_token_count": 423,
+        "generated_token_count": 107,
+        "inference_seconds": 1.7898571859695949
+      }
+    },
+    {
+      "prompt_group": "00441",
+      "prompt": "a dog doing weights on fire. epic oil painting.",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "a dog",
+          "source_start": 0,
+          "source_end": 5,
+          "claim": "The dog is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "doing weights",
+          "source_start": 6,
+          "source_end": 19,
+          "claim": "The dog is doing weights.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "on fire",
+          "source_start": 20,
+          "source_end": 27,
+          "claim": "The dog is on fire.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "epic oil painting",
+          "source_start": 29,
+          "source_end": 46,
+          "claim": "The image is an oil painting.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "epic oil painting",
+          "source_start": 29,
+          "source_end": 46,
+          "claim": "The oil painting is epic.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "a dog",
+          "source_start": 0,
+          "source_end": 5,
+          "claim": "A dog is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "doing weights",
+          "source_start": 6,
+          "source_end": 19,
+          "claim": "The dog is doing weights.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "on fire",
+          "source_start": 20,
+          "source_end": 27,
+          "claim": "The dog is on fire.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "epic oil painting",
+          "source_start": 29,
+          "source_end": 46,
+          "claim": "The image is an oil painting.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "epic oil painting",
+          "source_start": 29,
+          "source_end": 46,
+          "claim": "The image is epic.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 37,
+        "covered_meaningful_character_count": 37,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 5,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a dog present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the dog doing weights?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the dog on fire?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the image an oil painting?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the image epic?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"a dog\",\n      \"claim\": \"The dog is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"doing weights\",\n      \"claim\": \"The dog is doing weights.\",\n      \"answer\": \"Yes\",\n      \"type\": \"activity\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"on fire\",\n      \"claim\": \"The dog is on fire.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"epic oil painting\",\n      \"claim\": \"The image is an oil painting.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c05\",\n      \"source_text\": \"epic oil painting\",\n      \"claim\": \"The oil painting is epic.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 806,
+        "generated_token_count": 324,
+        "inference_seconds": 5.3937725109863095
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a dog\",\"claim\":\"A dog is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"doing weights\",\"claim\":\"The dog is doing weights.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"on fire\",\"claim\":\"The dog is on fire.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"epic oil painting\",\"claim\":\"The image is an oil painting.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"epic oil painting\",\"claim\":\"The image is epic.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 996,
+          "generated_token_count": 203,
+          "inference_seconds": 3.435859851015266
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a dog\",\"claim\":\"A dog is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"doing weights\",\"claim\":\"The dog is doing weights.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"on fire\",\"claim\":\"The dog is on fire.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"epic oil painting\",\"claim\":\"The image is an oil painting.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"epic oil painting\",\"claim\":\"The image is epic.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1064,
+          "generated_token_count": 203,
+          "inference_seconds": 3.4363209290313534
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a dog present?\"},{\"claim_id\":\"c02\",\"question\":\"Is the dog doing weights?\"},{\"claim_id\":\"c03\",\"question\":\"Is the dog on fire?\"},{\"claim_id\":\"c04\",\"question\":\"Is the image an oil painting?\"},{\"claim_id\":\"c05\",\"question\":\"Is the image epic?\"}]}",
+        "input_token_count": 355,
+        "generated_token_count": 84,
+        "inference_seconds": 1.4066402280004695
+      }
+    },
+    {
+      "prompt_group": "00012",
+      "prompt": "1 9 5 0 s dictionary illustration of a moth - 4",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "1 9 5 0 s dictionary illustration",
+          "source_start": 0,
+          "source_end": 33,
+          "claim": "The image is a dictionary illustration from the 1950s.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "moth",
+          "source_start": 39,
+          "source_end": 43,
+          "claim": "A moth is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "4",
+          "source_start": 46,
+          "source_end": 47,
+          "claim": "The image contains the number 4.",
+          "answer": "Yes",
+          "type": "text",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "initial_claim_validation_error": null,
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "1 9 5 0 s dictionary illustration",
+          "source_start": 0,
+          "source_end": 33,
+          "claim": "A dictionary illustration is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "moth",
+          "source_start": 39,
+          "source_end": 43,
+          "claim": "A moth is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "4",
+          "source_start": 46,
+          "source_end": 47,
+          "claim": "The number 4 is present.",
+          "answer": "Yes",
+          "type": "text",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 35,
+        "covered_meaningful_character_count": 32,
+        "meaningful_character_coverage": 0.9142857142857143,
+        "valid_claim_meaningful_character_coverage": 0.9142857142857143,
+        "uncovered_fragments": [
+          "1 9 5 0 s dictionary illustration of a moth - 4"
+        ],
+        "valid_claim_count": 3,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a dictionary illustration present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a moth present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the number 4 present?",
+          "answer": "Yes",
+          "type": "text"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"1 9 5 0 s dictionary illustration\",\n      \"claim\": \"The image is a dictionary illustration from the 1950s.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"moth\",\n      \"claim\": \"A moth is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"4\",\n      \"claim\": \"The image contains the number 4.\",\n      \"answer\": \"Yes\",\n      \"type\": \"text\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 811,
+        "generated_token_count": 212,
+        "inference_seconds": 3.535593065957073
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"1 9 5 0 s dictionary illustration\",\"claim\":\"A dictionary illustration is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"moth\",\"claim\":\"A moth is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"4\",\"claim\":\"The number 4 is present.\",\"answer\":\"Yes\",\"type\":\"text\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 910,
+          "generated_token_count": 128,
+          "inference_seconds": 2.1384765100083314
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"1 9 5 0 s dictionary illustration\",\"claim\":\"A dictionary illustration is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"moth\",\"claim\":\"A moth is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"4\",\"claim\":\"The number 4 is present.\",\"answer\":\"Yes\",\"type\":\"text\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 969,
+          "generated_token_count": 128,
+          "inference_seconds": 2.1400872120284475
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a dictionary illustration present?\"},{\"claim_id\":\"c02\",\"question\":\"Is a moth present?\"},{\"claim_id\":\"c03\",\"question\":\"Is the number 4 present?\"}]}",
+        "input_token_count": 282,
+        "generated_token_count": 53,
+        "inference_seconds": 0.8870947119430639
+      }
+    }
+  ],
+  "failures": [
+    {
+      "prompt_group": "03207",
+      "prompt": "a Priest is beside a planner, and the Priest is taller than the planner",
+      "error": "StageValidationError(\"claim_repair validation failed: claim 3 source_text is not an exact prompt substring: 'the Priest is beside a planner'\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"claim 3 source_text is not an exact prompt substring: 'the Priest is beside a planner'\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a Priest\",\"claim\":\"A Priest is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"a planner\",\"claim\":\"A planner is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"the Priest is beside a planner\",\"claim\":\"The Priest is beside the planner.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the Priest is taller than the planner\",\"claim\":\"The Priest is taller than the planner.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    }
+  ]
+}

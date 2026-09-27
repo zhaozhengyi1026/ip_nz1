@@ -1385,3 +1385,20 @@
 
 - 本地 `py_compile`、`git diff --check` 通过；测试从 43 增至 44，44/44 通过。
 - 所有临时文件仍使用仓库内 `Temp`；未读取 replacement/test 图像或人工标签。
+
+---
+
+## 2026-09-27 — v9 独立 canary4 与冻结决策
+
+### 运行与证据
+
+- 提交 replacement manifest `[60:80]` 作业 `615453`；终态 `FAILED`、退出码 2、耗时 5分10秒，原因是管线按设计在存在任一显式失败时返回非零。
+- 回收 `qwen3vl-atomic-claim-questions-replacement-canary4-615453.json`，SHA-256 `b21a7a9bf38b5b984ad621cae1709ff5ad4c34d378c10d002483e7b69194dd6d`。
+- 生成 19 records、75 claims、71 valid questions、4 invalid claims；1 条结构失败。保存 prompt-only 审查 `atomic_claim_question_audit_canary4_615453.json`；未查看图像或人工标签。
+
+### 结果与决策
+
+- v2/schema v9 的 prompt-exact 结果为 16/20，较 canary3 的 12/20 提升；真实引号、复合属性、复数/数量、camera style 等已稳定处理。
+- 唯一结构失败 `03207` 的关系语义正确，但两轮 repair 均把原文 `a Priest...` 改成不存在的 `the Priest...`；严格 source-grounding 正确拒绝，没有静默修正。
+- 其余实质失败是：`01425` 丢失 with-instrument 关系；`00149` 丢 death 且误判 painting medium；`00012` 未解析 spaced 1950s 并误解尾随数字 4。
+- 冻结 protocol v2/schema v9，不再用已审查的 80 条 canary 继续调参。下一步对 400 条 replacement development prompts 做盲生成，保留失败并在全量运行后单独重试。

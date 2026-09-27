@@ -1,0 +1,33 @@
+{
+  "source_artifact": "qwen3vl-atomic-claim-questions-replacement-canary4-615453.json",
+  "review_scope": "replacement manifest prompt offsets 60 through 79 and generated artifacts only",
+  "review_protocol": "minimal independent propositions from atomic_protocol_revision_v2.md",
+  "image_or_human_label_used": false,
+  "structural_success_count": 19,
+  "structural_failure_count": 1,
+  "prompt_exact_pass_count": 16,
+  "prompt_exact_failure_count": 4,
+  "passing_prompt_groups": ["03753", "02754", "03185", "00245", "02604", "02157", "01040", "01908", "03288", "02058", "00346", "02551", "03601", "02044", "02655", "00441"],
+  "semantic_failure_notes": {
+    "01425": "The with-instrument relation is lost: mopping the floor with the daughter's long hair is weakened to generic mopping plus separate hair properties.",
+    "00149": "Death is omitted from 'artistic interpretation of death', and painting is incorrectly marked non-pixel-verifiable rather than retained as a visual medium/style.",
+    "00012": "The spaced 1950s style is omitted and the trailing 4 is interpreted as visible text rather than resolving the prompt's count/style structure."
+  },
+  "structural_failure_notes": {
+    "03207": "Both repair rounds preserve the relation semantics but change the exact source substring from 'a Priest is beside a planner' to nonexistent 'the Priest is beside a planner'; strict source grounding correctly rejects it."
+  },
+  "summary": {
+    "records_generated": 19,
+    "claims": 75,
+    "valid_questions": 71,
+    "invalid_claims": 4,
+    "deterministic_repairs": 0,
+    "mean_claims_per_successful_prompt": 3.9473684210526314,
+    "job_id": "615453",
+    "job_state": "FAILED",
+    "job_exit_code": "2:0",
+    "job_elapsed": "00:05:10",
+    "artifact_sha256": "b21a7a9bf38b5b984ad621cae1709ff5ad4c34d378c10d002483e7b69194dd6d",
+    "decision": "Freeze protocol v2/schema v9 for scale-up. The disjoint canary improves prompt-exact completeness from 12/20 to 16/20 while retaining 19/20 strict structural success. Preserve failures explicitly and retry them separately after the full blind run; do not tune again on this slice."
+  }
+}
