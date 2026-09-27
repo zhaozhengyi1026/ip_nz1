@@ -1531,3 +1531,19 @@
 
 - 截至本节点仍未读取 replacement development/test 人工标签；GPU 推理产物必须先通过 `validate_inference_bundle.py`，之后才能构建并冻结 raw automatic features，标签解封仍需后续独立 gate。
 - 用户删除的 proposal PDF 继续保持删除状态，不恢复、不暂存、不改动；测试和临时文件继续只使用仓库内 `Temp`，不占用 C 盘。
+
+---
+
+## 2026-09-28 02:01 — 400-image rsync 上传完成，按用户要求暂停
+
+### 完成状态
+
+- 用户确认文件已经全部传完；随后只执行只读核对，没有启动新的计算或子 agent。
+- 先前 3 个仍活动的本地 rsync 会话句柄 `84716`、`84798`、`13700` 均已不存在，说明传输进程已经终止，不再处于后台运行状态；此前第 4 路会话 `37104` 已明确以 exit 0 完成。
+- SuperPOD 远端目标目录 `/scratch/mscbdtspod2026/zzhaodn/ip_nz1/data/evalmuse_replacement_400/images` 实测包含 `400` 个普通文件。`du -sb` 为 `516,099,324` bytes；它包含目录项自身的 apparent size，较本地 400 个 PNG 的纯文件载荷 `516,017,404` bytes 多 `81,920` bytes，不能替代下一步逐文件校验。
+
+### 暂停位置与恢复动作
+
+- 按用户要求在此节点暂停：尚未运行 SuperPOD 端 `validate_image_manifest.py`，尚未查询本轮 GPU 资源，也尚未提交 Qwen holistic、Gemma holistic 或 Qwen atomic 作业。
+- 恢复后的第一步必须是用已同步到远端仓库的 `scripts/validate_image_manifest.py` 对 400 个文件逐一核对 manifest、下载报告、文件大小、CRC32、SHA-256 与 Pillow 解码；只有生成 `400/400` 有效的远端校验报告后，才能进行 Slurm 预检和三路 GPU 提交。
+- 本地无标签 raw feature builder 的两个未提交文件仍待主 agent 审查和加强 bundle-validation receipt 门禁；不得在三份推理产物及 bundle validator 通过前运行它，更不得提前读取人工标签。
