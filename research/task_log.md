@@ -1402,3 +1402,9 @@
 - 唯一结构失败 `03207` 的关系语义正确，但两轮 repair 均把原文 `a Priest...` 改成不存在的 `the Priest...`；严格 source-grounding 正确拒绝，没有静默修正。
 - 其余实质失败是：`01425` 丢失 with-instrument 关系；`00149` 丢 death 且误判 painting medium；`00012` 未解析 spaced 1950s 并误解尾随数字 4。
 - 冻结 protocol v2/schema v9，不再用已审查的 80 条 canary 继续调参。下一步对 400 条 replacement development prompts 做盲生成，保留失败并在全量运行后单独重试。
+
+### 全量阶段启动
+
+- 新增 3 小时 GPU batch 脚本并提交作业 `615470`，对冻结 replacement manifest 的全部 400 条 prompt 运行 schema v9 claim/question 生成。
+- 全量运行期间仍不读取图像或人工标签；预计约 1.5–2 小时。输出保留逐条失败，结束后生成失败专用 manifest 重试，不改变冻结语义。
+- 准备 CPU 分区选择性图像抽取脚本：仅从官方 EvalMuse 分片 ZIP 按 manifest 抽取 400 个成员到 `data/evalmuse_replacement_400/images`，不下载约 54.5 GB 的完整压缩包。
