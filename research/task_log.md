@@ -1464,3 +1464,14 @@
 - 首次提交重试作业 `615937`；容器启动后发现脚本误用了不存在的旧环境路径 `envs/ip_nz1-smoke`，导致 `transformers` 无法导入。作业在 54 秒后退出码 1，未进入模型推理、未产生 JSON。
 - 与已成功完成 400 条全量运行的脚本逐项对照后，修正为当前实际环境 `envs/pytorch2508`，并统一容器参数写法。该修复只涉及运行环境路径，不改变 manifest、模型、revision、提示、schema 或验证器。
 - 同时新增 `scripts/merge_atomic_claim_retries.py` 及测试：只允许 retry 替换当前失败组，校验 pipeline/model/revision/prompt 一致，按首轮顺序重组 records/failures，并写入文件名、SHA-256 与计数 lineage；全套测试现为 `48/48`。
+
+### 冻结重试结果与最终命题产物
+
+- 修正后的重试作业 `615942` 完成全部 35 条，耗时 `00:07:19`，结果为 `0 records + 35 failures`，按设计以退出码 2 结束；产物 SHA-256 为 `bea04a55a2d04aba98eafe6c2a88891fbaee959231445cdb804e6fb3a5de23f8`。
+- 重试的 35 条 failure payload 与首轮对应 payload 逐字节结构相同，符合 `do_sample=False` 的确定性 greedy 解码；因此不再做无意义的重复运行，也不依据这些失败修改冻结协议。
+- 将重试 lineage 合并并保存为 `research/artifacts/qwen3vl-atomic-claim-questions-replacement-final.json`。重新运行全量深层验证后仍为 365 records、35 failures、1,624 claims、1,581 valid questions，400 个 prompt groups 完整唯一；验证报告保存为 `qwen3vl_atomic_claim_questions_replacement_final_validation.json`。
+
+### 图像获取绕行
+
+- CPU 作业 `615940` 再次在脚本执行前 0 秒以 signal 53（exit `0:53`）失败，说明 CPU 分区异常仍存在；停止继续提交 CPU 作业。
+- 改在本机仓库所在 D 盘运行同一选择性 Range 下载器，目标为 `data/evalmuse_replacement_400/images`，报告暂存于仓库内 `Temp`。该路径不占 C 盘；只下载 manifest 指定的 400 个 ZIP 成员，完成后使用 rsync 上传 SuperPOD。

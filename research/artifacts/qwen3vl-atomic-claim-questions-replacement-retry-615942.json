@@ -1,0 +1,300 @@
+{
+  "schema_version": 9,
+  "pipeline": "prompt_to_source_grounded_claims_to_questions",
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "dtype": "bfloat16",
+  "device": "NVIDIA H800",
+  "python_version": "3.12.3",
+  "torch_version": "2.8.0a0+34c6371d24.nv25.08",
+  "transformers_version": "5.17.0",
+  "claim_system_prompt": "Extract every explicit requirement from a text-to-image prompt.\nUse only the prompt. Do not infer image content. Include every named object, absence, count or plurality,\nattribute, spatial/comparative relation, activity, visible text, medium, and style tag. Create a separate\nobject-presence claim for every standalone or coordinated depicted subject. Split conjunctions and compound\ndescriptions into one claim per condition; the same source_text may support multiple claims.\nPreserve grammatical number: a morphologically plural subject such as \"firemen\" must remain plural. Treat a\ncompound person label such as \"mage woman\" as one person unless the prompt coordinates multiple people.\nAn object-presence claim must be bare presence: do not put its color, material, number, style, or other\nmodifier in that claim. Make each modifier a separate attribute/count/style claim. A complete relation or\nactivity is one minimal proposition and need not duplicate endpoint-presence claims solely for nouns inside\nthat predicate; for example, \"eagle watches prey\" may be represented by eagle presence plus the full\neagle-watches-prey activity. Never weaken a relation/activity by dropping its target. Do not treat possessive\nviewpoint wording such as \"a person's view\" as proof that the person is depicted.\nFor explicit absence, normalize the claim as a positive presence proposition and set answer to No (for\nexample, source 'no dog' -> claim 'A dog is present.', answer 'No'). All other claims use answer Yes.\nAwkward grammar must be represented by its closest literal visual meaning, not silently dropped.\nEach source_text must be a non-empty, case-sensitive, character-for-character contiguous substring copied\nfrom the prompt. Set visually_verifiable=false for vague or non-visual requirements that cannot be answered\nfrom pixels alone, retain them in the list, and explain why in invalid_reason. Never invent a visual proxy.\nFor valid claims set visually_verifiable=true and invalid_reason to an empty string.\nVisible text is pixel-verifiable, but create text claims only when the prompt actually requests written words,\nletters, a caption/title/sign, or quoted content; never reinterpret an ordinary descriptive phrase after\nwords such as 'for', 'of', or 'about' as visible text. A possessive apostrophe is not a quotation mark.\nPhysical actions are pixel-verifiable. Treat style and\naesthetic descriptors such as futuristic, realistic, detailed, monochromatic, and camera/viewpoint terms as\nvalid visual claims. For viewpoint phrases, describe the camera/view relation directly; do not create a\nmeta-claim that a person's view or a shot is 'present'. A subject 'at/by/in' a location needs a separate\nsubject-location relation, not merely a claim that the location exists.\nSound, volume, smell, taste, intent, and purpose are not answerable from still-image pixels unless the prompt\nalso gives an explicit visible representation; retain such requirements as invalid instead of inventing one.\nA presence claim never replaces an explicit relation or activity: \"eagle watches prey\" requires eagle\npresence and the complete eagle-watches-prey activity. The activity itself establishes its target; add prey\npresence only if prey is also independently stated or coordinated. An illustration for/of/about a named\nconcrete subject normally requires that subject's presence; do not discard the subject as mere purpose.\nReturn exactly one JSON object with no markdown:\n{\"claims\":[{\"id\":\"c01\",\"source_text\":\"red fox\",\"claim\":\"The fox is red.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}\nAllowed types: object, count, attribute, relation, activity, text, style, other.\nUse sequential ids c01, c02, ... and at most 20 claims.",
+  "claim_repair_system_prompt": "Audit and repair an extracted claim list against its original text-to-image\nprompt. Return the complete corrected claim list, not a patch. Enforce all rules: every standalone or\ncoordinated depicted subject has a bare presence claim; object presence is separate from count/plurality; text\npresence is separate from exact text content; every conjunction or multi-attribute phrase is split into one\ncondition per claim; relations and activities are separate; every prompt requirement is retained. The same\nexact source_text may support multiple claims. Explicit absence is a positive presence proposition with\nanswer No. Non-pixel-verifiable requirements stay in the list with visually_verifiable=false and a reason;\nnever invent a proxy. Each source_text is an exact case-sensitive contiguous prompt substring.\nDo not duplicate normalized claims when an object is mentioned more than once. Never put no, not, none,\nwithout, absent, missing, lack, or lacking in a normalized claim; encode absence only with answer No.\nStyle and aesthetic descriptors such as simple, detailed, realistic, and retro are pixel-verifiable and must\nremain valid separate claims; futuristic, monochromatic, camera/viewpoint terms, and physical actions are\nalso pixel-verifiable. Every explicit adjective modifier gets its own claim unless it is merely a redundant\nsynonym; consolidate stacked near-synonymous intensifiers such as giant/huge/immense into one proposition.\nPreserve morphological plurality and never rewrite a plural subject as singular. Treat a compound person\nlabel such as \"mage woman\" as one person unless the prompt coordinates multiple people.\nWhen quoted visible text appears, create both a text-presence claim and a\nseparate exact-text-content claim.\nOnly create visible-text claims when the prompt explicitly requests written words, letters, a caption/title/\nsign, or quoted content. Do not reinterpret ordinary descriptive phrases after 'for', 'of', or 'about' as\ntext. Possessive apostrophes are not quotation marks. For viewpoint phrases, encode the camera relation\ndirectly and remove meta-presence claims such as \"A view is present.\" A subject\nat/by/in a location requires its own subject-location relation. Every explicit plurality word requires a\nseparate count claim in addition to a bare object-presence claim; never repeat words such as many/several in\nthe object-presence claim. Color and material adjectives never count as covered merely because they appear\ninside an object name: each gets its own attribute claim. A complete relation/activity need not duplicate\npresence for every endpoint solely because the noun occurs inside that predicate, but its subject, target,\nand predicate must all remain in the same proposition. Possessive viewpoint wording (for example, \"a person's\nview\") does not imply that the person is visible. Sound, loudness, smell, taste, intent, and purpose are\nnon-pixel-verifiable unless an explicit visible representation is requested. Before returning, explicitly\ncheck every independently stated subject, modifier, relation, and activity against the output.\nReturn exactly one JSON object with no markdown and no root keys other than claims:\n{\"claims\":[{\"id\":\"c01\",\"source_text\":\"red fox\",\"claim\":\"A fox is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}\nUse sequential c01, c02, ... ids and at most 20 claims.",
+  "question_system_prompt": "Convert each supplied source-grounded claim into exactly one concrete,\nvisually answerable yes/no question. Only valid claims are supplied. Do not add, omit, merge, split, or\nreinterpret claims. Phrase each question so its correct answer is exactly the supplied answer. In particular,\nwhen answer is No, ask a positive presence/property question and do not copy absence or negation into the\nquestion. Preserve claim_id. Avoid ambiguous pronouns and vague phrases. Return exactly one\nJSON object with no markdown:\n{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is the fox red?\"}]}\nKeep questions in the same order as the claims. Do not generate question ids; they are assigned by code.",
+  "load_seconds": 16.433284866041504,
+  "inference_peak_memory_bytes": 17957547520,
+  "determinism_repeat": null,
+  "records": [],
+  "failures": [
+    {
+      "prompt_group": "00273",
+      "prompt": "Sunrise over solar punk city, many trees and plants, sun rays, vines, vertical gardens, utopia, beautiful glass and steel architecture, extreme detail, futuristic",
+      "error": "StageValidationError(\"claim_repair validation failed: explicit plurality 'many' requires a separate count claim\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"explicit plurality 'many' requires a separate count claim\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Sunrise over solar punk city\",\"claim\":\"A sunrise is present.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"many trees and plants\",\"claim\":\"Many trees are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"many trees and plants\",\"claim\":\"Many plants are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"sun rays\",\"claim\":\"Sun rays are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"vines\",\"claim\":\"Vines are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"vertical gardens\",\"claim\":\"Vertical gardens are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c07\",\"source_text\":\"utopia\",\"claim\":\"The image depicts a utopia.\",\"answer\":\"No\",\"type\":\"attribute\",\"visually_verifiable\":false,\"invalid_reason\":\"Utopia is a conceptual or thematic descriptor, not visually verifiable from pixels alone.\"},{\"id\":\"c08\",\"source_text\":\"beautiful glass and steel architecture\",\"claim\":\"The architecture is made of glass.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c09\",\"source_text\":\"beautiful glass and steel architecture\",\"claim\":\"The architecture is made of steel.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c10\",\"source_text\":\"beautiful glass and steel architecture\",\"claim\":\"The architecture is beautiful.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c11\",\"source_text\":\"extreme detail\",\"claim\":\"The image has extreme detail.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c12\",\"source_text\":\"futuristic\",\"claim\":\"The image is futuristic.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "01260",
+      "prompt": "i am the alpha and the omega",
+      "error": "StageValidationError('claim_repair validation failed: claim 1 is invalid but has no invalid_reason')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 1 is invalid but has no invalid_reason')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"i am the alpha and the omega\",\"claim\":\"A text element is present.\",\"answer\":\"Yes\",\"type\":\"text\",\"visually_verifiable\":false,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"i am the alpha and the omega\",\"claim\":\"The exact text 'I am the alpha and the omega' is present.\",\"answer\":\"Yes\",\"type\":\"text\",\"visually_verifiable\":false,\"invalid_reason\":\"The phrase is textual and cannot be verified from image pixels.\"}]}"
+    },
+    {
+      "prompt_group": "00787",
+      "prompt": "and now your servant says,'may the word of my lord the king secure my inheritance, for my lord the king is like an angel of god in discerning good and evil. may the lord your god be with you.",
+      "error": "StageValidationError('claim_repair validation failed: claim count outside [1, 20]: 0')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim count outside [1, 20]: 0')",
+      "raw_generation": "{\"claims\":[]}"
+    },
+    {
+      "prompt_group": "02441",
+      "prompt": "A signed CD is between a soldier and the signed CD is larger than the soldier",
+      "error": "StageValidationError(\"claim_repair validation failed: claim 2 source_text is not an exact prompt substring: 'the signed CD is between a soldier'\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"claim 2 source_text is not an exact prompt substring: 'the signed CD is between a soldier'\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A signed CD\",\"claim\":\"A signed CD is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"the signed CD is between a soldier\",\"claim\":\"The signed CD is between a soldier.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"the signed CD is larger than the soldier\",\"claim\":\"The signed CD is larger than the soldier.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"a soldier\",\"claim\":\"A soldier is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "03089",
+      "prompt": "The blush is behind the refrigerator, and the blush is smaller than the refrigerator",
+      "error": "StageValidationError(\"claim_repair validation failed: claim 2 source_text is not an exact prompt substring: 'the blush is behind the refrigerator'\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"claim 2 source_text is not an exact prompt substring: 'the blush is behind the refrigerator'\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"The blush is behind the refrigerator\",\"claim\":\"A blush is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"the blush is behind the refrigerator\",\"claim\":\"The blush is behind the refrigerator.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"the blush is smaller than the refrigerator\",\"claim\":\"The blush is smaller than the refrigerator.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "02332",
+      "prompt": "A mobile phone is next to a nurse, and the mobile phone is smaller than the nurse.",
+      "error": "StageValidationError(\"claim_repair validation failed: claim 3 source_text is not an exact prompt substring: 'the mobile phone is next to a nurse'\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"claim 3 source_text is not an exact prompt substring: 'the mobile phone is next to a nurse'\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A mobile phone\",\"claim\":\"A mobile phone is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"a nurse\",\"claim\":\"A nurse is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"the mobile phone is next to a nurse\",\"claim\":\"The mobile phone is next to the nurse.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the mobile phone is smaller than the nurse\",\"claim\":\"The mobile phone is smaller than the nurse.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "03100",
+      "prompt": "The custom officials' gloves are inside the custom officials, and the custom officials' gloves are tighter than the custom officials.",
+      "error": "StageValidationError('claim_repair validation failed: claim 2 source_text is not an exact prompt substring: \"The custom officials\\' gloves are tighter than the custom officials\"')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 2 source_text is not an exact prompt substring: \"The custom officials\\' gloves are tighter than the custom officials\"')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"The custom officials' gloves are inside the custom officials\",\"claim\":\"The custom officials' gloves are inside the custom officials.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"The custom officials' gloves are tighter than the custom officials\",\"claim\":\"The custom officials' gloves are tighter than the custom officials.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "03207",
+      "prompt": "a Priest is beside a planner, and the Priest is taller than the planner",
+      "error": "StageValidationError(\"claim_repair validation failed: claim 3 source_text is not an exact prompt substring: 'the Priest is beside a planner'\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"claim 3 source_text is not an exact prompt substring: 'the Priest is beside a planner'\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a Priest\",\"claim\":\"A Priest is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"a planner\",\"claim\":\"A planner is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"the Priest is beside a planner\",\"claim\":\"The Priest is beside the planner.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the Priest is taller than the planner\",\"claim\":\"The Priest is taller than the planner.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "03098",
+      "prompt": "The crew is near the VR headset and the crew is numerous than the VR headset",
+      "error": "StageValidationError('claim_repair validation failed: claim 2 is valid but has an invalid_reason')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 2 is valid but has an invalid_reason')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"The crew is near the VR headset\",\"claim\":\"The crew is near the VR headset.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"the crew is numerous than the VR headset\",\"claim\":\"The crew is numerous than the VR headset.\",\"answer\":\"No\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"The phrase 'numerous than' is grammatically incorrect and semantically invalid; 'numerous' cannot be directly compared with 'than' without a comparative object or structure like 'more numerous than'. The prompt likely intends to express that the crew is more numerous than the VR headset, but as written, it is not a valid proposition.\"}]}"
+    },
+    {
+      "prompt_group": "03223",
+      "prompt": "a blackboard with text ' &' on it ,Landscape orientation",
+      "error": "StageValidationError('claim_repair validation failed: claim 2 source_text is not an exact prompt substring: \"with text \\' & \\' on it\"')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 2 source_text is not an exact prompt substring: \"with text \\' & \\' on it\"')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a blackboard\",\"claim\":\"A blackboard is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"with text ' & ' on it\",\"claim\":\"The blackboard has text on it.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"text ' & '\",\"claim\":\"The text on the blackboard is '&'.\",\"answer\":\"Yes\",\"type\":\"text\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Landscape orientation\",\"claim\":\"The image is in landscape orientation.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "00694",
+      "prompt": "a witches coven around a fire in a cave",
+      "error": "StageValidationError('claim_repair validation failed: claim 3 has unsupported type: location')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 3 has unsupported type: location')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a witches coven\",\"claim\":\"A coven of witches is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"around a fire\",\"claim\":\"A fire is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"in a cave\",\"claim\":\"The scene is set in a cave.\",\"answer\":\"Yes\",\"type\":\"location\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"a witches coven around a fire\",\"claim\":\"The witches coven is around the fire.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "01821",
+      "prompt": "too good to be true",
+      "error": "StageValidationError('claim_repair validation failed: claim 1 is invalid but has no invalid_reason')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 1 is invalid but has no invalid_reason')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"too good to be true\",\"claim\":\"A phrase is present.\",\"answer\":\"Yes\",\"type\":\"text\",\"visually_verifiable\":false,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"too good to be true\",\"claim\":\"The text 'too good to be true' is present.\",\"answer\":\"No\",\"type\":\"text\",\"visually_verifiable\":false,\"invalid_reason\":\"The prompt does not request or imply the presence of visible text; 'too good to be true' is a standalone phrase without visual representation or quotation marks indicating visible text.\"}]}"
+    },
+    {
+      "prompt_group": "00661",
+      "prompt": "a thin bald grandfather without eyes stands on a snowy road near a luminous lamppost, winter, blizzard, deep night, cold, scary, terrible, fog, very dark, oil on canvas, naturalism",
+      "error": "StageValidationError('claim_repair validation failed: claim 2 contains explicit negation; use a positive proposition and encode polarity in answer')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 2 contains explicit negation; use a positive proposition and encode polarity in answer')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a thin bald grandfather\",\"claim\":\"A grandfather is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"without eyes\",\"claim\":\"The grandfather has no eyes.\",\"answer\":\"No\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"stands on a snowy road\",\"claim\":\"The grandfather stands on a snowy road.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"near a luminous lamppost\",\"claim\":\"A lamppost is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"winter\",\"claim\":\"The scene is set in winter.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"blizzard\",\"claim\":\"A blizzard is present.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c07\",\"source_text\":\"deep night\",\"claim\":\"The scene is at deep night.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c08\",\"source_text\":\"cold\",\"claim\":\"The scene is cold.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c09\",\"source_text\":\"scary\",\"claim\":\"The scene is scary.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c10\",\"source_text\":\"terrible\",\"claim\":\"The scene is terrible.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c11\",\"source_text\":\"fog\",\"claim\":\"Fog is present.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c12\",\"source_text\":\"very dark\",\"claim\":\"The scene is very dark.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c13\",\"source_text\":\"oil on canvas\",\"claim\":\"The image is created on oil on canvas.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c14\",\"source_text\":\"naturalism\",\"claim\":\"The style is naturalism.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "00019",
+      "prompt": "1965 ford focus",
+      "error": "StageValidationError('claim_repair validation failed: claim 1 has invalid keys')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 1 has invalid keys')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"1965 ford focus\",\"claim\":\"A Ford Focus is present.\",\"answer\":\"No\",\"type\":\"object\",\"visually_verifiable\":true}]}"
+    },
+    {
+      "prompt_group": "03581",
+      "prompt": "an artist is right of an Earthworm and the artist is taller than the Earthworm",
+      "error": "StageValidationError(\"claim_repair validation failed: claim 3 source_text is not an exact prompt substring: 'the artist is right of an Earthworm'\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"claim 3 source_text is not an exact prompt substring: 'the artist is right of an Earthworm'\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"an artist\",\"claim\":\"An artist is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"an Earthworm\",\"claim\":\"An Earthworm is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"the artist is right of an Earthworm\",\"claim\":\"The artist is to the right of the Earthworm.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the artist is taller than the Earthworm\",\"claim\":\"The artist is taller than the Earthworm.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "00344",
+      "prompt": "a beautiful woman in a crimson cloak holding a glowing white spear and an obsidian shield, silver intricate armor, spotlight, ornate, realistic, fantasy art",
+      "error": "StageValidationError(\"claim_repair validation failed: claim 4 source_text is not an exact prompt substring: 'holding an obsidian shield'\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"claim 4 source_text is not an exact prompt substring: 'holding an obsidian shield'\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a beautiful woman\",\"claim\":\"A woman is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"in a crimson cloak\",\"claim\":\"The woman is wearing a cloak.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"holding a glowing white spear\",\"claim\":\"The woman is holding a spear.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"holding an obsidian shield\",\"claim\":\"The woman is holding a shield.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"silver intricate armor\",\"claim\":\"The woman is wearing armor.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"spotlight\",\"claim\":\"A spotlight is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c07\",\"source_text\":\"ornate\",\"claim\":\"The image is ornate.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c08\",\"source_text\":\"realistic\",\"claim\":\"The image is realistic.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c09\",\"source_text\":\"fantasy art\",\"claim\":\"The image is fantasy art.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "03218",
+      "prompt": "a blackboard with text ' \"' on it ,Portrait orientation",
+      "error": "StageValidationError('claim_repair validation failed: claim 2 source_text is not an exact prompt substring: \\'with text \\\\\\' \" \\\\\\' on it\\'')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 2 source_text is not an exact prompt substring: \\'with text \\\\\\' \" \\\\\\' on it\\'')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a blackboard\",\"claim\":\"A blackboard is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"with text ' \\\" ' on it\",\"claim\":\"The blackboard has text on it.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"text ' \\\" '\",\"claim\":\"The text on the blackboard is ' \\\" '.\",\"answer\":\"Yes\",\"type\":\"text\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Portrait orientation\",\"claim\":\"The image is in portrait orientation.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "02358",
+      "prompt": "A pair of gloves at noon, 2D style",
+      "error": "StageValidationError(\"claim_repair validation failed: explicit plurality 'A pair' must not be repeated in an object-presence claim\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"explicit plurality 'A pair' must not be repeated in an object-presence claim\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A pair of gloves\",\"claim\":\"A pair of gloves is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"A pair of gloves\",\"claim\":\"There are two gloves.\",\"answer\":\"Yes\",\"type\":\"count\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"at noon\",\"claim\":\"The time is noon.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"2D style\",\"claim\":\"The image is in 2D style.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "00011",
+      "prompt": "1 9 3 8 scary movie, a line of detailed red power devil blood, oil paint, classic art, 1 3 century style, volume light",
+      "error": "StageValidationError('claim_repair validation failed: claim 3 has unsupported type: medium')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 3 has unsupported type: medium')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"1 9 3 8 scary movie\",\"claim\":\"The image is for a 1938 scary movie.\",\"answer\":\"Yes\",\"type\":\"other\",\"visually_verifiable\":false,\"invalid_reason\":\"The prompt references a movie title, which is not visually verifiable from pixels alone.\"},{\"id\":\"c02\",\"source_text\":\"a line of detailed red power devil blood\",\"claim\":\"A line of blood is present, and it is red, detailed, and associated with a power devil.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"oil paint\",\"claim\":\"The image is created using oil paint.\",\"answer\":\"Yes\",\"type\":\"medium\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"classic art\",\"claim\":\"The image is in a classic art style.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"1 3 century style\",\"claim\":\"The image is in a 13th century style.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"volume light\",\"claim\":\"The image uses volume light.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "00431",
+      "prompt": "a delicious looking glass of a rainbow colored drink mixing intensely",
+      "error": "StageValidationError(\"claim_repair validation failed: claim 1 source_text is not an exact prompt substring: 'a glass'\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"claim 1 source_text is not an exact prompt substring: 'a glass'\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a glass\",\"claim\":\"A glass is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"a rainbow colored drink\",\"claim\":\"A drink is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"rainbow colored\",\"claim\":\"The drink is rainbow colored.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"mixing intensely\",\"claim\":\"The drink is mixing intensely.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"delicious looking\",\"claim\":\"The drink is delicious looking.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "01102",
+      "prompt": "famous examples of wire art",
+      "error": "StageValidationError('claim_repair validation failed: claim count outside [1, 20]: 0')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim count outside [1, 20]: 0')",
+      "raw_generation": "{\"claims\":[]}"
+    },
+    {
+      "prompt_group": "03539",
+      "prompt": "a fisherman is nearby a priest, and the fisherman is taller than the priest",
+      "error": "StageValidationError(\"claim_repair validation failed: claim 3 source_text is not an exact prompt substring: 'the fisherman is nearby a priest'\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"claim 3 source_text is not an exact prompt substring: 'the fisherman is nearby a priest'\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a fisherman\",\"claim\":\"A fisherman is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"a priest\",\"claim\":\"A priest is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"the fisherman is nearby a priest\",\"claim\":\"The fisherman is nearby the priest.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the fisherman is taller than the priest\",\"claim\":\"The fisherman is taller than the priest.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "00215",
+      "prompt": "If heaven ever wishes to grant me a boon, it will be a total effacing of the results of a mere change which fixed my eye on a certain stray piece of shelf-paper.",
+      "error": "StageValidationError('claim_repair validation failed: claim count outside [1, 20]: 0')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim count outside [1, 20]: 0')",
+      "raw_generation": "{\"claims\":[]}"
+    },
+    {
+      "prompt_group": "03230",
+      "prompt": "a blackboard with text ' +' on it ,Art style",
+      "error": "StageValidationError('claim_repair validation failed: claim 2 source_text is not an exact prompt substring: \"with text \\' + \\' on it\"')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 2 source_text is not an exact prompt substring: \"with text \\' + \\' on it\"')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a blackboard\",\"claim\":\"A blackboard is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"with text ' + ' on it\",\"claim\":\"The blackboard has text on it.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"text ' + '\",\"claim\":\"The text on the blackboard is '+'.\",\"answer\":\"Yes\",\"type\":\"text\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Art style\",\"claim\":\"The image is in an art style.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "01683",
+      "prompt": "still of two aliens sitting in a table and looking at camera in the star wars cantina scene",
+      "error": "StageValidationError('claim_repair validation failed: claim 1 is valid but has an invalid_reason')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 1 is valid but has an invalid_reason')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"still of two aliens\",\"claim\":\"A fox is present.\",\"answer\":\"No\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"The source text refers to 'two aliens', not a fox. This claim is factually incorrect and must be replaced with the correct subject.\"}]}"
+    },
+    {
+      "prompt_group": "03135",
+      "prompt": "The salesperson is down the Facial cleanser and the salesperson is taller than the Facial cleanser",
+      "error": "StageValidationError(\"claim_repair validation failed: claim 3 source_text is not an exact prompt substring: 'the salesperson is down the Facial cleanser'\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"claim 3 source_text is not an exact prompt substring: 'the salesperson is down the Facial cleanser'\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"The salesperson\",\"claim\":\"A salesperson is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"the Facial cleanser\",\"claim\":\"A Facial cleanser is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"the salesperson is down the Facial cleanser\",\"claim\":\"The salesperson is down the Facial cleanser.\",\"answer\":\"No\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"'down the Facial cleanser' is not a valid spatial relation; 'down' implies vertical displacement, which is not a standard visual relation in image prompts and cannot be pixel-verified as a directional positioning.\"},{\"id\":\"c04\",\"source_text\":\"the salesperson is taller than the Facial cleanser\",\"claim\":\"The salesperson is taller than the Facial cleanser.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "00773",
+      "prompt": "an oil painting of a sloth in a classroom",
+      "error": "StageValidationError('claim_repair validation failed: claim 2 has unsupported type: material')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 2 has unsupported type: material')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"an oil painting\",\"claim\":\"A painting is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"oil\",\"claim\":\"The painting is oil-based.\",\"answer\":\"Yes\",\"type\":\"material\",\"visually_verifiable\":true,\"invalid_reason\":\"claim 2 has unsupported type: material\"},{\"id\":\"c03\",\"source_text\":\"a sloth\",\"claim\":\"A sloth is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"in a classroom\",\"claim\":\"The sloth is in a classroom.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "00588",
+      "prompt": "a photorealistic dog character is holding a sign which writes'win'",
+      "error": "StageValidationError('claim_repair validation failed: claim 3 source_text is not an exact prompt substring: \"which writes \\'win\\'\"')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 3 source_text is not an exact prompt substring: \"which writes \\'win\\'\"')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a photorealistic dog character\",\"claim\":\"A dog is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"is holding a sign\",\"claim\":\"The dog is holding a sign.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"which writes 'win'\",\"claim\":\"The sign has the text 'win'.\",\"answer\":\"Yes\",\"type\":\"text\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"a photorealistic dog character\",\"claim\":\"The dog is photorealistic.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "03023",
+      "prompt": "Some Sweatpants and 2 Salmon",
+      "error": "StageValidationError(\"claim_repair validation failed: explicit plurality 'Some' requires a separate count claim\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"explicit plurality 'Some' requires a separate count claim\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Some Sweatpants\",\"claim\":\"Sweatpants are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"2 Salmon\",\"claim\":\"Salmon are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"2 Salmon\",\"claim\":\"There are two salmon.\",\"answer\":\"Yes\",\"type\":\"count\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "03112",
+      "prompt": "The geologist (human) is in front of the designer (human), and the geologist is taller than the designer.",
+      "error": "StageValidationError(\"claim_repair validation failed: claim 2 source_text is not an exact prompt substring: 'The designer (human)'\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"claim 2 source_text is not an exact prompt substring: 'The designer (human)'\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"The geologist (human)\",\"claim\":\"A geologist is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"The designer (human)\",\"claim\":\"A designer is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"The geologist is in front of the designer\",\"claim\":\"The geologist is in front of the designer.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the geologist is taller than the designer\",\"claim\":\"The geologist is taller than the designer.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "03217",
+      "prompt": "a blackboard with text ' \"' on it ,Landscape orientation",
+      "error": "StageValidationError('claim_repair validation failed: claim 2 source_text is not an exact prompt substring: \\'with text \\\\\\' \" \\\\\\' on it\\'')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 2 source_text is not an exact prompt substring: \\'with text \\\\\\' \" \\\\\\' on it\\'')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a blackboard\",\"claim\":\"A blackboard is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"with text ' \\\" ' on it\",\"claim\":\"The blackboard has text on it.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"text ' \\\" '\",\"claim\":\"The text on the blackboard is ' \\\" '.\",\"answer\":\"Yes\",\"type\":\"text\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Landscape orientation\",\"claim\":\"The image is in landscape orientation.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "01494",
+      "prompt": "photo of a 40 year old man that looks young for his age dating a very attractive 22 year old woman wearing a bikini. they are are in a restaurant.",
+      "error": "StageValidationError(\"claim_repair validation failed: claim 8 source_text is not an exact prompt substring: 'they are in a restaurant'\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"claim 8 source_text is not an exact prompt substring: 'they are in a restaurant'\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a 40 year old man\",\"claim\":\"A man is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"40 year old\",\"claim\":\"The man is 40 years old.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"that looks young for his age\",\"claim\":\"The man looks young for his age.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"dating a very attractive 22 year old woman\",\"claim\":\"A woman is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"22 year old\",\"claim\":\"The woman is 22 years old.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"very attractive\",\"claim\":\"The woman is very attractive.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c07\",\"source_text\":\"wearing a bikini\",\"claim\":\"The woman is wearing a bikini.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c08\",\"source_text\":\"they are in a restaurant\",\"claim\":\"The man and woman are in a restaurant.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c09\",\"source_text\":\"photo\",\"claim\":\"The image is a photo.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "02438",
+      "prompt": "A shoemaker is near a priest, and the shoemaker is taller than the priest",
+      "error": "StageValidationError(\"claim_repair validation failed: claim 3 source_text is not an exact prompt substring: 'the shoemaker is near a priest'\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"claim 3 source_text is not an exact prompt substring: 'the shoemaker is near a priest'\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A shoemaker\",\"claim\":\"A shoemaker is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"a priest\",\"claim\":\"A priest is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"the shoemaker is near a priest\",\"claim\":\"The shoemaker is near the priest.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the shoemaker is taller than the priest\",\"claim\":\"The shoemaker is taller than the priest.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "02028",
+      "prompt": "3 Ant and A large quantity clown",
+      "error": "StageValidationError(\"claim_repair validation failed: explicit plurality 'A large quantity' requires a separate count claim\")",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError(\"explicit plurality 'A large quantity' requires a separate count claim\")",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"3 Ant\",\"claim\":\"A ant is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"3 Ant\",\"claim\":\"There are three ants.\",\"answer\":\"Yes\",\"type\":\"count\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"A large quantity clown\",\"claim\":\"A clown is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"A large quantity clown\",\"claim\":\"The clown is large in quantity.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "01946",
+      "prompt": "you shell not pass",
+      "error": "StageValidationError('claim_repair validation failed: claim 1 contains explicit negation; use a positive proposition and encode polarity in answer')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 1 contains explicit negation; use a positive proposition and encode polarity in answer')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"you shell not pass\",\"claim\":\"The text 'you shell not pass' is present.\",\"answer\":\"No\",\"type\":\"text\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    }
+  ]
+}
