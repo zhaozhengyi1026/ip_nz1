@@ -1475,3 +1475,9 @@
 
 - CPU 作业 `615940` 再次在脚本执行前 0 秒以 signal 53（exit `0:53`）失败，说明 CPU 分区异常仍存在；停止继续提交 CPU 作业。
 - 改在本机仓库所在 D 盘运行同一选择性 Range 下载器，目标为 `data/evalmuse_replacement_400/images`，报告暂存于仓库内 `Temp`。该路径不占 C 盘；只下载 manifest 指定的 400 个 ZIP 成员，完成后使用 rsync 上传 SuperPOD。
+
+### 400-image 推理作业准备
+
+- 将 atomic scorer 扩展为兼容冻结 schema-v9 全量产物：有成功 question record 的 365 个样本照常逐问题评分；35 个显式 question-generation failure 保留为零问题、空分数和 `atomic_failure_count=1`，不伪造问题或静默删除样本。
+- 全量运行不声称做过人工 prompt audit；未提供 `--question-audit` 时，artifact 明确记录 `question_review_mode=automatic_schema_v9_contract`，coverage flag 仅表示确定性的 source-span coverage 是否为 1.0。
+- 新增三个独立 batch 脚本：Qwen3-VL holistic、Gemma-3 holistic、Qwen3-VL atomic。三者使用同一 400-row manifest 和图像根目录，可在图片上传并验证后并行提交；当前本地 `py_compile`、`git diff --check` 及 48/48 测试通过。

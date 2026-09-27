@@ -30,7 +30,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--image-root", type=Path, required=True)
     parser.add_argument("--questions", type=Path, required=True)
-    parser.add_argument("--question-audit", type=Path, required=True)
+    parser.add_argument("--question-audit", type=Path)
+    parser.add_argument("--allow-question-generation-failures", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--revision", default=DEFAULT_REVISION)
@@ -140,8 +141,16 @@ def main() -> None:
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required")
     rows = read_rows(args.manifest)
-    questions_by_group = load_questions(args.questions)
-    audit_by_group = load_audit(args.question_audit)
+    question_artifact = json.loads(args.questions.read_text(encoding="utf-8"))
+    questions_by_group = {
+        record["prompt_group"]: record for record in question_artifact["records"]
+    }
+    if len(questions_by_group) != len(question_artifact["records"]):
+        raise ValueError("duplicate prompt_group in question artifact")
+    question_failures_by_group = {
+        failure["prompt_group"]: failure for failure in question_artifact.get("failures", [])
+    }
+    audit_by_group = load_audit(args.question_audit) if args.question_audit else None
     torch.manual_seed(0)
     torch.cuda.manual_seed_all(0)
 
@@ -163,9 +172,46 @@ def main() -> None:
     failures: list[dict[str, Any]] = []
     for row_index, row in enumerate(rows):
         group = row["prompt_group"]
-        if group not in questions_by_group or group not in audit_by_group:
-            raise KeyError(f"missing question or audit record for prompt_group {group}")
-        invalid_ids = set(audit_by_group[group]["invalid_question_ids"])
+        if group not in questions_by_group:
+            if not args.allow_question_generation_failures or group not in question_failures_by_group:
+                raise KeyError(f"missing question record for prompt_group {group}")
+            failure = question_failures_by_group[group]
+            results.append(
+                {
+                    "sample_id": row["sample_id"],
+                    "prompt_group": group,
+                    "generator": row.get("generator", ""),
+                    "img_path": row["img_path"].replace("\\", "/"),
+                    "coverage_pass": False,
+                    "coverage_notes": f"question generation failed: {failure.get('error', '')}",
+                    "atomic_question_count": 0,
+                    "atomic_invalid_count": 0,
+                    "atomic_failure_count": 1,
+                    "atomic_mean_raw": None,
+                    "atomic_min_raw": None,
+                    "questions": [],
+                }
+            )
+            print(
+                f"{row_index + 1}/{len(rows)} {row['sample_id']} "
+                "questions=0 generation_failure=1",
+                flush=True,
+            )
+            continue
+        if audit_by_group is not None:
+            if group not in audit_by_group:
+                raise KeyError(f"missing audit record for prompt_group {group}")
+            invalid_ids = set(audit_by_group[group]["invalid_question_ids"])
+            coverage_pass = bool(audit_by_group[group]["coverage_pass"])
+            coverage_notes = audit_by_group[group]["notes"]
+        else:
+            invalid_ids = set()
+            coverage = questions_by_group[group]["source_coverage"]
+            coverage_pass = coverage["meaningful_character_coverage"] == 1.0
+            coverage_notes = (
+                "automatic schema-v9 contract validation only; "
+                f"meaningful_character_coverage={coverage['meaningful_character_coverage']:.6f}"
+            )
         question_records: list[dict[str, Any]] = []
         with Image.open(safe_image_path(args.image_root, row["img_path"])) as opened:
             image = opened.convert("RGB")
@@ -199,8 +245,8 @@ def main() -> None:
             "prompt_group": group,
             "generator": row.get("generator", ""),
             "img_path": row["img_path"].replace("\\", "/"),
-            "coverage_pass": bool(audit_by_group[group]["coverage_pass"]),
-            "coverage_notes": audit_by_group[group]["notes"],
+            "coverage_pass": coverage_pass,
+            "coverage_notes": coverage_notes,
             "atomic_question_count": len(question_records),
             "atomic_invalid_count": len(invalid_ids),
             "atomic_failure_count": sum(
@@ -228,7 +274,10 @@ def main() -> None:
         "transformers_version": transformers.__version__,
         "question_template": QUESTION_TEMPLATE,
         "question_artifact": str(args.questions),
-        "question_audit": str(args.question_audit),
+        "question_audit": str(args.question_audit) if args.question_audit else None,
+        "question_review_mode": (
+            "prompt_only_audit" if args.question_audit else "automatic_schema_v9_contract"
+        ),
         "yes_token_ids_deduplicated": yes_ids,
         "no_token_ids_deduplicated": no_ids,
         "load_seconds": load_seconds,
