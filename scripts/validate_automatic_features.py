@@ -20,7 +20,7 @@ FORBIDDEN_FIELDS = {
     "error",
     "label",
 }
-REQUIRED_ID_FIELDS = {"sample_id", "prompt_group", "generator"}
+REQUIRED_ID_FIELDS = {"sample_id", "prompt_group", "generator", "atomic_failure"}
 REQUIRED_SCORE_FIELDS = {
     "judge_1_score",
     "judge_2_score",
@@ -31,6 +31,14 @@ REQUIRED_SCORE_FIELDS = {
     "discrepancy",
     "complexity",
 }
+ATOMIC_DEPENDENT_FIELDS = {"atomic_score", "atomic_risk", "discrepancy", "complexity"}
+
+
+def parse_bool(row: dict[str, str], field: str) -> bool:
+    value = row.get(field, "").strip().lower()
+    if value not in {"true", "false"}:
+        raise ValueError(f"field {field!r} must be true or false")
+    return value == "true"
 
 
 def parse_float(row: dict[str, str], field: str) -> float:
@@ -65,14 +73,27 @@ def validate_rows(rows: list[dict[str, str]], tolerance: float = 1e-6) -> dict[s
     mismatch_counts = Counter()
     score_min = {field: float("inf") for field in REQUIRED_SCORE_FIELDS}
     score_max = {field: float("-inf") for field in REQUIRED_SCORE_FIELDS}
+    observed_counts = Counter()
     generator_counts = Counter()
     prompt_groups = set()
 
     for row in rows:
-        values = {field: parse_float(row, field) for field in REQUIRED_SCORE_FIELDS}
+        atomic_failure = parse_bool(row, "atomic_failure")
+        values: dict[str, float] = {}
+        for field in REQUIRED_SCORE_FIELDS:
+            raw = row.get(field, "").strip()
+            if atomic_failure and field in ATOMIC_DEPENDENT_FIELDS:
+                if raw:
+                    mismatch_counts[f"{field}_present_on_atomic_failure"] += 1
+                continue
+            if not raw:
+                mismatch_counts[f"{field}_missing"] += 1
+                continue
+            values[field] = parse_float(row, field)
         for field, value in values.items():
             score_min[field] = min(score_min[field], value)
             score_max[field] = max(score_max[field], value)
+            observed_counts[field] += 1
         for field in (
             "judge_1_score",
             "judge_2_score",
@@ -82,26 +103,31 @@ def validate_rows(rows: list[dict[str, str]], tolerance: float = 1e-6) -> dict[s
             "atomic_risk",
             "discrepancy",
         ):
+            if field not in values:
+                continue
             if not -tolerance <= values[field] <= 1 + tolerance:
                 mismatch_counts[f"{field}_outside_0_1"] += 1
-        if values["complexity"] < 0:
+        if "complexity" in values and values["complexity"] < 0:
             mismatch_counts["negative_complexity"] += 1
 
+        generator_counts[row["generator"]] += 1
+        prompt_groups.add(row["prompt_group"])
+
+        if not {"judge_1_score", "judge_2_score", "audited_score", "disagreement"} <= values.keys():
+            continue
         expected_q = (values["judge_1_score"] + values["judge_2_score"]) / 2
         expected_d = abs(values["judge_1_score"] - values["judge_2_score"])
-        expected_c = abs(values["audited_score"] - values["atomic_score"])
-        expected_atomic_risk = 1 - values["atomic_score"]
         if abs(values["audited_score"] - expected_q) > tolerance:
             mismatch_counts["audited_score_not_judge_mean"] += 1
         if abs(values["disagreement"] - expected_d) > tolerance:
             mismatch_counts["disagreement_mismatch"] += 1
-        if abs(values["discrepancy"] - expected_c) > tolerance:
-            mismatch_counts["discrepancy_mismatch"] += 1
-        if abs(values["atomic_risk"] - expected_atomic_risk) > tolerance:
-            mismatch_counts["atomic_risk_mismatch"] += 1
-
-        generator_counts[row["generator"]] += 1
-        prompt_groups.add(row["prompt_group"])
+        if not atomic_failure and ATOMIC_DEPENDENT_FIELDS <= values.keys():
+            expected_c = abs(values["audited_score"] - values["atomic_score"])
+            expected_atomic_risk = 1 - values["atomic_score"]
+            if abs(values["discrepancy"] - expected_c) > tolerance:
+                mismatch_counts["discrepancy_mismatch"] += 1
+            if abs(values["atomic_risk"] - expected_atomic_risk) > tolerance:
+                mismatch_counts["atomic_risk_mismatch"] += 1
 
     return {
         "valid": not mismatch_counts,
@@ -109,8 +135,14 @@ def validate_rows(rows: list[dict[str, str]], tolerance: float = 1e-6) -> dict[s
         "unique_prompt_groups": len(prompt_groups),
         "generator_counts": dict(sorted(generator_counts.items())),
         "mismatch_counts": dict(sorted(mismatch_counts.items())),
-        "field_min": {field: score_min[field] for field in sorted(score_min)},
-        "field_max": {field: score_max[field] for field in sorted(score_max)},
+        "atomic_failure_rows": sum(parse_bool(row, "atomic_failure") for row in rows),
+        "field_observed_count": dict(sorted(observed_counts.items())),
+        "field_min": {
+            field: score_min[field] if observed_counts[field] else None for field in sorted(score_min)
+        },
+        "field_max": {
+            field: score_max[field] if observed_counts[field] else None for field in sorted(score_max)
+        },
         "tolerance": tolerance,
     }
 

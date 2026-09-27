@@ -66,13 +66,23 @@ def build_feature_rows(
             field="judge_2_score_raw",
             sample_id=sample_id,
         )
-        atomic_score = _probability(
-            atomic_row["atomic_mean_raw"], field="atomic_mean_raw", sample_id=sample_id
-        )
-        atomic_min = _probability(
-            atomic_row["atomic_min_raw"], field="atomic_min_raw", sample_id=sample_id
-        )
         holistic_mean = (score_1 + score_2) / 2
+        atomic_failure = atomic_row.get("atomic_mean_raw") is None
+        atomic_score: float | str
+        atomic_min: float | str
+        discrepancy: float | str
+        if atomic_failure:
+            atomic_score = ""
+            atomic_min = ""
+            discrepancy = ""
+        else:
+            atomic_score = _probability(
+                atomic_row["atomic_mean_raw"], field="atomic_mean_raw", sample_id=sample_id
+            )
+            atomic_min = _probability(
+                atomic_row["atomic_min_raw"], field="atomic_min_raw", sample_id=sample_id
+            )
+            discrepancy = abs(holistic_mean - atomic_score)
         rows.append(
             {
                 "sample_id": sample_id,
@@ -86,11 +96,12 @@ def build_feature_rows(
                 "holistic_mean_raw_uncalibrated": holistic_mean,
                 "disagreement_raw_uncalibrated": abs(score_1 - score_2),
                 "atomic_mean_raw": atomic_score,
-                "discrepancy_raw_uncalibrated": abs(holistic_mean - atomic_score),
+                "discrepancy_raw_uncalibrated": discrepancy,
                 "atomic_min_raw": atomic_min,
                 "atomic_question_count": atomic_row["atomic_question_count"],
                 "atomic_invalid_count": atomic_row["atomic_invalid_count"],
                 "atomic_failure_count": atomic_row["atomic_failure_count"],
+                "atomic_failure": str(atomic_failure).lower(),
                 "atomic_question_coverage_pass": str(atomic_row["coverage_pass"]).lower(),
             }
         )

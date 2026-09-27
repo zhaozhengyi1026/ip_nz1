@@ -27,6 +27,7 @@ def feature(
         "audited_score": str(audited_score),
         "judge_1_score": str(judge_1_score),
         "judge_2_score": str(judge_2_score),
+        "atomic_failure": "false",
     }
 
 
@@ -54,6 +55,23 @@ class SelectionTests(unittest.TestCase):
         first = select(rows, "random", budget=4, seed=9, alpha=0.5)
         second = select(rows, "random", budget=4, seed=9, alpha=0.5)
         self.assertEqual(first, second)
+
+    def test_all_methods_share_failure_stratum_without_imputation(self):
+        rows = [feature(str(i), i / 10, 1 - i / 10) for i in range(8)]
+        for index in (6, 7):
+            rows[index]["atomic_failure"] = "true"
+            rows[index]["atomic_risk"] = ""
+            rows[index]["discrepancy"] = ""
+            rows[index]["complexity"] = ""
+        selections = [select(rows, method, 4, seed=7, alpha=0.5) for method in (
+            "random", "disagreement", "atomic_only", "discrepancy", "combined"
+        )]
+        failure_ids = [
+            {item["sample_id"] for item in selection if item["selection_stratum"] == "atomic_failure"}
+            for selection in selections
+        ]
+        self.assertTrue(all(ids == failure_ids[0] for ids in failure_ids))
+        self.assertEqual(len(failure_ids[0]), 1)
 
 
 class EvaluationTests(unittest.TestCase):

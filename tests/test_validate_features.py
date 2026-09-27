@@ -16,6 +16,7 @@ def valid_row(sample_id="a"):
         "atomic_risk": "0.6",
         "discrepancy": "0.3",
         "complexity": "4",
+        "atomic_failure": "false",
     }
 
 
@@ -41,6 +42,23 @@ class AutomaticFeatureValidationTests(unittest.TestCase):
     def test_rejects_duplicate_ids(self):
         with self.assertRaisesRegex(ValueError, "unique"):
             validate_rows([valid_row(), valid_row()])
+
+    def test_atomic_failure_requires_blank_atomic_features(self):
+        row = valid_row()
+        row["atomic_failure"] = "true"
+        for field in ("atomic_score", "atomic_risk", "discrepancy", "complexity"):
+            row[field] = ""
+        report = validate_rows([row])
+        self.assertTrue(report["valid"])
+        self.assertEqual(report["atomic_failure_rows"], 1)
+
+    def test_atomic_failure_rejects_fabricated_atomic_score(self):
+        row = valid_row()
+        row["atomic_failure"] = "true"
+        row["atomic_risk"] = row["discrepancy"] = row["complexity"] = ""
+        report = validate_rows([row])
+        self.assertFalse(report["valid"])
+        self.assertEqual(report["mismatch_counts"]["atomic_score_present_on_atomic_failure"], 1)
 
 
 if __name__ == "__main__":

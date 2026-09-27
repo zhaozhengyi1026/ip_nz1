@@ -1481,3 +1481,10 @@
 - 将 atomic scorer 扩展为兼容冻结 schema-v9 全量产物：有成功 question record 的 365 个样本照常逐问题评分；35 个显式 question-generation failure 保留为零问题、空分数和 `atomic_failure_count=1`，不伪造问题或静默删除样本。
 - 全量运行不声称做过人工 prompt audit；未提供 `--question-audit` 时，artifact 明确记录 `question_review_mode=automatic_schema_v9_contract`，coverage flag 仅表示确定性的 source-span coverage 是否为 1.0。
 - 新增三个独立 batch 脚本：Qwen3-VL holistic、Gemma-3 holistic、Qwen3-VL atomic。三者使用同一 400-row manifest 和图像根目录，可在图片上传并验证后并行提交；当前本地 `py_compile`、`git diff --check` 及 48/48 测试通过。
+
+### Atomic 失败处理政策预冻结
+
+- 在未读取任何人工标签的前提下，冻结 `research/atomic_failure_policy_v1.md`：保留全 400 样本；35 条 question-generation failure 显式标记 `atomic_failure=true`，所有 atomic 派生分数保持为空，禁止填 0、均值或其他伪造值。
+- 主比较对所有方法采用相同 atomic-availability 分层：失败层预算按 `floor(B*N_f/N+0.5)` 分配，并固定用 seed `6910` 产生所有方法共享的 label-blind 子集；完整层才按各方法的声明信号排序。另要求报告共同 365 样本的 complete-case 敏感性和失败层事后错误率。
+- `build_smoke_features.py`、`validate_automatic_features.py` 与 `select_for_audit.py` 已落实该政策：失败行保留为空值；验证器拒绝在失败行伪造 atomic 值；选择输出记录 stratum 和 stratum rank。
+- 新增 `scripts/validate_image_manifest.py`：在上传前后逐一核对 manifest、download report、文件大小、CRC32、SHA-256 与 Pillow 解码。相关测试均使用仓库内 `Temp`，不占 C 盘；全套测试现为 `53/53`，`git diff --check` 通过。

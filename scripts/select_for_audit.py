@@ -27,6 +27,7 @@ FORBIDDEN_LABEL_FIELDS = {
     "error",
     "is_error",
 }
+ATOMIC_FAILURE_STRATUM_SEED = 6910
 
 
 def read_rows(path: Path) -> list[dict[str, str]]:
@@ -58,6 +59,33 @@ def numeric_column(rows: list[dict[str, str]], name: str) -> list[float]:
     return values
 
 
+def atomic_failure(row: dict[str, str]) -> bool:
+    value = row.get("atomic_failure", "false").strip().lower()
+    if value not in {"true", "false"}:
+        raise ValueError("atomic_failure must be true or false")
+    return value == "true"
+
+
+def _rank_rows(
+    rows: list[dict[str, str]], method: str, seed: int, alpha: float
+) -> list[tuple[int, float | None]]:
+    """Rank one stratum. Atomic failures are never passed to this function."""
+    if method == "random":
+        rng = random.Random(seed)
+        indices = list(range(len(rows)))
+        rng.shuffle(indices)
+        return [(index, None) for index in indices]
+    if method == "combined":
+        disagreement = percentile_ranks(numeric_column(rows, "disagreement"))
+        discrepancy = percentile_ranks(numeric_column(rows, "discrepancy"))
+        scores = [alpha * d + (1.0 - alpha) * c for d, c in zip(disagreement, discrepancy)]
+    else:
+        if method not in METHOD_FEATURES:
+            raise ValueError(f"unknown method: {method}")
+        scores = numeric_column(rows, METHOD_FEATURES[method][0])
+    return sorted(enumerate(scores), key=lambda item: (-item[1], rows[item[0]]["sample_id"]))
+
+
 def percentile_ranks(values: list[float]) -> list[float]:
     """Average-tie ranks scaled to [0, 1]."""
     n = len(values)
@@ -86,34 +114,40 @@ def select(
     if not 0.0 <= alpha <= 1.0:
         raise ValueError("alpha must be in [0, 1]")
 
-    if method == "random":
-        rng = random.Random(seed)
-        indices = list(range(len(rows)))
-        rng.shuffle(indices)
-        ranked = [(index, None) for index in indices]
-    elif method == "combined":
-        disagreement = percentile_ranks(numeric_column(rows, "disagreement"))
-        discrepancy = percentile_ranks(numeric_column(rows, "discrepancy"))
-        scores = [alpha * d + (1.0 - alpha) * c for d, c in zip(disagreement, discrepancy)]
-        ranked = sorted(
-            enumerate(scores), key=lambda item: (-item[1], rows[item[0]]["sample_id"])
-        )
-    else:
-        if method not in METHOD_FEATURES:
-            raise ValueError(f"unknown method: {method}")
-        feature = METHOD_FEATURES[method][0]
-        scores = numeric_column(rows, feature)
-        ranked = sorted(
-            enumerate(scores), key=lambda item: (-item[1], rows[item[0]]["sample_id"])
-        )
+    available = [(index, row) for index, row in enumerate(rows) if not atomic_failure(row)]
+    failed = [(index, row) for index, row in enumerate(rows) if atomic_failure(row)]
+
+    # Frozen label-blind missingness policy: every method receives the same
+    # proportional failure-stratum budget. No missing atomic score is imputed.
+    failed_budget = math.floor(budget * len(failed) / len(rows) + 0.5)
+    failed_budget = min(failed_budget, len(failed))
+    available_budget = budget - failed_budget
+    if available_budget > len(available):
+        overflow = available_budget - len(available)
+        available_budget -= overflow
+        failed_budget += overflow
+
+    available_rows = [row for _, row in available]
+    available_ranked = _rank_rows(available_rows, method, seed, alpha)
+    rng = random.Random(ATOMIC_FAILURE_STRATUM_SEED)
+    failed_positions = list(range(len(failed)))
+    rng.shuffle(failed_positions)
+
+    ranked: list[tuple[int, float | None, str, int]] = []
+    for stratum_rank, (position, score) in enumerate(available_ranked[:available_budget], 1):
+        ranked.append((available[position][0], score, "atomic_available", stratum_rank))
+    for stratum_rank, position in enumerate(failed_positions[:failed_budget], 1):
+        ranked.append((failed[position][0], None, "atomic_failure", stratum_rank))
 
     selected = []
-    for rank, (index, score) in enumerate(ranked[:budget], start=1):
+    for rank, (index, score, stratum, stratum_rank) in enumerate(ranked, start=1):
         selected.append(
             {
                 "sample_id": rows[index]["sample_id"],
                 "rank": rank,
                 "selection_score": "" if score is None else round(float(score), 12),
+                "selection_stratum": stratum,
+                "stratum_rank": stratum_rank,
             }
         )
     return selected
@@ -122,7 +156,10 @@ def select(
 def write_csv(path: Path, rows: list[dict[str, object]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["sample_id", "rank", "selection_score"])
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=["sample_id", "rank", "selection_score", "selection_stratum", "stratum_rank"],
+        )
         writer.writeheader()
         writer.writerows(rows)
 
@@ -158,7 +195,13 @@ def main() -> None:
             "budget": selected_budget,
             "budget_fraction_actual": selected_budget / len(rows),
             "seed": args.seed if args.method == "random" else None,
+            "atomic_failure_stratum_seed": ATOMIC_FAILURE_STRATUM_SEED,
             "alpha": args.alpha if args.method == "combined" else None,
+            "missingness_policy": "proportional_atomic_failure_stratum_v1",
+            "atomic_failure_pool_size": sum(atomic_failure(row) for row in rows),
+            "atomic_failure_selected": sum(
+                row["selection_stratum"] == "atomic_failure" for row in selected
+            ),
         }
         args.metadata.parent.mkdir(parents=True, exist_ok=True)
         args.metadata.write_text(json.dumps(metadata, indent=2), encoding="utf-8")

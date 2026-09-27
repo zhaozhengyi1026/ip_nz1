@@ -74,6 +74,24 @@ class BuildSmokeFeatureTests(unittest.TestCase):
                 {"a": atomic()},
             )
 
+    def test_preserves_atomic_generation_failure_without_fabricated_score(self):
+        failed = atomic()
+        failed["atomic_mean_raw"] = None
+        failed["atomic_min_raw"] = None
+        failed["atomic_question_count"] = 0
+        failed["atomic_failure_count"] = 1
+        rows = build_feature_rows(
+            self.artifact_1,
+            {"a": holistic(0.2)},
+            self.artifact_2,
+            {"a": holistic(0.4)},
+            {"a": failed},
+        )
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["atomic_failure"], "true")
+        self.assertEqual(rows[0]["atomic_mean_raw"], "")
+        self.assertEqual(rows[0]["discrepancy_raw_uncalibrated"], "")
+
 
 if __name__ == "__main__":
     unittest.main()
