@@ -1,0 +1,11 @@
+{
+  "valid": true,
+  "manifest_rows": 400,
+  "unique_sample_ids": 400,
+  "unique_image_paths": 400,
+  "total_bytes": 516017404,
+  "formats": {
+    "PNG": 400
+  },
+  "download_report_checked": true
+}

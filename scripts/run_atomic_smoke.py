@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import binascii
 import csv
+import hashlib
 import json
 import platform
 import time
@@ -23,6 +24,10 @@ DEFAULT_REVISION = "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
 YES_VARIANTS = ("Yes", " yes", "YES")
 NO_VARIANTS = ("No", " no", "NO")
 QUESTION_TEMPLATE = "Answer the following question about the image. Answer Yes or No. {question}"
+
+
+def file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def parse_args() -> argparse.Namespace:
@@ -288,6 +293,8 @@ def main() -> None:
         "transformers_version": transformers.__version__,
         "question_template": QUESTION_TEMPLATE,
         "question_artifact": str(args.questions),
+        "question_artifact_sha256": file_sha256(args.questions),
+        "manifest_sha256": file_sha256(args.manifest),
         "question_audit": str(args.question_audit) if args.question_audit else None,
         "question_review_mode": (
             "prompt_only_audit" if args.question_audit else "automatic_schema_v9_contract"

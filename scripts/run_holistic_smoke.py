@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import platform
@@ -31,6 +32,10 @@ QUESTION = (
     "attributes in the prompt below? Ignore purely aesthetic preference unless "
     "the prompt explicitly requests a style. Answer Yes or No. Prompt: {prompt}"
 )
+
+
+def file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def parse_args() -> argparse.Namespace:
@@ -341,6 +346,7 @@ def main() -> None:
         "torch_version": torch.__version__,
         "transformers_version": transformers.__version__,
         "question_template": QUESTION,
+        "manifest_sha256": file_sha256(args.manifest),
         "answer_token_variants": variants,
         "yes_token_ids_deduplicated": yes_ids,
         "no_token_ids_deduplicated": no_ids,

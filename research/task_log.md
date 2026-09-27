@@ -1494,3 +1494,15 @@
 - 独立预检确认冻结 question artifact 为 schema v9、365 records + 35 failures、400 个唯一组；三个 400-image 作业的环境、挂载、manifest、image root 与输出路径一致。
 - 加固 atomic scorer 的 question loader：检查 schema、records/failures 类型、跨 section 重复组和 manifest/artifact 组集合精确一致；同时保留旧 schema-v1 smoke artifact 和同 prompt 多图片的兼容性，避免全量功能破坏既有 smoke 复现。
 - 新增三项 loader 回归测试后，全套测试为 `56/56`；`py_compile` 与 `git diff --check` 通过。
+
+### 400 张图片下载完成与本地强校验
+
+- 本机 D 盘选择性下载完成，产出 400 个 manifest 指定成员；未下载完整 54.5 GB ZIP。逐文件报告归档为 `research/artifacts/evalmuse-replacement-400-download-local.json`，SHA-256 为 `d8e0631ab0f33d2f13bff4b4ddd11ba6fefb2876456300fcc59d2242da39748e`。
+- 使用 `validate_image_manifest.py` 对 400 个样本逐项核对 manifest 路径/ID、download report、文件大小、CRC32、SHA-256 和 Pillow 解码；结果 400/400 有效、全部为 PNG、总大小 `516,017,404` bytes。报告为 `evalmuse_replacement_400_image_validation_local.json`。
+- 单路 rsync 实测约 0.18 MB/s；在保留已完成文件后按互不重叠的 19 个 generator 目录拆为 4 个并行 rsync 分片，仍严格使用 rsync，不并发写同一目标文件。上传完成后将在 SuperPOD 再运行同一逐文件强校验。
+
+### 无标签生产推理 bundle validator
+
+- 新增 `scripts/validate_inference_bundle.py`，用于三路推理结束后、任何标签解封前严格检查：400-row identity/覆盖、模型与 revision、有限概率与 Yes/No mass、repeat/batch consistency、365+35 question lineage、atomic 成功/失败映射及汇总算术。
+- Qwen/Gemma holistic artifact 现写入 manifest SHA-256；atomic artifact 同时写入 manifest 与 frozen question artifact SHA-256。validator 强制核对这些 lineage，并在报告中记录五个输入文件的 SHA-256；报告固定声明 `human_labels_read=false`。
+- 新增 6 项 bundle validator 测试后，全套测试为 `62/62`；`py_compile`、`git diff --check` 通过。此 gate 通过前不得构建冻结 raw feature 表或解封 replacement development labels。
