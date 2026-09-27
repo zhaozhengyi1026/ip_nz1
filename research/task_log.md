@@ -1488,3 +1488,9 @@
 - 主比较对所有方法采用相同 atomic-availability 分层：失败层预算按 `floor(B*N_f/N+0.5)` 分配，并固定用 seed `6910` 产生所有方法共享的 label-blind 子集；完整层才按各方法的声明信号排序。另要求报告共同 365 样本的 complete-case 敏感性和失败层事后错误率。
 - `build_smoke_features.py`、`validate_automatic_features.py` 与 `select_for_audit.py` 已落实该政策：失败行保留为空值；验证器拒绝在失败行伪造 atomic 值；选择输出记录 stratum 和 stratum rank。
 - 新增 `scripts/validate_image_manifest.py`：在上传前后逐一核对 manifest、download report、文件大小、CRC32、SHA-256 与 Pillow 解码。相关测试均使用仓库内 `Temp`，不占 C 盘；全套测试现为 `53/53`，`git diff --check` 通过。
+
+### 图像评分独立预检
+
+- 独立预检确认冻结 question artifact 为 schema v9、365 records + 35 failures、400 个唯一组；三个 400-image 作业的环境、挂载、manifest、image root 与输出路径一致。
+- 加固 atomic scorer 的 question loader：检查 schema、records/failures 类型、跨 section 重复组和 manifest/artifact 组集合精确一致；同时保留旧 schema-v1 smoke artifact 和同 prompt 多图片的兼容性，避免全量功能破坏既有 smoke 复现。
+- 新增三项 loader 回归测试后，全套测试为 `56/56`；`py_compile` 与 `git diff --check` 通过。

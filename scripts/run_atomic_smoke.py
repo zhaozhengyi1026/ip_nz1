@@ -57,12 +57,26 @@ def safe_image_path(root: Path, relative: str) -> Path:
     return result
 
 
-def load_questions(path: Path) -> dict[str, dict[str, Any]]:
+def load_question_artifact(
+    path: Path,
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Load legacy smoke or frozen schema-v9 questions without dropping failures."""
     artifact = json.loads(path.read_text(encoding="utf-8"))
-    result = {record["prompt_group"]: record for record in artifact["records"]}
-    if len(result) != len(artifact["records"]):
-        raise ValueError("duplicate prompt_group in question artifact")
-    return result
+    if artifact.get("schema_version") not in {1, 9}:
+        raise ValueError("question artifact schema_version must be 1 or 9")
+    records = artifact.get("records")
+    failures = artifact.get("failures")
+    if not isinstance(records, list) or not isinstance(failures, list):
+        raise ValueError("question artifact records and failures must be lists")
+    all_items = records + failures
+    groups = [item.get("prompt_group") for item in all_items]
+    if any(not isinstance(group, str) or not group for group in groups):
+        raise ValueError("question artifact contains an item without prompt_group")
+    if len(set(groups)) != len(groups):
+        raise ValueError("duplicate prompt_group across question records/failures")
+    result = {record["prompt_group"]: record for record in records}
+    failure_result = {failure["prompt_group"]: failure for failure in failures}
+    return result, failure_result
 
 
 def load_audit(path: Path) -> dict[str, dict[str, Any]]:
@@ -141,15 +155,15 @@ def main() -> None:
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required")
     rows = read_rows(args.manifest)
-    question_artifact = json.loads(args.questions.read_text(encoding="utf-8"))
-    questions_by_group = {
-        record["prompt_group"]: record for record in question_artifact["records"]
-    }
-    if len(questions_by_group) != len(question_artifact["records"]):
-        raise ValueError("duplicate prompt_group in question artifact")
-    question_failures_by_group = {
-        failure["prompt_group"]: failure for failure in question_artifact.get("failures", [])
-    }
+    questions_by_group, question_failures_by_group = load_question_artifact(args.questions)
+    manifest_groups = [row["prompt_group"] for row in rows]
+    artifact_groups = set(questions_by_group) | set(question_failures_by_group)
+    if set(manifest_groups) != artifact_groups:
+        missing = sorted(set(manifest_groups) - artifact_groups)
+        extra = sorted(artifact_groups - set(manifest_groups))
+        raise ValueError(
+            f"question artifact/manifest group mismatch: missing={missing}, extra={extra}"
+        )
     audit_by_group = load_audit(args.question_audit) if args.question_audit else None
     torch.manual_seed(0)
     torch.cuda.manual_seed_all(0)
