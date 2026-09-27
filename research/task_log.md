@@ -1506,3 +1506,28 @@
 - 新增 `scripts/validate_inference_bundle.py`，用于三路推理结束后、任何标签解封前严格检查：400-row identity/覆盖、模型与 revision、有限概率与 Yes/No mass、repeat/batch consistency、365+35 question lineage、atomic 成功/失败映射及汇总算术。
 - Qwen/Gemma holistic artifact 现写入 manifest SHA-256；atomic artifact 同时写入 manifest 与 frozen question artifact SHA-256。validator 强制核对这些 lineage，并在报告中记录五个输入文件的 SHA-256；报告固定声明 `human_labels_read=false`。
 - 新增 6 项 bundle validator 测试后，全套测试为 `62/62`；`py_compile`、`git diff --check` 通过。此 gate 通过前不得构建冻结 raw feature 表或解封 replacement development labels。
+---
+
+## 2026-09-28 01:52 — 400-image 上传中断点与后续无标签冻结工具
+
+### 当前运行节点
+
+- 本地 400 张 EvalMuse replacement 图片已完成强校验，基准总量为 `400` 个 PNG、`516,017,404` bytes；当前正按互不重叠的 generator 目录通过 rsync 并行上传到 SuperPOD。
+- 本次断点实测远端已有 `298/400` 个文件、`384,269,198` bytes（约 74.5%）；4 路会话中 1 路已正常退出，另外 3 路仍有活动句柄并持续传输，未发现 rsync 错误。上传任务未取消，下一次继续时应先复查这些会话及远端文件数/字节数，不得重复启动整批传输。
+- 图片上传完成后的固定顺序为：运行 SuperPOD 端 `validate_image_manifest.py` 强校验；刷新 `savail`、`squota`、`squeue`；对三个 sbatch 脚本执行 `bash -n` 与 `sbatch --test-only`；再并行提交 Qwen holistic、Gemma holistic、Qwen atomic 三条 GPU 推理任务。
+
+### SuperPOD 代码同步状态
+
+- 已生成并上传增量 Git bundle，并将 SuperPOD 仓库从 `a08727a` fast-forward 到本地已提交节点 `72d08c15c15229ff3550ad9a41d75d55bca3b1bf`；远端仅保留既有未跟踪 `logs/`。
+- 合并前上传的下载报告因会覆盖仓库中的跟踪文件而被可恢复地移动到 `Temp/evalmuse-replacement-400-download-local.premerge.json`，随后合并成功。该副本是本地 CRLF 工作树字节版本，SHA-256 为 `d8e0631ab0f33d2f13bff4b4ddd11ba6fefb2876456300fcc59d2242da39748e`；Git 跟踪的 LF 版本内容等价但文件字节 SHA 不同。远端图片校验应使用仓库跟踪版本中的逐图字段，不把换行差异误判为图片数据差异。
+
+### 无标签原始特征冻结工具
+
+- 按 phase-gap audit 的缺口新增未提交文件 `scripts/build_raw_automatic_features.py` 与 `tests/test_build_raw_automatic_features.py`。工具只接受 manifest、两个 holistic artifact 和一个 atomic artifact；拒绝含人工标签字段的 manifest，并写出 400 行未校准 raw feature CSV 与冻结 receipt。
+- receipt 记录所有输入/输出 SHA-256、question artifact SHA-256、三模型及 revision、脚本 SHA、Git commit/dirty 状态和 `human_labels_read=false`；35 个 question-generation failure 保持 atomic 空值且不插补。对 holistic 持久失败或 atomic 图像推理运行时失败采取 fail-closed。
+- 子任务报告全套 `66/66` 测试、`py_compile` 和 `git diff --check` 通过；主 agent 尚需代码审查后再提交。用户要求此节点起暂不再开启子 agent；当前没有仍在运行的子 agent。
+
+### 数据与标签隔离
+
+- 截至本节点仍未读取 replacement development/test 人工标签；GPU 推理产物必须先通过 `validate_inference_bundle.py`，之后才能构建并冻结 raw automatic features，标签解封仍需后续独立 gate。
+- 用户删除的 proposal PDF 继续保持删除状态，不恢复、不暂存、不改动；测试和临时文件继续只使用仓库内 `Temp`，不占用 C 盘。
