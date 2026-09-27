@@ -1408,3 +1408,28 @@
 - 新增 3 小时 GPU batch 脚本并提交作业 `615470`，对冻结 replacement manifest 的全部 400 条 prompt 运行 schema v9 claim/question 生成。
 - 全量运行期间仍不读取图像或人工标签；预计约 1.5–2 小时。输出保留逐条失败，结束后生成失败专用 manifest 重试，不改变冻结语义。
 - 准备 CPU 分区选择性图像抽取脚本：仅从官方 EvalMuse 分片 ZIP 按 manifest 抽取 400 个成员到 `data/evalmuse_replacement_400/images`，不下载约 54.5 GB 的完整压缩包。
+
+### 图像抽取调度异常
+
+- CPU 作业 `615478`、`615484`、`615488` 均在运行 0 秒、脚本执行前以 `RaisedSignal:53 (Real-time_signal_19)` 失败；前两次落在 intel-02，排除该节点后的第三次落在 intel-01，证明不是单节点或下载器错误。
+- 三次均未创建图像目录、未传输数据、未产生计费工作量。停止继续重试 CPU 分区。
+- 对 normal 分区做 CPU-only `sbatch --test-only` 被 `QOSMinGRES` 拒绝，说明该分区必须请求 GPU；不为下载任务浪费 GPU，也不在登录节点运行长任务。图像抽取暂缓，等待当前全量 claim 作业结束后再检查 CPU 分区或联系集群支持。
+
+---
+
+## 2026-09-27 18:56 — 暂停交互，等待 400-prompt 全量作业
+
+### 当前任务节点
+
+- 用户要求记录断点，并将在作业跑完后通知继续；没有取消或修改远端作业。
+- 冻结的 protocol v2/schema v9 全量作业：Slurm `615470`，normal 分区，节点 dgx-21。
+- 记录时状态 `RUNNING`，elapsed `00:07:55`；已处理 31/400 prompts（日志最后一个成功序号 29，随后 2 条显式失败）。
+- 当前已见失败：`00787` 两轮 repair 后仍为 0 claims；`02441` relation source span 非精确。失败按设计写入最终 artifact，不会阻断其余 prompt。
+- 预期输出：远端 `artifacts/qwen3vl-atomic-claim-questions-replacement-full-615470.json`。作业若含任何逐条失败，终态预计为 `FAILED`/exit 2，但仍应产生包含成功 records 与 failures 的完整 JSON；因此不能只凭 Slurm 的 FAILED 判定产物无效。
+
+### 恢复时立即执行
+
+1. 用 `sacct -j 615470 --format=JobID,State,ExitCode,Elapsed` 核对终态，并检查 stdout 末尾的 records/failures 数。
+2. 用 rsync 回收完整 JSON 到仓库内 `Temp`，计算 SHA-256，核对 schema=9、输入总数=400、records+failures=400、question/claim 映射与 prompt_group 唯一性。
+3. 将完整产物归档到 `research/artifacts`，生成失败专用无标签 manifest；只做冻结语义下的工程重试，不再调整已冻结提示。
+4. 更新本日志并提交同步；随后解决 CPU 分区启动信号 53 问题，再选择性抽取 400 张图进行两个 holistic judge 与 atomic image scoring。
