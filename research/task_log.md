@@ -1196,3 +1196,37 @@
 - v2 已消除结构失败：`03266` 的类型别名兼容修复生效；`00273` 从上一轮的少量合并 claim 增至 15 claims，表明 plurality/count 约束已触发。
 - 结构成功不等于语义门槛通过。`03189` 从 v1 的 6 claims 降至 v2 的 2 claims，存在覆盖率回退风险；当前不得扩展到 400。
 - 下一步是对 20 条 v2 结果做严格 prompt-only 语义审查，重点复核上一轮 7 类错误及新回退，并将审查结果另存为审计产物后再决定是否需要第三轮 canary。
+
+---
+
+## 2026-09-27 00:14–00:28 — replacement canary v2 严格 prompt-only 审查
+
+### 工作与证据
+
+- 按 schema-v6 生成契约和 `protocol_freeze_v1.md` 对 614956 的全部 20 条 prompt、92 claims、91 valid questions 和 1 invalid claim 做逐条审查；未查看图像或任何人工标签。
+- 保存审计产物 `research/artifacts/atomic_claim_question_audit_canary_614956.json`。结构门槛为 20/20，但严格语义门槛只有 7/20；因此 `pipeline_gate_pass=false`。
+- 本轮比 614946 的简要审查更严格地执行冻结契约：每个命名对象必须有独立 presence claim，复合属性必须拆分，object presence 与 count 分离，text presence 与 exact content 分离。由此发现上一轮未列出的契约违规；这不是使用标签调整标准。
+
+### 已确认修复
+
+- `03266` 的 `text_content` 类型别名不再造成结构失败。
+- `00247` 不再把普通 `for ...` 描述误当 visible text；`00273` 的 futuristic 已恢复为可视觉验证；`02383` 已直接测试 postman-at-waterfall 关系；`01260` 不再同时声称 text 且不可像素验证。
+
+### 仍存问题和新回退
+
+- `03189` 从 6 claims 回退到 2 claims，颜色和材质被折叠进对象名；`00726` 也保留复合语义，未完全原子化。
+- `00273` 的确定性 plurality 补全产生了与原 many-object claim 重复的 count 语义；`03266` 的确定性 quoted-text 补全产生重复 text-presence 语义。
+- 多个关系中的命名对象没有独立 presence：`00247` mousetrap、`01691` crib、`02726` prey、`02303` river/sky、`01952` boys、`02383` waterfall。
+- `00578` 将 viewpoint 短语误解成画面中存在 person；`01641` 把不可从静态像素回答的 sound/loudness 标成有效；`01260` 仍未拆分 text presence 与 exact content。
+
+### 决定
+
+- 不扩展到 400，也不解封任何标签。
+- 下一步只做无标签的协议实现修复：确定性语义去重与 plurality 分离、命名对象 completeness 检查、复合属性拆分检查、viewpoint/non-visual 约束；随后重跑相同 20-prompt canary。
+
+### canary v3 前的实现修复
+
+- quoted-text 确定性补全改为按语义识别 text presence：即使模型将“The blackboard has text”标为 `attribute`，也不再额外生成重复的 generic text-presence claim；exact content 仍必须由 `text` claim 表达。
+- plurality 验证器除要求独立 `count` claim 外，现拒绝 object-presence claim 再次携带 `many/several/...`，从程序层阻止“Many trees are present”与“There are many trees”重复计分。
+- 加强 initial/repair 契约：object presence 必须是裸 presence；颜色、材质、数量和样式独立；关系两端对象均需独立 presence；`a person's view` 不代表人物可见；声音、音量、气味、味觉、意图和目的默认不能从静态像素回答。
+- 新增两项回归测试，并修正最终 quoted-text 验证器与语义 presence 识别的一致性。全套测试 40/40 通过，`py_compile` 和 `git diff --check` 通过。

@@ -1,0 +1,116 @@
+{
+  "source_artifact": "qwen3vl-atomic-claim-questions-replacement-canary-614956.json",
+  "review_scope": "first 20 replacement prompts and generated claim/question artifacts only",
+  "review_basis": "schema-v6 prompt contract and protocol_freeze_v1; every named object gets a separate presence claim, compound attributes are split, object presence is separate from count, text presence is separate from exact content, and meta-viewpoint claims are forbidden",
+  "image_or_human_label_used": false,
+  "pipeline_gate_pass": false,
+  "strict_pass_count": 7,
+  "strict_failure_count": 13,
+  "structural_failure_count": 0,
+  "prompt_reviews": {
+    "02548": {
+      "pass": true,
+      "note": "Oiler presence, location, style, weather, breeze, and temporal setting are all represented separately."
+    },
+    "03189": {
+      "pass": false,
+      "note": "Regression from six claims to two: violet/satin and charcoal/leather are folded into object names instead of separate color and material claims."
+    },
+    "03408": {
+      "pass": true,
+      "note": "Blackboard, exact Life content, font, and separate visible-text presence are retained."
+    },
+    "03119": {
+      "pass": true,
+      "note": "Both named objects and the below/larger relations are covered."
+    },
+    "03456": {
+      "pass": true,
+      "note": "Blackboard, exact Pure content, font, and separate visible-text presence are retained."
+    },
+    "00247": {
+      "pass": false,
+      "note": "The prior false visible-text interpretation is gone, but mousetrap is a named depicted subject and has no object-presence claim; the whole phrase is instead retained only as non-visual purpose."
+    },
+    "03266": {
+      "pass": false,
+      "note": "The type alias no longer causes structural failure, but c02 and deterministic c05 are duplicate text-presence propositions; exact symbol content is separate in c03."
+    },
+    "01691": {
+      "pass": false,
+      "note": "Crib is a named object used only inside the baby-in-crib relation and lacks its required separate presence claim."
+    },
+    "00064": {
+      "pass": true,
+      "note": "Space ship presence, futuristic style, spatial setting, and close-up framing are separated."
+    },
+    "01641": {
+      "pass": false,
+      "note": "The physical salting action is now retained, but sing louder sound is converted into visually-verifiable sound/loudness claims that cannot be answered from still-image pixels; the awkward source phrase is not represented safely."
+    },
+    "02726": {
+      "pass": false,
+      "note": "Prey is a named object referenced by the watching relation but lacks a separate presence claim."
+    },
+    "02793": {
+      "pass": true,
+      "note": "Both objects have separate presence, color, and material claims."
+    },
+    "00273": {
+      "pass": false,
+      "note": "Plurality enforcement added count claims, but c03/c14 and c04/c15 now duplicate the same many-trees/many-plants proposition instead of separating bare object presence from count; architecture also lacks a separate object-presence claim."
+    },
+    "02465": {
+      "pass": true,
+      "note": "Staff presence, staff-at-Brook relation, Impressionism, and sunny-afternoon setting are covered."
+    },
+    "02303": {
+      "pass": false,
+      "note": "River and sky are named objects used in relations but have no separate presence claims."
+    },
+    "01952": {
+      "pass": false,
+      "note": "Boys is a named object/group used in a relation but has no separate presence claim."
+    },
+    "00578": {
+      "pass": false,
+      "note": "The vague view-presence claim was removed, but a person's view was incorrectly converted into a claim that a person is visibly present; the prompt specifies viewpoint, not a depicted person."
+    },
+    "02383": {
+      "pass": false,
+      "note": "The postman-at-waterfall relation is now directly tested, but waterfall still lacks the separately required object-presence claim."
+    },
+    "01260": {
+      "pass": false,
+      "note": "The exact phrase is now marked pixel-verifiable, resolving the prior internal contradiction, but exact text content is not separated from a generic visible-text presence claim."
+    },
+    "00726": {
+      "pass": false,
+      "note": "Isometric and fantasy-scene semantics remain merged in c01, while fancy, square, and tile-presentation semantics remain merged in c04; this violates atomic splitting of compound requirements."
+    }
+  },
+  "known_issue_resolution": {
+    "resolved": [
+      "03266 structural type-alias failure",
+      "00247 ordinary phrase hallucinated as visible text",
+      "00273 futuristic marked non-visual",
+      "02383 subject-location relation omitted",
+      "01260 text marked non-pixel-verifiable"
+    ],
+    "partially_resolved_or_replaced": [
+      "01641 retained the salting action but introduced non-pixel-verifiable sound/loudness as valid claims",
+      "00273 added count claims but created semantic duplicates",
+      "00578 removed the meta-view claim but hallucinated visible person presence",
+      "03266 became structurally valid but contains duplicate text-presence semantics"
+    ]
+  },
+  "summary": {
+    "records_generated": 20,
+    "claims": 92,
+    "valid_questions": 91,
+    "invalid_claims": 1,
+    "deterministic_repairs": 3,
+    "mean_claims_per_prompt": 4.6,
+    "decision": "Do not expand to 400. Add label-free deterministic semantic normalization/validation for compound attributes, object-presence completeness, plurality separation, and text-presence deduplication; revise viewpoint and non-visual rules, then rerun the same canary."
+  }
+}

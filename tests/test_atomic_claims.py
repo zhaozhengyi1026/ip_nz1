@@ -126,6 +126,27 @@ class AtomicClaimTests(unittest.TestCase):
                 {"claims": [{"id": "c01", "source_text": "many trees", "claim": "Trees are present.", "answer": "Yes", "type": "object", "visually_verifiable": True, "invalid_reason": ""}]},
             )
 
+    def test_quoted_text_presence_can_be_attribute_typed(self):
+        prompt = "a blackboard with text 'GO' on it"
+        value = {"claims": [
+            {"id": "c01", "source_text": "with text 'GO' on it", "claim": "The blackboard has text on it.", "answer": "Yes", "type": "attribute", "visually_verifiable": True, "invalid_reason": ""},
+            {"id": "c02", "source_text": "'GO'", "claim": "The visible text reads 'GO'.", "answer": "Yes", "type": "text", "visually_verifiable": True, "invalid_reason": ""},
+        ]}
+        expanded, repairs = expand_quoted_text_claims(prompt, value)
+        self.assertEqual(repairs, [])
+        self.assertEqual(len(validate_claims(prompt, expanded)), 2)
+
+    def test_plurality_must_not_be_duplicated_in_object_presence(self):
+        prompt = "many trees"
+        with self.assertRaisesRegex(ValueError, "must not be repeated"):
+            validate_claims(
+                prompt,
+                {"claims": [
+                    {"id": "c01", "source_text": "many trees", "claim": "Many trees are present.", "answer": "Yes", "type": "object", "visually_verifiable": True, "invalid_reason": ""},
+                    {"id": "c02", "source_text": "many trees", "claim": "There are many trees.", "answer": "Yes", "type": "count", "visually_verifiable": True, "invalid_reason": ""},
+                ]},
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

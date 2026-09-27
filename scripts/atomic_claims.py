@@ -31,9 +31,20 @@ def expand_quoted_text_claims(
     for match in re.finditer(r"(['\"])(.+?)\1", prompt):
         quoted = match.group(0)
         content = match.group(2)
+        # A model occasionally labels a generic text-presence proposition as an
+        # attribute (for example, "The blackboard has text on it").  Presence is
+        # semantic, not type-specific, so consider every claim here.  Exact
+        # content still has to be represented by a text claim.
         text_claims = [item for item in claims if item.get("type") == "text"]
-        has_content = any(content.casefold() in str(item.get("claim", "")).casefold() for item in text_claims)
-        has_presence = any(content.casefold() not in str(item.get("claim", "")).casefold() for item in text_claims)
+        has_content = any(
+            content.casefold() in str(item.get("claim", "")).casefold()
+            for item in text_claims
+        )
+        has_presence = any(
+            "text" in str(item.get("claim", "")).casefold()
+            and content.casefold() not in str(item.get("claim", "")).casefold()
+            for item in claims
+        )
         if not has_presence:
             claims.append(
                 {
@@ -139,21 +150,47 @@ def validate_claims(
         )
     quoted_text = re.findall(r"(['\"])(.+?)\1", prompt)
     if enforce_semantic_contract and quoted_text:
-        text_claims = [claim for claim in claims if claim["type"] == "text"]
-        if len(text_claims) < 2:
-            raise ValueError(
-                "prompt with quoted visible text requires separate text-presence and exact-content claims"
+        for _, content in quoted_text:
+            has_content = any(
+                claim["type"] == "text"
+                and content.casefold() in claim["claim"].casefold()
+                for claim in claims
             )
+            has_presence = any(
+                "text" in claim["claim"].casefold()
+                and content.casefold() not in claim["claim"].casefold()
+                for claim in claims
+            )
+            if not has_presence or not has_content:
+                raise ValueError(
+                    "prompt with quoted visible text requires separate text-presence and exact-content claims"
+                )
     if enforce_semantic_contract:
         for match in PLURALITY_PATTERN.finditer(prompt):
-            if not any(
-                claim["type"] == "count"
+            count_claims = [
+                claim
+                for claim in claims
+                if claim["type"] == "count"
                 and claim["source_start"] <= match.start()
                 and claim["source_end"] >= match.end()
-                for claim in claims
-            ):
+            ]
+            if not count_claims:
                 raise ValueError(
                     f"explicit plurality {match.group(0)!r} requires a separate count claim"
+                )
+            overlapping_object_claims = [
+                claim
+                for claim in claims
+                if claim["type"] == "object"
+                and claim["source_start"] <= match.start()
+                and claim["source_end"] >= match.end()
+            ]
+            if any(
+                PLURALITY_PATTERN.search(claim["claim"])
+                for claim in overlapping_object_claims
+            ):
+                raise ValueError(
+                    f"explicit plurality {match.group(0)!r} must not be repeated in an object-presence claim"
                 )
     return claims
 
