@@ -1,0 +1,31 @@
+{
+  "source_artifact": "qwen3vl-atomic-claim-questions-replacement-canary2-615438.json",
+  "review_scope": "replacement manifest prompt offsets 20 through 39 and generated artifacts only",
+  "image_or_human_label_used": false,
+  "structural_success_count": 17,
+  "structural_failure_count": 3,
+  "minimal_proposition_pass_count": 14,
+  "minimal_proposition_failure_count": 6,
+  "successful_record_claims": 76,
+  "successful_record_valid_questions": 74,
+  "successful_record_invalid_claims": 2,
+  "semantic_failure_notes": {
+    "02644": "Partial obstruction loses the Handbag target and asks only whether the book obstructs something.",
+    "01662": "Plural meat cubes is weakened to the presence of a single meat cube.",
+    "02441": "Signed is omitted and the malformed but explicit between relation is not retained."
+  },
+  "structural_failure_notes": {
+    "02882": "Second repair repeats oiler and machinery presence claims exactly; the raw output is otherwise semantically complete and can be safely exact-deduplicated.",
+    "00787": "Initial extraction returns an empty list for a long bare textual statement instead of retaining one invalid non-visual requirement.",
+    "01829": "The raw output is semantically complete but uses the safe type alias viewpoint for a top-view claim."
+  },
+  "protocol_finding": "Requiring separate presence for every relation/activity endpoint is not minimal atomic decomposition: the relation proposition already entails and tests both endpoints, and separate presences systematically double-weight nouns. Future audits use minimal independent propositions: standalone/coordinate subjects get presence; a full relation/activity need not duplicate endpoint presence unless existence is independently requested.",
+  "job": {
+    "id": "615438",
+    "state": "FAILED",
+    "exit_code": "2:0",
+    "elapsed": "00:05:40"
+  },
+  "artifact_sha256": "a666a84319de1e655465a1c8ac7a17f6a21308f258c3583b1c5f0b10fc227a65",
+  "decision": "Revise to minimal independent propositions, exact-deduplicate repeated normalized claims, normalize viewpoint to style, keep zero-claim extraction as a visible failure, and validate on a third disjoint 20-prompt canary."
+}

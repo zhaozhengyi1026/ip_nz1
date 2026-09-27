@@ -32,13 +32,14 @@ DEFAULT_REVISION = "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
 CLAIM_SYSTEM_PROMPT = """Extract every explicit requirement from a text-to-image prompt.
 Use only the prompt. Do not infer image content. Include every named object, absence, count or plurality,
 attribute, spatial/comparative relation, activity, visible text, medium, and style tag. Create a separate
-object-presence claim for every named object even when it also appears in a relation. Split conjunctions
-and compound descriptions into one claim per condition; the same source_text may support multiple claims.
+object-presence claim for every standalone or coordinated depicted subject. Split conjunctions and compound
+descriptions into one claim per condition; the same source_text may support multiple claims.
 An object-presence claim must be bare presence: do not put its color, material, number, style, or other
-modifier in that claim. Make each modifier a separate attribute/count/style claim. A relation never replaces
-the separate presence claims for either endpoint (for example, "eagle watches prey" needs eagle presence,
-prey presence, and watching). Do not treat possessive viewpoint wording such as "a person's view" as proof
-that the person is depicted.
+modifier in that claim. Make each modifier a separate attribute/count/style claim. A complete relation or
+activity is one minimal proposition and need not duplicate endpoint-presence claims solely for nouns inside
+that predicate; for example, "eagle watches prey" may be represented by eagle presence plus the full
+eagle-watches-prey activity. Never weaken a relation/activity by dropping its target. Do not treat possessive
+viewpoint wording such as "a person's view" as proof that the person is depicted.
 For explicit absence, normalize the claim as a positive presence proposition and set answer to No (for
 example, source 'no dog' -> claim 'A dog is present.', answer 'No'). All other claims use answer Yes.
 Awkward grammar must be represented by its closest literal visual meaning, not silently dropped.
@@ -71,8 +72,8 @@ JSON object with no markdown:
 {"questions":[{"claim_id":"c01","question":"Is the fox red?"}]}
 Keep questions in the same order as the claims. Do not generate question ids; they are assigned by code."""
 CLAIM_REPAIR_SYSTEM_PROMPT = """Audit and repair an extracted claim list against its original text-to-image
-prompt. Return the complete corrected claim list, not a patch. Enforce all rules: every named object has its
-own presence claim even if used in another claim; object presence is separate from count/plurality; text
+prompt. Return the complete corrected claim list, not a patch. Enforce all rules: every standalone or
+coordinated depicted subject has a bare presence claim; object presence is separate from count/plurality; text
 presence is separate from exact text content; every conjunction or multi-attribute phrase is split into one
 condition per claim; relations and activities are separate; every prompt requirement is retained. The same
 exact source_text may support multiple claims. Explicit absence is a positive presence proposition with
@@ -90,12 +91,12 @@ text. For viewpoint phrases, encode the camera relation directly and remove meta
 at/by/in a location requires its own subject-location relation. Every explicit plurality word requires a
 separate count claim in addition to a bare object-presence claim; never repeat words such as many/several in
 the object-presence claim. Color and material adjectives never count as covered merely because they appear
-inside an object name: each gets its own attribute claim. A relation never substitutes for either endpoint's
-presence claim. Possessive viewpoint wording (for example, "a person's view") does not imply that the person
-is visible. Sound, loudness, smell, taste, intent, and purpose are non-pixel-verifiable unless an explicit
-visible representation is requested. A newly added endpoint-presence claim never replaces the original
-relation/activity. Before returning, explicitly check every noun/object phrase, every modifier, and every
-relation/activity against the output; all must remain as separate claims where required.
+inside an object name: each gets its own attribute claim. A complete relation/activity need not duplicate
+presence for every endpoint solely because the noun occurs inside that predicate, but its subject, target,
+and predicate must all remain in the same proposition. Possessive viewpoint wording (for example, "a person's
+view") does not imply that the person is visible. Sound, loudness, smell, taste, intent, and purpose are
+non-pixel-verifiable unless an explicit visible representation is requested. Before returning, explicitly
+check every independently stated subject, modifier, relation, and activity against the output.
 Return exactly one JSON object with no markdown and no root keys other than claims:
 {"claims":[{"id":"c01","source_text":"red fox","claim":"A fox is present.","answer":"Yes","type":"object","visually_verifiable":true,"invalid_reason":""}]}
 Use sequential c01, c02, ... ids and at most 20 claims."""
@@ -233,8 +234,8 @@ def generate_one(
             ]
             validation_feedback = (
                 "No structural error remains. Perform a second strict semantic completeness audit. "
-                "For every concrete noun/object phrase require bare presence; retain every original "
-                "relation/activity in addition to both endpoint presences; split every color, material, "
+                "For every independently stated subject require bare presence; retain every original "
+                "relation/activity with its full subject and target; split every color, material, "
                 "count, style, and other modifier; remove viewpoint-person hallucinations; keep non-visual "
                 "requirements invalid. Do not drop any already correct claim."
             )

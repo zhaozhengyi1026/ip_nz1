@@ -1,0 +1,3011 @@
+{
+  "schema_version": 7,
+  "pipeline": "prompt_to_source_grounded_claims_to_questions",
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "dtype": "bfloat16",
+  "device": "NVIDIA H800",
+  "python_version": "3.12.3",
+  "torch_version": "2.8.0a0+34c6371d24.nv25.08",
+  "transformers_version": "5.17.0",
+  "claim_system_prompt": "Extract every explicit requirement from a text-to-image prompt.\nUse only the prompt. Do not infer image content. Include every named object, absence, count or plurality,\nattribute, spatial/comparative relation, activity, visible text, medium, and style tag. Create a separate\nobject-presence claim for every named object even when it also appears in a relation. Split conjunctions\nand compound descriptions into one claim per condition; the same source_text may support multiple claims.\nAn object-presence claim must be bare presence: do not put its color, material, number, style, or other\nmodifier in that claim. Make each modifier a separate attribute/count/style claim. A relation never replaces\nthe separate presence claims for either endpoint (for example, \"eagle watches prey\" needs eagle presence,\nprey presence, and watching). Do not treat possessive viewpoint wording such as \"a person's view\" as proof\nthat the person is depicted.\nFor explicit absence, normalize the claim as a positive presence proposition and set answer to No (for\nexample, source 'no dog' -> claim 'A dog is present.', answer 'No'). All other claims use answer Yes.\nAwkward grammar must be represented by its closest literal visual meaning, not silently dropped.\nEach source_text must be a non-empty, case-sensitive, character-for-character contiguous substring copied\nfrom the prompt. Set visually_verifiable=false for vague or non-visual requirements that cannot be answered\nfrom pixels alone, retain them in the list, and explain why in invalid_reason. Never invent a visual proxy.\nFor valid claims set visually_verifiable=true and invalid_reason to an empty string.\nVisible text is pixel-verifiable, but create text claims only when the prompt actually requests written words,\nletters, a caption/title/sign, or quoted content; never reinterpret an ordinary descriptive phrase after\nwords such as 'for', 'of', or 'about' as visible text. Physical actions are pixel-verifiable. Treat style and\naesthetic descriptors such as futuristic, realistic, detailed, monochromatic, and camera/viewpoint terms as\nvalid visual claims. For viewpoint phrases, describe the camera/view relation directly; do not create a\nmeta-claim that a person's view or a shot is 'present'. A subject 'at/by/in' a location needs a separate\nsubject-location relation, not merely a claim that the location exists.\nSound, volume, smell, taste, intent, and purpose are not answerable from still-image pixels unless the prompt\nalso gives an explicit visible representation; retain such requirements as invalid instead of inventing one.\nA presence claim never replaces an explicit relation or activity: \"eagle watches prey\" requires eagle\npresence, prey presence, and the eagle-watches-prey activity, all three. An illustration for/of/about a named\nconcrete subject normally requires that subject's presence; do not discard the subject as mere purpose.\nReturn exactly one JSON object with no markdown:\n{\"claims\":[{\"id\":\"c01\",\"source_text\":\"red fox\",\"claim\":\"The fox is red.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}\nAllowed types: object, count, attribute, relation, activity, text, style, other.\nUse sequential ids c01, c02, ... and at most 20 claims.",
+  "claim_repair_system_prompt": "Audit and repair an extracted claim list against its original text-to-image\nprompt. Return the complete corrected claim list, not a patch. Enforce all rules: every named object has its\nown presence claim even if used in another claim; object presence is separate from count/plurality; text\npresence is separate from exact text content; every conjunction or multi-attribute phrase is split into one\ncondition per claim; relations and activities are separate; every prompt requirement is retained. The same\nexact source_text may support multiple claims. Explicit absence is a positive presence proposition with\nanswer No. Non-pixel-verifiable requirements stay in the list with visually_verifiable=false and a reason;\nnever invent a proxy. Each source_text is an exact case-sensitive contiguous prompt substring.\nDo not duplicate normalized claims when an object is mentioned more than once. Never put no, not, none,\nwithout, absent, missing, lack, or lacking in a normalized claim; encode absence only with answer No.\nStyle and aesthetic descriptors such as simple, detailed, realistic, and retro are pixel-verifiable and must\nremain valid separate claims; futuristic, monochromatic, camera/viewpoint terms, and physical actions are\nalso pixel-verifiable. When quoted visible text appears, create both a text-presence claim and a\nseparate exact-text-content claim.\nOnly create visible-text claims when the prompt explicitly requests written words, letters, a caption/title/\nsign, or quoted content. Do not reinterpret ordinary descriptive phrases after 'for', 'of', or 'about' as\ntext. For viewpoint phrases, encode the camera relation directly and remove meta-presence claims. A subject\nat/by/in a location requires its own subject-location relation. Every explicit plurality word requires a\nseparate count claim in addition to a bare object-presence claim; never repeat words such as many/several in\nthe object-presence claim. Color and material adjectives never count as covered merely because they appear\ninside an object name: each gets its own attribute claim. A relation never substitutes for either endpoint's\npresence claim. Possessive viewpoint wording (for example, \"a person's view\") does not imply that the person\nis visible. Sound, loudness, smell, taste, intent, and purpose are non-pixel-verifiable unless an explicit\nvisible representation is requested. A newly added endpoint-presence claim never replaces the original\nrelation/activity. Before returning, explicitly check every noun/object phrase, every modifier, and every\nrelation/activity against the output; all must remain as separate claims where required.\nReturn exactly one JSON object with no markdown and no root keys other than claims:\n{\"claims\":[{\"id\":\"c01\",\"source_text\":\"red fox\",\"claim\":\"A fox is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}\nUse sequential c01, c02, ... ids and at most 20 claims.",
+  "question_system_prompt": "Convert each supplied source-grounded claim into exactly one concrete,\nvisually answerable yes/no question. Only valid claims are supplied. Do not add, omit, merge, split, or\nreinterpret claims. Phrase each question so its correct answer is exactly the supplied answer. In particular,\nwhen answer is No, ask a positive presence/property question and do not copy absence or negation into the\nquestion. Preserve claim_id. Avoid ambiguous pronouns and vague phrases. Return exactly one\nJSON object with no markdown:\n{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is the fox red?\"}]}\nKeep questions in the same order as the claims. Do not generate question ids; they are assigned by code.",
+  "load_seconds": 16.07284494896885,
+  "inference_peak_memory_bytes": 17951981568,
+  "determinism_repeat": null,
+  "records": [
+    {
+      "prompt_group": "01944",
+      "prompt": "yellow flower button covered in thin layer of ice",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "yellow flower button",
+          "source_start": 0,
+          "source_end": 20,
+          "claim": "A flower button is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "yellow",
+          "source_start": 0,
+          "source_end": 6,
+          "claim": "The flower button is yellow.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "covered in thin layer of ice",
+          "source_start": 21,
+          "source_end": 49,
+          "claim": "The flower button is covered in ice.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "thin layer of ice",
+          "source_start": 32,
+          "source_end": 49,
+          "claim": "The ice is thin.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "yellow flower button",
+          "source_start": 0,
+          "source_end": 20,
+          "claim": "A flower button is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "yellow",
+          "source_start": 0,
+          "source_end": 6,
+          "claim": "The flower button is yellow.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "covered in thin layer of ice",
+          "source_start": 21,
+          "source_end": 49,
+          "claim": "The flower button is covered in ice.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "thin layer of ice",
+          "source_start": 32,
+          "source_end": 49,
+          "claim": "The ice is thin.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 41,
+        "covered_meaningful_character_count": 41,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 4,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a flower button present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the flower button yellow?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the flower button covered in ice?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the ice thin?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"yellow flower button\",\n      \"claim\": \"A flower button is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"yellow\",\n      \"claim\": \"The flower button is yellow.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"covered in thin layer of ice\",\n      \"claim\": \"The flower button is covered in ice.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"thin layer of ice\",\n      \"claim\": \"The ice is thin.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 708,
+        "generated_token_count": 265,
+        "inference_seconds": 4.713743807049468
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"yellow flower button\",\"claim\":\"A flower button is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"yellow\",\"claim\":\"The flower button is yellow.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"covered in thin layer of ice\",\"claim\":\"The flower button is covered in ice.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"thin layer of ice\",\"claim\":\"The ice is thin.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 854,
+          "generated_token_count": 168,
+          "inference_seconds": 2.7929210290312767
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"yellow flower button\",\"claim\":\"A flower button is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"yellow\",\"claim\":\"The flower button is yellow.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"covered in thin layer of ice\",\"claim\":\"The flower button is covered in ice.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"thin layer of ice\",\"claim\":\"The ice is thin.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 925,
+          "generated_token_count": 168,
+          "inference_seconds": 2.7631541719892994
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a flower button present?\"},{\"claim_id\":\"c02\",\"question\":\"Is the flower button yellow?\"},{\"claim_id\":\"c03\",\"question\":\"Is the flower button covered in ice?\"},{\"claim_id\":\"c04\",\"question\":\"Is the ice thin?\"}]}",
+        "input_token_count": 321,
+        "generated_token_count": 70,
+        "inference_seconds": 1.1800042120739818
+      }
+    },
+    {
+      "prompt_group": "02644",
+      "prompt": "Book (object-other) partial obstruction Handbag (object-cloth&accessories) and the Book (object-other) larger the Handbag (object-cloth&accessories)",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "Book (object-other)",
+          "source_start": 0,
+          "source_end": 19,
+          "claim": "A book is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "partial obstruction",
+          "source_start": 20,
+          "source_end": 39,
+          "claim": "The book partially obstructs something.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Handbag (object-cloth&accessories)",
+          "source_start": 40,
+          "source_end": 74,
+          "claim": "A handbag is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "the Book (object-other) larger the Handbag (object-cloth&accessories)",
+          "source_start": 79,
+          "source_end": 148,
+          "claim": "The book is larger than the handbag.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "Book (object-other)",
+          "source_start": 0,
+          "source_end": 19,
+          "claim": "A book is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "partial obstruction",
+          "source_start": 20,
+          "source_end": 39,
+          "claim": "The book partially obstructs something.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Handbag (object-cloth&accessories)",
+          "source_start": 40,
+          "source_end": 74,
+          "claim": "A handbag is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "the Book (object-other) larger the Handbag (object-cloth&accessories)",
+          "source_start": 79,
+          "source_end": 148,
+          "claim": "The book is larger than the handbag.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 121,
+        "covered_meaningful_character_count": 118,
+        "meaningful_character_coverage": 0.9752066115702479,
+        "valid_claim_meaningful_character_coverage": 0.9752066115702479,
+        "uncovered_fragments": [
+          "Book (object-other) partial obstruction Handbag (object-cloth&accessories) and the Book (object-other) larger the Handbag (object-cloth&accessories)"
+        ],
+        "valid_claim_count": 4,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a book present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the book partially obstruct something?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is a handbag present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the book larger than the handbag?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"Book (object-other)\",\n      \"claim\": \"A book is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"partial obstruction\",\n      \"claim\": \"The book partially obstructs something.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"Handbag (object-cloth&accessories)\",\n      \"claim\": \"A handbag is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"the Book (object-other) larger the Handbag (object-cloth&accessories)\",\n      \"claim\": \"The book is larger than the handbag.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 735,
+        "generated_token_count": 285,
+        "inference_seconds": 4.716720328084193
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Book (object-other)\",\"claim\":\"A book is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"partial obstruction\",\"claim\":\"The book partially obstructs something.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Handbag (object-cloth&accessories)\",\"claim\":\"A handbag is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the Book (object-other) larger the Handbag (object-cloth&accessories)\",\"claim\":\"The book is larger than the handbag.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 900,
+          "generated_token_count": 188,
+          "inference_seconds": 3.136229583993554
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Book (object-other)\",\"claim\":\"A book is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"partial obstruction\",\"claim\":\"The book partially obstructs something.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Handbag (object-cloth&accessories)\",\"claim\":\"A handbag is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the Book (object-other) larger the Handbag (object-cloth&accessories)\",\"claim\":\"The book is larger than the handbag.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 971,
+          "generated_token_count": 188,
+          "inference_seconds": 3.1078019560081884
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a book present?\"},{\"claim_id\":\"c02\",\"question\":\"Does the book partially obstruct something?\"},{\"claim_id\":\"c03\",\"question\":\"Is a handbag present?\"},{\"claim_id\":\"c04\",\"question\":\"Is the book larger than the handbag?\"}]}",
+        "input_token_count": 341,
+        "generated_token_count": 72,
+        "inference_seconds": 1.1937966350233182
+      }
+    },
+    {
+      "prompt_group": "01388",
+      "prompt": "man with a tattoo of a cheeseburger on has face, high quality, high resolution",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "man",
+          "source_start": 0,
+          "source_end": 3,
+          "claim": "A man is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "with a tattoo of a cheeseburger on has face",
+          "source_start": 4,
+          "source_end": 47,
+          "claim": "A tattoo is present on the man's face.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "cheeseburger",
+          "source_start": 23,
+          "source_end": 35,
+          "claim": "The tattoo depicts a cheeseburger.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "high quality",
+          "source_start": 49,
+          "source_end": 61,
+          "claim": "The image is of high quality.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "high resolution",
+          "source_start": 63,
+          "source_end": 78,
+          "claim": "The image is of high resolution.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "man",
+          "source_start": 0,
+          "source_end": 3,
+          "claim": "A man is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "tattoo",
+          "source_start": 11,
+          "source_end": 17,
+          "claim": "A tattoo is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "on has face",
+          "source_start": 36,
+          "source_end": 47,
+          "claim": "The tattoo is on the man's face.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "cheeseburger",
+          "source_start": 23,
+          "source_end": 35,
+          "claim": "The tattoo depicts a cheeseburger.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "high quality",
+          "source_start": 49,
+          "source_end": 61,
+          "claim": "The image is of high quality.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "high resolution",
+          "source_start": 63,
+          "source_end": 78,
+          "claim": "The image is of high resolution.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 63,
+        "covered_meaningful_character_count": 55,
+        "meaningful_character_coverage": 0.873015873015873,
+        "valid_claim_meaningful_character_coverage": 0.873015873015873,
+        "uncovered_fragments": [
+          "man with a tattoo of a cheeseburger on has face"
+        ],
+        "valid_claim_count": 6,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a man present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a tattoo present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the tattoo on the man's face?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Does the tattoo depict a cheeseburger?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the image of high quality?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Is the image of high resolution?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"man\",\n      \"claim\": \"A man is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"with a tattoo of a cheeseburger on has face\",\n      \"claim\": \"A tattoo is present on the man's face.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"cheeseburger\",\n      \"claim\": \"The tattoo depicts a cheeseburger.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"high quality\",\n      \"claim\": \"The image is of high quality.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c05\",\n      \"source_text\": \"high resolution\",\n      \"claim\": \"The image is of high resolution.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 716,
+        "generated_token_count": 334,
+        "inference_seconds": 5.506401685997844
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"man\",\"claim\":\"A man is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"with a tattoo of a cheeseburger on has face\",\"claim\":\"A tattoo is present on the man's face.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"cheeseburger\",\"claim\":\"The tattoo depicts a cheeseburger.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"high quality\",\"claim\":\"The image is of high quality.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"high resolution\",\"claim\":\"The image is of high resolution.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 921,
+          "generated_token_count": 214,
+          "inference_seconds": 3.570194109925069
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"man\",\"claim\":\"A man is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"tattoo\",\"claim\":\"A tattoo is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"on has face\",\"claim\":\"The tattoo is on the man's face.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"cheeseburger\",\"claim\":\"The tattoo depicts a cheeseburger.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"high quality\",\"claim\":\"The image is of high quality.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"high resolution\",\"claim\":\"The image is of high resolution.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 992,
+          "generated_token_count": 245,
+          "inference_seconds": 4.0817665049107745
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a man present?\"},{\"claim_id\":\"c02\",\"question\":\"Is a tattoo present?\"},{\"claim_id\":\"c03\",\"question\":\"Is the tattoo on the man's face?\"},{\"claim_id\":\"c04\",\"question\":\"Does the tattoo depict a cheeseburger?\"},{\"claim_id\":\"c05\",\"question\":\"Is the image of high quality?\"},{\"claim_id\":\"c06\",\"question\":\"Is the image of high resolution?\"}]}",
+        "input_token_count": 396,
+        "generated_token_count": 106,
+        "inference_seconds": 1.764350262004882
+      }
+    },
+    {
+      "prompt_group": "03723",
+      "prompt": "electrician repairs wiring, Extreme close-up",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "electrician",
+          "source_start": 0,
+          "source_end": 11,
+          "claim": "An electrician is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "repairs wiring",
+          "source_start": 12,
+          "source_end": 26,
+          "claim": "The electrician repairs wiring.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Extreme close-up",
+          "source_start": 28,
+          "source_end": 44,
+          "claim": "The image is an extreme close-up.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "electrician",
+          "source_start": 0,
+          "source_end": 11,
+          "claim": "An electrician is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "repairs wiring",
+          "source_start": 12,
+          "source_end": 26,
+          "claim": "The electrician repairs wiring.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Extreme close-up",
+          "source_start": 28,
+          "source_end": 44,
+          "claim": "The image is an extreme close-up.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 38,
+        "covered_meaningful_character_count": 38,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 3,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is an electrician present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the electrician repair wiring?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the image an extreme close-up?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"electrician\",\n      \"claim\": \"An electrician is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"repairs wiring\",\n      \"claim\": \"The electrician repairs wiring.\",\n      \"answer\": \"Yes\",\n      \"type\": \"activity\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"Extreme close-up\",\n      \"claim\": \"The image is an extreme close-up.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 707,
+        "generated_token_count": 200,
+        "inference_seconds": 3.3177542339544743
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"electrician\",\"claim\":\"An electrician is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"repairs wiring\",\"claim\":\"The electrician repairs wiring.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Extreme close-up\",\"claim\":\"The image is an extreme close-up.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 798,
+          "generated_token_count": 126,
+          "inference_seconds": 2.1035974679980427
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"electrician\",\"claim\":\"An electrician is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"repairs wiring\",\"claim\":\"The electrician repairs wiring.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Extreme close-up\",\"claim\":\"The image is an extreme close-up.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 869,
+          "generated_token_count": 126,
+          "inference_seconds": 2.1009894650196657
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is an electrician present?\"},{\"claim_id\":\"c02\",\"question\":\"Does the electrician repair wiring?\"},{\"claim_id\":\"c03\",\"question\":\"Is the image an extreme close-up?\"}]}",
+        "input_token_count": 280,
+        "generated_token_count": 56,
+        "inference_seconds": 0.9293656290974468
+      }
+    },
+    {
+      "prompt_group": "00129",
+      "prompt": "A view of a path that goes down a mountain, sunset, lens flare, clouds overhead",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "A view of a path that goes down a mountain",
+          "source_start": 0,
+          "source_end": 42,
+          "claim": "A path is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "A view of a path that goes down a mountain",
+          "source_start": 0,
+          "source_end": 42,
+          "claim": "The path goes down a mountain.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "sunset",
+          "source_start": 44,
+          "source_end": 50,
+          "claim": "A sunset is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "lens flare",
+          "source_start": 52,
+          "source_end": 62,
+          "claim": "A lens flare is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "clouds overhead",
+          "source_start": 64,
+          "source_end": 79,
+          "claim": "Clouds are present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "clouds overhead",
+          "source_start": 64,
+          "source_end": 79,
+          "claim": "The clouds are overhead.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "A view of a path that goes down a mountain",
+          "source_start": 0,
+          "source_end": 42,
+          "claim": "A path is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "A view of a path that goes down a mountain",
+          "source_start": 0,
+          "source_end": 42,
+          "claim": "The path goes down a mountain.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "sunset",
+          "source_start": 44,
+          "source_end": 50,
+          "claim": "A sunset is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "lens flare",
+          "source_start": 52,
+          "source_end": 62,
+          "claim": "A lens flare is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "clouds overhead",
+          "source_start": 64,
+          "source_end": 79,
+          "claim": "Clouds are present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "clouds overhead",
+          "source_start": 64,
+          "source_end": 79,
+          "claim": "The clouds are overhead.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 62,
+        "covered_meaningful_character_count": 62,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 6,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a path present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the path go down a mountain?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is a sunset present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is a lens flare present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Are clouds present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Are the clouds overhead?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"A view of a path that goes down a mountain\",\n      \"claim\": \"A path is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"A view of a path that goes down a mountain\",\n      \"claim\": \"The path goes down a mountain.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"sunset\",\n      \"claim\": \"A sunset is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"lens flare\",\n      \"claim\": \"A lens flare is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c05\",\n      \"source_text\": \"clouds overhead\",\n      \"claim\": \"Clouds are present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c06\",\n      \"source_text\": \"clouds overhead\",\n      \"claim\": \"The clouds are overhead.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 717,
+        "generated_token_count": 398,
+        "inference_seconds": 6.55167156108655
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A view of a path that goes down a mountain\",\"claim\":\"A path is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"A view of a path that goes down a mountain\",\"claim\":\"The path goes down a mountain.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"sunset\",\"claim\":\"A sunset is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"lens flare\",\"claim\":\"A lens flare is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"clouds overhead\",\"claim\":\"Clouds are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"clouds overhead\",\"claim\":\"The clouds are overhead.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 976,
+          "generated_token_count": 255,
+          "inference_seconds": 4.222576454980299
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A view of a path that goes down a mountain\",\"claim\":\"A path is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"A view of a path that goes down a mountain\",\"claim\":\"The path goes down a mountain.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"sunset\",\"claim\":\"A sunset is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"lens flare\",\"claim\":\"A lens flare is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"clouds overhead\",\"claim\":\"Clouds are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"clouds overhead\",\"claim\":\"The clouds are overhead.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1047,
+          "generated_token_count": 255,
+          "inference_seconds": 4.21988122491166
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a path present?\"},{\"claim_id\":\"c02\",\"question\":\"Does the path go down a mountain?\"},{\"claim_id\":\"c03\",\"question\":\"Is a sunset present?\"},{\"claim_id\":\"c04\",\"question\":\"Is a lens flare present?\"},{\"claim_id\":\"c05\",\"question\":\"Are clouds present?\"},{\"claim_id\":\"c06\",\"question\":\"Are the clouds overhead?\"}]}",
+        "input_token_count": 406,
+        "generated_token_count": 98,
+        "inference_seconds": 1.6466940559912473
+      }
+    },
+    {
+      "prompt_group": "02423",
+      "prompt": "A scarf in a pet store, 2D style, sunny autumn afternoon",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "A scarf",
+          "source_start": 0,
+          "source_end": 7,
+          "claim": "A scarf is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "in a pet store",
+          "source_start": 8,
+          "source_end": 22,
+          "claim": "The scarf is in a pet store.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "2D style",
+          "source_start": 24,
+          "source_end": 32,
+          "claim": "The image is in 2D style.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "sunny autumn afternoon",
+          "source_start": 34,
+          "source_end": 56,
+          "claim": "The scene is set in a sunny autumn afternoon.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "A scarf",
+          "source_start": 0,
+          "source_end": 7,
+          "claim": "A scarf is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "in a pet store",
+          "source_start": 8,
+          "source_end": 22,
+          "claim": "The scarf is in a pet store.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "2D style",
+          "source_start": 24,
+          "source_end": 32,
+          "claim": "The image is in 2D style.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "sunny autumn afternoon",
+          "source_start": 34,
+          "source_end": 56,
+          "claim": "The scene is set in a sunny autumn afternoon.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 44,
+        "covered_meaningful_character_count": 44,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 4,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a scarf present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the scarf in a pet store?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the image in 2D style?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the scene set in a sunny autumn afternoon?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"A scarf\",\n      \"claim\": \"A scarf is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"in a pet store\",\n      \"claim\": \"The scarf is in a pet store.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"2D style\",\n      \"claim\": \"The image is in 2D style.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"sunny autumn afternoon\",\n      \"claim\": \"The scene is set in a sunny autumn afternoon.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 714,
+        "generated_token_count": 271,
+        "inference_seconds": 4.473496693070047
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A scarf\",\"claim\":\"A scarf is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"in a pet store\",\"claim\":\"The scarf is in a pet store.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"2D style\",\"claim\":\"The image is in 2D style.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"sunny autumn afternoon\",\"claim\":\"The scene is set in a sunny autumn afternoon.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 866,
+          "generated_token_count": 174,
+          "inference_seconds": 2.8776684679323807
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A scarf\",\"claim\":\"A scarf is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"in a pet store\",\"claim\":\"The scarf is in a pet store.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"2D style\",\"claim\":\"The image is in 2D style.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"sunny autumn afternoon\",\"claim\":\"The scene is set in a sunny autumn afternoon.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 937,
+          "generated_token_count": 174,
+          "inference_seconds": 2.8809485759120435
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a scarf present?\"},{\"claim_id\":\"c02\",\"question\":\"Is the scarf in a pet store?\"},{\"claim_id\":\"c03\",\"question\":\"Is the image in 2D style?\"},{\"claim_id\":\"c04\",\"question\":\"Is the scene set in a sunny autumn afternoon?\"}]}",
+        "input_token_count": 327,
+        "generated_token_count": 77,
+        "inference_seconds": 1.2734520660014823
+      }
+    },
+    {
+      "prompt_group": "03122",
+      "prompt": "The miner is bottom the treadmill, and the miner is taller than the treadmill.",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "The miner",
+          "source_start": 0,
+          "source_end": 9,
+          "claim": "The miner is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "the treadmill",
+          "source_start": 20,
+          "source_end": 33,
+          "claim": "The treadmill is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "The miner is bottom the treadmill",
+          "source_start": 0,
+          "source_end": 33,
+          "claim": "The miner is positioned at the bottom of the treadmill.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "the miner is taller than the treadmill",
+          "source_start": 39,
+          "source_end": 77,
+          "claim": "The miner is taller than the treadmill.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "The miner",
+          "source_start": 0,
+          "source_end": 9,
+          "claim": "A miner is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "the treadmill",
+          "source_start": 20,
+          "source_end": 33,
+          "claim": "A treadmill is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "The miner is bottom the treadmill",
+          "source_start": 0,
+          "source_end": 33,
+          "claim": "The miner is positioned at the bottom of the treadmill.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "the miner is taller than the treadmill",
+          "source_start": 39,
+          "source_end": 77,
+          "claim": "The miner is taller than the treadmill.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 63,
+        "covered_meaningful_character_count": 60,
+        "meaningful_character_coverage": 0.9523809523809523,
+        "valid_claim_meaningful_character_coverage": 0.9523809523809523,
+        "uncovered_fragments": [
+          "and the miner is taller than the treadmill"
+        ],
+        "valid_claim_count": 4,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a miner present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a treadmill present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the miner positioned at the bottom of the treadmill?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the miner taller than the treadmill?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"The miner\",\n      \"claim\": \"The miner is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"the treadmill\",\n      \"claim\": \"The treadmill is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"The miner is bottom the treadmill\",\n      \"claim\": \"The miner is positioned at the bottom of the treadmill.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"the miner is taller than the treadmill\",\n      \"claim\": \"The miner is taller than the treadmill.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 715,
+        "generated_token_count": 272,
+        "inference_seconds": 4.512189872912131
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"The miner\",\"claim\":\"A miner is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"the treadmill\",\"claim\":\"A treadmill is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"The miner is bottom the treadmill\",\"claim\":\"The miner is positioned at the bottom of the treadmill.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the miner is taller than the treadmill\",\"claim\":\"The miner is taller than the treadmill.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 867,
+          "generated_token_count": 175,
+          "inference_seconds": 2.888656680006534
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"The miner\",\"claim\":\"A miner is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"the treadmill\",\"claim\":\"A treadmill is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"The miner is bottom the treadmill\",\"claim\":\"The miner is positioned at the bottom of the treadmill.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the miner is taller than the treadmill\",\"claim\":\"The miner is taller than the treadmill.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 938,
+          "generated_token_count": 175,
+          "inference_seconds": 2.9637989070033655
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a miner present?\"},{\"claim_id\":\"c02\",\"question\":\"Is a treadmill present?\"},{\"claim_id\":\"c03\",\"question\":\"Is the miner positioned at the bottom of the treadmill?\"},{\"claim_id\":\"c04\",\"question\":\"Is the miner taller than the treadmill?\"}]}",
+        "input_token_count": 328,
+        "generated_token_count": 74,
+        "inference_seconds": 1.2320284949382767
+      }
+    },
+    {
+      "prompt_group": "01662",
+      "prompt": "spaghetti and meat cubes",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "spaghetti",
+          "source_start": 0,
+          "source_end": 9,
+          "claim": "The spaghetti is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "meat cubes",
+          "source_start": 14,
+          "source_end": 24,
+          "claim": "The meat cubes are present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "spaghetti",
+          "source_start": 0,
+          "source_end": 9,
+          "claim": "A spaghetti is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "meat cubes",
+          "source_start": 14,
+          "source_end": 24,
+          "claim": "A meat cube is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 21,
+        "covered_meaningful_character_count": 18,
+        "meaningful_character_coverage": 0.8571428571428571,
+        "valid_claim_meaningful_character_coverage": 0.8571428571428571,
+        "uncovered_fragments": [
+          "spaghetti and meat cubes"
+        ],
+        "valid_claim_count": 2,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is there a spaghetti?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is there a meat cube?",
+          "answer": "Yes",
+          "type": "object"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"spaghetti\",\"claim\":\"The spaghetti is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"meat cubes\",\"claim\":\"The meat cubes are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+        "input_token_count": 704,
+        "generated_token_count": 83,
+        "inference_seconds": 1.393461157917045
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\": [{\"id\": \"c01\", \"source_text\": \"spaghetti\", \"claim\": \"A spaghetti is present.\", \"answer\": \"Yes\", \"type\": \"object\", \"visually_verifiable\": true, \"invalid_reason\": \"\"}, {\"id\": \"c02\", \"source_text\": \"meat cubes\", \"claim\": \"A meat cube is present.\", \"answer\": \"Yes\", \"type\": \"object\", \"visually_verifiable\": true, \"invalid_reason\": \"\"}]}",
+          "input_token_count": 739,
+          "generated_token_count": 109,
+          "inference_seconds": 1.8089566540438682
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"spaghetti\",\"claim\":\"A spaghetti is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"meat cubes\",\"claim\":\"A meat cube is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 810,
+          "generated_token_count": 83,
+          "inference_seconds": 1.3855681690620258
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is there a spaghetti?\"},{\"claim_id\":\"c02\",\"question\":\"Is there a meat cube?\"}]}",
+        "input_token_count": 238,
+        "generated_token_count": 36,
+        "inference_seconds": 0.6032146520446986
+      }
+    },
+    {
+      "prompt_group": "02441",
+      "prompt": "A signed CD is between a soldier and the signed CD is larger than the soldier",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "A signed CD",
+          "source_start": 0,
+          "source_end": 11,
+          "claim": "A CD is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "is between a soldier",
+          "source_start": 12,
+          "source_end": 32,
+          "claim": "A soldier is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "the signed CD is larger than the soldier",
+          "source_start": 37,
+          "source_end": 77,
+          "claim": "The CD is larger than the soldier.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "A signed CD",
+          "source_start": 0,
+          "source_end": 11,
+          "claim": "A CD is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "is between a soldier",
+          "source_start": 12,
+          "source_end": 32,
+          "claim": "A soldier is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "the signed CD is larger than the soldier",
+          "source_start": 37,
+          "source_end": 77,
+          "claim": "The CD is larger than the soldier.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 62,
+        "covered_meaningful_character_count": 59,
+        "meaningful_character_coverage": 0.9516129032258065,
+        "valid_claim_meaningful_character_coverage": 0.9516129032258065,
+        "uncovered_fragments": [
+          "A signed CD is between a soldier and the signed CD is larger than the soldier"
+        ],
+        "valid_claim_count": 3,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a CD present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a soldier present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the CD larger than the soldier?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"A signed CD\",\n      \"claim\": \"A CD is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"is between a soldier\",\n      \"claim\": \"A soldier is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"the signed CD is larger than the soldier\",\n      \"claim\": \"The CD is larger than the soldier.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 715,
+        "generated_token_count": 205,
+        "inference_seconds": 3.4397483550710604
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A signed CD\",\"claim\":\"A CD is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"is between a soldier\",\"claim\":\"A soldier is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"the signed CD is larger than the soldier\",\"claim\":\"The CD is larger than the soldier.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 811,
+          "generated_token_count": 131,
+          "inference_seconds": 2.187915094080381
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A signed CD\",\"claim\":\"A CD is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"is between a soldier\",\"claim\":\"A soldier is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"the signed CD is larger than the soldier\",\"claim\":\"The CD is larger than the soldier.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 882,
+          "generated_token_count": 131,
+          "inference_seconds": 2.1814402210293338
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a CD present?\"},{\"claim_id\":\"c02\",\"question\":\"Is a soldier present?\"},{\"claim_id\":\"c03\",\"question\":\"Is the CD larger than the soldier?\"}]}",
+        "input_token_count": 285,
+        "generated_token_count": 53,
+        "inference_seconds": 0.8847431320464239
+      }
+    },
+    {
+      "prompt_group": "00104",
+      "prompt": "A photo of a cake from the side with cream on the sides and strawberries, raspberries and blueberries in circles on top. Sun in back. 4K. Cinematic lighting. High detail. Realistic. Delicious",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "A photo of a cake",
+          "source_start": 0,
+          "source_end": 17,
+          "claim": "The image is a photo.",
+          "answer": "Yes",
+          "type": "other",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "from the side",
+          "source_start": 18,
+          "source_end": 31,
+          "claim": "The cake is viewed from the side.",
+          "answer": "Yes",
+          "type": "other",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "with cream on the sides",
+          "source_start": 32,
+          "source_end": 55,
+          "claim": "Cream is on the sides of the cake.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "strawberries, raspberries and blueberries",
+          "source_start": 60,
+          "source_end": 101,
+          "claim": "Strawberries are present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "strawberries, raspberries and blueberries",
+          "source_start": 60,
+          "source_end": 101,
+          "claim": "Raspberries are present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "strawberries, raspberries and blueberries",
+          "source_start": 60,
+          "source_end": 101,
+          "claim": "Blueberries are present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c07",
+          "source_text": "in circles on top",
+          "source_start": 102,
+          "source_end": 119,
+          "claim": "The strawberries, raspberries and blueberries are arranged in circles on top of the cake.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c08",
+          "source_text": "Sun in back",
+          "source_start": 121,
+          "source_end": 132,
+          "claim": "The sun is behind the cake.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c09",
+          "source_text": "4K",
+          "source_start": 134,
+          "source_end": 136,
+          "claim": "The image is 4K resolution.",
+          "answer": "Yes",
+          "type": "other",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c10",
+          "source_text": "Cinematic lighting",
+          "source_start": 138,
+          "source_end": 156,
+          "claim": "The image has cinematic lighting.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c11",
+          "source_text": "High detail",
+          "source_start": 158,
+          "source_end": 169,
+          "claim": "The image has high detail.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c12",
+          "source_text": "Realistic",
+          "source_start": 171,
+          "source_end": 180,
+          "claim": "The image is realistic.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c13",
+          "source_text": "Delicious",
+          "source_start": 182,
+          "source_end": 191,
+          "claim": "The cake is delicious.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": false,
+          "invalid_reason": "Deliciousness is a taste-related attribute not visually verifiable from pixels."
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "A photo of a cake",
+          "source_start": 0,
+          "source_end": 17,
+          "claim": "The image is a photo.",
+          "answer": "Yes",
+          "type": "other",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "from the side",
+          "source_start": 18,
+          "source_end": 31,
+          "claim": "The cake is viewed from the side.",
+          "answer": "Yes",
+          "type": "other",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "with cream on the sides",
+          "source_start": 32,
+          "source_end": 55,
+          "claim": "Cream is on the sides of the cake.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "strawberries, raspberries and blueberries",
+          "source_start": 60,
+          "source_end": 101,
+          "claim": "Strawberries are present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "strawberries, raspberries and blueberries",
+          "source_start": 60,
+          "source_end": 101,
+          "claim": "Raspberries are present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "strawberries, raspberries and blueberries",
+          "source_start": 60,
+          "source_end": 101,
+          "claim": "Blueberries are present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c07",
+          "source_text": "in circles on top",
+          "source_start": 102,
+          "source_end": 119,
+          "claim": "The strawberries, raspberries and blueberries are arranged in circles on top of the cake.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c08",
+          "source_text": "Sun in back",
+          "source_start": 121,
+          "source_end": 132,
+          "claim": "The sun is behind the cake.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c09",
+          "source_text": "4K",
+          "source_start": 134,
+          "source_end": 136,
+          "claim": "The image is 4K resolution.",
+          "answer": "Yes",
+          "type": "other",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c10",
+          "source_text": "Cinematic lighting",
+          "source_start": 138,
+          "source_end": 156,
+          "claim": "The image has cinematic lighting.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c11",
+          "source_text": "High detail",
+          "source_start": 158,
+          "source_end": 169,
+          "claim": "The image has high detail.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c12",
+          "source_text": "Realistic",
+          "source_start": 171,
+          "source_end": 180,
+          "claim": "The image is realistic.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c13",
+          "source_text": "Delicious",
+          "source_start": 182,
+          "source_end": 191,
+          "claim": "The cake is delicious.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": false,
+          "invalid_reason": "Deliciousness is a taste-related attribute not visually verifiable from pixels."
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 153,
+        "covered_meaningful_character_count": 150,
+        "meaningful_character_coverage": 0.9803921568627451,
+        "valid_claim_meaningful_character_coverage": 0.9215686274509803,
+        "uncovered_fragments": [
+          "A photo of a cake from the side with cream on the sides and strawberries"
+        ],
+        "valid_claim_count": 12,
+        "invalid_claim_count": 1
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is the image a photo?",
+          "answer": "Yes",
+          "type": "other"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the cake viewed from the side?",
+          "answer": "Yes",
+          "type": "other"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is cream on the sides of the cake?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Are strawberries present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Are raspberries present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Are blueberries present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a07",
+          "claim_id": "c07",
+          "question": "Are the strawberries, raspberries and blueberries arranged in circles on top of the cake?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a08",
+          "claim_id": "c08",
+          "question": "Is the sun behind the cake?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a09",
+          "claim_id": "c09",
+          "question": "Is the image 4K resolution?",
+          "answer": "Yes",
+          "type": "other"
+        },
+        {
+          "id": "a10",
+          "claim_id": "c10",
+          "question": "Does the image have cinematic lighting?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a11",
+          "claim_id": "c11",
+          "question": "Does the image have high detail?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a12",
+          "claim_id": "c12",
+          "question": "Is the image realistic?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"A photo of a cake\",\n      \"claim\": \"The image is a photo.\",\n      \"answer\": \"Yes\",\n      \"type\": \"other\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"from the side\",\n      \"claim\": \"The cake is viewed from the side.\",\n      \"answer\": \"Yes\",\n      \"type\": \"other\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"with cream on the sides\",\n      \"claim\": \"Cream is on the sides of the cake.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"strawberries, raspberries and blueberries\",\n      \"claim\": \"Strawberries are present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c05\",\n      \"source_text\": \"strawberries, raspberries and blueberries\",\n      \"claim\": \"Raspberries are present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c06\",\n      \"source_text\": \"strawberries, raspberries and blueberries\",\n      \"claim\": \"Blueberries are present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c07\",\n      \"source_text\": \"in circles on top\",\n      \"claim\": \"The strawberries, raspberries and blueberries are arranged in circles on top of the cake.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c08\",\n      \"source_text\": \"Sun in back\",\n      \"claim\": \"The sun is behind the cake.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c09\",\n      \"source_text\": \"4K\",\n      \"claim\": \"The image is 4K resolution.\",\n      \"answer\": \"Yes\",\n      \"type\": \"other\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c10\",\n      \"source_text\": \"Cinematic lighting\",\n      \"claim\": \"The image has cinematic lighting.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c11\",\n      \"source_text\": \"High detail\",\n      \"claim\": \"The image has high detail.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c12\",\n      \"source_text\": \"Realistic\",\n      \"claim\": \"The image is realistic.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c13\",\n      \"source_text\": \"Delicious\",\n      \"claim\": \"The cake is delicious.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": false,\n      \"invalid_reason\": \"Deliciousness is a taste-related attribute not visually verifiable from pixels.\"\n    }\n  ]\n}",
+        "input_token_count": 744,
+        "generated_token_count": 881,
+        "inference_seconds": 14.599662211956456
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A photo of a cake\",\"claim\":\"The image is a photo.\",\"answer\":\"Yes\",\"type\":\"other\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"from the side\",\"claim\":\"The cake is viewed from the side.\",\"answer\":\"Yes\",\"type\":\"other\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"with cream on the sides\",\"claim\":\"Cream is on the sides of the cake.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"strawberries, raspberries and blueberries\",\"claim\":\"Strawberries are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"strawberries, raspberries and blueberries\",\"claim\":\"Raspberries are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"strawberries, raspberries and blueberries\",\"claim\":\"Blueberries are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c07\",\"source_text\":\"in circles on top\",\"claim\":\"The strawberries, raspberries and blueberries are arranged in circles on top of the cake.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c08\",\"source_text\":\"Sun in back\",\"claim\":\"The sun is behind the cake.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c09\",\"source_text\":\"4K\",\"claim\":\"The image is 4K resolution.\",\"answer\":\"Yes\",\"type\":\"other\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c10\",\"source_text\":\"Cinematic lighting\",\"claim\":\"The image has cinematic lighting.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c11\",\"source_text\":\"High detail\",\"claim\":\"The image has high detail.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c12\",\"source_text\":\"Realistic\",\"claim\":\"The image is realistic.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c13\",\"source_text\":\"Delicious\",\"claim\":\"The cake is delicious.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":false,\"invalid_reason\":\"Deliciousness is a taste-related attribute not visually verifiable from pixels.\"}]}",
+          "input_token_count": 1416,
+          "generated_token_count": 577,
+          "inference_seconds": 9.67083254805766
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A photo of a cake\",\"claim\":\"The image is a photo.\",\"answer\":\"Yes\",\"type\":\"other\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"from the side\",\"claim\":\"The cake is viewed from the side.\",\"answer\":\"Yes\",\"type\":\"other\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"with cream on the sides\",\"claim\":\"Cream is on the sides of the cake.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"strawberries, raspberries and blueberries\",\"claim\":\"Strawberries are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"strawberries, raspberries and blueberries\",\"claim\":\"Raspberries are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"strawberries, raspberries and blueberries\",\"claim\":\"Blueberries are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c07\",\"source_text\":\"in circles on top\",\"claim\":\"The strawberries, raspberries and blueberries are arranged in circles on top of the cake.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c08\",\"source_text\":\"Sun in back\",\"claim\":\"The sun is behind the cake.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c09\",\"source_text\":\"4K\",\"claim\":\"The image is 4K resolution.\",\"answer\":\"Yes\",\"type\":\"other\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c10\",\"source_text\":\"Cinematic lighting\",\"claim\":\"The image has cinematic lighting.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c11\",\"source_text\":\"High detail\",\"claim\":\"The image has high detail.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c12\",\"source_text\":\"Realistic\",\"claim\":\"The image is realistic.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c13\",\"source_text\":\"Delicious\",\"claim\":\"The cake is delicious.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":false,\"invalid_reason\":\"Deliciousness is a taste-related attribute not visually verifiable from pixels.\"}]}",
+          "input_token_count": 1487,
+          "generated_token_count": 577,
+          "inference_seconds": 9.579195759026334
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is the image a photo?\"},{\"claim_id\":\"c02\",\"question\":\"Is the cake viewed from the side?\"},{\"claim_id\":\"c03\",\"question\":\"Is cream on the sides of the cake?\"},{\"claim_id\":\"c04\",\"question\":\"Are strawberries present?\"},{\"claim_id\":\"c05\",\"question\":\"Are raspberries present?\"},{\"claim_id\":\"c06\",\"question\":\"Are blueberries present?\"},{\"claim_id\":\"c07\",\"question\":\"Are the strawberries, raspberries and blueberries arranged in circles on top of the cake?\"},{\"claim_id\":\"c08\",\"question\":\"Is the sun behind the cake?\"},{\"claim_id\":\"c09\",\"question\":\"Is the image 4K resolution?\"},{\"claim_id\":\"c10\",\"question\":\"Does the image have cinematic lighting?\"},{\"claim_id\":\"c11\",\"question\":\"Does the image have high detail?\"},{\"claim_id\":\"c12\",\"question\":\"Is the image realistic?\"}]}",
+        "input_token_count": 669,
+        "generated_token_count": 214,
+        "inference_seconds": 3.602900386089459
+      }
+    },
+    {
+      "prompt_group": "02664",
+      "prompt": "Butcher cuts meat, Dutch angle shot",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "Butcher",
+          "source_start": 0,
+          "source_end": 7,
+          "claim": "A butcher is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "cuts meat",
+          "source_start": 8,
+          "source_end": 17,
+          "claim": "The butcher cuts meat.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Dutch angle shot",
+          "source_start": 19,
+          "source_end": 35,
+          "claim": "The camera is tilted.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "Butcher",
+          "source_start": 0,
+          "source_end": 7,
+          "claim": "A butcher is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "cuts meat",
+          "source_start": 8,
+          "source_end": 17,
+          "claim": "The butcher cuts meat.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Dutch angle shot",
+          "source_start": 19,
+          "source_end": 35,
+          "claim": "The camera is tilted.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 29,
+        "covered_meaningful_character_count": 29,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 3,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a butcher present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the butcher cut meat?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the camera tilted?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"Butcher\",\n      \"claim\": \"A butcher is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"cuts meat\",\n      \"claim\": \"The butcher cuts meat.\",\n      \"answer\": \"Yes\",\n      \"type\": \"activity\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"Dutch angle shot\",\n      \"claim\": \"The camera is tilted.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 707,
+        "generated_token_count": 195,
+        "inference_seconds": 3.3032339529599994
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Butcher\",\"claim\":\"A butcher is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"cuts meat\",\"claim\":\"The butcher cuts meat.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Dutch angle shot\",\"claim\":\"The camera is tilted.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 793,
+          "generated_token_count": 121,
+          "inference_seconds": 2.0198813970200717
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Butcher\",\"claim\":\"A butcher is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"cuts meat\",\"claim\":\"The butcher cuts meat.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Dutch angle shot\",\"claim\":\"The camera is tilted.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 864,
+          "generated_token_count": 121,
+          "inference_seconds": 2.014669944997877
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a butcher present?\"},{\"claim_id\":\"c02\",\"question\":\"Does the butcher cut meat?\"},{\"claim_id\":\"c03\",\"question\":\"Is the camera tilted?\"}]}",
+        "input_token_count": 275,
+        "generated_token_count": 51,
+        "inference_seconds": 0.8633507890626788
+      }
+    },
+    {
+      "prompt_group": "01297",
+      "prompt": "infrared landscape",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "infrared",
+          "source_start": 0,
+          "source_end": 8,
+          "claim": "The image is in infrared.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "landscape",
+          "source_start": 9,
+          "source_end": 18,
+          "claim": "A landscape is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "infrared",
+          "source_start": 0,
+          "source_end": 8,
+          "claim": "A style of infrared is present.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "landscape",
+          "source_start": 9,
+          "source_end": 18,
+          "claim": "A landscape is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 17,
+        "covered_meaningful_character_count": 17,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 2,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is there a style of infrared?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is there a landscape?",
+          "answer": "Yes",
+          "type": "object"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"infrared\",\"claim\":\"The image is in infrared.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"landscape\",\"claim\":\"A landscape is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+        "input_token_count": 702,
+        "generated_token_count": 81,
+        "inference_seconds": 1.3600126550300047
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"infrared\",\"claim\":\"The image is in infrared.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"landscape\",\"claim\":\"A landscape is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 735,
+          "generated_token_count": 81,
+          "inference_seconds": 1.35022456292063
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"infrared\",\"claim\":\"A style of infrared is present.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"landscape\",\"claim\":\"A landscape is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 806,
+          "generated_token_count": 82,
+          "inference_seconds": 1.372487338958308
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is there a style of infrared?\"},{\"claim_id\":\"c02\",\"question\":\"Is there a landscape?\"}]}",
+        "input_token_count": 237,
+        "generated_token_count": 37,
+        "inference_seconds": 0.619334131013602
+      }
+    },
+    {
+      "prompt_group": "01753",
+      "prompt": "the hotel hallway i dreamed about",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "the hotel hallway",
+          "source_start": 0,
+          "source_end": 17,
+          "claim": "A hotel hallway is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "i dreamed about",
+          "source_start": 18,
+          "source_end": 33,
+          "claim": "The image depicts a hotel hallway that the user dreamed about.",
+          "answer": "Yes",
+          "type": "other",
+          "visually_verifiable": false,
+          "invalid_reason": "The phrase 'i dreamed about' expresses a subjective mental state or memory, which cannot be visually verified from pixels alone."
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "the hotel hallway",
+          "source_start": 0,
+          "source_end": 17,
+          "claim": "A hotel hallway is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "i dreamed about",
+          "source_start": 18,
+          "source_end": 33,
+          "claim": "The image depicts a hotel hallway that the user dreamed about.",
+          "answer": "No",
+          "type": "other",
+          "visually_verifiable": false,
+          "invalid_reason": "The phrase 'i dreamed about' expresses a subjective mental state or memory, which cannot be visually verified from pixels alone."
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 28,
+        "covered_meaningful_character_count": 28,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 0.5357142857142857,
+        "uncovered_fragments": [],
+        "valid_claim_count": 1,
+        "invalid_claim_count": 1
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a hotel hallway present?",
+          "answer": "Yes",
+          "type": "object"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"the hotel hallway\",\n      \"claim\": \"A hotel hallway is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"i dreamed about\",\n      \"claim\": \"The image depicts a hotel hallway that the user dreamed about.\",\n      \"answer\": \"Yes\",\n      \"type\": \"other\",\n      \"visually_verifiable\": false,\n      \"invalid_reason\": \"The phrase 'i dreamed about' expresses a subjective mental state or memory, which cannot be visually verified from pixels alone.\"\n    }\n  ]\n}",
+        "input_token_count": 705,
+        "generated_token_count": 166,
+        "inference_seconds": 2.812790603027679
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"the hotel hallway\",\"claim\":\"A hotel hallway is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"i dreamed about\",\"claim\":\"The image depicts a hotel hallway that the user dreamed about.\",\"answer\":\"No\",\"type\":\"other\",\"visually_verifiable\":false,\"invalid_reason\":\"The phrase 'i dreamed about' expresses a subjective mental state or memory, which cannot be visually verified from pixels alone.\"}]}",
+          "input_token_count": 772,
+          "generated_token_count": 115,
+          "inference_seconds": 1.9402079300489277
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"the hotel hallway\",\"claim\":\"A hotel hallway is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"i dreamed about\",\"claim\":\"The image depicts a hotel hallway that the user dreamed about.\",\"answer\":\"No\",\"type\":\"other\",\"visually_verifiable\":false,\"invalid_reason\":\"The phrase 'i dreamed about' expresses a subjective mental state or memory, which cannot be visually verified from pixels alone.\"}]}",
+          "input_token_count": 843,
+          "generated_token_count": 115,
+          "inference_seconds": 1.9329544610809535
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a hotel hallway present?\"}]}",
+        "input_token_count": 201,
+        "generated_token_count": 21,
+        "inference_seconds": 0.3567404900677502
+      }
+    },
+    {
+      "prompt_group": "02845",
+      "prompt": "Maroon amphibian frog and Slate Gray soft anemone",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "Maroon amphibian frog",
+          "source_start": 0,
+          "source_end": 21,
+          "claim": "The frog is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "Maroon amphibian frog",
+          "source_start": 0,
+          "source_end": 21,
+          "claim": "The frog is maroon.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Maroon amphibian frog",
+          "source_start": 0,
+          "source_end": 21,
+          "claim": "The frog is amphibian.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "Slate Gray soft anemone",
+          "source_start": 26,
+          "source_end": 49,
+          "claim": "The anemone is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "Slate Gray soft anemone",
+          "source_start": 26,
+          "source_end": 49,
+          "claim": "The anemone is slate gray.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "Slate Gray soft anemone",
+          "source_start": 26,
+          "source_end": 49,
+          "claim": "The anemone is soft.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "Maroon amphibian frog",
+          "source_start": 0,
+          "source_end": 21,
+          "claim": "A frog is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "Maroon amphibian frog",
+          "source_start": 0,
+          "source_end": 21,
+          "claim": "The frog is maroon.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Maroon amphibian frog",
+          "source_start": 0,
+          "source_end": 21,
+          "claim": "The frog is amphibian.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "Slate Gray soft anemone",
+          "source_start": 26,
+          "source_end": 49,
+          "claim": "An anemone is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "Slate Gray soft anemone",
+          "source_start": 26,
+          "source_end": 49,
+          "claim": "The anemone is slate gray.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "Slate Gray soft anemone",
+          "source_start": 26,
+          "source_end": 49,
+          "claim": "The anemone is soft.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 42,
+        "covered_meaningful_character_count": 39,
+        "meaningful_character_coverage": 0.9285714285714286,
+        "valid_claim_meaningful_character_coverage": 0.9285714285714286,
+        "uncovered_fragments": [
+          "Maroon amphibian frog and Slate Gray soft anemone"
+        ],
+        "valid_claim_count": 6,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a frog present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the frog maroon?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the frog amphibian?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is an anemone present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the anemone slate gray?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Is the anemone soft?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"Maroon amphibian frog\",\n      \"claim\": \"The frog is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"Maroon amphibian frog\",\n      \"claim\": \"The frog is maroon.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"Maroon amphibian frog\",\n      \"claim\": \"The frog is amphibian.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"Slate Gray soft anemone\",\n      \"claim\": \"The anemone is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c05\",\n      \"source_text\": \"Slate Gray soft anemone\",\n      \"claim\": \"The anemone is slate gray.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c06\",\n      \"source_text\": \"Slate Gray soft anemone\",\n      \"claim\": \"The anemone is soft.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 711,
+        "generated_token_count": 409,
+        "inference_seconds": 6.784223441965878
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Maroon amphibian frog\",\"claim\":\"A frog is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"Maroon amphibian frog\",\"claim\":\"The frog is maroon.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Maroon amphibian frog\",\"claim\":\"The frog is amphibian.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Slate Gray soft anemone\",\"claim\":\"An anemone is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"Slate Gray soft anemone\",\"claim\":\"The anemone is slate gray.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"Slate Gray soft anemone\",\"claim\":\"The anemone is soft.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 981,
+          "generated_token_count": 266,
+          "inference_seconds": 4.501103045069613
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Maroon amphibian frog\",\"claim\":\"A frog is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"Maroon amphibian frog\",\"claim\":\"The frog is maroon.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Maroon amphibian frog\",\"claim\":\"The frog is amphibian.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Slate Gray soft anemone\",\"claim\":\"An anemone is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"Slate Gray soft anemone\",\"claim\":\"The anemone is slate gray.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"Slate Gray soft anemone\",\"claim\":\"The anemone is soft.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1052,
+          "generated_token_count": 266,
+          "inference_seconds": 4.4252438300754875
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a frog present?\"},{\"claim_id\":\"c02\",\"question\":\"Is the frog maroon?\"},{\"claim_id\":\"c03\",\"question\":\"Is the frog amphibian?\"},{\"claim_id\":\"c04\",\"question\":\"Is an anemone present?\"},{\"claim_id\":\"c05\",\"question\":\"Is the anemone slate gray?\"},{\"claim_id\":\"c06\",\"question\":\"Is the anemone soft?\"}]}",
+        "input_token_count": 417,
+        "generated_token_count": 104,
+        "inference_seconds": 1.7730907730292529
+      }
+    },
+    {
+      "prompt_group": "02778",
+      "prompt": "Indigo velvet slippers and fair-skinned leather bicycle",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "Indigo velvet slippers",
+          "source_start": 0,
+          "source_end": 22,
+          "claim": "The slippers are present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "Indigo velvet slippers",
+          "source_start": 0,
+          "source_end": 22,
+          "claim": "The slippers are indigo.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Indigo velvet slippers",
+          "source_start": 0,
+          "source_end": 22,
+          "claim": "The slippers are made of velvet.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "fair-skinned leather bicycle",
+          "source_start": 27,
+          "source_end": 55,
+          "claim": "The bicycle is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "fair-skinned leather bicycle",
+          "source_start": 27,
+          "source_end": 55,
+          "claim": "The bicycle has fair-skinned leather.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "Indigo velvet slippers",
+          "source_start": 0,
+          "source_end": 22,
+          "claim": "A pair of slippers is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "Indigo velvet slippers",
+          "source_start": 0,
+          "source_end": 22,
+          "claim": "The slippers are indigo.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Indigo velvet slippers",
+          "source_start": 0,
+          "source_end": 22,
+          "claim": "The slippers are made of velvet.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "fair-skinned leather bicycle",
+          "source_start": 27,
+          "source_end": 55,
+          "claim": "A bicycle is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c05",
+          "source_text": "fair-skinned leather bicycle",
+          "source_start": 27,
+          "source_end": 55,
+          "claim": "The bicycle is made of leather.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c06",
+          "source_text": "fair-skinned leather bicycle",
+          "source_start": 27,
+          "source_end": 55,
+          "claim": "The bicycle has fair-skinned leather.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 48,
+        "covered_meaningful_character_count": 45,
+        "meaningful_character_coverage": 0.9375,
+        "valid_claim_meaningful_character_coverage": 0.9375,
+        "uncovered_fragments": [
+          "Indigo velvet slippers and fair-skinned leather bicycle"
+        ],
+        "valid_claim_count": 6,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a pair of slippers present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Are the slippers indigo?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Are the slippers made of velvet?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is a bicycle present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the bicycle made of leather?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Does the bicycle have fair-skinned leather?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"Indigo velvet slippers\",\n      \"claim\": \"The slippers are present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"Indigo velvet slippers\",\n      \"claim\": \"The slippers are indigo.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"Indigo velvet slippers\",\n      \"claim\": \"The slippers are made of velvet.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"fair-skinned leather bicycle\",\n      \"claim\": \"The bicycle is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c05\",\n      \"source_text\": \"fair-skinned leather bicycle\",\n      \"claim\": \"The bicycle has fair-skinned leather.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 710,
+        "generated_token_count": 339,
+        "inference_seconds": 5.668841790989973
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Indigo velvet slippers\",\"claim\":\"A pair of slippers is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"Indigo velvet slippers\",\"claim\":\"The slippers are indigo.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Indigo velvet slippers\",\"claim\":\"The slippers are made of velvet.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"fair-skinned leather bicycle\",\"claim\":\"A bicycle is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"fair-skinned leather bicycle\",\"claim\":\"The bicycle is made of leather.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"fair-skinned leather bicycle\",\"claim\":\"The bicycle has fair-skinned leather.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 920,
+          "generated_token_count": 264,
+          "inference_seconds": 4.394406020990573
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Indigo velvet slippers\",\"claim\":\"A pair of slippers is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"Indigo velvet slippers\",\"claim\":\"The slippers are indigo.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Indigo velvet slippers\",\"claim\":\"The slippers are made of velvet.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"fair-skinned leather bicycle\",\"claim\":\"A bicycle is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"fair-skinned leather bicycle\",\"claim\":\"The bicycle is made of leather.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"fair-skinned leather bicycle\",\"claim\":\"The bicycle has fair-skinned leather.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 1049,
+          "generated_token_count": 264,
+          "inference_seconds": 4.411429157014936
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a pair of slippers present?\"},{\"claim_id\":\"c02\",\"question\":\"Are the slippers indigo?\"},{\"claim_id\":\"c03\",\"question\":\"Are the slippers made of velvet?\"},{\"claim_id\":\"c04\",\"question\":\"Is a bicycle present?\"},{\"claim_id\":\"c05\",\"question\":\"Is the bicycle made of leather?\"},{\"claim_id\":\"c06\",\"question\":\"Does the bicycle have fair-skinned leather?\"}]}",
+        "input_token_count": 415,
+        "generated_token_count": 109,
+        "inference_seconds": 1.820727418991737
+      }
+    },
+    {
+      "prompt_group": "03886",
+      "prompt": "salesman sells product, Dutch angle shot",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "salesman sells product",
+          "source_start": 0,
+          "source_end": 22,
+          "claim": "A salesman is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "salesman sells product",
+          "source_start": 0,
+          "source_end": 22,
+          "claim": "A product is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "salesman sells product",
+          "source_start": 0,
+          "source_end": 22,
+          "claim": "The salesman sells the product.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "Dutch angle shot",
+          "source_start": 24,
+          "source_end": 40,
+          "claim": "The camera is tilted.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "salesman sells product",
+          "source_start": 0,
+          "source_end": 22,
+          "claim": "A salesman is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "salesman sells product",
+          "source_start": 0,
+          "source_end": 22,
+          "claim": "A product is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "salesman sells product",
+          "source_start": 0,
+          "source_end": 22,
+          "claim": "A salesman is selling a product.",
+          "answer": "Yes",
+          "type": "activity",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "Dutch angle shot",
+          "source_start": 24,
+          "source_end": 40,
+          "claim": "The camera is tilted.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 34,
+        "covered_meaningful_character_count": 34,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 4,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a salesman present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a product present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is a salesman selling a product?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the camera tilted?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"salesman sells product\",\n      \"claim\": \"A salesman is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"salesman sells product\",\n      \"claim\": \"A product is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"salesman sells product\",\n      \"claim\": \"The salesman sells the product.\",\n      \"answer\": \"Yes\",\n      \"type\": \"activity\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"Dutch angle shot\",\n      \"claim\": \"The camera is tilted.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 707,
+        "generated_token_count": 263,
+        "inference_seconds": 4.3724772409768775
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"salesman sells product\",\"claim\":\"A salesman is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"salesman sells product\",\"claim\":\"A product is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"salesman sells product\",\"claim\":\"A salesman is selling a product.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Dutch angle shot\",\"claim\":\"The camera is tilted.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 851,
+          "generated_token_count": 167,
+          "inference_seconds": 2.814802266890183
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"salesman sells product\",\"claim\":\"A salesman is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"salesman sells product\",\"claim\":\"A product is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"salesman sells product\",\"claim\":\"A salesman is selling a product.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Dutch angle shot\",\"claim\":\"The camera is tilted.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 923,
+          "generated_token_count": 167,
+          "inference_seconds": 2.77584072900936
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a salesman present?\"},{\"claim_id\":\"c02\",\"question\":\"Is a product present?\"},{\"claim_id\":\"c03\",\"question\":\"Is a salesman selling a product?\"},{\"claim_id\":\"c04\",\"question\":\"Is the camera tilted?\"}]}",
+        "input_token_count": 320,
+        "generated_token_count": 67,
+        "inference_seconds": 1.1241815119283274
+      }
+    },
+    {
+      "prompt_group": "02497",
+      "prompt": "A train in a swamp, Gothic style, during a foggy twilight.",
+      "initial_claims": [
+        {
+          "id": "c01",
+          "source_text": "A train",
+          "source_start": 0,
+          "source_end": 7,
+          "claim": "A train is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "in a swamp",
+          "source_start": 8,
+          "source_end": 18,
+          "claim": "The train is in a swamp.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Gothic style",
+          "source_start": 20,
+          "source_end": 32,
+          "claim": "The image is in Gothic style.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "during a foggy twilight",
+          "source_start": 34,
+          "source_end": 57,
+          "claim": "The scene is during a foggy twilight.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "claims": [
+        {
+          "id": "c01",
+          "source_text": "A train",
+          "source_start": 0,
+          "source_end": 7,
+          "claim": "A train is present.",
+          "answer": "Yes",
+          "type": "object",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c02",
+          "source_text": "in a swamp",
+          "source_start": 8,
+          "source_end": 18,
+          "claim": "The train is in a swamp.",
+          "answer": "Yes",
+          "type": "relation",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c03",
+          "source_text": "Gothic style",
+          "source_start": 20,
+          "source_end": 32,
+          "claim": "The image is in Gothic style.",
+          "answer": "Yes",
+          "type": "style",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        },
+        {
+          "id": "c04",
+          "source_text": "during a foggy twilight",
+          "source_start": 34,
+          "source_end": 57,
+          "claim": "The scene is during a foggy twilight.",
+          "answer": "Yes",
+          "type": "attribute",
+          "visually_verifiable": true,
+          "invalid_reason": ""
+        }
+      ],
+      "source_coverage": {
+        "meaningful_character_count": 45,
+        "covered_meaningful_character_count": 45,
+        "meaningful_character_coverage": 1.0,
+        "valid_claim_meaningful_character_coverage": 1.0,
+        "uncovered_fragments": [],
+        "valid_claim_count": 4,
+        "invalid_claim_count": 0
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a train present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the train in a swamp?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the image in Gothic style?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the scene during a foggy twilight?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "claim_generation": {
+        "raw_generation": "{\n  \"claims\": [\n    {\n      \"id\": \"c01\",\n      \"source_text\": \"A train\",\n      \"claim\": \"A train is present.\",\n      \"answer\": \"Yes\",\n      \"type\": \"object\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c02\",\n      \"source_text\": \"in a swamp\",\n      \"claim\": \"The train is in a swamp.\",\n      \"answer\": \"Yes\",\n      \"type\": \"relation\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c03\",\n      \"source_text\": \"Gothic style\",\n      \"claim\": \"The image is in Gothic style.\",\n      \"answer\": \"Yes\",\n      \"type\": \"style\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    },\n    {\n      \"id\": \"c04\",\n      \"source_text\": \"during a foggy twilight\",\n      \"claim\": \"The scene is during a foggy twilight.\",\n      \"answer\": \"Yes\",\n      \"type\": \"attribute\",\n      \"visually_verifiable\": true,\n      \"invalid_reason\": \"\"\n    }\n  ]\n}",
+        "input_token_count": 714,
+        "generated_token_count": 268,
+        "inference_seconds": 4.480063348077238
+      },
+      "claim_repair_generations": [
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A train\",\"claim\":\"A train is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"in a swamp\",\"claim\":\"The train is in a swamp.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Gothic style\",\"claim\":\"The image is in Gothic style.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"during a foggy twilight\",\"claim\":\"The scene is during a foggy twilight.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 862,
+          "generated_token_count": 171,
+          "inference_seconds": 2.8864909820258617
+        },
+        {
+          "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A train\",\"claim\":\"A train is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"in a swamp\",\"claim\":\"The train is in a swamp.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Gothic style\",\"claim\":\"The image is in Gothic style.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"during a foggy twilight\",\"claim\":\"The scene is during a foggy twilight.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}",
+          "input_token_count": 933,
+          "generated_token_count": 171,
+          "inference_seconds": 2.8672972499625757
+        }
+      ],
+      "deterministic_repairs": [],
+      "question_generation": {
+        "raw_generation": "{\"questions\":[{\"claim_id\":\"c01\",\"question\":\"Is a train present?\"},{\"claim_id\":\"c02\",\"question\":\"Is the train in a swamp?\"},{\"claim_id\":\"c03\",\"question\":\"Is the image in Gothic style?\"},{\"claim_id\":\"c04\",\"question\":\"Is the scene during a foggy twilight?\"}]}",
+        "input_token_count": 324,
+        "generated_token_count": 73,
+        "inference_seconds": 1.2264360949629918
+      }
+    }
+  ],
+  "failures": [
+    {
+      "prompt_group": "02882",
+      "prompt": "Oiler repairs machinery, Low-angle shot",
+      "error": "StageValidationError('claim_repair validation failed: claim 3 duplicates an earlier normalized claim')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 3 duplicates an earlier normalized claim')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Oiler repairs machinery\",\"claim\":\"An oiler is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"Oiler repairs machinery\",\"claim\":\"Machinery is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"Oiler repairs machinery\",\"claim\":\"An oiler is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Oiler repairs machinery\",\"claim\":\"Machinery is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c05\",\"source_text\":\"Oiler repairs machinery\",\"claim\":\"An oiler repairs machinery.\",\"answer\":\"Yes\",\"type\":\"activity\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c06\",\"source_text\":\"Low-angle shot\",\"claim\":\"The camera is positioned low relative to the subject.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    },
+    {
+      "prompt_group": "00787",
+      "prompt": "and now your servant says,'may the word of my lord the king secure my inheritance, for my lord the king is like an angel of god in discerning good and evil. may the lord your god be with you.",
+      "error": "StageValidationError('initial_claims validation failed: claim count outside [1, 20]: 0')",
+      "stage": "initial_claims",
+      "validation_cause": "ValueError('claim count outside [1, 20]: 0')",
+      "raw_generation": "{\n  \"claims\": []\n}"
+    },
+    {
+      "prompt_group": "01829",
+      "prompt": "top view photography of a river, 8 k, cinematic lighting",
+      "error": "StageValidationError('claim_repair validation failed: claim 1 has unsupported type: viewpoint')",
+      "stage": "claim_repair",
+      "validation_cause": "ValueError('claim 1 has unsupported type: viewpoint')",
+      "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"top view photography\",\"claim\":\"The image is captured from a top view.\",\"answer\":\"Yes\",\"type\":\"viewpoint\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"a river\",\"claim\":\"A river is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"8 k\",\"claim\":\"The image has 8K resolution.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"cinematic lighting\",\"claim\":\"The lighting style is cinematic.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+    }
+  ]
+}

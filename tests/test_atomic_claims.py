@@ -126,6 +126,19 @@ class AtomicClaimTests(unittest.TestCase):
                 {"claims": [{"id": "c01", "source_text": "many trees", "claim": "Trees are present.", "answer": "Yes", "type": "object", "visually_verifiable": True, "invalid_reason": ""}]},
             )
 
+    def test_normalizes_viewpoint_and_removes_exact_duplicate(self):
+        prompt = "top view photography of a river"
+        value = {"claims": [
+            {"id": "c01", "source_text": "top view photography", "claim": "The image is captured from a top view.", "answer": "Yes", "type": "viewpoint", "visually_verifiable": True, "invalid_reason": ""},
+            {"id": "c02", "source_text": "a river", "claim": "A river is present.", "answer": "Yes", "type": "object", "visually_verifiable": True, "invalid_reason": ""},
+            {"id": "c03", "source_text": "a river", "claim": "A river is present!", "answer": "Yes", "type": "object", "visually_verifiable": True, "invalid_reason": ""},
+        ]}
+        expanded, repairs = expand_quoted_text_claims(prompt, value)
+        claims = validate_claims(prompt, expanded)
+        self.assertEqual([claim["type"] for claim in claims], ["style", "object"])
+        self.assertIn("normalized type viewpoint to style", repairs)
+        self.assertTrue(any(item.startswith("removed exact duplicate") for item in repairs))
+
     def test_quoted_text_presence_can_be_attribute_typed(self):
         prompt = "a blackboard with text 'GO' on it"
         value = {"claims": [

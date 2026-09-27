@@ -1314,3 +1314,34 @@
 - 从工作树移除 v8 semantic auditor 及其硬门槛，恢复 schema v7 的两轮 repair；失败实现仍可由提交 `5966c9d` 和作业产物完整追溯。
 - 生成 CLI 新增只影响输入切片、不改变生成语义的 `--offset`，并新增第二 canary 作业脚本，固定使用 replacement manifest 的 `[20:40]`，与反复调试的 `[0:20]` 完全不重叠。
 - 恢复后全套测试 42/42、`py_compile`、`git diff --check` 通过；标签继续封存。
+
+---
+
+## 2026-09-27 18:25–18:43 — 独立 canary2 暴露结构失败与原子单位定义问题
+
+### 运行与证据
+
+- 远端 `bash -n` 与 `sbatch --test-only` 通过后，提交 replacement manifest `[20:40]` 的独立作业 `615438`；这些 prompts 未参与前 20 条的规则调试。
+- 作业终态 `FAILED`、退出码 2、耗时 5分40秒；17 records、3 failures。成功记录含 76 claims、74 valid questions、2 invalid claims。
+- rsync 回收 `qwen3vl-atomic-claim-questions-replacement-canary2-615438.json`，SHA-256 `a666a84319de1e655465a1c8ac7a17f6a21308f258c3583b1c5f0b10fc227a65`。
+- 保存 prompt-only 审查 `atomic_claim_question_audit_canary2_615438.json`；未查看图像或标签。
+
+### 结果
+
+- 三个结构失败分别为：`02882` repair 输出完全重复 claims；`00787` initial 输出 0 claims；`01829` 使用安全但未允许的 `viewpoint` 类型。
+- 在“最小独立命题”口径下，14/20 prompts 可接受；成功记录中明确的语义缺陷集中在 `02644` 丢 obstruction target、`01662` 将 plural cubes 弱化为单数、`02441` 丢 signed 与 between relation。
+- 旧的“关系/活动每个端点都必须另建 presence”会重复加权同一 prompt 要求：关系问题本身已检验两端对象和关系。继续用该规则会让 noun-rich prompts 获得更多重复问题，扭曲 atomic mean。
+
+### 协议修订
+
+- 新建 `atomic_protocol_revision_v2.md`，将 atomic unit 改为最小、独立可证伪命题：独立/并列主体建 presence，完整 relation/activity 不再机械复制端点 presence；显式修饰和复合谓词仍拆分。
+- 下一实现将确定性删除完全重复 normalized claims，并把安全别名 `viewpoint` 规范化为 `style`；0-claim 仍保留为显式失败，不用兜底文本掩盖。
+- 用第三个不重叠的 20-prompt slice `[40:60]` 验证 v2，不重跑并覆盖 canary2。
+
+### v2 实现与 canary3 准备
+
+- initial/repair prompts 改用最小独立命题定义：独立或并列主体有 presence；relation/activity 必须保留完整 subject-target-predicate，但不再机械要求所有端点重复 presence。
+- `expand_quoted_text_claims` 的通用规范化阶段新增安全别名 `viewpoint -> style`，并按 normalized claim、answer、visuality、invalid reason 确定性删除完全重复项；每次操作写入 `deterministic_repairs`。
+- 仍保留验证器对矛盾 polarity 或非完全相同语义的严格拒绝；不会做模糊相似度去重。
+- 新增回归测试覆盖 viewpoint alias 与 exact duplicate removal；全套测试 43/43、`py_compile`、`git diff --check` 通过。
+- 新增 canary3 作业脚本，固定读取 replacement manifest `[40:60]`；不读取图像或标签。

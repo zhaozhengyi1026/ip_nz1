@@ -12,7 +12,7 @@ PLURALITY_PATTERN = re.compile(
     r"\b(?:several|many|some|multiple|numerous)\b|\ba\s+(?:pair|large quantity)\b",
     re.IGNORECASE,
 )
-TYPE_ALIASES = {"text_content": "text", "text_presence": "text"}
+TYPE_ALIASES = {"text_content": "text", "text_presence": "text", "viewpoint": "style"}
 TEXT_PRESENCE_PATTERN = re.compile(
     r"\b(?:text|letters?|words?|caption|title|sign)\b.*\b(?:present|visible|appears?|shown|displayed)\b"
     r"|\b(?:has|contains?|shows?|displays?)\b.*\b(?:text|letters?|words?|caption|title)\b",
@@ -103,6 +103,22 @@ def expand_quoted_text_claims(
             }
         )
         repairs.append("added generic text-presence claim for unquoted exact text")
+    deduplicated: list[dict[str, Any]] = []
+    seen_exact: set[tuple[str, str, bool, str]] = set()
+    for item in claims:
+        normalized = re.sub(r"\W+", " ", str(item.get("claim", "")).casefold()).strip()
+        key = (
+            normalized,
+            str(item.get("answer", "")),
+            bool(item.get("visually_verifiable")),
+            str(item.get("invalid_reason", "")).strip(),
+        )
+        if normalized and key in seen_exact:
+            repairs.append(f"removed exact duplicate normalized claim: {item.get('claim', '')}")
+            continue
+        seen_exact.add(key)
+        deduplicated.append(item)
+    claims = deduplicated
     for index, item in enumerate(claims, start=1):
         item["id"] = f"c{index:02d}"
     return {"claims": claims}, repairs
