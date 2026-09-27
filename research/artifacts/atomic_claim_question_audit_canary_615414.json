@@ -1,0 +1,39 @@
+{
+  "source_artifact": "qwen3vl-atomic-claim-questions-replacement-canary-615414.json",
+  "review_scope": "first 20 replacement prompts and generated claim/question artifacts only",
+  "review_basis": "schema-v6 prompt contract plus the stricter implementation changes in commit fc991a5",
+  "image_or_human_label_used": false,
+  "pipeline_gate_pass": false,
+  "strict_pass_count": 7,
+  "strict_failure_count": 13,
+  "structural_failure_count": 0,
+  "passing_prompt_groups": ["02548", "03189", "03119", "03266", "00064", "02793", "02465"],
+  "failure_notes": {
+    "03408": "Exact Life content is present, but the font claim was incorrectly accepted as generic text presence; the required separate generic presence proposition is absent.",
+    "03456": "Exact Pure content is present, but the font claim was incorrectly accepted as generic text presence; the required separate generic presence proposition is absent.",
+    "00247": "The named concrete mousetrap subject is still treated only as non-visual purpose and lacks an object-presence claim.",
+    "01691": "Crib remains only a relation endpoint and lacks separate object presence.",
+    "01641": "Sound is now correctly invalid and carpet/salt are retained, but exact phrase text lacks generic text presence and the salting activity was weakened to salt presence.",
+    "02726": "Prey presence was added, but the eagle-watches-prey activity was weakened to eagle watching with no target.",
+    "00273": "Object/count separation is fixed, but glass and steel materials are folded into the architecture object name instead of separate material attributes.",
+    "02303": "Sky presence/attribute were added, but river still lacks separate object presence.",
+    "01952": "Boys remains only a relation endpoint and lacks separate presence.",
+    "00578": "A person's view still hallucinates a depicted person despite the explicit viewpoint rule.",
+    "02383": "Waterfall presence was added, but the original postman-at-waterfall relation was dropped.",
+    "01260": "Exact unquoted phrase content still lacks separate generic visible-text presence.",
+    "00726": "Isometric/fantasy are now split, but fancy is omitted and the square-tile description is not fully decomposed."
+  },
+  "summary": {
+    "records_generated": 20,
+    "claims": 94,
+    "valid_questions": 91,
+    "invalid_claims": 3,
+    "deterministic_repairs": 0,
+    "mean_claims_per_prompt": 4.7,
+    "job_state": "COMPLETED",
+    "job_exit_code": "0:0",
+    "job_elapsed": "00:05:16",
+    "artifact_sha256": "b962d1bab51ad64054b256b7935cbdcb8fe56ee342a3d1090b592ec105dee98a",
+    "decision": "Do not expand. Fix semantic text-presence detection and require a second general completeness audit that preserves both endpoint presences and original relations/activities."
+  }
+}

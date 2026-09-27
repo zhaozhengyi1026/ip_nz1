@@ -55,6 +55,9 @@ meta-claim that a person's view or a shot is 'present'. A subject 'at/by/in' a l
 subject-location relation, not merely a claim that the location exists.
 Sound, volume, smell, taste, intent, and purpose are not answerable from still-image pixels unless the prompt
 also gives an explicit visible representation; retain such requirements as invalid instead of inventing one.
+A presence claim never replaces an explicit relation or activity: "eagle watches prey" requires eagle
+presence, prey presence, and the eagle-watches-prey activity, all three. An illustration for/of/about a named
+concrete subject normally requires that subject's presence; do not discard the subject as mere purpose.
 Return exactly one JSON object with no markdown:
 {"claims":[{"id":"c01","source_text":"red fox","claim":"The fox is red.","answer":"Yes","type":"attribute","visually_verifiable":true,"invalid_reason":""}]}
 Allowed types: object, count, attribute, relation, activity, text, style, other.
@@ -90,7 +93,9 @@ the object-presence claim. Color and material adjectives never count as covered 
 inside an object name: each gets its own attribute claim. A relation never substitutes for either endpoint's
 presence claim. Possessive viewpoint wording (for example, "a person's view") does not imply that the person
 is visible. Sound, loudness, smell, taste, intent, and purpose are non-pixel-verifiable unless an explicit
-visible representation is requested.
+visible representation is requested. A newly added endpoint-presence claim never replaces the original
+relation/activity. Before returning, explicitly check every noun/object phrase, every modifier, and every
+relation/activity against the output; all must remain as separate claims where required.
 Return exactly one JSON object with no markdown and no root keys other than claims:
 {"claims":[{"id":"c01","source_text":"red fox","claim":"A fox is present.","answer":"Yes","type":"object","visually_verifiable":true,"invalid_reason":""}]}
 Use sequential c01, c02, ... ids and at most 20 claims."""
@@ -211,9 +216,7 @@ def generate_one(
             prompt, repair_generation["value"]
         )
         try:
-            claims = validate_claims(prompt, expanded_value)
-            deterministic_repairs = attempt_repairs
-            break
+            validated_claims = validate_claims(prompt, expanded_value)
         except Exception as error:
             if repair_attempt == 1:
                 raise StageValidationError(
@@ -221,6 +224,23 @@ def generate_one(
                 ) from error
             validation_feedback = str(error)
             candidate_claims = repair_generation["value"].get("claims", candidate_claims)
+            continue
+        if repair_attempt == 0:
+            candidate_claims = [
+                {key: claim[key] for key in claim_keys}
+                for claim in validated_claims
+            ]
+            validation_feedback = (
+                "No structural error remains. Perform a second strict semantic completeness audit. "
+                "For every concrete noun/object phrase require bare presence; retain every original "
+                "relation/activity in addition to both endpoint presences; split every color, material, "
+                "count, style, and other modifier; remove viewpoint-person hallucinations; keep non-visual "
+                "requirements invalid. Do not drop any already correct claim."
+            )
+            continue
+        claims = validated_claims
+        deterministic_repairs = attempt_repairs
+        break
     assert claims is not None
     coverage = source_coverage(prompt, claims)
     question_input = json.dumps(
@@ -324,7 +344,7 @@ def main() -> None:
         }
 
     artifact = {
-        "schema_version": 6,
+        "schema_version": 7,
         "pipeline": "prompt_to_source_grounded_claims_to_questions",
         "model_id": args.model,
         "revision": args.revision,

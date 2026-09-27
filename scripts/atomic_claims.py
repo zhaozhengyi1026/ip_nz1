@@ -13,6 +13,11 @@ PLURALITY_PATTERN = re.compile(
     re.IGNORECASE,
 )
 TYPE_ALIASES = {"text_content": "text", "text_presence": "text"}
+TEXT_PRESENCE_PATTERN = re.compile(
+    r"\b(?:text|letters?|words?|caption|title|sign)\b.*\b(?:present|visible|appears?|shown|displayed)\b"
+    r"|\b(?:has|contains?|shows?|displays?)\b.*\b(?:text|letters?|words?|caption|title)\b",
+    re.IGNORECASE,
+)
 
 
 def expand_quoted_text_claims(
@@ -41,7 +46,7 @@ def expand_quoted_text_claims(
             for item in text_claims
         )
         has_presence = any(
-            "text" in str(item.get("claim", "")).casefold()
+            TEXT_PRESENCE_PATTERN.search(str(item.get("claim", "")))
             and content.casefold() not in str(item.get("claim", "")).casefold()
             for item in claims
         )
@@ -71,6 +76,33 @@ def expand_quoted_text_claims(
                 }
             )
             repairs.append(f"added exact-text claim for {quoted}")
+    # Bare phrases are sometimes interpreted as requested visible text even
+    # without quotation marks in the prompt. Preserve that interpretation but
+    # add the protocol-required generic presence proposition.
+    text_claims = [item for item in claims if item.get("type") == "text"]
+    has_exact_unquoted_content = any(
+        re.search(r"(?:reads?|says?|phrase|text)\b.*['\"]", str(item.get("claim", "")), re.IGNORECASE)
+        for item in text_claims
+    )
+    has_generic_presence = any(
+        TEXT_PRESENCE_PATTERN.search(str(item.get("claim", "")))
+        and not re.search(r"['\"]", str(item.get("claim", "")))
+        for item in claims
+    )
+    if has_exact_unquoted_content and not has_generic_presence and not re.search(r"(['\"])(.+?)\1", prompt):
+        source = next(item["source_text"] for item in text_claims)
+        claims.append(
+            {
+                "id": "",
+                "source_text": source,
+                "claim": "Visible text is present.",
+                "answer": "Yes",
+                "type": "text",
+                "visually_verifiable": True,
+                "invalid_reason": "",
+            }
+        )
+        repairs.append("added generic text-presence claim for unquoted exact text")
     for index, item in enumerate(claims, start=1):
         item["id"] = f"c{index:02d}"
     return {"claims": claims}, repairs
@@ -157,7 +189,7 @@ def validate_claims(
                 for claim in claims
             )
             has_presence = any(
-                "text" in claim["claim"].casefold()
+                TEXT_PRESENCE_PATTERN.search(claim["claim"])
                 and content.casefold() not in claim["claim"].casefold()
                 for claim in claims
             )

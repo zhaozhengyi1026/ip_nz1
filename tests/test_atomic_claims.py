@@ -136,6 +136,25 @@ class AtomicClaimTests(unittest.TestCase):
         self.assertEqual(repairs, [])
         self.assertEqual(len(validate_claims(prompt, expanded)), 2)
 
+    def test_font_attribute_does_not_count_as_text_presence(self):
+        prompt = "a board with text 'GO', serif font"
+        value = {"claims": [
+            {"id": "c01", "source_text": "text 'GO'", "claim": "The text 'GO' is present.", "answer": "Yes", "type": "text", "visually_verifiable": True, "invalid_reason": ""},
+            {"id": "c02", "source_text": "serif font", "claim": "The text uses a serif font.", "answer": "Yes", "type": "attribute", "visually_verifiable": True, "invalid_reason": ""},
+        ]}
+        expanded, repairs = expand_quoted_text_claims(prompt, value)
+        self.assertIn("added text-presence claim for 'GO'", repairs)
+        self.assertEqual(len(validate_claims(prompt, expanded)), 3)
+
+    def test_adds_presence_for_unquoted_exact_text_interpretation(self):
+        prompt = "i am the alpha and the omega"
+        value = {"claims": [
+            {"id": "c01", "source_text": prompt, "claim": "The text 'i am the alpha and the omega' is present.", "answer": "Yes", "type": "text", "visually_verifiable": True, "invalid_reason": ""},
+        ]}
+        expanded, repairs = expand_quoted_text_claims(prompt, value)
+        self.assertEqual(repairs, ["added generic text-presence claim for unquoted exact text"])
+        self.assertEqual(len(validate_claims(prompt, expanded)), 2)
+
     def test_plurality_must_not_be_duplicated_in_object_presence(self):
         prompt = "many trees"
         with self.assertRaisesRegex(ValueError, "must not be repeated"):

@@ -1230,3 +1230,29 @@
 - plurality 验证器除要求独立 `count` claim 外，现拒绝 object-presence claim 再次携带 `many/several/...`，从程序层阻止“Many trees are present”与“There are many trees”重复计分。
 - 加强 initial/repair 契约：object presence 必须是裸 presence；颜色、材质、数量和样式独立；关系两端对象均需独立 presence；`a person's view` 不代表人物可见；声音、音量、气味、味觉、意图和目的默认不能从静态像素回答。
 - 新增两项回归测试，并修正最终 quoted-text 验证器与语义 presence 识别的一致性。全套测试 40/40 通过，`py_compile` 和 `git diff --check` 通过。
+
+---
+
+## 2026-09-27 17:45–18:02 — replacement canary v3：确定性修复有效，单次 repair 仍不完整
+
+### 运行与证据
+
+- 将提交 `fc991a5` 通过增量 Git bundle（SHA-256 `4fbb5d8efd6548c48f18514063552cd978cbffd84192e132836a12ede357a438`）和 rsync 同步至 SuperPOD。
+- 提交作业 `615414` 前检查：用户队列为空，账户累计 0.76/160 GPU 小时，normal 分区多台节点 8/8 GPU 空闲。
+- 作业 `615414` 状态 `COMPLETED`、退出码 0、耗时 5分16秒；产物 20 records、0 structural failures、94 claims、91 valid questions、3 invalid claims。
+- 用 rsync 回收 `qwen3vl-atomic-claim-questions-replacement-canary-615414.json`；SHA-256 `b962d1bab51ad64054b256b7935cbdcb8fe56ee342a3d1090b592ec105dee98a`。
+- 严格 prompt-only 审查保存为 `atomic_claim_question_audit_canary_615414.json`；未查看图像或标签。
+
+### 审查结果
+
+- 严格通过仍为 7/20，不能扩展。通过组为 `02548, 03189, 03119, 03266, 00064, 02793, 02465`。
+- 修复真实生效：`03189` 恢复对象/颜色/材质 6 claims；`03266` 消除重复 text presence；`00273` 正确分离裸 object presence 与 count；`01641` 将 sound 改为 invalid；`02726` 补 prey presence；`02383` 补 waterfall presence；`00726` 拆开 isometric/fantasy。
+- 但单次 repair 出现替换式遗漏：补 prey 后丢 watching target，补 waterfall 后丢 postman-at-waterfall relation；crib/river/boys 仍无独立 presence；`a persons view` 仍误造 person presence。
+- quoted-text presence 检测还把字体 claim 中的 `text` 一词误当 generic presence，导致 `03408/03456` 缺 generic presence；`01260` 的无引号 exact text 也未补 generic presence。
+
+### v4 前修复
+
+- text-presence 检测改为要求真实 presence 谓词（present/visible/has/contains/shows 等），字体属性不再满足 presence；对模型明确判为 exact visible text 的无引号短语也确定性补 generic presence。
+- 生成协议明确“补 endpoint presence 绝不能替换原 relation/activity”，并说明 illustration for/of/about 具体对象通常仍需对象 presence。
+- 将 claim repair 改为固定两轮：第一轮结构合法后，第二轮仍执行完整语义清单审查，逐项检查名词对象、修饰词、关系和活动；schema 升为 v7。
+- 新增两项 text-presence 回归测试；全套测试 42/42、`py_compile`、`git diff --check` 均通过。下一步重跑相同 20 prompts v4。
