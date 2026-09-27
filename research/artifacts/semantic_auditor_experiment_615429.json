@@ -1,0 +1,30 @@
+{
+  "source_artifact": "qwen3vl-atomic-claim-questions-replacement-canary-615429.json",
+  "purpose": "Evaluate whether a same-model source-grounded semantic issue stage can safely gate claim generation.",
+  "image_or_human_label_used": false,
+  "job_state": "FAILED",
+  "job_exit_code": "2:0",
+  "job_elapsed": "00:05:16",
+  "records": 14,
+  "failures": 6,
+  "artifact_sha256": "dfc7c78fae4575743d5e2634b664b5285f0cdd73026125372f915ceec5b5a58d",
+  "failure_prompt_groups": ["03408", "03456", "01641", "01952", "00578", "01260"],
+  "findings": {
+    "false_positives": [
+      "The auditor called protocol-required generic text presence plus exact content duplicates for 03408 and 03456.",
+      "The auditor asked repair to remove the retained non-visual sound requirement in 01641 rather than preserve it as invalid.",
+      "The auditor objected to viewpoint handling in 00578 even after the person claim was explicitly invalid."
+    ],
+    "false_negatives": [
+      "It accepted 00247 after repair reduced it to one claim with only 0.439 source coverage and no mousetrap presence.",
+      "It accepted 01691 without crib presence.",
+      "It accepted 02303 without river presence and 02383 without the postman-at-waterfall relation."
+    ],
+    "repair_harm": [
+      "01952 repair introduced forbidden explicit negation.",
+      "01260 repair deleted every claim, causing a zero-claim structural failure.",
+      "All 14 successful records contained zero invalid claims, showing the audit-feedback loop systematically encouraged deletion of retained non-visual requirements."
+    ]
+  },
+  "decision": "Reject the same-model semantic auditor as a hard gate. Preserve this artifact as negative evidence; restore schema-v7 generation and evaluate it on a disjoint prompt-only canary with claim-level metrics."
+}

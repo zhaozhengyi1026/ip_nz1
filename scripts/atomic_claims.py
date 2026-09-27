@@ -7,16 +7,6 @@ from typing import Any
 
 
 ALLOWED_TYPES = {"object", "count", "attribute", "relation", "activity", "text", "style", "other"}
-ALLOWED_AUDIT_PROBLEMS = {
-    "missing_object_presence",
-    "missing_relation",
-    "missing_activity",
-    "merged_requirements",
-    "wrong_visuality",
-    "invented_requirement",
-    "duplicate_semantics",
-    "other",
-}
 NEGATION_PATTERN = re.compile(r"\b(?:no|not|none|without|absent|missing|lacks?|lacking)\b", re.IGNORECASE)
 PLURALITY_PATTERN = re.compile(
     r"\b(?:several|many|some|multiple|numerous)\b|\ba\s+(?:pair|large quantity)\b",
@@ -320,31 +310,3 @@ def validate_questions(
     if missing:
         raise ValueError(f"claims without questions: {sorted(missing)}")
     return questions
-
-
-def validate_claim_audit(prompt: str, value: dict[str, Any]) -> list[dict[str, str]]:
-    """Validate a source-grounded semantic issue list produced by the audit stage."""
-    if set(value) != {"issues"} or not isinstance(value["issues"], list):
-        raise ValueError("audit JSON root must contain only an issues list")
-    if len(value["issues"]) > 20:
-        raise ValueError("audit issue count exceeds 20")
-    issues: list[dict[str, str]] = []
-    for index, item in enumerate(value["issues"], start=1):
-        if not isinstance(item, dict) or set(item) != {"source_text", "problem", "required_fix"}:
-            raise ValueError(f"audit issue {index} has invalid keys")
-        source = item["source_text"]
-        if not isinstance(source, str) or not source or source not in prompt:
-            raise ValueError(f"audit issue {index} source_text is not an exact prompt substring")
-        if item["problem"] not in ALLOWED_AUDIT_PROBLEMS:
-            raise ValueError(f"audit issue {index} has unsupported problem type")
-        required_fix = item["required_fix"]
-        if not isinstance(required_fix, str) or not required_fix.strip():
-            raise ValueError(f"audit issue {index} required_fix is empty")
-        issues.append(
-            {
-                "source_text": source,
-                "problem": item["problem"],
-                "required_fix": required_fix.strip(),
-            }
-        )
-    return issues

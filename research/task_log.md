@@ -1287,3 +1287,30 @@
 - 第一轮 repair 合法后先运行 semantic audit；有 issues 才将结构化问题反馈给第二轮 repair，并对修复结果再次 audit。若第二次仍有 issues，prompt 以 `semantic_audit` 阶段失败，不允许静默进入图像评分。
 - artifact 新增 audit system prompt 和每轮 `semantic_audit_generations`（含 raw output、token/time 和验证后的 issues）；schema 升为 v8。
 - 新增 source-grounded audit validator 回归测试；全套测试 43/43、`py_compile`、`git diff --check` 通过。
+
+---
+
+## 2026-09-27 18:15–18:25 — schema v8 semantic auditor 实验失败并否决
+
+### 运行与证据
+
+- 同步提交 `5966c9d` 并提交 SuperPOD 作业 `615429`。作业终态 `FAILED`、退出码 2、耗时 5分16秒；产物 14 records、6 failures。
+- rsync 回收 `qwen3vl-atomic-claim-questions-replacement-canary-615429.json`，SHA-256 `dfc7c78fae4575743d5e2634b664b5285f0cdd73026125372f915ceec5b5a58d`。
+- 将审计器可靠性分析保存为 `semantic_auditor_experiment_615429.json`；全程未查看图像或人工标签。
+
+### 否决原因
+
+- 假阳性：审计器把协议要求的 generic text presence + exact content 判为重复，错误拒绝 `03408/03456`；要求删除 `01641` 中应保留为 invalid 的 sound；对已正确标 invalid 的 viewpoint-person 仍提出矛盾修复。
+- 假阴性：接受了无 mousetrap presence 且 source coverage 仅 0.439 的 `00247`，也接受缺 crib/river presence 和缺 postman-at-waterfall relation 的记录。
+- 修复伤害：`01952` 被诱导产生禁止的显式否定；`01260` 被删成 0 claims；14 个“成功”记录的 invalid claims 总数为 0，显示 feedback 系统性鼓励删除非视觉要求。
+
+### 决定
+
+- 否决 same-model semantic auditor 作为硬门槛，不在它上面继续补规则；保留失败代码与 artifact 的 Git 历史作为负结果。
+- 工作树恢复到 schema v7 的两轮 claim repair 作为候选协议；下一轮不再重复已调参的前 20 条，而使用 replacement manifest 的第二个、不重叠的 20-prompt canary，并按 claim-level 覆盖/精度与 prompt-level exactness 同时报表。
+
+### 恢复与独立 canary 准备
+
+- 从工作树移除 v8 semantic auditor 及其硬门槛，恢复 schema v7 的两轮 repair；失败实现仍可由提交 `5966c9d` 和作业产物完整追溯。
+- 生成 CLI 新增只影响输入切片、不改变生成语义的 `--offset`，并新增第二 canary 作业脚本，固定使用 replacement manifest 的 `[20:40]`，与反复调试的 `[0:20]` 完全不重叠。
+- 恢复后全套测试 42/42、`py_compile`、`git diff --check` 通过；标签继续封存。
