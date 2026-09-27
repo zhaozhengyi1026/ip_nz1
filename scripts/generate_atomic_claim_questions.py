@@ -18,12 +18,13 @@ try:
     from scripts.atomic_claims import (
         expand_quoted_text_claims,
         source_coverage,
+        validate_claim_audit,
         validate_claims,
         validate_questions,
     )
     from scripts.generate_atomic_questions import parse_json_object, unique_prompts
 except ModuleNotFoundError:  # Direct execution sets sys.path[0] to scripts/.
-    from atomic_claims import expand_quoted_text_claims, source_coverage, validate_claims, validate_questions
+    from atomic_claims import expand_quoted_text_claims, source_coverage, validate_claim_audit, validate_claims, validate_questions
     from generate_atomic_questions import parse_json_object, unique_prompts
 
 
@@ -99,6 +100,16 @@ relation/activity against the output; all must remain as separate claims where r
 Return exactly one JSON object with no markdown and no root keys other than claims:
 {"claims":[{"id":"c01","source_text":"red fox","claim":"A fox is present.","answer":"Yes","type":"object","visually_verifiable":true,"invalid_reason":""}]}
 Use sequential c01, c02, ... ids and at most 20 claims."""
+CLAIM_AUDIT_SYSTEM_PROMPT = """Audit a claim list against its original text-to-image prompt. Do not rewrite
+the claims. Report only concrete semantic defects. Check every concrete noun/object phrase has a separate
+bare presence claim; every explicit relation/activity remains represented in addition to endpoint presence;
+every color, material, count, style, and other modifier is separate; text presence/content are separate;
+non-visual requirements are invalid; viewpoint wording does not invent a visible person; and no requirement
+is invented or duplicated. Use only exact source substrings from the prompt. Return one JSON object:
+{"issues":[{"source_text":"eagle watches prey","problem":"missing_activity","required_fix":"Add the full eagle-watches-prey activity without removing either presence claim."}]}
+Allowed problem values: missing_object_presence, missing_relation, missing_activity, merged_requirements,
+wrong_visuality, invented_requirement, duplicate_semantics, other. Return {"issues":[]} only after checking
+every prompt phrase against the claims."""
 
 
 class StageValidationError(ValueError):
@@ -190,6 +201,7 @@ def generate_one(
     )
     candidate_claims: Any = [{key: claim[key] for key in claim_keys} for claim in initial_claims]
     repair_generations: list[dict[str, Any]] = []
+    semantic_audit_generations: list[dict[str, Any]] = []
     validation_feedback: str | None = None
     claims: list[dict[str, Any]] | None = None
     deterministic_repairs: list[str] = []
@@ -225,19 +237,48 @@ def generate_one(
             validation_feedback = str(error)
             candidate_claims = repair_generation["value"].get("claims", candidate_claims)
             continue
-        if repair_attempt == 0:
+        audit_input = json.dumps(
+            {
+                "prompt": prompt,
+                "claims_to_audit": [
+                    {key: claim[key] for key in claim_keys}
+                    for claim in validated_claims
+                ],
+            },
+            ensure_ascii=False,
+        )
+        audit_generation = generate_json(
+            model,
+            processor,
+            CLAIM_AUDIT_SYSTEM_PROMPT,
+            audit_input,
+            max_claim_tokens,
+        )
+        semantic_audit_generations.append(
+            {key: value for key, value in audit_generation.items() if key != "value"}
+        )
+        try:
+            audit_issues = validate_claim_audit(prompt, audit_generation["value"])
+        except Exception as error:
+            raise StageValidationError(
+                "semantic_audit", audit_generation["raw_generation"], error
+            ) from error
+        semantic_audit_generations[-1]["issues"] = audit_issues
+        if audit_issues and repair_attempt == 0:
             candidate_claims = [
                 {key: claim[key] for key in claim_keys}
                 for claim in validated_claims
             ]
-            validation_feedback = (
-                "No structural error remains. Perform a second strict semantic completeness audit. "
-                "For every concrete noun/object phrase require bare presence; retain every original "
-                "relation/activity in addition to both endpoint presences; split every color, material, "
-                "count, style, and other modifier; remove viewpoint-person hallucinations; keep non-visual "
-                "requirements invalid. Do not drop any already correct claim."
+            validation_feedback = "Semantic audit issues to fix:\n" + json.dumps(
+                audit_issues, ensure_ascii=False
             )
             continue
+        if audit_issues:
+            raise StageValidationError(
+                "semantic_audit",
+                audit_generation["raw_generation"],
+                ValueError(f"semantic issues remain after repair: {audit_issues}"),
+            )
         claims = validated_claims
         deterministic_repairs = attempt_repairs
         break
@@ -269,6 +310,7 @@ def generate_one(
         "questions": questions,
         "claim_generation": {key: value for key, value in claim_generation.items() if key != "value"},
         "claim_repair_generations": repair_generations,
+        "semantic_audit_generations": semantic_audit_generations,
         "deterministic_repairs": deterministic_repairs,
         "question_generation": {key: value for key, value in question_generation.items() if key != "value"},
     }
@@ -344,7 +386,7 @@ def main() -> None:
         }
 
     artifact = {
-        "schema_version": 7,
+        "schema_version": 8,
         "pipeline": "prompt_to_source_grounded_claims_to_questions",
         "model_id": args.model,
         "revision": args.revision,
@@ -355,6 +397,7 @@ def main() -> None:
         "transformers_version": transformers.__version__,
         "claim_system_prompt": CLAIM_SYSTEM_PROMPT,
         "claim_repair_system_prompt": CLAIM_REPAIR_SYSTEM_PROMPT,
+        "claim_audit_system_prompt": CLAIM_AUDIT_SYSTEM_PROMPT,
         "question_system_prompt": QUESTION_SYSTEM_PROMPT,
         "load_seconds": load_seconds,
         "inference_peak_memory_bytes": torch.cuda.max_memory_allocated(),

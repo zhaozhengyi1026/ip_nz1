@@ -1,0 +1,41 @@
+{
+  "source_artifact": "qwen3vl-atomic-claim-questions-replacement-canary-615419.json",
+  "review_scope": "first 20 replacement prompts and generated claim/question artifacts only",
+  "review_basis": "schema-v7 two-pass repair contract",
+  "image_or_human_label_used": false,
+  "pipeline_gate_pass": false,
+  "strict_pass_count": 13,
+  "strict_failure_count": 7,
+  "structural_failure_count": 0,
+  "passing_prompt_groups": ["02548", "03189", "03408", "03119", "03456", "03266", "00064", "02726", "02793", "02465", "00578", "01260", "00726"],
+  "failure_notes": {
+    "00247": "Concrete mousetrap subject is still treated only as non-visual purpose and lacks presence.",
+    "01691": "Crib remains only a relation endpoint and lacks separate presence.",
+    "01641": "Sound is correctly invalid and text presence/content are split, but salting carpet is weakened to static salt-on-carpet rather than retaining the requested physical action.",
+    "00273": "Object/count separation is correct, but glass and steel are folded into the architecture object name instead of separate material attributes.",
+    "02303": "River remains only a relation endpoint and lacks separate presence.",
+    "01952": "Boys remains only a relation endpoint and lacks separate presence under the frozen literal-grammar rule.",
+    "02383": "Postman and waterfall both have presence claims, but their explicit at relation is absent."
+  },
+  "resolved_since_615414": [
+    "03408 and 03456 now contain separate generic text presence",
+    "01641 now contains generic text presence",
+    "02726 retains prey presence and the full eagle-watches-prey activity",
+    "00578 marks person presence invalid while retaining camera viewpoint",
+    "01260 no longer invents visible writing from a bare statement and is retained as non-visual",
+    "00726 splits scene presence, isometric, fantasy, detail, pencil, square-tile presentation, and fancy"
+  ],
+  "summary": {
+    "records_generated": 20,
+    "claims": 98,
+    "valid_questions": 93,
+    "invalid_claims": 5,
+    "deterministic_repairs": 0,
+    "mean_claims_per_prompt": 4.9,
+    "job_state": "COMPLETED",
+    "job_exit_code": "0:0",
+    "job_elapsed": "00:06:12",
+    "artifact_sha256": "447767ad711404578ea24b89390f2f31d3a3f36ff3b124838853f0004e871a2e",
+    "decision": "Do not expand. Replace the blind second repair with an explicit issue-list semantic audit followed by issue-grounded repair."
+  }
+}

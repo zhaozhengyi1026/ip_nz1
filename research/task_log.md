@@ -1256,3 +1256,34 @@
 - 生成协议明确“补 endpoint presence 绝不能替换原 relation/activity”，并说明 illustration for/of/about 具体对象通常仍需对象 presence。
 - 将 claim repair 改为固定两轮：第一轮结构合法后，第二轮仍执行完整语义清单审查，逐项检查名词对象、修饰词、关系和活动；schema 升为 v7。
 - 新增两项 text-presence 回归测试；全套测试 42/42、`py_compile`、`git diff --check` 均通过。下一步重跑相同 20 prompts v4。
+
+---
+
+## 2026-09-27 18:02–18:15 — schema v7 canary v4：13/20，盲目二次 repair 收益有限
+
+### 运行与证据
+
+- 通过增量 Git bundle/rsync 同步 `8d72204`，提交 SuperPOD 作业 `615419`；作业短暂因 Priority 排队后在 `dgx-09` 运行。
+- 作业最终 `COMPLETED`、退出码 0、耗时 6分12秒；20 records、0 failures、98 claims、93 valid questions、5 invalid claims。
+- rsync 回收产物 `qwen3vl-atomic-claim-questions-replacement-canary-615419.json`，SHA-256 `447767ad711404578ea24b89390f2f31d3a3f36ff3b124838853f0004e871a2e`。
+- 保存严格 prompt-only 审查 `atomic_claim_question_audit_canary_615419.json`；未查看图像或标签。
+
+### 成果与限制
+
+- 严格通过从 v3 的 7/20 提升到 13/20。quoted text presence、完整 eagle-watches-prey、viewpoint/person 区分、复合 isometric/fantasy/fancy/square-tile 分解均修复。
+- `01260` 的裸陈述不再被无依据解释成画面文字，而是保留为 non-visual requirement；这与“只有明确书写请求才创建 text claim”的冻结规则一致。
+- 剩余失败 7 条：mousetrap/crib/river/boys presence 遗漏，postman-at-waterfall relation 遗漏，glass/steel material 未拆，salting activity 被弱化。
+- 固定第二轮 repair 有时修复、有时回退，说明没有具体 issue 的同模型自审不足以作为可验证门槛；不再继续盲加 repair 轮数。
+
+### 下一步
+
+- 引入独立的 source-grounded semantic audit 阶段，输出结构化 issue list；只有存在 issues 时，才将具体问题反馈给最后一轮 repair。
+- 将 audit 原始输出、issues 和最后修复保存在 artifact 中，便于审计其是否真的解决问题；完成本地验证后重跑相同 canary。
+
+### schema v8 实现
+
+- 新增独立 `CLAIM_AUDIT_SYSTEM_PROMPT`：它不重写 claims，只输出 source-grounded issue objects（精确 `source_text`、受控 problem 类型、具体 required fix）。
+- 新增 `validate_claim_audit`，严格验证 issue 根结构、数量、problem 枚举、source span 和 required fix；任一不合法 audit 输出都会作为带 raw generation 的阶段失败保存。
+- 第一轮 repair 合法后先运行 semantic audit；有 issues 才将结构化问题反馈给第二轮 repair，并对修复结果再次 audit。若第二次仍有 issues，prompt 以 `semantic_audit` 阶段失败，不允许静默进入图像评分。
+- artifact 新增 audit system prompt 和每轮 `semantic_audit_generations`（含 raw output、token/time 和验证后的 issues）；schema 升为 v8。
+- 新增 source-grounded audit validator 回归测试；全套测试 43/43、`py_compile`、`git diff --check` 通过。

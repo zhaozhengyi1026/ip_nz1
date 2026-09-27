@@ -3,12 +3,34 @@ import unittest
 from scripts.atomic_claims import (
     expand_quoted_text_claims,
     source_coverage,
+    validate_claim_audit,
     validate_claims,
     validate_questions,
 )
 
 
 class AtomicClaimTests(unittest.TestCase):
+    def test_validates_source_grounded_claim_audit(self):
+        prompt = "Eagle watches prey"
+        issues = validate_claim_audit(
+            prompt,
+            {"issues": [{
+                "source_text": "watches prey",
+                "problem": "missing_activity",
+                "required_fix": "Add the eagle-watches-prey activity.",
+            }]},
+        )
+        self.assertEqual(issues[0]["problem"], "missing_activity")
+        with self.assertRaisesRegex(ValueError, "exact prompt substring"):
+            validate_claim_audit(
+                prompt,
+                {"issues": [{
+                    "source_text": "river",
+                    "problem": "missing_object_presence",
+                    "required_fix": "Add river presence.",
+                }]},
+            )
+
     def test_validates_exact_spans_and_full_mapping(self):
         prompt = "a red fox above a log"
         claims = validate_claims(
