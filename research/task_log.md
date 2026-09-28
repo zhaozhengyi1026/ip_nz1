@@ -1547,3 +1547,32 @@
 - 按用户要求在此节点暂停：尚未运行 SuperPOD 端 `validate_image_manifest.py`，尚未查询本轮 GPU 资源，也尚未提交 Qwen holistic、Gemma holistic 或 Qwen atomic 作业。
 - 恢复后的第一步必须是用已同步到远端仓库的 `scripts/validate_image_manifest.py` 对 400 个文件逐一核对 manifest、下载报告、文件大小、CRC32、SHA-256 与 Pillow 解码；只有生成 `400/400` 有效的远端校验报告后，才能进行 Slurm 预检和三路 GPU 提交。
 - 本地无标签 raw feature builder 的两个未提交文件仍待主 agent 审查和加强 bundle-validation receipt 门禁；不得在三份推理产物及 bundle validator 通过前运行它，更不得提前读取人工标签。
+
+---
+
+## 2026-09-28 16:11–16:26 — 远端图片强校验通过并启动生产推理
+
+### 图片校验与资源预检
+
+- 从暂停点恢复后，在 SuperPOD 使用实际环境 `/scratch/mscbdtspod2026/zzhaodn/envs/pytorch2508` 运行 `validate_image_manifest.py`；首个命令误把环境当成仓库内目录，立即以 `No such file or directory` 退出，未读取图片、未产生报告，随后依据已成功作业脚本修正路径。
+- 修正后的远端逐图强校验通过：`400/400` 张均匹配 manifest 与下载报告，文件大小、CRC32、SHA-256 和 Pillow 解码均有效，纯文件载荷精确为 `516,017,404` bytes。远端报告为 `artifacts/evalmuse_replacement_400_image_validation_superpod.json`，SHA-256 为 `ef44f4937385f76be1014332e1ae665e1a0c77380f082cc863cb0124324b7145`。
+- 三份生产作业脚本均通过 `bash -n` 与 `sbatch --test-only`。资源查询显示 normal 分区有多台 8/8 GPU 空闲节点；账户本月使用 `2.82 / 160.00` GPU-hours。
+
+### GPU 作业启动
+
+- 正式提交 Qwen3-VL holistic 作业 `617608` 和 Gemma-3 holistic 作业 `617609`。查询时 `617608` 已在 `dgx-21` 运行，`617609` 因 `QOSMaxJobsPerUserLimit` 排队。
+- 第三项 Qwen3-VL atomic 提交被 `QOSMaxSubmitJobPerUserLimit` 拒绝，因此没有生成 atomic job ID，也没有重复任务。当前用户 QoS 实际只允许两项已提交、一项同时运行；任一提交槽位释放后再补交 atomic。
+- 随后的 SSH 状态查询连续卡住且无输出，已终止本地遗留 SSH 查询进程；已提交的 Slurm 作业不受本地 SSH 会话影响。按既定约定，恢复远端监控前需用户确认 VPN 正常。
+
+### Raw automatic feature 冻结门禁
+
+- 审查并加固 `scripts/build_raw_automatic_features.py`：现在强制接收成功的 `label_free_inference_bundle` 校验报告及 frozen question artifact，并逐项核对 manifest、questions、Qwen holistic、Gemma holistic、atomic 五个输入 SHA-256。
+- 所有 manifest、校验报告、lineage、question SHA 和三路结果检查均在创建 CSV 前完成；失败不再留下部分输出。receipt 新增 questions 与 bundle-validation report 的 SHA-256。
+- 人工标签字段检测改为大小写无关，并拒绝明显的 `label`、`human_*`、`rater_*`、`*_error`、`*_target` 列名。仍未读取任何 replacement development/test 人工标签。
+- 新增对应回归测试；聚焦测试 `5/5`、全套测试 `67/67`、`py_compile` 与 `git diff --check` 均通过。
+
+### 下一步
+
+1. VPN 恢复后先查询 `617608`、`617609` 的权威 Slurm 状态及日志，不重启已存在作业。
+2. 任一提交槽位释放后立即提交 `superpod/qwen3vl_atomic_replacement_400_job.sbatch`。
+3. 三路推理结束后回收产物，运行 `validate_inference_bundle.py`；只有报告有效且五项哈希匹配后，才运行 raw feature builder。人工标签继续保持封存。
