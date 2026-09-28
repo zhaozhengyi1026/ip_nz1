@@ -1,0 +1,13 @@
+{
+  "feature_file": "research\\artifacts\\evalmuse_replacement_400_calibrated_automatic_features.csv",
+  "method": "discrepancy",
+  "pool_size": 400,
+  "budget": 40,
+  "budget_fraction_actual": 0.1,
+  "seed": null,
+  "atomic_failure_stratum_seed": 6910,
+  "alpha": null,
+  "missingness_policy": "proportional_atomic_failure_stratum_v1",
+  "atomic_failure_pool_size": 37,
+  "atomic_failure_selected": 4
+}

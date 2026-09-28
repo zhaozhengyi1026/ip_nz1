@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "scope": "replacement_development_only",
+  "pool_size": 400,
+  "budget": 40,
+  "budget_fraction": 0.1,
+  "error_threshold": 0.25,
+  "agreement_threshold": 0.1,
+  "atomic_unavailable_rows": 37,
+  "combined_alpha_candidates": {
+    "0.25": {
+      "error_recall": 0.14423076923076922,
+      "captured_error_mass_fraction": 0.11301662675861988,
+      "precision": 0.375
+    },
+    "0.50": {
+      "error_recall": 0.11538461538461539,
+      "captured_error_mass_fraction": 0.1099917995168539,
+      "precision": 0.3
+    },
+    "0.75": {
+      "error_recall": 0.11538461538461539,
+      "captured_error_mass_fraction": 0.10709053240576556,
+      "precision": 0.3
+    }
+  },
+  "chosen_combined_alpha": 0.25,
+  "alpha_decision_rule": "maximize Error Recall@10%, then Captured Error Mass@10%, then Precision@10%; exact ties choose closest to 0.50 then smaller",
+  "required_method_results": {
+    "disagreement": {
+      "error_recall": 0.08653846153846154,
+      "captured_error_mass_fraction": 0.09954274482054662,
+      "precision": 0.225
+    },
+    "complexity": {
+      "error_recall": 0.08653846153846154,
+      "captured_error_mass_fraction": 0.08794802709147784,
+      "precision": 0.225
+    },
+    "atomic_only": {
+      "error_recall": 0.07692307692307693,
+      "captured_error_mass_fraction": 0.08918034860405462,
+      "precision": 0.2
+    },
+    "discrepancy": {
+      "error_recall": 0.125,
+      "captured_error_mass_fraction": 0.10657275356114722,
+      "precision": 0.325
+    },
+    "combined": {
+      "error_recall": 0.14423076923076922,
+      "captured_error_mass_fraction": 0.11301662675861988,
+      "precision": 0.375
+    },
+    "random_100_seed_mean": {
+      "error_recall": 0.1014423076923077,
+      "captured_error_mass_fraction": 0.09874209367661095,
+      "precision": 0.26375
+    }
+  },
+  "development_interpretation": "Combined has the largest point estimates, but 2000-replicate prompt-cluster bootstrap intervals versus discrepancy and disagreement include zero; this is a weak positive development signal, not proof of improvement.",
+  "test_labels_read": false
+}

@@ -1,0 +1,59 @@
+{
+  "valid": true,
+  "rows": 400,
+  "unique_prompt_groups": 400,
+  "generator_counts": {
+    "HunyuanDiT": 21,
+    "IF": 21,
+    "Kandinsky3": 21,
+    "Kolors": 20,
+    "LCM-PixArt": 22,
+    "LCM-SDXL": 21,
+    "LCM-SSD1B": 21,
+    "Midjourney_v6.1": 22,
+    "PixArt-Sigma": 21,
+    "PixArt-alpha": 21,
+    "Playground_v2.5": 21,
+    "SD3": 21,
+    "SDXL": 21,
+    "SDXL-Lightning": 21,
+    "SDXL-Turbo": 21,
+    "SD_v1.2": 21,
+    "SD_v1.5": 21,
+    "SD_v2.1": 21,
+    "SSD1B": 21
+  },
+  "mismatch_counts": {},
+  "atomic_failure_rows": 37,
+  "field_observed_count": {
+    "atomic_risk": 363,
+    "atomic_score": 363,
+    "audited_score": 400,
+    "complexity": 363,
+    "disagreement": 400,
+    "discrepancy": 363,
+    "judge_1_score": 400,
+    "judge_2_score": 400
+  },
+  "field_min": {
+    "atomic_risk": 0.353054250321133,
+    "atomic_score": 0.18885177830781455,
+    "audited_score": 0.26851852777777774,
+    "complexity": 1.0,
+    "disagreement": 0.0023056824769431827,
+    "discrepancy": 0.0004249892365651431,
+    "judge_1_score": 0.28703705555555553,
+    "judge_2_score": 0.25
+  },
+  "field_max": {
+    "atomic_risk": 0.8111482216921855,
+    "atomic_score": 0.646945749678867,
+    "audited_score": 0.8203125833333333,
+    "complexity": 14.0,
+    "disagreement": 0.25889276936316696,
+    "discrepancy": 0.29036394866848814,
+    "judge_1_score": 0.8489585,
+    "judge_2_score": 0.7916666666666666
+  },
+  "tolerance": 1e-06
+}

@@ -1,0 +1,37 @@
+{
+  "cluster_unit": "prompt_group",
+  "cluster_count": 400,
+  "pool_size": 400,
+  "error_threshold": 0.25,
+  "replicates": 2000,
+  "seed": 6910,
+  "metrics": {
+    "error_recall": {
+      "method_a": 0.14423076923076922,
+      "method_b": 0.125,
+      "difference_a_minus_b": 0.019230769230769218,
+      "ci95_low": -0.03738317757009345,
+      "ci95_high": 0.07769444747463716,
+      "valid_replicates": 2000,
+      "skipped_replicates": 0
+    },
+    "precision": {
+      "method_a": 0.375,
+      "method_b": 0.325,
+      "difference_a_minus_b": 0.04999999999999999,
+      "ci95_low": -0.06944481265464826,
+      "ci95_high": 0.17647632631647972,
+      "valid_replicates": 2000,
+      "skipped_replicates": 0
+    },
+    "captured_error_mass_fraction": {
+      "method_a": 0.11301662675861988,
+      "method_b": 0.10657275356114722,
+      "difference_a_minus_b": 0.006443873197472666,
+      "ci95_low": -0.02743785643405215,
+      "ci95_high": 0.040796614270588887,
+      "valid_replicates": 2000,
+      "skipped_replicates": 0
+    }
+  }
+}

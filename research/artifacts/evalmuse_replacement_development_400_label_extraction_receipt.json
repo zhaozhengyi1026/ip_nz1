@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "extraction_type": "frozen_replacement_development_labels_only",
+  "manifest_rows": 400,
+  "label_vault_rows_scanned": 32717,
+  "output_rows": 400,
+  "test_labels_exported": false,
+  "input_sha256": {
+    "manifest": "353c41324790684b3656f18b4508787d5621c0d97664a347eac3e3fa1e00c26d",
+    "label_vault": "3f5c15d0ca933d454c4836c4f1c201316ac617a0ac8473164c36d08693b4c104"
+  },
+  "output_sha256": "7c45b70009528d0b3c54622c79d9eb34b53025c5c965b9a877c325a7ed6a0727",
+  "implementation_sha256": "8d246c11012c690b9864401f09fd0577ea650265b3ae9d7da0af1ef155e80070"
+}

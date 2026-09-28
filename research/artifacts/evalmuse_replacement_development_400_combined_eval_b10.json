@@ -1,0 +1,19 @@
+{
+  "pool_size": 400,
+  "budget": 40,
+  "budget_fraction": 0.1,
+  "error_threshold": 0.25,
+  "error_events": 104,
+  "captured_error_events": 15,
+  "error_recall": 0.14423076923076922,
+  "precision": 0.375,
+  "total_error_mass": 70.87565621586698,
+  "captured_error_mass": 8.010127584820896,
+  "captured_error_mass_fraction": 0.11301662675861988,
+  "unselected_mean_error": 0.17462646841957244,
+  "agreement_threshold": 0.1,
+  "agreement_region_size": 321,
+  "common_error_events": 74,
+  "captured_common_error_events": 7,
+  "common_error_recall": 0.0945945945945946
+}

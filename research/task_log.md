@@ -1631,3 +1631,12 @@
 - 在尚未执行标签解封前新增 `extract_development_labels.py`。它只接受冻结 manifest 的 sample IDs，从较大的本地 hidden-label vault 流式筛选并仅写出这些 IDs 的四个字段；严格要求 ID 集合完整唯一，保持 manifest 顺序，不输出任何非目标/test 行。
 - receipt 记录 manifest、vault、输出及实现 SHA-256、扫描/输出行数，并固定 `test_labels_exported=false`。输出文件名包含 `hidden_labels`，继续受 `.gitignore` 隔离，不提交到仓库。
 - 两项新测试覆盖目标顺序/非目标排除与缺失目标 fail-closed；全套测试增至 `72/72`，`py_compile` 与 `git diff --check` 通过。下一步必须先提交此接口，再首次运行它；该运行将是 replacement development labels 的正式单向解封点。
+
+### Replacement-development 标签解封、校准与方法选择
+
+- 在校准协议和提取接口均提交后正式执行单向 gate：从 32,717-row 本地 hidden-label vault 流式提取冻结 manifest 的 400 行，输出 SHA-256 `7c45b70009528d0b3c54622c79d9eb34b53025c5c965b9a877c325a7ed6a0727`；receipt 明确 `test_labels_exported=false`。具体 hidden-label CSV 继续被 `.gitignore` 隔离。
+- 5 折 OOF 校准选择结果：Qwen holistic 选择 isotonic（RMSE `0.2261516`，logistic `0.2308344`）；Gemma holistic 选择 isotonic（`0.2231773` vs `0.2305119`）；atomic 在 363 个可用样本上选择 logistic（`0.2116271` vs isotonic `0.2130918`）。
+- 生成 400-row calibrated automatic feature 表，SHA-256 `e1396dbf98afe061f38530a0ee951f77164b5b3aa14420fe0801f7e76c16ac53`；校验报告 `valid=true`、无 arithmetic/schema mismatch、37 个 atomic-unavailable rows，且 feature 表不含人工标签字段。
+- 按冻结决胜规则比较 combined alpha：`0.25` 的 Error Recall@10%/Captured Error Mass@10%/Precision@10% 为 `0.14423 / 0.11302 / 0.375`，优于 `0.50` 的 `0.11538 / 0.10999 / 0.300` 与 `0.75` 的 `0.11538 / 0.10709 / 0.300`，因此冻结 `alpha=0.25`。
+- 开发集 10% 预算点估计：combined Recall `0.14423`，discrepancy `0.12500`，random 100-seed mean `0.10144`，disagreement `0.08654`，complexity `0.08654`，atomic-only `0.07692`。combined 相对 discrepancy 的 Recall 差 `+0.01923`、95% bootstrap CI `[-0.03738, 0.07769]`；相对 disagreement 差 `+0.05769`、CI `[-0.02041, 0.13889]`。区间均跨 0，记录为弱正向开发信号，不作已证明提升的结论。
+- 冻结 decision artifact、五种确定性方法的 selections/evaluations、100-seed random summary 与两份 2,000-replicate prompt-cluster bootstrap。正式 test labels 仍未读取；下一阶段先完成 3,000-row 测试池的自动推理与选择冻结。
