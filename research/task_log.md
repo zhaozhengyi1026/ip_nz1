@@ -1714,3 +1714,10 @@
 - 按 overall、seen-generators、held-out-generator 三池及 5%/10%/20% 三预算运行两项预注册比较：`combined - discrepancy`（开发集最强适用确定性基线）与 `combined - disagreement`（核心经典基线）。每项输出 Error Recall、Precision、Captured Error Mass fraction 的观测差与 percentile 95% CI，并报告有效/跳过 replicate、池大小和独立 prompt cluster 数。
 - 该脚本同样先用无标签输入精确重算 selection freeze，成功前不打开 labels；选择 ID 直接来自冻结 artifact，不会在观察结果后重选。阈值敏感性仍由点估计 evaluator 完整报告，bootstrap 保持在预注册主阈值，避免把辅助组合冒充主检验。
 - 两项测试覆盖三池/三预算/两比较及 paired-prompt 聚类计数，并验证篡改 freeze 时在触碰 labels 前拒绝；全套测试为 `93/93`，`py_compile` 与 `git diff --check` 通过。正式 test 标签仍未读取。
+
+### 标签无关推理成本核算工具
+
+- 新增 `summarize_inference_costs.py`，直接从两路 holistic、atomic scoring 和 prompt-only question-generation artifacts 汇总模型/revision、加载时间、峰值显存、完成/尝试视觉调用、input/generated token 计数和逐调用实测推理时间；输出固定 `human_labels_read=false` 并记录四项输入及实现 SHA-256。
+- 成本层明确区分“两路 holistic 基线”与“atomic 增量（不含 prompt-only generation）”。question generation 对成功 records 汇总 claim generation、所有 repair generations 和 question generation；由于失败记录没有保存逐调用 timing，存在失败时明确标为 timing lower bound，不伪装成完整实测总时长。
+- 两项测试覆盖调用/时间/失败下界核算及三路结果行数不一致拒绝；全套测试为 `95/95`，`py_compile` 与 `git diff --check` 通过。
+- 用既有 400-row replacement 产物做真实无标签演练：两路 holistic 共 `800` 次视觉调用、实测推理 `151.076 s`；atomic scoring 共 `1,581` 次视觉调用、`129.084 s`，调用数为两 holistic 的 `1.976x`、实测推理时长为 `0.854x`；prompt-only generation 对 365 个成功组保留 `1,460` 次生成调用与 `4,518.096 s` 下界，另有 35 个失败组计时未被 artifact 保存。该结果仅验证成本核算与指出 question generation 是主要成本，不使用人工标签，也不作为正式 2,600-row 结论。
