@@ -1582,3 +1582,9 @@
 - 用户确认 VPN 正常。开启 SSH verbose 后确认客户端成功连接 `superpod.ust.hk`（`143.89.184.2:22`）、完成密钥交换、核对主机密钥并以本地 Ed25519 公钥认证成功；阻塞发生在认证后的 remote session channel 打开阶段，最终由 `ServerAliveCountMax` 超时关闭。
 - 另用强制 PTY 的独立连接复查，仍在认证后的同一阶段超时；DNS 只返回上述单一公开入口，也没有可直接解析的 `slogin-01/02.superpod.ust.hk` 地址。因此当前证据指向 SuperPOD 登录入口/会话服务暂时不响应，而非 VPN、DNS、密钥或 Slurm 作业问题。
 - 不取消、不重启 `617608` 或 `617609`；等待入口恢复后从 `squeue`/`sacct` 权威状态继续，并在 QoS 槽位释放后提交 atomic。
+
+### SuperPOD 并发限制文档核对
+
+- 核对官方 quick-start 的 “Job Templates and Control” 页面（最后更新 2026-06-04）。文档没有规定所有 SuperPOD 用户只能同时运行一个任务；它要求运行 `sacctmgr show user $USER withassoc` 查看当前用户与 account/partition association，并明确示例中的 `MaxJobs`、`MaxSubmit`、`QOS` 等字段会因账户而异。
+- 本次调度器的权威返回分别是：`617609` 等待原因为 `QOSMaxJobsPerUserLimit`，第三次提交被 `QOSMaxSubmitJobPerUserLimit` 拒绝。由此推断当前有效 QoS 为最多 `1` 个运行中作业、最多 `2` 个运行或排队中的已提交作业；这是当前 association/QoS 的实际策略，而非 quick-start 声明的全局规则。
+- 入口恢复后用 `sacctmgr show user zzhaodn withassoc` 与 `scontrol show qos`（若普通用户获准）补充查询具体字段；在此之前按调度器已经执行的限制串行衔接三路推理。
