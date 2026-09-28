@@ -1693,3 +1693,10 @@
 - 新增 `freeze_test_audit_selections.py`：只读取无标签 calibrated automatic features 与无标签正式 manifest，严格要求二者 sample ID 集合一致；拒绝任何 label/human 字段。它同时冻结 overall 2,600、seen-generator 2,000、held-out-generator 600 三个池，并在每池的 5%/10%/20% 预算下保存 disagreement、complexity、atomic-only、discrepancy、combined (`alpha=0.25`) 的全部选中 ID，以及预先指定 seeds `6910..7009` 的 100 套 random IDs。
 - 冻结 artifact 记录两项输入 SHA-256、每池有序 ID 摘要、实际向上取整预算、atomic-failure 分层政策、方法/alpha/seeds、实现 SHA，并固定 `human_labels_read=false`。因此正式标签解封前可以对实际选择集合做哈希和完整性核验，而不只依赖“算法代码已存在”。
 - 新增三项测试覆盖三池/方法/预算/随机种子完整冻结、feature/manifest ID 不一致 fail-closed、label-bearing manifest fail-closed；全套测试增至 `86/86`，`py_compile` 与 `git diff --check` 通过。该工具尚未运行，必须等 2,600-row calibrated feature table 通过校验后执行。
+
+### 正式 test 标签单向解封接口预冻结
+
+- 新增 `reveal_frozen_test_labels.py`，作为正式 test 唯一计划使用的标签导出入口。它在打开 label vault 前先读取 selection-freeze artifact，并用当前无标签 calibrated features 与 manifest 完整重算三池、三预算、五种确定性方法和 100 个随机种子的所有选择；只有 JSON 语义逐项完全一致才继续。
+- gate 同时要求 freeze header 为正式 label-blind 类型、`human_labels_read=false`，并核对 manifest 为预期 2,600 个唯一 sample IDs。之后仅从大 vault 流式提取这些 ID，保持 manifest 顺序；缺失或重复任一目标 ID 都 fail-closed，非目标标签不会写入输出。
+- 解封 receipt 将记录 manifest、features、selection freeze、vault、输出和实现 SHA-256，以及 selection freeze 的 canonical digest，并明确 `test_labels_exported=true` 与 `selection_freeze_verified=true`。该接口当前仅完成实现与合成测试，**尚未执行、未读取正式 test 标签**。
+- 三项新测试覆盖精确重算后窄导出、篡改选样 ID 时在触碰 vault 前拒绝、目标标签缺失时拒绝；全套测试为 `89/89`，`py_compile` 与 `git diff --check` 通过。
