@@ -1576,3 +1576,9 @@
 1. VPN 恢复后先查询 `617608`、`617609` 的权威 Slurm 状态及日志，不重启已存在作业。
 2. 任一提交槽位释放后立即提交 `superpod/qwen3vl_atomic_replacement_400_job.sbatch`。
 3. 三路推理结束后回收产物，运行 `validate_inference_bundle.py`；只有报告有效且五项哈希匹配后，才运行 raw feature builder。人工标签继续保持封存。
+
+### 16:29–16:32 登录节点诊断补记
+
+- 用户确认 VPN 正常。开启 SSH verbose 后确认客户端成功连接 `superpod.ust.hk`（`143.89.184.2:22`）、完成密钥交换、核对主机密钥并以本地 Ed25519 公钥认证成功；阻塞发生在认证后的 remote session channel 打开阶段，最终由 `ServerAliveCountMax` 超时关闭。
+- 另用强制 PTY 的独立连接复查，仍在认证后的同一阶段超时；DNS 只返回上述单一公开入口，也没有可直接解析的 `slogin-01/02.superpod.ust.hk` 地址。因此当前证据指向 SuperPOD 登录入口/会话服务暂时不响应，而非 VPN、DNS、密钥或 Slurm 作业问题。
+- 不取消、不重启 `617608` 或 `617609`；等待入口恢复后从 `squeue`/`sacct` 权威状态继续，并在 QoS 槽位释放后提交 atomic。
