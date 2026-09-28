@@ -1654,3 +1654,9 @@
 - Prompt-only 正式作业为 `617832`，已在 `dgx-09` 运行；`617831` 仅为 test-only 计划编号。作业读取 2,600-row 无标签 manifest，并按 `prompt_group` 去重为 2,000 个 prompt；不读取图片或任何人工标签。
 - 本地 D 盘启动 2,600 张测试图片的 selective HTTP Range 抽取，目录为 `data/evalmuse_test_2600/images`，报告暂存 `Temp/evalmuse-test-2600-download-local.json`。任务已持续产生经 CRC/SHA 记录的 PNG。
 - 等待长任务期间加固下载器：重启时若已有文件的 uncompressed size 与 ZIP central-directory CRC32 均匹配，则复用并记录 `reused_verified`，否则重新下载；报告区分 reused 与 downloaded 计数。新增两项测试后全套 `76/76`、`py_compile` 与 `git diff --check` 通过。当前已启动进程仍使用启动时旧代码，但若中断后重启即可受益于断点复用。
+
+### 长 question 作业风险修正与 test 后续工具
+
+- `617832` 运行 `00:05:08` 时仅处理 14/2000，按早期速率可能逼近或超过 12 小时；生成器只在正常结束时写最终 JSON，因此继续单体运行存在超时后丢失全部进度的明显风险。在仅产生 14 条临时 stdout、尚无 JSON 时主动取消，终态为 `CANCELLED`；不复用这 14 条，也不改变冻结协议。
+- 改用 5 个互不重叠的 400-prompt array shards，offset 分别为 0/400/800/1200/1600，array concurrency 固定 `%1`，每片 wall time 4 小时并独立落盘。这样保持总 GPU 工作量基本不变，但每 400 条形成可恢复产物。
+- 新增 `apply_frozen_calibration.py`，只接收开发校准 receipt 和无标签 test raw features，不接受人工标签；逐行应用已冻结三通道模型并保持 atomic-unavailable 空值。两项测试通过，连同三份 test 图像推理 batch 脚本后全套测试为 `78/78`。
