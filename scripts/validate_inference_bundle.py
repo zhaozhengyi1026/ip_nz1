@@ -52,10 +52,17 @@ def _manifest_rows(path: Path, expected_rows: int | None) -> list[dict[str, str]
         raise ValueError(f"manifest missing columns: {sorted(required - set(rows[0] if rows else []))}")
     if expected_rows is not None and len(rows) != expected_rows:
         raise ValueError(f"manifest has {len(rows)} rows; expected {expected_rows}")
-    for field in ("sample_id", "prompt_group"):
-        values = [row[field] for row in rows]
-        if any(not value for value in values) or len(values) != len(set(values)):
-            raise ValueError(f"manifest {field} values must be non-empty and unique")
+    sample_ids = [row["sample_id"] for row in rows]
+    if any(not value for value in sample_ids) or len(sample_ids) != len(set(sample_ids)):
+        raise ValueError("manifest sample_id values must be non-empty and unique")
+    prompts: dict[str, str] = {}
+    for row in rows:
+        group, prompt = row["prompt_group"], row["prompt"]
+        if not group:
+            raise ValueError("manifest prompt_group values must be non-empty")
+        if group in prompts and prompts[group] != prompt:
+            raise ValueError(f"manifest prompt_group {group} maps to multiple prompts")
+        prompts[group] = prompt
     return rows
 
 
@@ -247,7 +254,7 @@ def _validate_atomic(
         errors.append("questions: SHA-256 does not match expected value")
 
     result_ids: list[Any] = []
-    result_by_group: dict[str, dict[str, Any]] = {}
+    result_groups: set[str] = set()
     for index, item in enumerate(results):
         if not isinstance(item, dict):
             errors.append(f"atomic: result {index} is not an object")
@@ -258,9 +265,7 @@ def _validate_atomic(
             errors.append(f"atomic: result {index} has unknown sample_id {sample_id!r}")
             continue
         _identity_errors(item, rows_by_id[sample_id], f"atomic result {sample_id}", errors)
-        if group in result_by_group:
-            errors.append(f"atomic: duplicate prompt_group {group}")
-        result_by_group[group] = item
+        result_groups.add(group)
         questions = item.get("questions")
         count = item.get("atomic_question_count")
         failure_count = item.get("atomic_failure_count")
@@ -351,7 +356,7 @@ def _validate_atomic(
         errors.append(f"atomic: results must contain all manifest samples; missing {missing}")
     if extra_failure_ids:
         errors.append(f"atomic: failures with unknown/missing sample_id at indexes {extra_failure_ids}")
-    if set(result_by_group) != set(question_records) | question_failures:
+    if result_groups != set(question_records) | question_failures:
         errors.append("atomic: result groups do not equal frozen question record/failure groups")
     return {"results": len(results), "failures": len(failures), "question_artifact_sha256": actual_sha}
 

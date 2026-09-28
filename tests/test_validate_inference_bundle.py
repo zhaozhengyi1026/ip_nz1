@@ -111,6 +111,46 @@ class InferenceBundleValidationTests(unittest.TestCase):
         report = self._validate()
         self.assertTrue(report["valid"], report["errors"])
 
+    def test_accepts_multiple_images_for_one_prompt_group(self):
+        with self.manifest.open(newline="", encoding="utf-8") as handle:
+            rows = list(csv.DictReader(handle))
+        rows[1]["prompt_group"] = "g1"
+        rows[1]["prompt"] = "a cat"
+        with self.manifest.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=rows[0].keys())
+            writer.writeheader(); writer.writerows(rows)
+        manifest_sha = hashlib.sha256(self.manifest.read_bytes()).hexdigest()
+        questions = json.loads(self.questions.read_text())
+        questions["failures"] = []
+        self.questions.write_text(json.dumps(questions))
+        question_sha = hashlib.sha256(self.questions.read_bytes()).hexdigest()
+        for path in (self.qwen, self.gemma):
+            artifact = json.loads(path.read_text())
+            artifact["manifest_sha256"] = manifest_sha
+            artifact["results"][1]["prompt_group"] = "g1"
+            artifact["results"][1]["prompt"] = "a cat"
+            path.write_text(json.dumps(artifact))
+        atomic = json.loads(self.atomic.read_text())
+        atomic["manifest_sha256"] = manifest_sha
+        atomic["question_artifact_sha256"] = question_sha
+        atomic["results"][1].update({
+            "prompt_group": "g1", "prompt": "a cat", "coverage_pass": True,
+            "atomic_question_count": 1, "atomic_failure_count": 0,
+            "atomic_mean_raw": .7, "atomic_min_raw": .7,
+            "questions": [{
+                "id": "a01", "question": "Is there a cat?", "answer": "Yes", "type": "object",
+                "normalized_yes_probability": .7, "normalized_no_probability": .3,
+                "yes_no_total_probability_mass": .9, "expected_answer_probability": .7,
+            }],
+        })
+        self.atomic.write_text(json.dumps(atomic))
+        report = validate_bundle(
+            self.manifest, self.qwen, self.gemma, self.atomic, self.questions,
+            expected_rows=2, expected_question_records=1, expected_question_failures=0,
+            expected_question_sha256=question_sha,
+        )
+        self.assertTrue(report["valid"], report["errors"])
+
     def test_detects_manifest_identity_mismatch(self):
         artifact = json.loads(self.qwen.read_text())
         artifact["results"][0]["img_path"] = "wrong.png"

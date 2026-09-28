@@ -1663,3 +1663,5 @@
 
 - 一次提交 5-task array 被 `QOSMaxSubmitJobPerUserLimit` 明确拒绝，未生成作业；说明 array task 也逐项计入最多 2 个 submitted jobs。改为命令行覆盖 `--array=0-1%1`，正式 array job 为 `617862`：task 0 已在 `dgx-09` 运行，task 1 因 `JobArrayTaskLimit` 等待；`617861` 仅为 test-only 计划号。
 - 新增 `merge_atomic_question_shards.py`：要求所有 schema-v9 shards 的模型/revision/prompt 模板等静态元数据一致、prompt_group 跨片互斥、与正式 manifest 的 2,000 个唯一 prompt 精确覆盖且 prompt 文本逐项一致；按 manifest 首次出现顺序重组 records/failures，并记录每片文件名、SHA-256、计数和 repeat evidence。两项测试通过，全套测试为 `80/80`。
+
+- 正式 test 中 600 个 prompt 对应两张不同 generator 图像，审查发现 inference-bundle validator 仍错误要求 `prompt_group` 逐行唯一。已修正为：`sample_id` 必须唯一；同一 `prompt_group` 可对应多张图，但 prompt 文本必须一致；atomic result 可复用组问题但每个 sample 的问题与算术仍逐项检查；最终结果组集合必须精确覆盖 frozen question groups。新增 paired-image 回归测试后全套 `81/81`。
