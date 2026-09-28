@@ -1734,3 +1734,10 @@
 - 协议明确成本口径：两 holistic 为基础层，atomic scoring 为增量层，prompt-only generation 单列且失败 timing 只能报下界；在未实际运行独立冻结的同成本基线时，不允许声称 matched-cost superiority。
 - 协议明确 one-way reveal 的四项前置 gate，并禁止标签揭示后更改校准、阈值、alpha、缺失规则、方法、预算、seed、比较或主结果；post-hoc 分析必须显式标为探索性。
 - 将该正式协议 SHA-256 加入 selection freeze 的分析实现锁；相应测试更新后全套 `95/95`、`py_compile` 与 `git diff --check` 通过。正式 test 标签仍未读取。
+
+### E1 一致区域与共同错误结构分析预冻结
+
+- 新增 `analyze_frozen_test_error_structure.py`，补齐计划 E1 所需而基础 selection evaluator 未完整输出的机制证据。它在 selection freeze 精确验证完成后才读取 labels，并对 overall、seen、held-out 三池计算 holistic disagreement 与绝对审核误差的 Pearson/Spearman 关系。
+- 对所有预注册 error/agreement 阈值组合统一报告：一致区域规模/占比、显著错误数和错误率、全池错误中落在一致区域的比例、一致/分歧区域平均绝对误差、一致区域捕获的连续误差质量、共同错误事件数/占全部错误比例，以及冻结的 disagreement@10% 选择捕获与遗漏的共同错误数和 recall。
+- 在主阈值 `error>0.25`、`disagreement<=0.10` 下另按 generator 输出相同核心切片统计，报告各生成器样本数而不以小切片替代全池主结果；overall 中共享 prompt 的 seen/held-out 图仍由其他 bootstrap 程序按 prompt 聚类处理。
+- 将该 E1 实现 SHA 加入 selection-freeze 分析锁；两项测试覆盖共同错误、低分歧错误、相关性/生成器切片，以及篡改 freeze 时在触碰 labels 前拒绝。全套测试增至 `97/97`，`py_compile` 与 `git diff --check` 通过；正式 test 标签仍未读取。
