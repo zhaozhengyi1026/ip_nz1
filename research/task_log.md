@@ -1660,3 +1660,6 @@
 - `617832` 运行 `00:05:08` 时仅处理 14/2000，按早期速率可能逼近或超过 12 小时；生成器只在正常结束时写最终 JSON，因此继续单体运行存在超时后丢失全部进度的明显风险。在仅产生 14 条临时 stdout、尚无 JSON 时主动取消，终态为 `CANCELLED`；不复用这 14 条，也不改变冻结协议。
 - 改用 5 个互不重叠的 400-prompt array shards，offset 分别为 0/400/800/1200/1600，array concurrency 固定 `%1`，每片 wall time 4 小时并独立落盘。这样保持总 GPU 工作量基本不变，但每 400 条形成可恢复产物。
 - 新增 `apply_frozen_calibration.py`，只接收开发校准 receipt 和无标签 test raw features，不接受人工标签；逐行应用已冻结三通道模型并保持 atomic-unavailable 空值。两项测试通过，连同三份 test 图像推理 batch 脚本后全套测试为 `78/78`。
+
+- 一次提交 5-task array 被 `QOSMaxSubmitJobPerUserLimit` 明确拒绝，未生成作业；说明 array task 也逐项计入最多 2 个 submitted jobs。改为命令行覆盖 `--array=0-1%1`，正式 array job 为 `617862`：task 0 已在 `dgx-09` 运行，task 1 因 `JobArrayTaskLimit` 等待；`617861` 仅为 test-only 计划号。
+- 新增 `merge_atomic_question_shards.py`：要求所有 schema-v9 shards 的模型/revision/prompt 模板等静态元数据一致、prompt_group 跨片互斥、与正式 manifest 的 2,000 个唯一 prompt 精确覆盖且 prompt 文本逐项一致；按 manifest 首次出现顺序重组 records/failures，并记录每片文件名、SHA-256、计数和 repeat evidence。两项测试通过，全套测试为 `80/80`。
