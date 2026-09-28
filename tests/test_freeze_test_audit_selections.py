@@ -55,6 +55,18 @@ class FreezeTestAuditSelectionsTests(unittest.TestCase):
         self.assertEqual(set(heldout["random"]), {"6910", "6911"})
         self.assertTrue(all(len(ids) == 1 for ids in heldout["deterministic"].values()))
         self.assertTrue(all(len(ids) == 1 for ids in heldout["random"].values()))
+        self.assertEqual(
+            set(result["analysis_implementation_sha256"]),
+            {
+                "scripts/select_for_audit.py",
+                "scripts/evaluate_audit_selection.py",
+                "scripts/bootstrap_audit_difference.py",
+                "scripts/evaluate_frozen_test_selections.py",
+                "scripts/bootstrap_frozen_test_comparisons.py",
+                "scripts/reveal_frozen_test_labels.py",
+                "research/development_calibration_protocol_v1.md",
+            },
+        )
 
     def test_rejects_feature_manifest_id_mismatch(self):
         content = self.manifest.read_text(encoding="utf-8").replace(

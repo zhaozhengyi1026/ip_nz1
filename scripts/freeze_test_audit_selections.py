@@ -25,6 +25,15 @@ FORBIDDEN_MANIFEST_FIELDS = {
     "human_score_raw_1_5", "human_score_01", "human_total_score",
     "human_rater_count", "label", "error", "is_error",
 }
+ANALYSIS_IMPLEMENTATIONS = (
+    "scripts/select_for_audit.py",
+    "scripts/evaluate_audit_selection.py",
+    "scripts/bootstrap_audit_difference.py",
+    "scripts/evaluate_frozen_test_selections.py",
+    "scripts/bootstrap_frozen_test_comparisons.py",
+    "scripts/reveal_frozen_test_labels.py",
+    "research/development_calibration_protocol_v1.md",
+)
 
 
 def sha256(path: Path) -> str:
@@ -133,6 +142,13 @@ def freeze(
             "budgets": budgets,
         }
 
+    repository_root = Path(__file__).resolve().parents[1]
+    analysis_hashes = {}
+    for relative in ANALYSIS_IMPLEMENTATIONS:
+        path = repository_root / relative
+        if not path.is_file():
+            raise ValueError(f"required frozen analysis implementation is missing: {relative}")
+        analysis_hashes[relative] = sha256(path)
     return {
         "schema_version": 1,
         "freeze_type": "formal_test_label_blind_audit_selections",
@@ -147,6 +163,7 @@ def freeze(
         "combined_alpha": alpha,
         "random_seeds": list(random_seeds),
         "atomic_failure_policy": "proportional_atomic_failure_stratum_v1",
+        "analysis_implementation_sha256": analysis_hashes,
         "pools": frozen_pools,
         "implementation_sha256": sha256(Path(__file__).resolve()),
     }

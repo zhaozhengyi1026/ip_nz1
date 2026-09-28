@@ -1721,3 +1721,9 @@
 - 成本层明确区分“两路 holistic 基线”与“atomic 增量（不含 prompt-only generation）”。question generation 对成功 records 汇总 claim generation、所有 repair generations 和 question generation；由于失败记录没有保存逐调用 timing，存在失败时明确标为 timing lower bound，不伪装成完整实测总时长。
 - 两项测试覆盖调用/时间/失败下界核算及三路结果行数不一致拒绝；全套测试为 `95/95`，`py_compile` 与 `git diff --check` 通过。
 - 用既有 400-row replacement 产物做真实无标签演练：两路 holistic 共 `800` 次视觉调用、实测推理 `151.076 s`；atomic scoring 共 `1,581` 次视觉调用、`129.084 s`，调用数为两 holistic 的 `1.976x`、实测推理时长为 `0.854x`；prompt-only generation 对 365 个成功组保留 `1,460` 次生成调用与 `4,518.096 s` 下界，另有 35 个失败组计时未被 artifact 保存。该结果仅验证成本核算与指出 question generation 是主要成本，不使用人工标签，也不作为正式 2,600-row 结论。
+
+### Selection freeze 扩展为分析实现锁
+
+- 继续审计发现，原 selection freeze 虽保存所有选择 ID 与选择器实现哈希，但若正式标签揭示后修改评价或 bootstrap 代码，旧 gate 仍可能接受。已将 `select_for_audit.py`、基础评价器、基础 cluster-bootstrap、正式冻结评价器、正式 bootstrap、正式解封器及 `development_calibration_protocol_v1.md` 的 SHA-256 一并写入 freeze artifact。
+- `reveal_frozen_test_labels.py` 会调用当前 freeze 实现完整重算 artifact，因此上述任一代码/协议文件在标签揭示前后发生变化，精确比较都会失败，不能继续解封或评价；若确需修订，必须在 test labels 尚未读取时重新生成 freeze 并留下新 lineage。
+- 扩展测试断言全部七项分析实现/协议哈希存在；全套 `95/95`、`py_compile` 与 `git diff --check` 通过。正式 test 标签仍未读取。
