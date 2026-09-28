@@ -1647,3 +1647,10 @@
 - 新增 `prepare_test_manifest.py`，拒绝任何标签字段并只保留两个 test pools；生成 `evalmuse_test_2600_manifest.csv`，SHA-256 `450e7a4c27bf344237c9332ed27692f5932023e4a86f76b1f76c9690f62952be`，summary 明确 `human_labels_read=false`。
 - 新增两项测试后全套测试为 `74/74`，`py_compile` 与 `git diff --check` 通过。本机没有可用 WSL/bash，因此本地 `bash -n` 未执行；该项必须在 SuperPOD 上完成，不能把 Windows 的 WSL 提示视为脚本失败。
 - 新增 12 小时单 GPU prompt-only 作业脚本，对正式 manifest 的 2,000 个唯一 prompt 运行已冻结 schema-v9 流程；预计约 7–8 小时。同期在本地 D 盘选择性下载 2,600 张图片，不使用 C 盘。
+
+### 正式 test 长任务启动与下载断点保护
+
+- 将提交 `cc69bdf` 通过增量 Git bundle 同步至 SuperPOD；首次复合命令因本地 PowerShell 误展开远端 `$(git ...)` 且 Slurm 模块未正确进入后续命令，没有出现 submission confirmation，因此未假定提交成功。随后分步确认远端 HEAD、`bash -n` 和空队列，再独立完成 `sbatch --test-only` 与正式提交。
+- Prompt-only 正式作业为 `617832`，已在 `dgx-09` 运行；`617831` 仅为 test-only 计划编号。作业读取 2,600-row 无标签 manifest，并按 `prompt_group` 去重为 2,000 个 prompt；不读取图片或任何人工标签。
+- 本地 D 盘启动 2,600 张测试图片的 selective HTTP Range 抽取，目录为 `data/evalmuse_test_2600/images`，报告暂存 `Temp/evalmuse-test-2600-download-local.json`。任务已持续产生经 CRC/SHA 记录的 PNG。
+- 等待长任务期间加固下载器：重启时若已有文件的 uncompressed size 与 ZIP central-directory CRC32 均匹配，则复用并记录 `reused_verified`，否则重新下载；报告区分 reused 与 downloaded 计数。新增两项测试后全套 `76/76`、`py_compile` 与 `git diff --check` 通过。当前已启动进程仍使用启动时旧代码，但若中断后重启即可受益于断点复用。

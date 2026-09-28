@@ -202,6 +202,14 @@ def extract_member(reader: MultipartReader, entry: dict[str, int]) -> bytes:
     return payload
 
 
+def verified_existing(path: Path, entry: dict[str, int]) -> bytes | None:
+    """Return an existing member only when size and ZIP CRC both match."""
+    if not path.is_file() or path.stat().st_size != entry["uncompressed_size"]:
+        return None
+    payload = path.read_bytes()
+    return payload if (binascii.crc32(payload) & 0xFFFFFFFF) == entry["crc32"] else None
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
@@ -220,16 +228,24 @@ def main() -> None:
     entries = central_entries(reader.read(directory_offset, directory_size), expected_count)
 
     results: list[dict[str, Any]] = []
+    reused_files = 0
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for row in rows:
         relative = row["img_path"].replace("\\", "/")
         archive_name = f"dataset/images/{relative}"
         if archive_name not in entries:
             raise KeyError(f"manifest target not present in archive: {archive_name}")
-        payload = extract_member(reader, entries[archive_name])
         destination = safe_output(args.output_dir, relative)
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_bytes(payload)
+        entry = entries[archive_name]
+        payload = verified_existing(destination, entry)
+        source = "downloaded"
+        if payload is not None:
+            source = "reused_verified"
+            reused_files += 1
+        if payload is None:
+            payload = extract_member(reader, entry)
+            destination.write_bytes(payload)
         result = {
             "sample_id": row.get("sample_id", ""),
             "img_path": relative,
@@ -237,9 +253,13 @@ def main() -> None:
             "bytes": len(payload),
             "crc32": f"{binascii.crc32(payload) & 0xFFFFFFFF:08x}",
             "sha256": hashlib.sha256(payload).hexdigest(),
+            "source": source,
         }
         results.append(result)
-        print(f"fetched {relative}: {len(payload)} bytes, sha256={result['sha256']}", flush=True)
+        print(
+            f"{source} {relative}: {len(payload)} bytes, sha256={result['sha256']}",
+            flush=True,
+        )
 
     report = {
         "dataset_repo": REPO_ID,
@@ -247,6 +267,8 @@ def main() -> None:
         "archive_total_bytes": reader.total_size,
         "archive_entry_count": expected_count,
         "http_bytes_downloaded": reader.bytes_downloaded,
+        "reused_verified_files": reused_files,
+        "downloaded_files": len(results) - reused_files,
         "manifest": os.fspath(args.manifest),
         "output_dir": os.fspath(args.output_dir),
         "files": results,
