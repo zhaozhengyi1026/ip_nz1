@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "freeze_type": "label_free_raw_automatic_features",
+  "created_at_utc": "2026-09-28T08:47:37.011252+00:00",
+  "human_labels_read": false,
+  "rows": 400,
+  "atomic_failure_rows": 37,
+  "input_sha256": {
+    "manifest": "c51fef89442d219e42f073912c1f7abaeb0806395c0cc13776bb35633128940c",
+    "judge_1_holistic": "bf35eecd5992873871a0f1301a6b44d16e87d1dd63a8113f9b4490176442ec8f",
+    "judge_2_holistic": "0964c39f76a44309db38dcbfc4c0f6bc625b23bf8da619fff287450dca821124",
+    "atomic": "bb53107e85819c07b089f46381fe933157fe36d0185ce43845964b481e8a7e37",
+    "questions": "c826336146f4f20159a5520123d935ab01f142ca870dddbce1dcb07a48e7a269",
+    "bundle_validation_report": "436fff61acd398dfa0de7a98b2a3b11315ddfcf2ddb1115a2112cfc27f0bf3a4"
+  },
+  "output_sha256": {
+    "raw_features_csv": "0c12a1721c338e42c4f7fcba30669c7c6366a56dfc44acd7cada97a34d55eff1"
+  },
+  "question_artifact_sha256": "c826336146f4f20159a5520123d935ab01f142ca870dddbce1dcb07a48e7a269",
+  "models": {
+    "judge_1": {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    },
+    "judge_2": {
+      "model_id": "google/gemma-3-12b-it",
+      "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80"
+    },
+    "atomic": {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    }
+  },
+  "implementation": {
+    "path": "scripts/build_raw_automatic_features.py",
+    "sha256": "a0b8a40666ee0ef7ec704c0eac6f6aa9c9441fd25252fbfeae416a9fb85a8376",
+    "git": {
+      "commit": "d5a2fb05339a70acd1707d4e1e0b503fa1ff11b3",
+      "worktree_dirty": true
+    }
+  }
+}

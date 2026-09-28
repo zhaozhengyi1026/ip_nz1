@@ -1588,3 +1588,33 @@
 - 核对官方 quick-start 的 “Job Templates and Control” 页面（最后更新 2026-06-04）。文档没有规定所有 SuperPOD 用户只能同时运行一个任务；它要求运行 `sacctmgr show user $USER withassoc` 查看当前用户与 account/partition association，并明确示例中的 `MaxJobs`、`MaxSubmit`、`QOS` 等字段会因账户而异。
 - 本次调度器的权威返回分别是：`617609` 等待原因为 `QOSMaxJobsPerUserLimit`，第三次提交被 `QOSMaxSubmitJobPerUserLimit` 拒绝。由此推断当前有效 QoS 为最多 `1` 个运行中作业、最多 `2` 个运行或排队中的已提交作业；这是当前 association/QoS 的实际策略，而非 quick-start 声明的全局规则。
 - 入口恢复后用 `sacctmgr show user zzhaodn withassoc` 与 `scontrol show qos`（若普通用户获准）补充查询具体字段；在此之前按调度器已经执行的限制串行衔接三路推理。
+
+---
+
+## 2026-09-28 16:40–17:08 — 三路生产推理、bundle gate 与零问题缺口修复
+
+### 调度终态与产物回收
+
+- 登录入口恢复后，`sacct` 确认 Qwen holistic `617608` 为 `COMPLETED 0:0`、耗时 `00:02:17`，Gemma holistic `617609` 为 `COMPLETED 0:0`、耗时 `00:03:37`；两者均处理 `400/400`、`0 failures`。
+- 补交 Qwen atomic 作业 `617661`，在 `dgx-29` 完成，终态 `COMPLETED 0:0`、耗时 `00:04:35`，写出 `400 results + 0 runtime failures`。
+- 使用 rsync 回收三路产物及远端图片校验报告。远端/本地 SHA-256 一致：Qwen holistic `bf35eecd5992873871a0f1301a6b44d16e87d1dd63a8113f9b4490176442ec8f`；Gemma holistic `0964c39f76a44309db38dcbfc4c0f6bc625b23bf8da619fff287450dca821124`；首轮 atomic `82b268f9076afc97f7e3d62a650456b31fd46095b2974bdac9a9e0fc683db93c`。
+
+### 推理 bundle gate 的有效拒绝
+
+- 首次 gate 正确拒绝 bundle，未读取标签、未构建 raw features。将推理时的 Linux/LF manifest 与 question artifact 原始字节用 rsync 回收后，消除了 Windows 工作树旧 CRLF 字节造成的 lineage 假差；远端实际 SHA-256 分别为 manifest `c51fef89442d219e42f073912c1f7abaeb0806395c0cc13776bb35633128940c`、questions `c826336146f4f20159a5520123d935ab01f142ca870dddbce1dcb07a48e7a269`。
+- 剩余真实错误仅有 prompt groups `00149` 与 `00696`：两者属于 365 个结构成功 records，但所有 frozen claims 都被协议判定为不可从像素验证，故 question set 合法为空；首轮 scorer 将其输出为 null atomic score 却没有显式失败标记，违反既有“无有效 frozen atomic question set 必须 atomic_failure”原则。
+
+### 修复与重跑
+
+- 修订 atomic scorer：空 frozen question set 不打开图片、不伪造分数，写入 `atomic_failure_count=1`、`atomic_unavailability_reason=no_valid_frozen_questions` 和 null summaries。bundle validator 只在 frozen set 本身为空且上述表示完整时接受；有 frozen questions 却零得分仍拒绝。
+- 更新 `atomic_failure_policy_v1.md`：atomic unavailable 总数从先前只统计 35 个生成失败，修正为 35 个生成失败加 2 个全不可视 record，共 37 个。该调整完全来自无标签协议产物，不使用人工标签。
+- 新增回归测试后全套 `68/68`、`py_compile`、`git diff --check` 通过；提交 `d5a2fb0` 经 SHA-256 为 `49f6385089dd7486b1fca55b90f287225278befe028628dd80d0909a315503cd` 的增量 Git bundle 同步至 SuperPOD 并 fast-forward。
+- 只重跑受影响的 atomic scorer，实际作业为 `617736`；`617735` 只是 `sbatch --test-only` 输出的计划编号，不是已提交作业。两项 holistic 不重跑。
+
+### 最终 gate 与无标签特征冻结
+
+- 修订后 atomic 作业 `617736` 在 `dgx-45` 以 `COMPLETED 0:0` 结束，耗时 `00:04:23`；产物 `400 results + 0 runtime failures`，SHA-256 为 `bb53107e85819c07b089f46381fe933157fe36d0185ce43845964b481e8a7e37`。日志仅对 `00149`、`00696` 输出 `no_valid_frozen_questions=1`。
+- 使用推理时的原始 LF manifest/question bytes 重新运行 `validate_inference_bundle.py`，最终报告 `valid=true`、`error_count=0`、400 行全覆盖、365 records + 35 generation failures、`human_labels_read=false`。报告归档为 `evalmuse_replacement_400_inference_bundle_validation.json`。
+- 三路最终推理产物均通过 rsync 归档到 `research/artifacts`。随后运行已冻结门禁的 raw builder，生成 `evalmuse_replacement_400_raw_automatic_features.csv` 与 receipt：400 行、37 atomic-failure rows、输出 SHA-256 `0c12a1721c338e42c4f7fcba30669c7c6366a56dfc44acd7cada97a34d55eff1`。
+- receipt 固定记录三模型及 revision、五项输入 SHA、bundle-validation report SHA、builder script SHA 和 `human_labels_read=false`。截至本节点仍未读取 replacement development 或 test 人工标签。
+- 误用后续 calibrated-feature validator 检查 raw schema 时，它因预期字段不同在读取后立即拒绝且未写报告；raw artifact 未被修改。下一步必须先在不读标签条件下实现并测试 development-only calibration 工具，然后才单向解封 replacement development labels；test labels继续封存。
