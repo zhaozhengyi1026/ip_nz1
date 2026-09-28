@@ -1686,3 +1686,10 @@
 - 修复提交为 `2fe6e9d` 并推送 GitHub；通过 SHA-256 `12185328dda7972008c300c55b77e9ee2ff635680f9f7e22a881fc086cfe42d0` 的增量 Git bundle 和 rsync 将 SuperPOD 工作树由 `d82b12f` 快进到 `2fe6e9d`，远端未跟踪 `logs/` 保持不变。
 - 按账户 QoS 限制提交下一批顺序 array `619768_[2-3%1]`；`619767` 仅为 `sbatch --test-only` 计划号。提交后补充执行 `savail -p normal`，确认 normal 分区当时有多台全空闲 H800 节点。task 2/3 各处理 400 个后续唯一 prompt，仍不读取图片或标签。
 - 新增正式 test 专用一次性 retry batch 脚本；它只消费五片合并并通过 gate 后生成的失败组 manifest，沿用冻结 schema-v9 prompt 与模型 revision，输出独立 retry artifact，不在重试阶段修改提示词或协议。
+
+### 正式 test 选样冻结门禁补全
+
+- 等待 GPU/question 与图片下载期间复核 `plan.md` 的“一定先保存选样 ID、再揭示测试标签”要求，发现现有逐次 CLI 虽可生成单个 selection，但尚不能用一个可审计产物冻结所有预算、池和 100 个随机种子的实际 ID；若标签解封后再调用随机基线工具，证据链会弱于预注册要求。
+- 新增 `freeze_test_audit_selections.py`：只读取无标签 calibrated automatic features 与无标签正式 manifest，严格要求二者 sample ID 集合一致；拒绝任何 label/human 字段。它同时冻结 overall 2,600、seen-generator 2,000、held-out-generator 600 三个池，并在每池的 5%/10%/20% 预算下保存 disagreement、complexity、atomic-only、discrepancy、combined (`alpha=0.25`) 的全部选中 ID，以及预先指定 seeds `6910..7009` 的 100 套 random IDs。
+- 冻结 artifact 记录两项输入 SHA-256、每池有序 ID 摘要、实际向上取整预算、atomic-failure 分层政策、方法/alpha/seeds、实现 SHA，并固定 `human_labels_read=false`。因此正式标签解封前可以对实际选择集合做哈希和完整性核验，而不只依赖“算法代码已存在”。
+- 新增三项测试覆盖三池/方法/预算/随机种子完整冻结、feature/manifest ID 不一致 fail-closed、label-bearing manifest fail-closed；全套测试增至 `86/86`，`py_compile` 与 `git diff --check` 通过。该工具尚未运行，必须等 2,600-row calibrated feature table 通过校验后执行。
