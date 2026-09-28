@@ -284,7 +284,17 @@ def _validate_atomic(
             if count + invalid_count != len(expected_questions):
                 errors.append(f"atomic: result {group} does not account for all frozen questions")
             if count <= 0:
-                errors.append(f"atomic: successful question group {group} has no scored questions")
+                if expected_questions:
+                    errors.append(f"atomic: successful question group {group} has no scored questions")
+                elif (
+                    failure_count != 1
+                    or item.get("atomic_unavailability_reason") != "no_valid_frozen_questions"
+                    or item.get("atomic_mean_raw") is not None
+                    or item.get("atomic_min_raw") is not None
+                ):
+                    errors.append(
+                        f"atomic: zero-question group {group} must be explicit atomic unavailability"
+                    )
             frozen_by_id = {
                 question.get("id"): question
                 for question in expected_questions

@@ -231,10 +231,35 @@ def main() -> None:
                 "automatic schema-v9 contract validation only; "
                 f"meaningful_character_coverage={coverage['meaningful_character_coverage']:.6f}"
             )
+        frozen_questions = questions_by_group[group]["questions"]
+        if not frozen_questions:
+            results.append(
+                {
+                    "sample_id": row["sample_id"],
+                    "prompt_group": group,
+                    "generator": row.get("generator", ""),
+                    "img_path": row["img_path"].replace("\\", "/"),
+                    "coverage_pass": False,
+                    "coverage_notes": "no pixel-verifiable frozen atomic questions",
+                    "atomic_question_count": 0,
+                    "atomic_invalid_count": 0,
+                    "atomic_failure_count": 1,
+                    "atomic_unavailability_reason": "no_valid_frozen_questions",
+                    "atomic_mean_raw": None,
+                    "atomic_min_raw": None,
+                    "questions": [],
+                }
+            )
+            print(
+                f"{row_index + 1}/{len(rows)} {row['sample_id']} "
+                "questions=0 no_valid_frozen_questions=1",
+                flush=True,
+            )
+            continue
         question_records: list[dict[str, Any]] = []
         with Image.open(safe_image_path(args.image_root, row["img_path"])) as opened:
             image = opened.convert("RGB")
-        for question in questions_by_group[group]["questions"]:
+        for question in frozen_questions:
             if question["id"] in invalid_ids:
                 continue
             try:

@@ -6,10 +6,13 @@ replacement-development or test human labels.
 ## Scope and observed automatic evidence
 
 The schema-v9 replacement-development artifact covers all 400 prompt groups as
-365 successful records and 35 persistent `claim_repair` failures after an
-identical-input retry. The failures are question-generation failures, not visual
-noncompliance evidence. They therefore cannot be assigned atomic score zero,
-one, a cohort mean, or any other fabricated value.
+365 structurally successful records and 35 persistent `claim_repair` failures
+after an identical-input retry. Two of the successful records (`00149` and
+`00696`) contain no pixel-verifiable claims and therefore have an empty frozen
+question set. Thus 37 rows have no available atomic score. Neither generation
+failure nor an empty valid question set is visual noncompliance evidence. These
+rows cannot be assigned atomic score zero, one, a cohort mean, or any other
+fabricated value.
 
 ## Frozen representation
 
@@ -67,7 +70,7 @@ methods arise only where all declared signals exist.
 ## Prohibited alternatives
 
 - score-zero, score-one, mean/median, learned, or random-value imputation;
-- excluding 35 failures only for atomic-dependent methods;
+- excluding the 37 atomic-unavailable rows only for atomic-dependent methods;
 - letting disagreement rank failure rows while atomic-dependent methods receive
   an arbitrary lowest priority in the primary comparison;
 - rerunning or manually repairing only failures chosen after viewing human

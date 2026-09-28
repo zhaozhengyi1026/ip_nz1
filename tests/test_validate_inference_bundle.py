@@ -95,6 +95,22 @@ class InferenceBundleValidationTests(unittest.TestCase):
         self.assertEqual(report["question_generation_failures"], 1)
         self.assertFalse(report["human_labels_read"])
 
+    def test_accepts_explicit_unavailability_for_empty_frozen_question_set(self):
+        questions = json.loads(self.questions.read_text())
+        questions["records"][0]["questions"] = []
+        self.questions.write_text(json.dumps(questions))
+        atomic = json.loads(self.atomic.read_text())
+        row = atomic["results"][0]
+        row.update({
+            "atomic_question_count": 0, "atomic_failure_count": 1,
+            "atomic_mean_raw": None, "atomic_min_raw": None, "questions": [],
+            "atomic_unavailability_reason": "no_valid_frozen_questions",
+        })
+        atomic["question_artifact_sha256"] = hashlib.sha256(self.questions.read_bytes()).hexdigest()
+        self.atomic.write_text(json.dumps(atomic))
+        report = self._validate()
+        self.assertTrue(report["valid"], report["errors"])
+
     def test_detects_manifest_identity_mismatch(self):
         artifact = json.loads(self.qwen.read_text())
         artifact["results"][0]["img_path"] = "wrong.png"
