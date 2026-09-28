@@ -1625,3 +1625,9 @@
 - 输出只包含 selector-visible 自动特征，不写入任何人工分数；37 个 atomic-unavailable 行的 atomic score/risk/discrepancy/complexity 均继续为空。receipt 才记录 development-label 输入哈希、OOF 汇总和最终映射。
 - 新增合成数据回归测试并调用现有 calibrated-feature validator；聚焦测试通过，全套测试由 68 增至 `70/70`，`py_compile` 与 `git diff --check` 通过。
 - 新增 `development_calibration_protocol_v1.md`，在标签解封前冻结主错误阈值 `tau=0.25`、agreement threshold `0.10`、5%/10%/20% 预算、combined alpha 候选与开发集决胜规则。下一步先提交此协议和实现，再运行窄化的 400-row development-label 提取接口；test labels 不得解封。
+
+### Replacement-development 标签窄提取接口
+
+- 在尚未执行标签解封前新增 `extract_development_labels.py`。它只接受冻结 manifest 的 sample IDs，从较大的本地 hidden-label vault 流式筛选并仅写出这些 IDs 的四个字段；严格要求 ID 集合完整唯一，保持 manifest 顺序，不输出任何非目标/test 行。
+- receipt 记录 manifest、vault、输出及实现 SHA-256、扫描/输出行数，并固定 `test_labels_exported=false`。输出文件名包含 `hidden_labels`，继续受 `.gitignore` 隔离，不提交到仓库。
+- 两项新测试覆盖目标顺序/非目标排除与缺失目标 fail-closed；全套测试增至 `72/72`，`py_compile` 与 `git diff --check` 通过。下一步必须先提交此接口，再首次运行它；该运行将是 replacement development labels 的正式单向解封点。
