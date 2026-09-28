@@ -52,6 +52,22 @@ class PrepareAtomicClaimRetryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "prompt mismatch"):
             validate_artifact(self.manifest, self.artifact)
 
+    def test_allows_paired_images_and_emits_one_retry_row_per_group(self):
+        self.manifest.append(
+            {"sample_id": "s3", "prompt_group": "g2", "prompt": "blue dog"}
+        )
+        rows, report = validate_artifact(self.manifest, self.artifact)
+        self.assertEqual([row["prompt_group"] for row in rows], ["g2"])
+        self.assertEqual(report["manifest_rows"], 3)
+        self.assertEqual(report["manifest_prompt_groups"], 2)
+
+    def test_rejects_conflicting_prompts_within_manifest_group(self):
+        self.manifest.append(
+            {"sample_id": "s3", "prompt_group": "g2", "prompt": "green dog"}
+        )
+        with self.assertRaisesRegex(ValueError, "conflicting prompts"):
+            validate_artifact(self.manifest, self.artifact)
+
 
 if __name__ == "__main__":
     unittest.main()

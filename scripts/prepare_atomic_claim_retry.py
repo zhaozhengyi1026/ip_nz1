@@ -24,10 +24,15 @@ def read_manifest(path: Path) -> tuple[list[str], list[dict[str, str]]]:
     required = {"prompt_group", "prompt"}
     if not rows or not required.issubset(fieldnames):
         raise ValueError(f"manifest must be non-empty and contain {sorted(required)}")
-    groups = [row["prompt_group"] for row in rows]
-    duplicates = sorted(group for group, count in Counter(groups).items() if count > 1)
-    if duplicates:
-        raise ValueError(f"manifest has duplicate prompt_group values: {duplicates}")
+    prompts_by_group: dict[str, str] = {}
+    for row in rows:
+        group = row["prompt_group"]
+        prompt = row["prompt"]
+        if not group:
+            raise ValueError("manifest contains an empty prompt_group")
+        previous = prompts_by_group.setdefault(group, prompt)
+        if previous != prompt:
+            raise ValueError(f"manifest has conflicting prompts for group {group}")
     return fieldnames, rows
 
 
@@ -41,7 +46,13 @@ def validate_artifact(
     if not isinstance(records, list) or not isinstance(failures, list):
         raise ValueError("artifact records and failures must be lists")
 
-    manifest_by_group = {row["prompt_group"]: row for row in manifest_rows}
+    manifest_by_group: dict[str, dict[str, str]] = {}
+    for row in manifest_rows:
+        group = row["prompt_group"]
+        prompt = row["prompt"]
+        if group in manifest_by_group and manifest_by_group[group]["prompt"] != prompt:
+            raise ValueError(f"manifest has conflicting prompts for group {group}")
+        manifest_by_group.setdefault(group, row)
     items = records + failures
     item_groups = [item.get("prompt_group") for item in items]
     duplicates = sorted(group for group, count in Counter(item_groups).items() if count > 1)
@@ -98,11 +109,14 @@ def validate_artifact(
         coverage_values.append(calculated_coverage["meaningful_character_coverage"])
 
     failure_groups = {item["prompt_group"] for item in failures}
-    retry_rows = [row for row in manifest_rows if row["prompt_group"] in failure_groups]
+    retry_rows = [
+        row for group, row in manifest_by_group.items() if group in failure_groups
+    ]
     report = {
         "schema_version": 1,
         "source_artifact_schema_version": artifact["schema_version"],
         "manifest_rows": len(manifest_rows),
+        "manifest_prompt_groups": len(manifest_by_group),
         "record_count": len(records),
         "failure_count": len(failures),
         "covered_prompt_groups": len(items),

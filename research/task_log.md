@@ -1665,3 +1665,21 @@
 - 新增 `merge_atomic_question_shards.py`：要求所有 schema-v9 shards 的模型/revision/prompt 模板等静态元数据一致、prompt_group 跨片互斥、与正式 manifest 的 2,000 个唯一 prompt 精确覆盖且 prompt 文本逐项一致；按 manifest 首次出现顺序重组 records/failures，并记录每片文件名、SHA-256、计数和 repeat evidence。两项测试通过，全套测试为 `80/80`。
 
 - 正式 test 中 600 个 prompt 对应两张不同 generator 图像，审查发现 inference-bundle validator 仍错误要求 `prompt_group` 逐行唯一。已修正为：`sample_id` 必须唯一；同一 `prompt_group` 可对应多张图，但 prompt 文本必须一致；atomic result 可复用组问题但每个 sample 的问题与算术仍逐项检查；最终结果组集合必须精确覆盖 frozen question groups。新增 paired-image 回归测试后全套 `81/81`。
+## 2026-09-28 17:15 — 暂停节点快照
+
+- 按用户要求停止继续推进，不再提交新作业、不修改实验方案；仅记录当前可恢复节点。
+- SuperPOD 正式作业 `617862` 是 2 个 task 的顺序 array：`617862_0` 当前 `RUNNING`，快照时已运行 `00:06:47`；`617862_1` 当前 `PENDING`，等待原因来自此前确认的 `JobArrayTaskLimit`。当前运行内容是正式 test 的 Qwen3-VL atomic-claim question generation，每个 task 处理 400 个唯一 prompt；它不读取图片或人工标签。
+- 先前尝试一次提交 5 个 array tasks 被 `QOSMaxSubmitJobPerUserLimit` 拒绝；这表明当前账户/QoS 对 submitted tasks 有效限制，并不等同于官方规定 SuperPOD 全局只能运行一个任务。官方文档复核尚未在本节点完成，恢复后可继续核对。
+- 本地正式 test 图片下载进程仍在现有会话 `62470` 中运行，暂停快照时已落盘 `132/2600` 个文件、共 `160,809,937` bytes。没有为暂停而取消该下载，也没有重启下载器；若会话后来中断，应使用已实现的 size + ZIP CRC 校验式续传，不能清空或重复下载已验证文件。
+- 远程代码仍需在后续正式图像推理前同步至本地最新提交 `7fa1977`；远端此前为 `d82b12f`，远程未跟踪的 `logs/` 必须保留。
+- 恢复后的安全顺序：先检查 `617862` 与下载会话终态；task 0/1 完成后验证两个 shard，再分批提交 task 2/3 和 task 4；五片齐全后合并并执行冻结协议的一次失败重试。图片齐全后先做本地强校验，再用 `rsync` 上传并做远端强校验，之后才开始三路正式图像推理。
+- 正式 test 人工标签仍保持封存，当前节点不得读取或导出；现有自动选择和推理完成前不能解封。
+- 工作树快照只有用户已有删除项：`human_on_demand_defense_codexppt_final/MSBD6910A-1 Proposal ZHAO Zhengyi Addressing benchmark drifting in T2I.pdf`。该删除继续保持，不恢复、不暂存。
+
+## 2026-09-28 — 关机后恢复：首两片产物回收与 paired-prompt 重试门禁修复
+
+- 恢复时本地正式 test 图片目录保留 `152` 个文件、`182,856,562` bytes；原下载进程已随关机终止。重新启动同一下载命令后，下载器从现有文件执行 size + ZIP CRC 校验式续传，未清空目录、未从零重下；新会话 ID 为 `32500`。
+- `sacct` 显示 array `617862_0` 与 `617862_1` 分别运行 `01:35:58`、`01:38:50` 后以退出码 `2` 结束。检查 stdout/err 后确认两片均完整遍历 `400/400` 并写出 JSON：task 0 为 `367 records + 33 failures`，task 1 为 `372 records + 28 failures`。退出码 `2` 来自生成脚本在 artifact 已写出后对非空 failures 的显式 `SystemExit(2)`，不是中途丢失。
+- 使用项目内 `.tools/cwrsync/bin/rsync.exe` 按 SuperPOD 传输规则回收两片至 `Temp/test_question_shards/`。task 0 SHA-256 为 `926a42957b3139d76827353b214eb37c6c3657c18e4f229d8904c19c91f29ed7`；task 1 为 `825f14375a5e6e94d0cfdaeba1210f2aab19962b0e3a385933fdb3041db88431`。两片内 records/failures prompt groups 各自唯一、互不重叠，分别精确覆盖 400 个组；不重跑整片。
+- 审查后发现 `prepare_atomic_claim_retry.py` 仍将 manifest 的重复 `prompt_group` 视为错误，而正式 test 合法包含 600 个双图 prompt。现已改为允许同一 group 对应多行，只要 prompt 文本严格一致；若同组 prompt 冲突则 fail-closed。重试 manifest 对每个失败 group 只保留首次出现的一行，使 question generation 仍严格每组一次。
+- 新增 paired-image 与 conflicting-prompt 回归测试；全套测试 `83/83`、`py_compile`、`git diff --check` 均通过。正式 test 人工标签仍未读取。
