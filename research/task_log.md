@@ -1618,3 +1618,10 @@
 - 三路最终推理产物均通过 rsync 归档到 `research/artifacts`。随后运行已冻结门禁的 raw builder，生成 `evalmuse_replacement_400_raw_automatic_features.csv` 与 receipt：400 行、37 atomic-failure rows、输出 SHA-256 `0c12a1721c338e42c4f7fcba30669c7c6366a56dfc44acd7cada97a34d55eff1`。
 - receipt 固定记录三模型及 revision、五项输入 SHA、bundle-validation report SHA、builder script SHA 和 `human_labels_read=false`。截至本节点仍未读取 replacement development 或 test 人工标签。
 - 误用后续 calibrated-feature validator 检查 raw schema 时，它因预期字段不同在读取后立即拒绝且未写报告；raw artifact 未被修改。下一步必须先在不读标签条件下实现并测试 development-only calibration 工具，然后才单向解封 replacement development labels；test labels继续封存。
+
+### Development-only 校准工具预冻结
+
+- 在仍未读取 replacement development labels 的状态下新增 `calibrate_automatic_features.py`：按 seed `6910` 的确定性 5 折 OOF，分别比较单调 isotonic 与非递减 logistic calibration，以 RMSE、MAE、方法名依次决胜；Qwen holistic、Gemma holistic 和 atomic 三个通道独立选择后在全部合格开发行重拟合。
+- 输出只包含 selector-visible 自动特征，不写入任何人工分数；37 个 atomic-unavailable 行的 atomic score/risk/discrepancy/complexity 均继续为空。receipt 才记录 development-label 输入哈希、OOF 汇总和最终映射。
+- 新增合成数据回归测试并调用现有 calibrated-feature validator；聚焦测试通过，全套测试由 68 增至 `70/70`，`py_compile` 与 `git diff --check` 通过。
+- 新增 `development_calibration_protocol_v1.md`，在标签解封前冻结主错误阈值 `tau=0.25`、agreement threshold `0.10`、5%/10%/20% 预算、combined alpha 候选与开发集决胜规则。下一步先提交此协议和实现，再运行窄化的 400-row development-label 提取接口；test labels 不得解封。
