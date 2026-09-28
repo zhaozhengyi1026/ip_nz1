@@ -1683,3 +1683,6 @@
 - 使用项目内 `.tools/cwrsync/bin/rsync.exe` 按 SuperPOD 传输规则回收两片至 `Temp/test_question_shards/`。task 0 SHA-256 为 `926a42957b3139d76827353b214eb37c6c3657c18e4f229d8904c19c91f29ed7`；task 1 为 `825f14375a5e6e94d0cfdaeba1210f2aab19962b0e3a385933fdb3041db88431`。两片内 records/failures prompt groups 各自唯一、互不重叠，分别精确覆盖 400 个组；不重跑整片。
 - 审查后发现 `prepare_atomic_claim_retry.py` 仍将 manifest 的重复 `prompt_group` 视为错误，而正式 test 合法包含 600 个双图 prompt。现已改为允许同一 group 对应多行，只要 prompt 文本严格一致；若同组 prompt 冲突则 fail-closed。重试 manifest 对每个失败 group 只保留首次出现的一行，使 question generation 仍严格每组一次。
 - 新增 paired-image 与 conflicting-prompt 回归测试；全套测试 `83/83`、`py_compile`、`git diff --check` 均通过。正式 test 人工标签仍未读取。
+- 修复提交为 `2fe6e9d` 并推送 GitHub；通过 SHA-256 `12185328dda7972008c300c55b77e9ee2ff635680f9f7e22a881fc086cfe42d0` 的增量 Git bundle 和 rsync 将 SuperPOD 工作树由 `d82b12f` 快进到 `2fe6e9d`，远端未跟踪 `logs/` 保持不变。
+- 按账户 QoS 限制提交下一批顺序 array `619768_[2-3%1]`；`619767` 仅为 `sbatch --test-only` 计划号。提交后补充执行 `savail -p normal`，确认 normal 分区当时有多台全空闲 H800 节点。task 2/3 各处理 400 个后续唯一 prompt，仍不读取图片或标签。
+- 新增正式 test 专用一次性 retry batch 脚本；它只消费五片合并并通过 gate 后生成的失败组 manifest，沿用冻结 schema-v9 prompt 与模型 revision，输出独立 retry artifact，不在重试阶段修改提示词或协议。
