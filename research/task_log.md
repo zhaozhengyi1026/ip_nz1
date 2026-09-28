@@ -1748,3 +1748,10 @@
 - Selection freeze 现在强制读取 frozen-calibration application receipt，要求 schema/type、`human_labels_read=false`、row count 与当前 calibrated feature SHA-256 精确匹配；artifact 同时保存 receipt 自身 SHA 和完整 feature-validation 摘要。
 - Reveal、正式点估计、cluster bootstrap 与 E1 结构分析均新增同一 receipt 必选输入，并在打开 labels 前通过它精确重算 selection freeze。正式协议文本同步明确：“无 lineage 的独立 valid 报告不足以过门”。
 - 新增测试覆盖 receipt 输出哈希错配与算术无效的 calibrated features；相关合成 fixtures 全部升级为完整合法 calibrated schema。全套测试增至 `99/99`，所有相关脚本 `py_compile` 与 `git diff --check` 通过；正式 test 标签仍未读取。
+
+### Question job 的预期退出码与真实失败分离
+
+- 当前 `generate_atomic_claim_questions.py` 在 artifact 完整写出但含任一 protocol failure 时按设计返回 `2`；此前首两片因此被 Slurm 标记 `FAILED`，虽然各自已精确完成 400 prompts。为避免后续 task 4/正式一次重试继续产生误导性终态，新增 `validate_atomic_question_job_output.py`。
+- 校验器按 manifest 首次出现顺序去重 prompt groups，支持 `offset/limit` shard，严格检查 schema-v9、records/failures 类型、组唯一/互斥、目标组集合与 prompt 文本精确覆盖；不读取图片或标签。
+- 更新 array 与 retry batch wrapper：仅接受 generator 退出码 `0` 或 `2`；随后必须通过上述覆盖校验才以成功结束。其他退出码、缺失/截断 artifact、少组/多组/重复组或 prompt 不一致仍保持作业失败。已在运行的 `619768_2/_3` 使用提交时旧脚本，不修改、不取消；新逻辑从最后 task 4 和 retry 起生效。
+- 三项测试覆盖合法失败组 shard、缺失组拒绝、manifest 同组 prompt 冲突拒绝；全套测试增至 `102/102`，`py_compile` 与 `git diff --check` 通过。
