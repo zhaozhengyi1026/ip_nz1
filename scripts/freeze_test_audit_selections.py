@@ -13,8 +13,10 @@ from typing import Any
 
 try:
     from .select_for_audit import read_rows, select
+    from .validate_automatic_features import validate_rows
 except ImportError:
     from select_for_audit import read_rows, select
+    from validate_automatic_features import validate_rows
 
 
 POOL_VALUES = ("test_seen_generators", "test_heldout_generator")
@@ -81,7 +83,7 @@ def selected_ids(
 
 
 def freeze(
-    *, feature_path: Path, manifest_path: Path,
+    *, feature_path: Path, manifest_path: Path, calibration_application_receipt_path: Path,
     budget_fractions: tuple[float, ...] = DEFAULT_BUDGET_FRACTIONS,
     random_seeds: tuple[int, ...] = DEFAULT_RANDOM_SEEDS,
     alpha: float = 0.25,
@@ -94,6 +96,21 @@ def freeze(
         raise ValueError("random seeds must be non-empty and unique")
 
     features = read_rows(feature_path)
+    feature_validation = validate_rows(features)
+    if feature_validation.get("valid") is not True:
+        raise ValueError("automatic features failed calibrated-feature validation")
+    application_receipt = json.loads(
+        calibration_application_receipt_path.read_text(encoding="utf-8")
+    )
+    if (
+        application_receipt.get("schema_version") != 1
+        or application_receipt.get("application_type")
+        != "frozen_development_calibration_to_label_free_test"
+        or application_receipt.get("human_labels_read") is not False
+        or application_receipt.get("rows") != len(features)
+        or application_receipt.get("output_sha256") != sha256(feature_path)
+    ):
+        raise ValueError("invalid or mismatched frozen-calibration application receipt")
     manifest = read_manifest(manifest_path)
     feature_by_id = {row["sample_id"]: row for row in features}
     manifest_ids = {row["sample_id"] for row in manifest}
@@ -160,7 +177,9 @@ def freeze(
         "input_sha256": {
             "automatic_features": sha256(feature_path),
             "manifest": sha256(manifest_path),
+            "calibration_application_receipt": sha256(calibration_application_receipt_path),
         },
+        "feature_validation": feature_validation,
         "methods": list(METHODS),
         "combined_alpha": alpha,
         "random_seeds": list(random_seeds),
@@ -175,10 +194,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--features", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--calibration-application-receipt", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--expected-rows", type=int, default=2600)
     args = parser.parse_args()
-    result = freeze(feature_path=args.features, manifest_path=args.manifest)
+    result = freeze(
+        feature_path=args.features, manifest_path=args.manifest,
+        calibration_application_receipt_path=args.calibration_application_receipt,
+    )
     if result["feature_rows"] != args.expected_rows:
         raise ValueError(
             f"feature table has {result['feature_rows']} rows; expected {args.expected_rows}"

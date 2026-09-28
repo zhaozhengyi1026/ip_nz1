@@ -1741,3 +1741,10 @@
 - 对所有预注册 error/agreement 阈值组合统一报告：一致区域规模/占比、显著错误数和错误率、全池错误中落在一致区域的比例、一致/分歧区域平均绝对误差、一致区域捕获的连续误差质量、共同错误事件数/占全部错误比例，以及冻结的 disagreement@10% 选择捕获与遗漏的共同错误数和 recall。
 - 在主阈值 `error>0.25`、`disagreement<=0.10` 下另按 generator 输出相同核心切片统计，报告各生成器样本数而不以小切片替代全池主结果；overall 中共享 prompt 的 seen/held-out 图仍由其他 bootstrap 程序按 prompt 聚类处理。
 - 将该 E1 实现 SHA 加入 selection-freeze 分析锁；两项测试覆盖共同错误、低分歧错误、相关性/生成器切片，以及篡改 freeze 时在触碰 labels 前拒绝。全套测试增至 `97/97`，`py_compile` 与 `git diff --check` 通过；正式 test 标签仍未读取。
+
+### Calibrated-feature lineage 纳入解封门
+
+- 审计发现独立 calibrated-feature validation JSON 没有记录被验证 CSV 的 SHA；仅要求某份报告写有 `valid=true` 不能证明它与之后用于选样的 feature 文件相同。已改为 selection freeze 直接对当前 feature rows 重跑 `validate_automatic_features.validate_rows`，要求 schema、范围、atomic missingness 及 audited/disagreement/discrepancy 算术全部通过。
+- Selection freeze 现在强制读取 frozen-calibration application receipt，要求 schema/type、`human_labels_read=false`、row count 与当前 calibrated feature SHA-256 精确匹配；artifact 同时保存 receipt 自身 SHA 和完整 feature-validation 摘要。
+- Reveal、正式点估计、cluster bootstrap 与 E1 结构分析均新增同一 receipt 必选输入，并在打开 labels 前通过它精确重算 selection freeze。正式协议文本同步明确：“无 lineage 的独立 valid 报告不足以过门”。
+- 新增测试覆盖 receipt 输出哈希错配与算术无效的 calibrated features；相关合成 fixtures 全部升级为完整合法 calibrated schema。全套测试增至 `99/99`，所有相关脚本 `py_compile` 与 `git diff --check` 通过；正式 test 标签仍未读取。

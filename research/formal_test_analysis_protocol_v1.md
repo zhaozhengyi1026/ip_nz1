@@ -100,6 +100,12 @@ Before formal labels may be exported:
    and hashes of every selection, reveal, evaluation, and bootstrap
    implementation.
 
+The selection freezer recomputes calibrated-feature schema, range, missingness,
+and arithmetic checks. It also requires the frozen-calibration application
+receipt to identify the exact feature-table SHA-256, row count, label-free
+status, and application type. A standalone `valid` report without matching
+lineage is insufficient.
+
 After label reveal, no calibration, threshold, alpha, missingness rule, method,
 budget, seed, comparison, or primary outcome may change. Any post-hoc analysis
 must be labeled exploratory and cannot replace the frozen results. Formal-test

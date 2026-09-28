@@ -6,6 +6,7 @@ from pathlib import Path
 
 from scripts.bootstrap_frozen_test_comparisons import run_bootstraps
 from scripts.freeze_test_audit_selections import freeze
+from frozen_test_fixture import write_application_receipt
 
 
 class BootstrapFrozenTestComparisonsTests(unittest.TestCase):
@@ -16,8 +17,9 @@ class BootstrapFrozenTestComparisonsTests(unittest.TestCase):
         self.temp.mkdir(parents=True)
         self.features = self.temp / "features.csv"
         fields = [
-            "sample_id", "prompt_group", "audited_score", "disagreement",
-            "complexity", "atomic_risk", "discrepancy", "atomic_failure",
+            "sample_id", "prompt_group", "generator", "judge_1_score",
+            "judge_2_score", "audited_score", "disagreement", "complexity",
+            "atomic_score", "atomic_risk", "discrepancy", "atomic_failure",
         ]
         with self.features.open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=fields)
@@ -25,10 +27,15 @@ class BootstrapFrozenTestComparisonsTests(unittest.TestCase):
             for index in range(6):
                 writer.writerow({
                     "sample_id": f"s{index}", "prompt_group": f"p{index // 2}",
-                    "audited_score": index / 10, "disagreement": index / 20,
-                    "complexity": index + 1, "atomic_risk": index / 12,
-                    "discrepancy": index / 8, "atomic_failure": "false",
+                    "generator": "g", "judge_1_score": index / 10,
+                    "judge_2_score": index / 10, "audited_score": index / 10,
+                    "disagreement": 0, "complexity": index + 1,
+                    "atomic_score": 1 - index / 12, "atomic_risk": index / 12,
+                    "discrepancy": abs(index / 10 - (1 - index / 12)),
+                    "atomic_failure": "false",
                 })
+        self.application_receipt = self.temp / "application.json"
+        write_application_receipt(self.application_receipt, self.features, 6)
         self.manifest = self.temp / "manifest.csv"
         self.manifest.write_text(
             "sample_id,experiment_pool\n"
@@ -38,7 +45,10 @@ class BootstrapFrozenTestComparisonsTests(unittest.TestCase):
             encoding="utf-8",
         )
         self.freeze_path = self.temp / "freeze.json"
-        frozen = freeze(feature_path=self.features, manifest_path=self.manifest)
+        frozen = freeze(
+            feature_path=self.features, manifest_path=self.manifest,
+            calibration_application_receipt_path=self.application_receipt,
+        )
         self.freeze_path.write_text(json.dumps(frozen, indent=2) + "\n", encoding="utf-8")
         self.labels = self.temp / "labels.csv"
         self.labels.write_text(
@@ -53,6 +63,7 @@ class BootstrapFrozenTestComparisonsTests(unittest.TestCase):
         result = run_bootstraps(
             feature_path=self.features, manifest_path=self.manifest,
             selection_freeze_path=self.freeze_path, label_path=self.labels,
+            calibration_application_receipt_path=self.application_receipt,
             replicates=20,
         )
         self.assertEqual(result["replicates"], 20)
@@ -69,6 +80,7 @@ class BootstrapFrozenTestComparisonsTests(unittest.TestCase):
             run_bootstraps(
                 feature_path=self.features, manifest_path=self.manifest,
                 selection_freeze_path=self.freeze_path,
+                calibration_application_receipt_path=self.application_receipt,
                 label_path=self.temp / "missing.csv", replicates=2,
             )
 

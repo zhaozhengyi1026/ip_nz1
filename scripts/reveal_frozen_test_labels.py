@@ -28,6 +28,7 @@ def canonical_digest(value: Any) -> str:
 
 def validate_selection_freeze(
     *, selection_freeze_path: Path, feature_path: Path, manifest_path: Path,
+    calibration_application_receipt_path: Path,
 ) -> dict[str, Any]:
     frozen = json.loads(selection_freeze_path.read_text(encoding="utf-8"))
     if (
@@ -36,7 +37,10 @@ def validate_selection_freeze(
         or frozen.get("human_labels_read") is not False
     ):
         raise ValueError("invalid formal-test selection freeze header")
-    expected = freeze(feature_path=feature_path, manifest_path=manifest_path)
+    expected = freeze(
+        feature_path=feature_path, manifest_path=manifest_path,
+        calibration_application_receipt_path=calibration_application_receipt_path,
+    )
     if frozen != expected:
         raise ValueError(
             "selection freeze does not exactly match current label-blind inputs and protocol"
@@ -46,13 +50,15 @@ def validate_selection_freeze(
 
 def reveal(
     *, manifest_path: Path, feature_path: Path, selection_freeze_path: Path,
-    label_vault_path: Path, output_path: Path, receipt_path: Path,
+    calibration_application_receipt_path: Path, label_vault_path: Path,
+    output_path: Path, receipt_path: Path,
     expected_rows: int = 2600,
 ) -> dict[str, Any]:
     frozen = validate_selection_freeze(
         selection_freeze_path=selection_freeze_path,
         feature_path=feature_path,
         manifest_path=manifest_path,
+        calibration_application_receipt_path=calibration_application_receipt_path,
     )
     with manifest_path.open(newline="", encoding="utf-8-sig") as handle:
         manifest = list(csv.DictReader(handle))
@@ -103,6 +109,7 @@ def reveal(
             "manifest": sha256(manifest_path),
             "automatic_features": sha256(feature_path),
             "selection_freeze": sha256(selection_freeze_path),
+            "calibration_application_receipt": sha256(calibration_application_receipt_path),
             "label_vault": sha256(label_vault_path),
         },
         "output_sha256": sha256(output_path),
@@ -118,6 +125,7 @@ def main() -> None:
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--features", type=Path, required=True)
     parser.add_argument("--selection-freeze", type=Path, required=True)
+    parser.add_argument("--calibration-application-receipt", type=Path, required=True)
     parser.add_argument("--label-vault", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--receipt", type=Path, required=True)
@@ -126,6 +134,7 @@ def main() -> None:
     receipt = reveal(
         manifest_path=args.manifest, feature_path=args.features,
         selection_freeze_path=args.selection_freeze,
+        calibration_application_receipt_path=args.calibration_application_receipt,
         label_vault_path=args.label_vault, output_path=args.output,
         receipt_path=args.receipt, expected_rows=args.expected_rows,
     )

@@ -82,7 +82,8 @@ def read_manifest_pools(path: Path) -> dict[str, set[str]]:
 
 def evaluate_frozen(
     *, feature_path: Path, manifest_path: Path, selection_freeze_path: Path,
-    label_path: Path, error_thresholds: tuple[float, ...] = ERROR_THRESHOLDS,
+    calibration_application_receipt_path: Path, label_path: Path,
+    error_thresholds: tuple[float, ...] = ERROR_THRESHOLDS,
     agreement_thresholds: tuple[float, ...] = AGREEMENT_THRESHOLDS,
 ) -> dict[str, Any]:
     # This must finish before label_path is opened.
@@ -90,6 +91,7 @@ def evaluate_frozen(
         selection_freeze_path=selection_freeze_path,
         feature_path=feature_path,
         manifest_path=manifest_path,
+        calibration_application_receipt_path=calibration_application_receipt_path,
     )
     features = read_unique(feature_path)
     labels = read_unique(label_path)
@@ -154,12 +156,15 @@ def main() -> None:
     parser.add_argument("--features", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--selection-freeze", type=Path, required=True)
+    parser.add_argument("--calibration-application-receipt", type=Path, required=True)
     parser.add_argument("--labels", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     result = evaluate_frozen(
         feature_path=args.features, manifest_path=args.manifest,
-        selection_freeze_path=args.selection_freeze, label_path=args.labels,
+        selection_freeze_path=args.selection_freeze,
+        calibration_application_receipt_path=args.calibration_application_receipt,
+        label_path=args.labels,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

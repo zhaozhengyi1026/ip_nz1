@@ -6,6 +6,7 @@ from pathlib import Path
 
 from scripts.freeze_test_audit_selections import freeze
 from scripts.reveal_frozen_test_labels import reveal
+from frozen_test_fixture import write_application_receipt
 
 
 class RevealFrozenTestLabelsTests(unittest.TestCase):
@@ -16,18 +17,25 @@ class RevealFrozenTestLabelsTests(unittest.TestCase):
         self.temp.mkdir(parents=True)
         self.features = self.temp / "features.csv"
         fields = [
-            "sample_id", "disagreement", "complexity", "atomic_risk",
-            "discrepancy", "atomic_failure",
+            "sample_id", "prompt_group", "generator", "judge_1_score",
+            "judge_2_score", "audited_score", "disagreement", "complexity",
+            "atomic_score", "atomic_risk", "discrepancy", "atomic_failure",
         ]
         with self.features.open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=fields)
             writer.writeheader()
             for index in range(4):
                 writer.writerow({
-                    "sample_id": f"s{index}", "disagreement": index / 10,
-                    "complexity": index + 1, "atomic_risk": index / 12,
-                    "discrepancy": index / 8, "atomic_failure": "false",
+                    "sample_id": f"s{index}", "prompt_group": f"p{index}",
+                    "generator": "g", "judge_1_score": index / 10,
+                    "judge_2_score": index / 10, "audited_score": index / 10,
+                    "disagreement": 0, "complexity": index + 1,
+                    "atomic_score": 1 - index / 12, "atomic_risk": index / 12,
+                    "discrepancy": abs(index / 10 - (1 - index / 12)),
+                    "atomic_failure": "false",
                 })
+        self.application_receipt = self.temp / "application.json"
+        write_application_receipt(self.application_receipt, self.features, 4)
         self.manifest = self.temp / "manifest.csv"
         self.manifest.write_text(
             "sample_id,experiment_pool\n"
@@ -36,7 +44,10 @@ class RevealFrozenTestLabelsTests(unittest.TestCase):
             encoding="utf-8",
         )
         self.freeze_path = self.temp / "freeze.json"
-        frozen = freeze(feature_path=self.features, manifest_path=self.manifest)
+        frozen = freeze(
+            feature_path=self.features, manifest_path=self.manifest,
+            calibration_application_receipt_path=self.application_receipt,
+        )
         self.freeze_path.write_text(json.dumps(frozen, indent=2) + "\n", encoding="utf-8")
         self.vault = self.temp / "vault.csv"
         self.vault.write_text(
@@ -54,6 +65,7 @@ class RevealFrozenTestLabelsTests(unittest.TestCase):
         receipt = reveal(
             manifest_path=self.manifest, feature_path=self.features,
             selection_freeze_path=self.freeze_path, label_vault_path=self.vault,
+            calibration_application_receipt_path=self.application_receipt,
             output_path=output, receipt_path=self.temp / "receipt.json", expected_rows=4,
         )
         with output.open(newline="", encoding="utf-8") as handle:
@@ -72,6 +84,7 @@ class RevealFrozenTestLabelsTests(unittest.TestCase):
             reveal(
                 manifest_path=self.manifest, feature_path=self.features,
                 selection_freeze_path=self.freeze_path, label_vault_path=missing_vault,
+                calibration_application_receipt_path=self.application_receipt,
                 output_path=self.temp / "out.csv", receipt_path=self.temp / "receipt.json",
                 expected_rows=4,
             )
@@ -85,6 +98,7 @@ class RevealFrozenTestLabelsTests(unittest.TestCase):
             reveal(
                 manifest_path=self.manifest, feature_path=self.features,
                 selection_freeze_path=self.freeze_path, label_vault_path=self.vault,
+                calibration_application_receipt_path=self.application_receipt,
                 output_path=self.temp / "out.csv", receipt_path=self.temp / "receipt.json",
                 expected_rows=4,
             )

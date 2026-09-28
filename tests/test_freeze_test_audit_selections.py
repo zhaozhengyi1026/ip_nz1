@@ -1,9 +1,11 @@
 import csv
+import json
 import shutil
 import unittest
 from pathlib import Path
 
 from scripts.freeze_test_audit_selections import freeze
+from frozen_test_fixture import write_application_receipt
 
 
 class FreezeTestAuditSelectionsTests(unittest.TestCase):
@@ -14,18 +16,26 @@ class FreezeTestAuditSelectionsTests(unittest.TestCase):
         self.temp.mkdir(parents=True)
         self.features = self.temp / "features.csv"
         fields = [
-            "sample_id", "disagreement", "complexity", "atomic_risk",
-            "discrepancy", "atomic_failure",
+            "sample_id", "prompt_group", "generator", "judge_1_score",
+            "judge_2_score", "audited_score", "disagreement", "complexity",
+            "atomic_score", "atomic_risk", "discrepancy", "atomic_failure",
         ]
         with self.features.open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=fields)
             writer.writeheader()
             for index in range(6):
                 writer.writerow({
-                    "sample_id": f"s{index}", "disagreement": index / 10,
+                    "sample_id": f"s{index}", "prompt_group": f"p{index}",
+                    "generator": "g", "judge_1_score": index / 10,
+                    "judge_2_score": index / 10, "audited_score": index / 10,
+                    "disagreement": 0,
                     "complexity": index + 1, "atomic_risk": index / 12,
-                    "discrepancy": index / 8, "atomic_failure": "false",
+                    "atomic_score": 1 - index / 12,
+                    "discrepancy": abs(index / 10 - (1 - index / 12)),
+                    "atomic_failure": "false",
                 })
+        self.application_receipt = self.temp / "application.json"
+        write_application_receipt(self.application_receipt, self.features, 6)
         self.manifest = self.temp / "manifest.csv"
         self.manifest.write_text(
             "sample_id,experiment_pool\n"
@@ -41,6 +51,7 @@ class FreezeTestAuditSelectionsTests(unittest.TestCase):
     def test_freezes_all_pools_methods_budgets_and_random_seeds(self):
         result = freeze(
             feature_path=self.features, manifest_path=self.manifest,
+            calibration_application_receipt_path=self.application_receipt,
             budget_fractions=(0.5,), random_seeds=(6910, 6911), alpha=0.25,
         )
         self.assertFalse(result["human_labels_read"])
@@ -76,7 +87,10 @@ class FreezeTestAuditSelectionsTests(unittest.TestCase):
         )
         self.manifest.write_text(content, encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "sample ID mismatch"):
-            freeze(feature_path=self.features, manifest_path=self.manifest)
+            freeze(
+                feature_path=self.features, manifest_path=self.manifest,
+                calibration_application_receipt_path=self.application_receipt,
+            )
 
     def test_rejects_label_bearing_manifest(self):
         self.manifest.write_text(
@@ -86,7 +100,34 @@ class FreezeTestAuditSelectionsTests(unittest.TestCase):
             encoding="utf-8",
         )
         with self.assertRaisesRegex(ValueError, "human-label"):
-            freeze(feature_path=self.features, manifest_path=self.manifest)
+            freeze(
+                feature_path=self.features, manifest_path=self.manifest,
+                calibration_application_receipt_path=self.application_receipt,
+            )
+
+    def test_rejects_mismatched_calibration_application_receipt(self):
+        receipt = json.loads(self.application_receipt.read_text(encoding="utf-8"))
+        receipt["output_sha256"] = "0" * 64
+        self.application_receipt.write_text(json.dumps(receipt), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "application receipt"):
+            freeze(
+                feature_path=self.features, manifest_path=self.manifest,
+                calibration_application_receipt_path=self.application_receipt,
+            )
+
+    def test_rejects_arithmetically_invalid_calibrated_features(self):
+        with self.features.open(newline="", encoding="utf-8") as handle:
+            rows = list(csv.DictReader(handle))
+        rows[0]["audited_score"] = "0.9"
+        with self.features.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+            writer.writeheader(); writer.writerows(rows)
+        write_application_receipt(self.application_receipt, self.features, 6)
+        with self.assertRaisesRegex(ValueError, "failed calibrated-feature validation"):
+            freeze(
+                feature_path=self.features, manifest_path=self.manifest,
+                calibration_application_receipt_path=self.application_receipt,
+            )
 
 
 if __name__ == "__main__":

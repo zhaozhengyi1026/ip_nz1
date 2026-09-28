@@ -6,6 +6,7 @@ from pathlib import Path
 
 from scripts.analyze_frozen_test_error_structure import analyze
 from scripts.freeze_test_audit_selections import freeze
+from frozen_test_fixture import write_application_receipt
 
 
 class AnalyzeFrozenTestErrorStructureTests(unittest.TestCase):
@@ -17,8 +18,8 @@ class AnalyzeFrozenTestErrorStructureTests(unittest.TestCase):
         self.features = self.temp / "features.csv"
         fields = [
             "sample_id", "prompt_group", "judge_1_score", "judge_2_score",
-            "audited_score", "disagreement", "complexity", "atomic_risk",
-            "discrepancy", "atomic_failure",
+            "generator", "audited_score", "disagreement", "complexity",
+            "atomic_score", "atomic_risk", "discrepancy", "atomic_failure",
         ]
         rows = [
             ("s0", "p0", 0.9, 0.9, 0.9, "g1"),
@@ -28,14 +29,18 @@ class AnalyzeFrozenTestErrorStructureTests(unittest.TestCase):
         ]
         with self.features.open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=fields); writer.writeheader()
-            for index, (sample_id, prompt, s1, s2, audited, _) in enumerate(rows):
+            for index, (sample_id, prompt, s1, s2, audited, generator) in enumerate(rows):
                 writer.writerow({
                     "sample_id": sample_id, "prompt_group": prompt,
+                    "generator": generator,
                     "judge_1_score": s1, "judge_2_score": s2,
                     "audited_score": audited, "disagreement": abs(s1-s2),
-                    "complexity": index + 1, "atomic_risk": index / 10,
-                    "discrepancy": index / 8, "atomic_failure": "false",
+                    "complexity": index + 1, "atomic_score": 0.5,
+                    "atomic_risk": 0.5, "discrepancy": abs(audited - 0.5),
+                    "atomic_failure": "false",
                 })
+        self.application_receipt = self.temp / "application.json"
+        write_application_receipt(self.application_receipt, self.features, 4)
         self.manifest = self.temp / "manifest.csv"
         with self.manifest.open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=["sample_id", "prompt_group", "generator", "experiment_pool"])
@@ -47,7 +52,10 @@ class AnalyzeFrozenTestErrorStructureTests(unittest.TestCase):
                 })
         self.freeze_path = self.temp / "freeze.json"
         self.freeze_path.write_text(
-            json.dumps(freeze(feature_path=self.features, manifest_path=self.manifest), indent=2) + "\n",
+            json.dumps(freeze(
+                feature_path=self.features, manifest_path=self.manifest,
+                calibration_application_receipt_path=self.application_receipt,
+            ), indent=2) + "\n",
             encoding="utf-8",
         )
         self.labels = self.temp / "labels.csv"
@@ -63,6 +71,7 @@ class AnalyzeFrozenTestErrorStructureTests(unittest.TestCase):
         result = analyze(
             feature_path=self.features, manifest_path=self.manifest,
             selection_freeze_path=self.freeze_path, label_path=self.labels,
+            calibration_application_receipt_path=self.application_receipt,
         )
         overall = result["pools"]["all"]
         primary = overall["configurations"]["error_0.25__agreement_0.1"]
@@ -80,6 +89,7 @@ class AnalyzeFrozenTestErrorStructureTests(unittest.TestCase):
             analyze(
                 feature_path=self.features, manifest_path=self.manifest,
                 selection_freeze_path=self.freeze_path,
+                calibration_application_receipt_path=self.application_receipt,
                 label_path=self.temp / "missing.csv",
             )
 
