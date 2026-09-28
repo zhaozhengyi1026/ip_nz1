@@ -1700,3 +1700,10 @@
 - gate 同时要求 freeze header 为正式 label-blind 类型、`human_labels_read=false`，并核对 manifest 为预期 2,600 个唯一 sample IDs。之后仅从大 vault 流式提取这些 ID，保持 manifest 顺序；缺失或重复任一目标 ID 都 fail-closed，非目标标签不会写入输出。
 - 解封 receipt 将记录 manifest、features、selection freeze、vault、输出和实现 SHA-256，以及 selection freeze 的 canonical digest，并明确 `test_labels_exported=true` 与 `selection_freeze_verified=true`。该接口当前仅完成实现与合成测试，**尚未执行、未读取正式 test 标签**。
 - 三项新测试覆盖精确重算后窄导出、篡改选样 ID 时在触碰 vault 前拒绝、目标标签缺失时拒绝；全套测试为 `89/89`，`py_compile` 与 `git diff --check` 通过。
+
+### 正式 test 冻结选择评价器预注册
+
+- 新增 `evaluate_frozen_test_selections.py`，避免标签揭示后再临时决定池、预算、阈值或随机样本。脚本首先用无标签 features/manifest 精确重算并验证 selection freeze，验证完成前不打开 labels 文件。
+- 评价范围固定为 overall、seen-generators、held-out-generator 三池；每池固定 5%/10%/20% 预算；确定性方法直接使用冻结 ID；random 直接使用 freeze 中 `6910..7009` 的 100 套 ID，不在评价时重新抽样。
+- 预注册 error thresholds 为主值 `0.25` 及敏感性 `0.125/0.20`，agreement thresholds 为主值 `0.10` 及敏感性 `0.05/0.20`，统一输出 Error Recall、Precision、Captured Error Mass fraction、未选样本均值误差、共同错误 Recall；random 另输出均值、样本标准差、范围和 2.5%/97.5% 分位数及逐 seed 结果。
+- 两项新测试覆盖三池/五方法/100 seeds 的冻结 ID 评价，以及篡改 freeze 时在触碰 labels 前拒绝；全套测试为 `91/91`，`py_compile` 与 `git diff --check` 通过。正式 test 标签仍未读取。
