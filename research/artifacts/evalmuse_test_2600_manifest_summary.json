@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "source_sha256": "2956a23fab10fdf5a6197dcd1f82e4cb9dbf08b4a7cfcbcf2d3c84eeba4251a6",
+  "output_sha256": "450e7a4c27bf344237c9332ed27692f5932023e4a86f76b1f76c9690f62952be",
+  "rows": 2600,
+  "unique_prompt_groups": 2000,
+  "pool_counts": {
+    "test_heldout_generator": 600,
+    "test_seen_generators": 2000
+  },
+  "generator_counts": {
+    "Dreamina_v2.0Pro": 600,
+    "HunyuanDiT": 105,
+    "IF": 105,
+    "Kandinsky3": 105,
+    "Kolors": 104,
+    "LCM-PixArt": 105,
+    "LCM-SDXL": 105,
+    "LCM-SSD1B": 105,
+    "Midjourney_v6.1": 106,
+    "PixArt-Sigma": 105,
+    "PixArt-alpha": 106,
+    "Playground_v2.5": 105,
+    "SD3": 104,
+    "SDXL": 106,
+    "SDXL-Lightning": 106,
+    "SDXL-Turbo": 106,
+    "SD_v1.2": 105,
+    "SD_v1.5": 105,
+    "SD_v2.1": 106,
+    "SSD1B": 106
+  },
+  "human_labels_read": false
+}

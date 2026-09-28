@@ -1640,3 +1640,10 @@
 - 按冻结决胜规则比较 combined alpha：`0.25` 的 Error Recall@10%/Captured Error Mass@10%/Precision@10% 为 `0.14423 / 0.11302 / 0.375`，优于 `0.50` 的 `0.11538 / 0.10999 / 0.300` 与 `0.75` 的 `0.11538 / 0.10709 / 0.300`，因此冻结 `alpha=0.25`。
 - 开发集 10% 预算点估计：combined Recall `0.14423`，discrepancy `0.12500`，random 100-seed mean `0.10144`，disagreement `0.08654`，complexity `0.08654`，atomic-only `0.07692`。combined 相对 discrepancy 的 Recall 差 `+0.01923`、95% bootstrap CI `[-0.03738, 0.07769]`；相对 disagreement 差 `+0.05769`、CI `[-0.02041, 0.13889]`。区间均跨 0，记录为弱正向开发信号，不作已证明提升的结论。
 - 冻结 decision artifact、五种确定性方法的 selections/evaluations、100-seed random summary 与两份 2,000-replicate prompt-cluster bootstrap。正式 test labels 仍未读取；下一阶段先完成 3,000-row 测试池的自动推理与选择冻结。
+
+### 正式 2,600-row test manifest 准备
+
+- 审计原 3,000-row 实验 manifest：其中 400 行属于旧 development，正式 test 为 2,000 个 seen-generator 样本加 600 个 Dreamina v2.0 Pro holdout 样本；共 2,600 行、2,000 个唯一 prompt，600 个 holdout prompt 与 seen-generator 图像成对。
+- 新增 `prepare_test_manifest.py`，拒绝任何标签字段并只保留两个 test pools；生成 `evalmuse_test_2600_manifest.csv`，SHA-256 `450e7a4c27bf344237c9332ed27692f5932023e4a86f76b1f76c9690f62952be`，summary 明确 `human_labels_read=false`。
+- 新增两项测试后全套测试为 `74/74`，`py_compile` 与 `git diff --check` 通过。本机没有可用 WSL/bash，因此本地 `bash -n` 未执行；该项必须在 SuperPOD 上完成，不能把 Windows 的 WSL 提示视为脚本失败。
+- 新增 12 小时单 GPU prompt-only 作业脚本，对正式 manifest 的 2,000 个唯一 prompt 运行已冻结 schema-v9 流程；预计约 7–8 小时。同期在本地 D 盘选择性下载 2,600 张图片，不使用 C 盘。
