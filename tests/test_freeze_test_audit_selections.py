@@ -65,6 +65,7 @@ class FreezeTestAuditSelectionsTests(unittest.TestCase):
                 "scripts/bootstrap_frozen_test_comparisons.py",
                 "scripts/reveal_frozen_test_labels.py",
                 "research/development_calibration_protocol_v1.md",
+                "research/formal_test_analysis_protocol_v1.md",
             },
         )
 

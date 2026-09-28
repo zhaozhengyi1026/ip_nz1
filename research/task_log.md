@@ -1727,3 +1727,10 @@
 - 继续审计发现，原 selection freeze 虽保存所有选择 ID 与选择器实现哈希，但若正式标签揭示后修改评价或 bootstrap 代码，旧 gate 仍可能接受。已将 `select_for_audit.py`、基础评价器、基础 cluster-bootstrap、正式冻结评价器、正式 bootstrap、正式解封器及 `development_calibration_protocol_v1.md` 的 SHA-256 一并写入 freeze artifact。
 - `reveal_frozen_test_labels.py` 会调用当前 freeze 实现完整重算 artifact，因此上述任一代码/协议文件在标签揭示前后发生变化，精确比较都会失败，不能继续解封或评价；若确需修订，必须在 test labels 尚未读取时重新生成 freeze 并留下新 lineage。
 - 扩展测试断言全部七项分析实现/协议哈希存在；全套 `95/95`、`py_compile` 与 `git diff --check` 通过。正式 test 标签仍未读取。
+
+### 正式 test 分析协议文本冻结
+
+- 新增 `formal_test_analysis_protocol_v1.md`，将此前分散于计划、开发协议和实现中的正式规则汇总为标签揭示前的人可审计规范：2,600/2,000/600 三池、5%/10%/20% 预算、overall Recall@10% 与 Captured Error Mass@10% 主结果、held-out generator 迁移地位、五种确定性方法、100 random seeds、`alpha=0.25`、atomic-failure 分层、主/敏感性阈值、指标零分母规则、2,000 次 prompt-cluster bootstrap 与两项预注册比较。
+- 协议明确成本口径：两 holistic 为基础层，atomic scoring 为增量层，prompt-only generation 单列且失败 timing 只能报下界；在未实际运行独立冻结的同成本基线时，不允许声称 matched-cost superiority。
+- 协议明确 one-way reveal 的四项前置 gate，并禁止标签揭示后更改校准、阈值、alpha、缺失规则、方法、预算、seed、比较或主结果；post-hoc 分析必须显式标为探索性。
+- 将该正式协议 SHA-256 加入 selection freeze 的分析实现锁；相应测试更新后全套 `95/95`、`py_compile` 与 `git diff --check` 通过。正式 test 标签仍未读取。
