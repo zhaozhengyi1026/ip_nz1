@@ -1707,3 +1707,10 @@
 - 评价范围固定为 overall、seen-generators、held-out-generator 三池；每池固定 5%/10%/20% 预算；确定性方法直接使用冻结 ID；random 直接使用 freeze 中 `6910..7009` 的 100 套 ID，不在评价时重新抽样。
 - 预注册 error thresholds 为主值 `0.25` 及敏感性 `0.125/0.20`，agreement thresholds 为主值 `0.10` 及敏感性 `0.05/0.20`，统一输出 Error Recall、Precision、Captured Error Mass fraction、未选样本均值误差、共同错误 Recall；random 另输出均值、样本标准差、范围和 2.5%/97.5% 分位数及逐 seed 结果。
 - 两项新测试覆盖三池/五方法/100 seeds 的冻结 ID 评价，以及篡改 freeze 时在触碰 labels 前拒绝；全套测试为 `91/91`，`py_compile` 与 `git diff --check` 通过。正式 test 标签仍未读取。
+
+### 正式 test 主比较 bootstrap 预冻结
+
+- 新增 `bootstrap_frozen_test_comparisons.py`，在正式标签揭示前固定不确定性分析：以 `prompt_group` 为聚类单位做 2,000 次配对 bootstrap，seed `6910`，主错误阈值 `0.25`。
+- 按 overall、seen-generators、held-out-generator 三池及 5%/10%/20% 三预算运行两项预注册比较：`combined - discrepancy`（开发集最强适用确定性基线）与 `combined - disagreement`（核心经典基线）。每项输出 Error Recall、Precision、Captured Error Mass fraction 的观测差与 percentile 95% CI，并报告有效/跳过 replicate、池大小和独立 prompt cluster 数。
+- 该脚本同样先用无标签输入精确重算 selection freeze，成功前不打开 labels；选择 ID 直接来自冻结 artifact，不会在观察结果后重选。阈值敏感性仍由点估计 evaluator 完整报告，bootstrap 保持在预注册主阈值，避免把辅助组合冒充主检验。
+- 两项测试覆盖三池/三预算/两比较及 paired-prompt 聚类计数，并验证篡改 freeze 时在触碰 labels 前拒绝；全套测试为 `93/93`，`py_compile` 与 `git diff --check` 通过。正式 test 标签仍未读取。
