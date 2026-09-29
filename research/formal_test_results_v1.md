@@ -78,6 +78,29 @@ images. Combined minus discrepancy on held-out Recall was -0.0253, 95% CI
 95% CI [0.0298, 0.3222]. These fixed-generator intervals do not establish
 generalization to arbitrary unseen generators.
 
+## Prespecified threshold sensitivity
+
+The discrepancy ranking advantage is strongest for larger errors and is not
+uniform across the three frozen error thresholds. At the overall 10% budget:
+
+| Error threshold | Disagreement Recall | Discrepancy Recall | Combined Recall | Random mean Recall |
+|---:|---:|---:|---:|---:|
+| 0.125 | 0.1136 | 0.1106 | 0.1136 | 0.1010 |
+| 0.200 | 0.1103 | **0.1320** | 0.1157 | 0.1008 |
+| 0.250 (primary) | 0.1096 | **0.1544** | 0.1320 | 0.1008 |
+
+Thus discrepancy is most useful for the primary large-error event, but it does
+not dominate disagreement at the lower 0.125 threshold. Captured error mass is
+unchanged when only the event threshold changes because that metric sums the
+same continuous absolute errors for each frozen selection.
+
+Agreement-threshold sensitivity also preserves the mechanism qualitatively.
+At agreement thresholds 0.05, 0.10, and 0.20, respectively, 50.44%, 79.20%,
+and 96.89% of primary significant errors lie in the agreement region;
+disagreement@10% recovers only 0.56%, 0.96%, and 4.02% of the corresponding
+common errors. The wider threshold mechanically defines a larger agreement
+region, so these values should not be compared as independent tests.
+
 ## E3 measured cost and failure coverage
 
 - Two-holistic baseline: 5,200 visual calls and 921.11 measured inference
@@ -126,10 +149,11 @@ remain ignored by Git.
 ## Reproducible aggregate tables
 
 Run `python scripts/export_formal_test_tables.py` to rebuild the selection,
-bootstrap-contrast, and generator-slice CSV tables from the three tracked
-aggregate JSON artifacts. The exporter rejects any source that does not record
-successful prereveal freeze verification, never reads the row-level label
-file, and writes a receipt containing source and output SHA-256 hashes.
+threshold-sensitivity, bootstrap-contrast, and generator-slice CSV tables from
+the three tracked aggregate JSON artifacts. The exporter rejects any source
+that does not record successful prereveal freeze verification, never reads the
+row-level label file, and writes a receipt containing source and output SHA-256
+hashes.
 
 The aggregate-only plotting script `python scripts/plot_formal_test_results.py`
 rebuilds [budget curves](figures/formal_budget_curves.png) and the

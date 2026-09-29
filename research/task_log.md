@@ -1,5 +1,15 @@
 # 项目任务记录
 
+## 2026-09-30 — 预注册阈值敏感性结果补齐
+
+- 完成按 `plan.md`/`formal_test_analysis_protocol_v1.md` 的交付审计，确认正式 JSON 已包含全部 `error threshold={0.125,0.20,0.25}` 与 `agreement threshold={0.05,0.10,0.20}`，但先前平面表和报告只展开主配置。
+- 扩展 `scripts/export_formal_test_tables.py`，新增 486 行 aggregate-only `evalmuse_test_2600_threshold_sensitivity.csv`，覆盖 3 pools × 3 budgets × 9 阈值组合 × 6 methods；SHA-256 为 `7ea5efce42624adc4ed7ec6aba9879e051091841a880b7e1baa1728c33efc674`。测试明确核对 486 行和三组阈值全集。
+- 敏感性结果收缩了方法主张：overall 10% 下，discrepancy Recall 在 `δ=0.25` 为 `0.1544`、`δ=0.20` 为 `0.1320`，均为最高点估计；但在 `δ=0.125` 仅 `0.1106`，低于 disagreement/combined 的 `0.1136`。因此 discrepancy 的优势集中在较大错误，不能写成所有误差定义下普遍占优。
+- agreement 阈值 `τ=0.05/0.10/0.20` 下，落入 agreement region 的主错误比例依次为 `50.44% / 79.20% / 96.89%`；disagreement@10% 对对应 common errors 的召回仅 `0.56% / 0.96% / 4.02%`。shared-blind-spot 机制方向稳定，但阈值扩大会机械扩大 agreement region，不当作独立重复检验。
+- 已将上述完整限制补入正式结果报告。Oracle、第三 judge、额外 atomic backend 和 matched-cost extra-holistic baseline 均未在标签揭示前冻结，不能事后补跑并伪装成正式验证；若后来运行，只能明确标为 exploratory。
+
+---
+
 ## 2026-09-30 — 结果约束下的论文骨架 v1
 
 - 新增 `research/paper_outline_v1.md`，将正式实验、第二轮查新和成本结果组织为 title、abstract、introduction、related work、problem formulation、experimental design、四个 RQ、discussion、limitations 与 conclusion。

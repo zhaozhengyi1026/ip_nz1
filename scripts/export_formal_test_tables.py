@@ -90,6 +90,42 @@ def bootstrap_rows(artifact: dict[str, Any]) -> list[dict[str, Any]]:
     return rows
 
 
+def sensitivity_rows(artifact: dict[str, Any]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for pool, pool_value in artifact["pools"].items():
+        for budget_name, budget_value in pool_value["budgets"].items():
+            for config_name, config in budget_value["configurations"].items():
+                for method, result in config["deterministic"].items():
+                    rows.append({
+                        "pool": pool, "budget_name": budget_name,
+                        "budget": result["budget"], "budget_fraction": result["budget_fraction"],
+                        "configuration": config_name, "method": method,
+                        "error_threshold": config["error_threshold"],
+                        "agreement_threshold": config["agreement_threshold"],
+                        "error_events": result["error_events"],
+                        "error_recall": result["error_recall"], "precision": result["precision"],
+                        "captured_error_mass_fraction": result["captured_error_mass_fraction"],
+                        "unselected_mean_error": result["unselected_mean_error"],
+                        "common_error_events": result["common_error_events"],
+                        "common_error_recall": result["common_error_recall"],
+                    })
+                random = config["random"]["summary"]
+                exemplar = next(iter(config["deterministic"].values()))
+                rows.append({
+                    "pool": pool, "budget_name": budget_name,
+                    "budget": budget_value["budget"], "budget_fraction": budget_value["budget_fraction_actual"],
+                    "configuration": config_name, "method": "random_100_seed_mean",
+                    "error_threshold": config["error_threshold"], "agreement_threshold": config["agreement_threshold"],
+                    "error_events": exemplar["error_events"], "error_recall": random["error_recall"]["mean"],
+                    "precision": random["precision"]["mean"],
+                    "captured_error_mass_fraction": random["captured_error_mass_fraction"]["mean"],
+                    "unselected_mean_error": random["unselected_mean_error"]["mean"],
+                    "common_error_events": exemplar["common_error_events"],
+                    "common_error_recall": random["common_error_recall"]["mean"],
+                })
+    return rows
+
+
 def generator_rows(artifact: dict[str, Any]) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for pool, pool_value in artifact["pools"].items():
@@ -108,10 +144,12 @@ def export_tables(evaluation_path: Path, bootstrap_path: Path, error_path: Path,
     artifacts = {name: load_object(path) for name, path in sources.items()}
     outputs = {
         "selection": output_dir / "evalmuse_test_2600_selection_results.csv",
+        "sensitivity": output_dir / "evalmuse_test_2600_threshold_sensitivity.csv",
         "bootstrap": output_dir / "evalmuse_test_2600_bootstrap_contrasts.csv",
         "generator_slices": output_dir / "evalmuse_test_2600_generator_error_structure.csv",
     }
     write_csv(outputs["selection"], selection_rows(artifacts["evaluation"]))
+    write_csv(outputs["sensitivity"], sensitivity_rows(artifacts["evaluation"]))
     write_csv(outputs["bootstrap"], bootstrap_rows(artifacts["bootstrap"]))
     write_csv(outputs["generator_slices"], generator_rows(artifacts["error_structure"]))
     return {

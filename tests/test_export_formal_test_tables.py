@@ -33,6 +33,12 @@ class ExportFormalTestTablesTests(unittest.TestCase):
                 rows = list(csv.DictReader(handle))
             self.assertGreater(len(rows), 0)
             self.assertNotIn("sample_id", rows[0])
+        sensitivity = self.temp / receipt["outputs"]["sensitivity"]["path"]
+        with sensitivity.open(newline="", encoding="utf-8") as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertEqual(len(rows), 486)
+        self.assertEqual({row["error_threshold"] for row in rows}, {"0.125", "0.2", "0.25"})
+        self.assertEqual({row["agreement_threshold"] for row in rows}, {"0.05", "0.1", "0.2"})
 
     def test_rejects_unverified_source(self):
         value = json.loads(self.paths[0].read_text(encoding="utf-8"))

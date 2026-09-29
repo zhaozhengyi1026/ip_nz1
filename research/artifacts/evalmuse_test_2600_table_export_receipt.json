@@ -22,6 +22,10 @@
       "path": "evalmuse_test_2600_selection_results.csv",
       "sha256": "fd8164afad1533a2e73aec932482536f370d8229e3aa800bff27683e925637b1"
     },
+    "sensitivity": {
+      "path": "evalmuse_test_2600_threshold_sensitivity.csv",
+      "sha256": "7ea5efce42624adc4ed7ec6aba9879e051091841a880b7e1baa1728c33efc674"
+    },
     "bootstrap": {
       "path": "evalmuse_test_2600_bootstrap_contrasts.csv",
       "sha256": "5156c7e6f4224ef9fd205aebb91545151e4d45602cf4b9d6c9c499d443da35ef"
