@@ -1781,3 +1781,11 @@
 - 从 base artifact 仅提取 149 个失败 prompt groups，生成一次性 retry manifest `evalmuse_test_2600_atomic_retry_manifest.csv`（SHA-256 `65c02f5b2778152fd0957156ca92e6cfc65221993120630485db6376030adcfa`）及 preparation report（SHA-256 `94598b4cb71072f9d01f25c79fbb26bb5a416b21e9903aaaaac8036a4a9cd558`）。失败阶段为 `claim_repair=148`、`questions=1`，未改变 frozen schema、prompt 或模型 revision。
 - 三项 artifact 通过 rsync 同步至 SuperPOD，远端 SHA-256 与本地逐项一致；retry batch script 通过 `bash -n` 与 `sbatch --test-only`，正式唯一一次重试作业为 `624391`。该重试之后无论仍有多少失败，都按预注册策略合并并冻结，不进行第二轮提示词调试或重试。
 - 两条图片 rsync 曾同时遭遇一次 `Connection reset by peer`，已完成文件未损坏；恢复时加入 `--partial`、SSH keepalive 及逐目录失败后 15 秒自动重连。恢复前远端已有 `134` 张、约 `215 MiB`，两条互不重叠的传输流继续运行。
+
+## 2026-09-29 — 唯一一次重试终态与正式问题集冻结
+
+- Retry 作业 `624391` 在 `dgx-14` 运行 `00:29:44` 后，batch wrapper 为 `COMPLETED 0:0`；内部生成步骤按协议返回 `2`，但产物随后通过 exact retry coverage validator：目标 `149` 组全部出现且互斥，结果为 `0 records + 149 failures`。因此这不是截断或运行时丢失，而是冻结提示词/模型在严格 schema 下未挽回任何首轮失败。
+- 按预注册的一次性重试政策，不再修改提示词、放宽 schema 或提交第二轮重试。回收 retry artifact 后本地独立复核 `valid=true`，SHA-256 为 `a054ec4e3665a06f491d99efefddca84b89a6ff820e91f17a992f5a6238dea40`。
+- 使用 `merge_atomic_claim_retries.py` 将 retry 终态并入 base，冻结正式问题集 `qwen3vl-atomic-claim-questions-test-final.json`：完整覆盖 `2000` prompt groups，保留 `1851 records + 149 failures`、`8296` claims、`8134` valid claims/questions；剩余失败阶段仍为 `claim_repair=148`、`questions=1`。final SHA-256 为 `88dcdb8c6df19417970a671c671def43a9aa4a86d3439aceb75530412b4ce64a`。
+- 对 final artifact 再运行全量 manifest validator，`2000/2000` 覆盖通过，validation SHA-256 为 `94598b4cb71072f9d01f25c79fbb26bb5a416b21e9903aaaaac8036a4a9cd558`。final 与 validation 已用 rsync 同步至 SuperPOD，远端 SHA-256 与本地逐项一致。
+- 此时图片上传已达到 `704/2600`、约 `1.1 GiB`，两条自动重连 rsync 仍在运行；正式 Qwen/Gemma holistic 与 atomic image scoring 必须继续等待远端图片完整强校验，问题生成不再是阻塞项。
