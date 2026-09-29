@@ -1,5 +1,15 @@
 # 项目任务记录
 
+## 2026-09-30 — 全文论文初稿 v0
+
+- 将 `paper_outline_v1.md` 展开为 `research/manuscript_v0.md`，形成 abstract、introduction、related work、problem formulation、experimental design、results、discussion、limitations、conclusion 和 working references 的完整正文骨架。
+- 正文直接引用冻结聚合结果：总体/held-out 事件数、agreement/common-error 比例、六种方法 10% 预算结果、paired bootstrap 区间、阈值敏感性、调用/时间成本和 post-reveal oracle 边界；没有写入逐样本标签或未完成的人工 taxonomy 结果。
+- Results 明确将 combined-discrepancy 的 Recall/Mass 区间跨零写为 inconclusive，将 precision 显著更差写为 unfavorable；没有把“未显著”解释为等价。阈值敏感性同时披露 `δ=0.125` 下 discrepancy 不领先。
+- Related Work 正面承认 *Agreement Overstates Evidence*、GenEval 2、FailureAtlas、DefaultShift 等近邻，贡献不用 “first”。Discussion 将 combined 失败原因限定为待验证假设；Limitations 完整披露数据暴露未知、固定单 holdout、atomic 后端同源、missingness、lower-bound timing 和缺少 cost-matched baseline。
+- Failure-case section 保留显式 pending 标记，等待 64-case blind annotation；不会为了让稿件看似完整而虚构案例分布。当前参考文献仍是 working list，提交前需统一 BibTeX、核对作者/venue/DOI 并按目标模板排版。
+
+---
+
 ## 2026-09-30 — 逐项完成度证据审计
 
 - 新增 `research/project_completion_audit_2026-09-30.md`，按 `plan.md` 将 E1–E4、数据隔离、推理、成本、报告和复现交付逐项映射到权威 artifact/receipt/job/test，而不是以“代码很多”代替完成证明。
