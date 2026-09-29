@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "extraction_type": "frozen_formal_test_labels_after_selection_freeze",
+  "manifest_rows": 2600,
+  "feature_rows": 2600,
+  "label_vault_rows_scanned": 3000,
+  "output_rows": 2600,
+  "test_labels_exported": true,
+  "selection_freeze_verified": true,
+  "selection_freeze_canonical_sha256": "0627ac608f76b16a704de7e22636265304f975103048de1cf0486485a4f3797b",
+  "input_sha256": {
+    "manifest": "450e7a4c27bf344237c9332ed27692f5932023e4a86f76b1f76c9690f62952be",
+    "automatic_features": "4aff053121cb681e41ac846dc56360b24163992550096eb560231558f58093b9",
+    "selection_freeze": "c71dc40a87f24426d4de5ce0eb8a8aae6f1b7d0e97f0a104e305a171ee625c9a",
+    "calibration_application_receipt": "6da0c798f096d150ce8fe1611c2e605d91647fdd83d6effa7d9876654985629c",
+    "label_vault": "fccc28dd57806bb2aad6e5a1dc957b74569114742c16d9700ed15d07f8f2baa8"
+  },
+  "output_sha256": "92bbdc21a67e17e4df3da7d8ad556004b8dea8dbf1133a2ecebaba932e2b6205",
+  "implementation_sha256": "81a18abccedfdeac93344283d27ba0cd581774017fdc1550cad5c73839ff779a"
+}
