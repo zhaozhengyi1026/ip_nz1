@@ -1,0 +1,60 @@
+{
+  "valid": true,
+  "rows": 2600,
+  "unique_prompt_groups": 2000,
+  "generator_counts": {
+    "Dreamina_v2.0Pro": 600,
+    "HunyuanDiT": 105,
+    "IF": 105,
+    "Kandinsky3": 105,
+    "Kolors": 104,
+    "LCM-PixArt": 105,
+    "LCM-SDXL": 105,
+    "LCM-SSD1B": 105,
+    "Midjourney_v6.1": 106,
+    "PixArt-Sigma": 105,
+    "PixArt-alpha": 106,
+    "Playground_v2.5": 105,
+    "SD3": 104,
+    "SDXL": 106,
+    "SDXL-Lightning": 106,
+    "SDXL-Turbo": 106,
+    "SD_v1.2": 105,
+    "SD_v1.5": 105,
+    "SD_v2.1": 106,
+    "SSD1B": 106
+  },
+  "mismatch_counts": {},
+  "atomic_failure_rows": 209,
+  "field_observed_count": {
+    "atomic_risk": 2391,
+    "atomic_score": 2391,
+    "audited_score": 2600,
+    "complexity": 2391,
+    "disagreement": 2600,
+    "discrepancy": 2391,
+    "judge_1_score": 2600,
+    "judge_2_score": 2600
+  },
+  "field_min": {
+    "atomic_risk": 0.353054250321133,
+    "atomic_score": 0.18885177889681892,
+    "audited_score": 0.26851852777777774,
+    "complexity": 1.0,
+    "disagreement": 0.001636957142857054,
+    "discrepancy": 4.457147517383797e-05,
+    "judge_1_score": 0.28703705555555553,
+    "judge_2_score": 0.25
+  },
+  "field_max": {
+    "atomic_risk": 0.8111482211031811,
+    "atomic_score": 0.646945749678867,
+    "audited_score": 0.8203125833333333,
+    "complexity": 19.0,
+    "disagreement": 0.3609514272030651,
+    "discrepancy": 0.4029501087416337,
+    "judge_1_score": 0.8489585,
+    "judge_2_score": 0.7916666666666666
+  },
+  "tolerance": 1e-06
+}

@@ -1815,3 +1815,12 @@
 - 两份产物已按 SuperPOD 数据传输规则用 rsync 回收到 `research/artifacts/`。本地结构复核为各 2600 条、零失败；Qwen artifact SHA-256 为 `2e32383be79837997a30f1cf1495c367f5e81c8af8654a95948fb51ec305098a`，Gemma artifact SHA-256 为 `52c518eb2a38ec909b211de3311e0ad6beff541a9d8157d1f536789b8686765e`。
 - 提交槽释放后立即提交 Qwen atomic scoring 作业 `625151`；检查时已在 `dgx-45` 正常运行约 `00:01:07`，尚处于模型加载/启动阶段，无失败输出。它读取已冻结 final questions，并按既定 atomic failure policy 接受 149 个 question-generation unavailable prompt groups，不在 scoring 阶段生成替代问题。
 - 下一门禁为：atomic 完成并回收后，使用 inference bundle validator 同时核对 manifest、final questions、两路 holistic 与 atomic 的行覆盖、失败语义、模型 revision 及五项 SHA；只有 bundle `valid=true` 后才构建无标签 raw automatic features。正式 test labels 继续封存。
+
+## 2026-09-30 — 三路正式推理闭环、无标签特征与 selection freeze
+
+- Qwen atomic scoring 作业 `625151` 以 `COMPLETED 0:0` 结束，用时 `00:18:11`，产物为 `2600 results + 0 runtime failures`；已用 rsync 回收到 `research/artifacts/qwen3vl-atomic-test-2600-625151.json`，SHA-256 `eb1a2ddb95c8c4595c3823d837f0abc7395776f5100a0931620e0d122946a8d1`。
+- 严格运行 inference bundle validator：manifest 2600 行、final questions `1851 records + 149 generation failures`、Qwen/Gemma holistic 各 2600/0、atomic 2600/0、模型/revision 与五项输入 SHA 全匹配，`error_count=0`、`valid=true`、`human_labels_read=false`。报告 SHA-256 为 `b2aae56a02ab6a9585889d7d542da2931f7d895aa07811b46eff1b2e5e9cdd34`。
+- 仅在 bundle gate 通过后构建 2600-row raw automatic features，SHA-256 `b48412ab840251d1e254dc2d83d363605a0d0ab522be6d22f03cef27c28956ea`；receipt SHA-256 `dcd527a45fb188706552bab67f34a7ff9992ac6a5cf2e484f385ad7f92c28d71`。未向 builder 提供任何人类标签输入。
+- 将 replacement-development 阶段冻结的 calibrators 应用于正式 test raw features，生成 2600-row calibrated features，SHA-256 `4aff053121cb681e41ac846dc56360b24163992550096eb560231558f58093b9`；application receipt SHA-256 `6da0c798f096d150ce8fe1611c2e605d91647fdd83d6effa7d9876654985629c`，独立 feature validation `valid=true`。
+- 在仍未读取正式 test labels 时运行 selection freeze，冻结 overall 2600、seen-generator 2000、held-out-generator 600 三池，5%/10%/20% 三预算，五种确定性方法和 100 个随机种子的全部实际 sample IDs。selection-freeze SHA-256 为 `c71dc40a87f24426d4de5ce0eb8a8aae6f1b7d0e97f0a104e305a171ee625c9a`，明确 `human_labels_read=false`。
+- 首轮全套测试因 Windows `tempfile` 默认写 C 盘导致一个集成子进程错误；未触碰标签，也未据此更改代码。按既定存储约束将 `TEMP/TMP` 指向仓库 `Temp` 后原样重跑，`102/102` 全部通过。下一步先提交全部无标签产物与 selection freeze，再执行 one-way label reveal gate。

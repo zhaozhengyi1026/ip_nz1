@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "validation_type": "label_free_inference_bundle",
+  "valid": true,
+  "manifest_rows": 2600,
+  "question_records": 1851,
+  "question_generation_failures": 149,
+  "artifacts": {
+    "qwen_holistic": {
+      "results": 2600,
+      "failures": 0,
+      "covered_samples": 2600
+    },
+    "gemma_holistic": {
+      "results": 2600,
+      "failures": 0,
+      "covered_samples": 2600
+    },
+    "atomic": {
+      "results": 2600,
+      "failures": 0,
+      "question_artifact_sha256": "88dcdb8c6df19417970a671c671def43a9aa4a86d3439aceb75530412b4ce64a"
+    }
+  },
+  "input_sha256": {
+    "manifest": "450e7a4c27bf344237c9332ed27692f5932023e4a86f76b1f76c9690f62952be",
+    "questions": "88dcdb8c6df19417970a671c671def43a9aa4a86d3439aceb75530412b4ce64a",
+    "qwen_holistic": "2e32383be79837997a30f1cf1495c367f5e81c8af8654a95948fb51ec305098a",
+    "gemma_holistic": "52c518eb2a38ec909b211de3311e0ad6beff541a9d8157d1f536789b8686765e",
+    "atomic": "eb1a2ddb95c8c4595c3823d837f0abc7395776f5100a0931620e0d122946a8d1"
+  },
+  "error_count": 0,
+  "errors": [],
+  "human_labels_read": false
+}

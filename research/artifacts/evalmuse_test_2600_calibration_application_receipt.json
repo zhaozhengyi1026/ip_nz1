@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "application_type": "frozen_development_calibration_to_label_free_test",
+  "human_labels_read": false,
+  "rows": 2600,
+  "atomic_failure_rows": 209,
+  "input_sha256": {
+    "raw_features": "b48412ab840251d1e254dc2d83d363605a0d0ab522be6d22f03cef27c28956ea",
+    "calibration_receipt": "7b7184df35d9ba5809eff07e009470683420afdf653440fd0e8711b33c3e019f"
+  },
+  "output_sha256": "4aff053121cb681e41ac846dc56360b24163992550096eb560231558f58093b9",
+  "implementation_sha256": "29d7082a010bb26e6c0e63fd9bc57cd50aab0d02c32122c1d23dae98c13b61ae"
+}
