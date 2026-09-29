@@ -1,5 +1,14 @@
 # 项目任务记录
 
+## 2026-09-30 — 人工盲评结果校验与汇总工具预备
+
+- 在用户执行 64 张盲评期间实现 `scripts/summarize_failure_review.py`，避免完成后再用表格软件手工拼接。工具以冻结 private review manifest 为 reference，要求 annotation 恰好覆盖同一组 sample IDs，并逐项核对 review order、stratum、pool 和 generator。
+- 校验门禁拒绝缺行/多行、重复 ID、混合 reviewer ID、非法 primary/secondary category、severity、locality 或 pixel-verifiability；只有完整固定 taxonomy 才产生 aggregate JSON。
+- 单 reviewer 输出 category/severity/locality/verifiability 计数，以及 category × stratum 和 category × pool 交叉表；不输出 sample ID 或自由文本。双 reviewer 额外计算 primary raw agreement、Cohen's kappa、severity raw agreement 和线性 weighted kappa；超过两位 reviewer 暂不静默套用不合适的二人统计。
+- 新增三项测试覆盖单人聚合无行级泄漏、双人一致性计算、非法类别与不完整覆盖 fail-closed；CLI `--help` 与直接脚本导入路径均已验证。人工 annotation 文件尚未出现，因此没有生成或臆造任何失败类型结果。
+
+---
+
 ## 2026-09-30 — 预注册阈值敏感性结果补齐
 
 - 完成按 `plan.md`/`formal_test_analysis_protocol_v1.md` 的交付审计，确认正式 JSON 已包含全部 `error threshold={0.125,0.20,0.25}` 与 `agreement threshold={0.05,0.10,0.20}`，但先前平面表和报告只展开主配置。

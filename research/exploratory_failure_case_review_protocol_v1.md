@@ -97,3 +97,18 @@ Report counts and percentages by stratum and, descriptively, by seen versus
 held-out pool. Do not run an unrestricted search for significant category
 differences. Any later statistical comparison or taxonomy change must be
 versioned as a new exploratory analysis.
+
+After annotation export, validate and summarize one reviewer with:
+
+```text
+python scripts/summarize_failure_review.py \
+  --reference research/artifacts/evalmuse_test_2600_failure_review_hidden_labels.csv \
+  --annotations research/artifacts/failure_review_annotations_hidden_labels.csv \
+  --output research/artifacts/evalmuse_test_2600_failure_review_summary.json
+```
+
+Pass two annotation files after `--annotations` to additionally compute raw
+agreement, Cohen's kappa for the primary category, and linearly weighted kappa
+for severity. The command refuses incomplete coverage, duplicate or extra IDs,
+changed frozen metadata, mixed reviewer IDs, and values outside the fixed
+taxonomy. Its JSON output is aggregate and contains no sample IDs or notes.
