@@ -1,5 +1,14 @@
 # 项目任务记录
 
+## 2026-09-30 — 结果约束下的论文骨架 v1
+
+- 新增 `research/paper_outline_v1.md`，将正式实验、第二轮查新和成本结果组织为 title、abstract、introduction、related work、problem formulation、experimental design、四个 RQ、discussion、limitations 与 conclusion。
+- 摘要明确报告 combined 的负结果和主比较区间跨零，不使用“significant improvement”“universal”“first”等越界表述；把贡献定位为 leakage-controlled T2I budgeted audit、shared blind-spot measurement、matched-budget comparison 和可复现负结果。
+- Related work 明确把 2026-09-18 的 *Agreement Overstates Evidence* 作为最高风险概念近邻；区别只落在 T2I 单图连续评分、human-review acquisition objective、holistic–atomic discrepancy 和 generator holdout，不把任务差异包装成未经证明的首创。
+- Discussion 将 combined 失败的可能原因（disagreement 权重、后端同源、校准平台、atomic missingness）严格标记为假设/限制，未将其写成因果结论。Failure-case taxonomy 尚未人工完成，因此没有虚构类型分布或案例结论。
+
+---
+
 ## 2026-09-30 — 正式聚合图表生成与视觉验收
 
 - 新增 `scripts/plot_formal_test_results.py`，只读取已跟踪的 aggregate CSV，不接触逐样本标签；生成预算—Error Recall/Captured Mass 四面板曲线，以及 20 个生成器的 agreement-region error fraction 横向条形图。
