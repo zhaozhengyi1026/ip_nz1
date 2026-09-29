@@ -130,3 +130,7 @@ bootstrap-contrast, and generator-slice CSV tables from the three tracked
 aggregate JSON artifacts. The exporter rejects any source that does not record
 successful prereveal freeze verification, never reads the row-level label
 file, and writes a receipt containing source and output SHA-256 hashes.
+
+The aggregate-only plotting script `python scripts/plot_formal_test_results.py`
+rebuilds [budget curves](figures/formal_budget_curves.png) and the
+[generator agreement-error plot](figures/agreement_errors_by_generator.png).

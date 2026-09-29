@@ -1,5 +1,15 @@
 # 项目任务记录
 
+## 2026-09-30 — 正式聚合图表生成与视觉验收
+
+- 新增 `scripts/plot_formal_test_results.py`，只读取已跟踪的 aggregate CSV，不接触逐样本标签；生成预算—Error Recall/Captured Mass 四面板曲线，以及 20 个生成器的 agreement-region error fraction 横向条形图。
+- 预算曲线清楚显示：5%、10%、20% 三个预算下 discrepancy 的点估计均高于 frozen combined；held-out Dreamina 上同样如此。该图是描述性点估计，不替代 10% 主比较的 paired prompt-cluster bootstrap 区间。
+- 生成器图显示全部 20 个切片均有超过 63% 的显著错误落入 holistic-agreement region；held-out Dreamina 为 83.1%。橙色仅编码 held-out 身份，不暗示显著性。
+- 两张图已用本地图片查看工具实际检查排版、标签、图例、颜色和可读性。输出 SHA-256：`formal_budget_curves.png` 为 `0c562597afaf74891e706972df18616aa448bdee13528df25ef6a52e8c499c3c`；`agreement_errors_by_generator.png` 为 `56c2ca873c1d29a7c2e47a75b241174a19181a77b6324c8404df5179a59a6896`。
+- 重复运行得到相同 SHA，证明当前环境下可确定性重建；新增自动测试再次生成两图、核对非空尺寸与重复哈希一致性。Matplotlib 配置目录继续放在仓库 `Temp`，未占用 C 盘测试临时空间。
+
+---
+
 ## 2026-09-30 — 正式结果后的第二轮查新与主张收缩
 
 - 按计划在结果后重新检索 2025–2026 的 T2I/VLM judge auditing、shared errors、agreement failure、human-budget evaluation 与 evaluator drift；技术结论仅使用 arXiv/ACL/OpenReview 等论文原始页面。

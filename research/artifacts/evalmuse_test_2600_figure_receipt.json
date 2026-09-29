@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "contains_row_level_labels": false,
+  "sources": {
+    "selection_sha256": "fd8164afad1533a2e73aec932482536f370d8229e3aa800bff27683e925637b1",
+    "generator_sha256": "924f35e8b9d5b0f95beb83be5e1942702294f313d9df88c23c8941ed07848132"
+  },
+  "outputs": {
+    "formal_budget_curves.png": "0c562597afaf74891e706972df18616aa448bdee13528df25ef6a52e8c499c3c",
+    "agreement_errors_by_generator.png": "56c2ca873c1d29a7c2e47a75b241174a19181a77b6324c8404df5179a59a6896"
+  }
+}
