@@ -1,5 +1,15 @@
 # 项目任务记录
 
+## 2026-09-30 — 探索性失败案例复核样本冻结
+
+- 在正式结果不变的前提下新增 `research/exploratory_failure_case_review_protocol_v1.md`，明确该阶段为 label reveal 后的 exploratory analysis，不能改变 E1–E4、主阈值或主要结论。
+- 协议预先固定四个互斥层、SHA-256 确定性抽样、seed `6910`、每层目标 20 张，以及 count/binding/spatial/action/negation/text 等固定视觉失败 taxonomy；禁止看图后挑案例。
+- 新增 `scripts/prepare_exploratory_failure_review.py` 并实际生成 Git-ignored 的逐样本复核清单。候选数依次为 `518 / 88 / 4 / 136`；第三层仅有 4 个候选，按协议不从其他层补齐，因此最终清单为 `64` 张，而不是人为凑满 80 张。其中 seen-generator `46` 张、held-out `18` 张。
+- 行级清单为 `research/artifacts/evalmuse_test_2600_failure_review_hidden_labels.csv`，SHA-256 `25542477b033acef518035eaa99a37511f0384e1a7273bfeca8d711c454870e6`；已用 `git check-ignore` 确认由 `*hidden_labels*.csv` 规则隔离。仓库只跟踪不含 sample IDs 的 aggregate receipt。
+- 下一步补齐回归测试并提交本节点。人工视觉标注尚未执行，不能把当前机械分层清单误写成已有失败类型结论。
+
+---
+
 ## 2026-09-30 — 正式结果表导出与生成器失败结构整理
 
 - 审核 `plan.md` 与正式产物后确认：E1/E2/E3/E4 的核心聚合统计均已完成，但缺少可直接用于论文和答辩、并可从原始聚合 JSON 重建的平面表格。本节点未重新读取逐样本标签，也未改变揭示前冻结的选择、阈值、预算或比较。

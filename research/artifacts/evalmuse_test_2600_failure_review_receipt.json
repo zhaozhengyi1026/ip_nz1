@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "analysis_status": "exploratory_post_reveal",
+  "contains_row_level_labels": true,
+  "output_requires_git_ignore": true,
+  "seed": 6910,
+  "per_stratum_target": 20,
+  "candidate_counts": {
+    "common_error_missed_by_disagreement": 518,
+    "disagreement_true_positive": 88,
+    "discrepancy_unique_true_positive": 4,
+    "discrepancy_false_positive": 136
+  },
+  "selected_counts": {
+    "common_error_missed_by_disagreement": 20,
+    "disagreement_true_positive": 20,
+    "discrepancy_unique_true_positive": 4,
+    "discrepancy_false_positive": 20
+  },
+  "selected_pool_counts": {
+    "test_heldout_generator": 18,
+    "test_seen_generators": 46
+  },
+  "sources": {
+    "features_sha256": "4aff053121cb681e41ac846dc56360b24163992550096eb560231558f58093b9",
+    "manifest_sha256": "450e7a4c27bf344237c9332ed27692f5932023e4a86f76b1f76c9690f62952be",
+    "labels_sha256": "92bbdc21a67e17e4df3da7d8ad556004b8dea8dbf1133a2ecebaba932e2b6205",
+    "freeze_sha256": "c71dc40a87f24426d4de5ce0eb8a8aae6f1b7d0e97f0a104e305a171ee625c9a"
+  },
+  "output_sha256": "25542477b033acef518035eaa99a37511f0384e1a7273bfeca8d711c454870e6"
+}
