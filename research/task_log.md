@@ -1,5 +1,15 @@
 # 项目任务记录
 
+## 2026-09-30 — 正式结果后的第二轮查新与主张收缩
+
+- 按计划在结果后重新检索 2025–2026 的 T2I/VLM judge auditing、shared errors、agreement failure、human-budget evaluation 与 evaluator drift；技术结论仅使用 arXiv/ACL/OpenReview 等论文原始页面。
+- 发现 2026-09-18 提交的直接高风险近邻 Hossain et al., *Agreement Overstates Evidence: Error Dependence in LLM Judge Consensus*（arXiv:2609.22512）。该文已经系统研究跨 judge 共享错误、有效 ensemble size、小可信集和固定 retention 的 dependence-aware filters，因此本项目不能再声称首次发现 agreement 掩盖共同错误、首次用可信标签处理依赖或首次相关错误过滤。
+- 逐段核对其方法后保留的事实差异是：该文处理文本 response preference、十个逻辑 judges 和“保留可靠共识”；本项目处理单张 T2I 图像连续对齐分数、两位 holistic judges 加 atomic 信号，以及固定 5/10/20% 人工审核预算下的 error recall / captured mass。该差异只支持收窄定位，不自动构成强新颖性。
+- 同时补入 *When the Judge Changes, So Does the Measurement*、*VLM Judges Can Rank but Cannot Score*、T2I 的 *DefaultShift* 与 *Bias at the End of the Score*。这些工作分别压缩“首次 evaluator drift audit”“首次多模态分数可靠性分析”“首次 T2I audit/评分器审计”等宽泛主张。
+- 新增 `research/literature_update_2026-09-30.md`。修订后的可辩护定位是：在严格 label-free freeze、prompt-cluster bootstrap 和 generator holdout 下，量化特定 T2I judges 的共享盲区；展示 disagreement 作为审计 acquisition signal 的失败，记录 discrepancy 的较强点估计、显著成本与 combined rule 的负结果。不能声称 universal solution 或新算法胜出。
+
+---
+
 ## 2026-09-30 — 本地盲评界面与图片路径修复
 
 - 按 `frontend-design` skill 将复核界面定义为“评估器取证工作台”：冷灰蓝证据板、紧凑数据字体和一块明确的 blind-review seal。页面要求先完成 primary category、severity、locality、pixel-verifiability 和视觉备注，随后才能揭示两位 judge、人类分数、stratum 与误差。
