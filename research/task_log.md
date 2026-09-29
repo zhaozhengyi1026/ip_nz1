@@ -1,5 +1,15 @@
 # 项目任务记录
 
+## 2026-09-30 — 本地盲评界面与图片路径修复
+
+- 按 `frontend-design` skill 将复核界面定义为“评估器取证工作台”：冷灰蓝证据板、紧凑数据字体和一块明确的 blind-review seal。页面要求先完成 primary category、severity、locality、pixel-verifiability 和视觉备注，随后才能揭示两位 judge、人类分数、stratum 与误差。
+- 实现 `scripts/build_failure_review_ui.py`：输出纯本地、单文件 HTML，不依赖服务器或网络；支持浏览器 localStorage 断点、进度条、必填验证、64 案例顺序锁定以及 annotation CSV 导出。
+- 实现时发现机械清单的图片字段为空：正式 manifest 使用 `img_path`，原脚本读取了不存在的 `image_path`。已修复为兼容两种字段并重新生成；64/64 图片均在 `data/evalmuse_test_2600/images` 中存在。
+- 修复后的 private review manifest SHA-256 为 `2c072eaba8d71090c6e68bbbac58d03f5bcfd4becbc607d034e8651c1ac5ca70`；生成的 private HTML SHA-256 为 `8055bbb06259e92c9834ef67c9b59d93697609e2196b45b4b2794a6a389e8533`。两者文件名均含 `hidden_labels`，并由 `.gitignore` 明确隔离。
+- 新增 UI receipt 与构建测试；当前环境未发现可命令行调用的 Chrome/Edge/Chromium，因此本节点以 64 个有效 `file:///` 图片 URI、无残留模板占位符、交互关键结构存在作为自动结构门禁，不能冒充完成了浏览器像素级验收。
+
+---
+
 ## 2026-09-30 — 探索性失败案例复核样本冻结
 
 - 在正式结果不变的前提下新增 `research/exploratory_failure_case_review_protocol_v1.md`，明确该阶段为 label reveal 后的 exploratory analysis，不能改变 E1–E4、主阈值或主要结论。

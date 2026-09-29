@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "purpose": "local_blinded_failure_review_ui",
+  "contains_row_level_labels": true,
+  "case_count": 64,
+  "source_sha256": "2c072eaba8d71090c6e68bbbac58d03f5bcfd4becbc607d034e8651c1ac5ca70",
+  "output_sha256": "8055bbb06259e92c9834ef67c9b59d93697609e2196b45b4b2794a6a389e8533"
+}

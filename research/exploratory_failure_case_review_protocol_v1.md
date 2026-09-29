@@ -48,6 +48,22 @@ visual taxonomy before seeing model scores, the human audit score, stratum, or
 selection membership. A second panel may then reveal those values for a short
 mechanistic note. This order reduces hindsight-driven category assignment.
 
+Build the local interface with:
+
+```text
+python scripts/build_failure_review_ui.py \
+  --review research/artifacts/evalmuse_test_2600_failure_review_hidden_labels.csv \
+  --image-root data/evalmuse_test_2600/images \
+  --output research/artifacts/evalmuse_test_2600_failure_review_hidden_labels.html \
+  --receipt research/artifacts/evalmuse_test_2600_failure_review_ui_receipt.json
+```
+
+Open the generated HTML locally in a browser. It validates the required blind
+fields before removing the evidence seal, stores progress only in browser
+local storage, and exports a `hidden_labels` annotation CSV. Do not open the
+raw review manifest during the blind pass because it necessarily contains the
+scores used by the second panel.
+
 ## Fixed taxonomy
 
 Choose one primary category and zero or more secondary categories:
@@ -81,4 +97,3 @@ Report counts and percentages by stratum and, descriptively, by seen versus
 held-out pool. Do not run an unrestricted search for significant category
 differences. Any later statistical comparison or taxonomy change must be
 versioned as a new exploratory analysis.
-

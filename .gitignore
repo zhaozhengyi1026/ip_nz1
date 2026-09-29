@@ -29,6 +29,7 @@ models/
 slurm-*.out
 slurm-*.err
 research/artifacts/*hidden_labels*.csv
+research/artifacts/*hidden_labels*.html
 
 # Large intermediate slide reconstruction workspace
 human_on_demand_defense/
