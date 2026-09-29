@@ -1,5 +1,15 @@
 # 项目任务记录
 
+## 2026-09-30 — 揭示后探索性 oracle 上界
+
+- `plan.md` 将 true-error Oracle 列为不可部署上界，但揭示前正式分析协议没有冻结它。新增 `scripts/compute_exploratory_oracle_ceiling.py` 时固定标记 `exploratory_post_reveal_non_deployable_oracle_ceiling`，不把它并入 E1–E4 或用来改变主张。
+- 工具仍先精确重算 selection freeze，并要求 features、labels、manifest ID 集合一致；随后按真实绝对误差降序、sample ID 确定性破同分，仅输出 pools × budgets × thresholds 的聚合指标，不输出任何被选 ID。
+- 主 10%/`δ=0.25` 下 oracle overall Recall/Precision/Mass 为 `0.3238 / 1.0000 / 0.2329`；seen 为 `0.3534 / 1.0000 / 0.2377`；held-out 为 `0.2532 / 1.0000 / 0.2138`。Precision=1 只是因为 oracle 直接使用 outcome 且事件数超过预算，不是可部署性能。
+- discrepancy 的 overall Recall 和 mass 分别约为 oracle 的 `47.7%` 与 `54.0%`；held-out 约为 `63.3%` 与 `66.2%`。这量化了 label-free acquisition 仍有改进空间，但没有提供关闭差距的方法，也不是 matched-cost baseline。
+- 新增 aggregate artifact、解释文档和真实正式产物回归测试。人工失败案例 annotation 仍未出现，oracle 不替代人工复核。
+
+---
+
 ## 2026-09-30 — 人工盲评结果校验与汇总工具预备
 
 - 在用户执行 64 张盲评期间实现 `scripts/summarize_failure_review.py`，避免完成后再用表格软件手工拼接。工具以冻结 private review manifest 为 reference，要求 annotation 恰好覆盖同一组 sample IDs，并逐项核对 review order、stratum、pool 和 generator。

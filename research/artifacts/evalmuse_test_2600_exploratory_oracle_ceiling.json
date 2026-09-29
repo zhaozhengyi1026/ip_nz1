@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "analysis_status": "exploratory_post_reveal_non_deployable_oracle_ceiling",
+  "selection_freeze_verified_before_labels_read": true,
+  "contains_row_level_labels_or_ids": false,
+  "warning": "Not in the prereveal formal analysis protocol; descriptive upper bound only.",
+  "pools": {
+    "seen_generators": {
+      "rows": 2000,
+      "budgets": {
+        "b05": {
+          "budget": 100,
+          "budget_fraction": 0.05,
+          "ranking": "descending_true_absolute_error_then_sample_id",
+          "captured_error_mass_fraction": 0.12991023536855706,
+          "threshold_metrics": {
+            "error_0.25": {
+              "error_threshold": 0.25,
+              "error_events": 566,
+              "captured_error_events": 100,
+              "error_recall": 0.17667844522968199,
+              "precision": 1.0
+            },
+            "error_0.125": {
+              "error_threshold": 0.125,
+              "error_events": 1215,
+              "captured_error_events": 100,
+              "error_recall": 0.0823045267489712,
+              "precision": 1.0
+            },
+            "error_0.2": {
+              "error_threshold": 0.2,
+              "error_events": 790,
+              "captured_error_events": 100,
+              "error_recall": 0.12658227848101267,
+              "precision": 1.0
+            }
+          }
+        },
+        "b10": {
+          "budget": 200,
+          "budget_fraction": 0.1,
+          "ranking": "descending_true_absolute_error_then_sample_id",
+          "captured_error_mass_fraction": 0.23771510852227942,
+          "threshold_metrics": {
+            "error_0.25": {
+              "error_threshold": 0.25,
+              "error_events": 566,
+              "captured_error_events": 200,
+              "error_recall": 0.35335689045936397,
+              "precision": 1.0
+            },
+            "error_0.125": {
+              "error_threshold": 0.125,
+              "error_events": 1215,
+              "captured_error_events": 200,
+              "error_recall": 0.1646090534979424,
+              "precision": 1.0
+            },
+            "error_0.2": {
+              "error_threshold": 0.2,
+              "error_events": 790,
+              "captured_error_events": 200,
+              "error_recall": 0.25316455696202533,
+              "precision": 1.0
+            }
+          }
+        },
+        "b20": {
+          "budget": 400,
+          "budget_fraction": 0.2,
+          "ranking": "descending_true_absolute_error_then_sample_id",
+          "captured_error_mass_fraction": 0.41950648616631847,
+          "threshold_metrics": {
+            "error_0.25": {
+              "error_threshold": 0.25,
+              "error_events": 566,
+              "captured_error_events": 400,
+              "error_recall": 0.7067137809187279,
+              "precision": 1.0
+            },
+            "error_0.125": {
+              "error_threshold": 0.125,
+              "error_events": 1215,
+              "captured_error_events": 400,
+              "error_recall": 0.3292181069958848,
+              "precision": 1.0
+            },
+            "error_0.2": {
+              "error_threshold": 0.2,
+              "error_events": 790,
+              "captured_error_events": 400,
+              "error_recall": 0.5063291139240507,
+              "precision": 1.0
+            }
+          }
+        }
+      }
+    },
+    "heldout_generator": {
+      "rows": 600,
+      "budgets": {
+        "b05": {
+          "budget": 30,
+          "budget_fraction": 0.05,
+          "ranking": "descending_true_absolute_error_then_sample_id",
+          "captured_error_mass_fraction": 0.11563774060896795,
+          "threshold_metrics": {
+            "error_0.25": {
+              "error_threshold": 0.25,
+              "error_events": 237,
+              "captured_error_events": 30,
+              "error_recall": 0.12658227848101267,
+              "precision": 1.0
+            },
+            "error_0.125": {
+              "error_threshold": 0.125,
+              "error_events": 449,
+              "captured_error_events": 30,
+              "error_recall": 0.066815144766147,
+              "precision": 1.0
+            },
+            "error_0.2": {
+              "error_threshold": 0.2,
+              "error_events": 316,
+              "captured_error_events": 30,
+              "error_recall": 0.0949367088607595,
+              "precision": 1.0
+            }
+          }
+        },
+        "b10": {
+          "budget": 60,
+          "budget_fraction": 0.1,
+          "ranking": "descending_true_absolute_error_then_sample_id",
+          "captured_error_mass_fraction": 0.21380113391960395,
+          "threshold_metrics": {
+            "error_0.25": {
+              "error_threshold": 0.25,
+              "error_events": 237,
+              "captured_error_events": 60,
+              "error_recall": 0.25316455696202533,
+              "precision": 1.0
+            },
+            "error_0.125": {
+              "error_threshold": 0.125,
+              "error_events": 449,
+              "captured_error_events": 60,
+              "error_recall": 0.133630289532294,
+              "precision": 1.0
+            },
+            "error_0.2": {
+              "error_threshold": 0.2,
+              "error_events": 316,
+              "captured_error_events": 60,
+              "error_recall": 0.189873417721519,
+              "precision": 1.0
+            }
+          }
+        },
+        "b20": {
+          "budget": 120,
+          "budget_fraction": 0.2,
+          "ranking": "descending_true_absolute_error_then_sample_id",
+          "captured_error_mass_fraction": 0.3833785977033041,
+          "threshold_metrics": {
+            "error_0.25": {
+              "error_threshold": 0.25,
+              "error_events": 237,
+              "captured_error_events": 120,
+              "error_recall": 0.5063291139240507,
+              "precision": 1.0
+            },
+            "error_0.125": {
+              "error_threshold": 0.125,
+              "error_events": 449,
+              "captured_error_events": 120,
+              "error_recall": 0.267260579064588,
+              "precision": 1.0
+            },
+            "error_0.2": {
+              "error_threshold": 0.2,
+              "error_events": 316,
+              "captured_error_events": 120,
+              "error_recall": 0.379746835443038,
+              "precision": 1.0
+            }
+          }
+        }
+      }
+    },
+    "all": {
+      "rows": 2600,
+      "budgets": {
+        "b05": {
+          "budget": 130,
+          "budget_fraction": 0.05,
+          "ranking": "descending_true_absolute_error_then_sample_id",
+          "captured_error_mass_fraction": 0.12703636842809352,
+          "threshold_metrics": {
+            "error_0.25": {
+              "error_threshold": 0.25,
+              "error_events": 803,
+              "captured_error_events": 130,
+              "error_recall": 0.16189290161892902,
+              "precision": 1.0
+            },
+            "error_0.125": {
+              "error_threshold": 0.125,
+              "error_events": 1664,
+              "captured_error_events": 130,
+              "error_recall": 0.078125,
+              "precision": 1.0
+            },
+            "error_0.2": {
+              "error_threshold": 0.2,
+              "error_events": 1106,
+              "captured_error_events": 130,
+              "error_recall": 0.11754068716094032,
+              "precision": 1.0
+            }
+          }
+        },
+        "b10": {
+          "budget": 260,
+          "budget_fraction": 0.1,
+          "ranking": "descending_true_absolute_error_then_sample_id",
+          "captured_error_mass_fraction": 0.23292910341391834,
+          "threshold_metrics": {
+            "error_0.25": {
+              "error_threshold": 0.25,
+              "error_events": 803,
+              "captured_error_events": 260,
+              "error_recall": 0.32378580323785805,
+              "precision": 1.0
+            },
+            "error_0.125": {
+              "error_threshold": 0.125,
+              "error_events": 1664,
+              "captured_error_events": 260,
+              "error_recall": 0.15625,
+              "precision": 1.0
+            },
+            "error_0.2": {
+              "error_threshold": 0.2,
+              "error_events": 1106,
+              "captured_error_events": 260,
+              "error_recall": 0.23508137432188064,
+              "precision": 1.0
+            }
+          }
+        },
+        "b20": {
+          "budget": 520,
+          "budget_fraction": 0.2,
+          "ranking": "descending_true_absolute_error_then_sample_id",
+          "captured_error_mass_fraction": 0.411150272983036,
+          "threshold_metrics": {
+            "error_0.25": {
+              "error_threshold": 0.25,
+              "error_events": 803,
+              "captured_error_events": 520,
+              "error_recall": 0.6475716064757161,
+              "precision": 1.0
+            },
+            "error_0.125": {
+              "error_threshold": 0.125,
+              "error_events": 1664,
+              "captured_error_events": 520,
+              "error_recall": 0.3125,
+              "precision": 1.0
+            },
+            "error_0.2": {
+              "error_threshold": 0.2,
+              "error_events": 1106,
+              "captured_error_events": 520,
+              "error_recall": 0.4701627486437613,
+              "precision": 1.0
+            }
+          }
+        }
+      }
+    }
+  }
+}
