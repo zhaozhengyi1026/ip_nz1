@@ -1808,3 +1808,10 @@
 - 将本地下载报告用 rsync 同步至 SuperPOD 后，在远端真实环境运行 `validate_image_manifest.py`，逐项核对 frozen manifest、download report、文件存在性、大小、CRC/SHA 关联及 Pillow 解码。结果为 `valid=true`：`2600/2600`、全部 PNG、精确总载荷 `3,536,831,567` bytes，与本地强校验完全一致。
 - 远端强校验报告为 `artifacts/evalmuse_test_2600_image_validation_superpod.json`，SHA-256 `24f19112b30b7bddc9e2481c8f3fd8d19e24380f6dc1722150c16c85f971f6cf`。至此图片输入门禁关闭，不能再把文件数或 rsync 成功本身替代内容校验。
 - 三个正式推理脚本均通过 `bash -n` 与 `sbatch --test-only`。受当前 QoS 最多 1 个运行、2 个已提交限制，先提交 Qwen3-VL holistic `625023` 与 Gemma-3 holistic `625024`；检查时 `625023` 已在 `dgx-45` 运行，`625024` 因 `QOSMaxJobsPerUserLimit` 排队并将在前者结束后自动启动。Atomic scoring 等一个提交槽释放后补交。
+
+## 2026-09-29 — 两路 holistic 完成与 atomic scoring 启动
+
+- Qwen3-VL holistic 作业 `625023` 在 `dgx-45` 以 `COMPLETED 0:0` 结束，用时 `00:06:41`；产物精确包含 `2600 results + 0 failures`。Gemma-3 holistic 作业 `625024` 随后自动运行并以 `COMPLETED 0:0` 结束，用时 `00:14:22`，同样为 `2600 results + 0 failures`。
+- 两份产物已按 SuperPOD 数据传输规则用 rsync 回收到 `research/artifacts/`。本地结构复核为各 2600 条、零失败；Qwen artifact SHA-256 为 `2e32383be79837997a30f1cf1495c367f5e81c8af8654a95948fb51ec305098a`，Gemma artifact SHA-256 为 `52c518eb2a38ec909b211de3311e0ad6beff541a9d8157d1f536789b8686765e`。
+- 提交槽释放后立即提交 Qwen atomic scoring 作业 `625151`；检查时已在 `dgx-45` 正常运行约 `00:01:07`，尚处于模型加载/启动阶段，无失败输出。它读取已冻结 final questions，并按既定 atomic failure policy 接受 149 个 question-generation unavailable prompt groups，不在 scoring 阶段生成替代问题。
+- 下一门禁为：atomic 完成并回收后，使用 inference bundle validator 同时核对 manifest、final questions、两路 holistic 与 atomic 的行覆盖、失败语义、模型 revision 及五项 SHA；只有 bundle `valid=true` 后才构建无标签 raw automatic features。正式 test labels 继续封存。
