@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "purpose": "aggregate_formal_test_table_export",
+  "contains_row_level_labels": false,
+  "primary_configuration": "error_0.25__agreement_0.1",
+  "sources": {
+    "evaluation": {
+      "path": "evalmuse_test_2600_frozen_selection_evaluation.json",
+      "sha256": "e48b9521b72b59035f26131696f7f78d99b01df26085713fe3e60aabc6d95428"
+    },
+    "bootstrap": {
+      "path": "evalmuse_test_2600_frozen_comparison_bootstrap.json",
+      "sha256": "6d651f38b413ab4ce09144c9a2ce8e27ef8951216790c98d8ac2d8ed3b4e9d72"
+    },
+    "error_structure": {
+      "path": "evalmuse_test_2600_error_structure.json",
+      "sha256": "e01b1d7882f63df52c070d4208b61b46238afa9da6b6c14fa12f27f6e0380b09"
+    }
+  },
+  "outputs": {
+    "selection": {
+      "path": "evalmuse_test_2600_selection_results.csv",
+      "sha256": "fd8164afad1533a2e73aec932482536f370d8229e3aa800bff27683e925637b1"
+    },
+    "bootstrap": {
+      "path": "evalmuse_test_2600_bootstrap_contrasts.csv",
+      "sha256": "5156c7e6f4224ef9fd205aebb91545151e4d45602cf4b9d6c9c499d443da35ef"
+    },
+    "generator_slices": {
+      "path": "evalmuse_test_2600_generator_error_structure.csv",
+      "sha256": "924f35e8b9d5b0f95beb83be5e1942702294f313d9df88c23c8941ed07848132"
+    }
+  }
+}

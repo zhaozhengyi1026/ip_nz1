@@ -98,6 +98,17 @@ matched-cost superiority claim is made. The atomic-derived discrepancy signal
 was useful as a ranking signal, but adding the frozen disagreement weight did
 not improve the primary endpoint over discrepancy alone.
 
+## Prespecified generator slices
+
+The agreement-region failure was not confined to a single generator. At the
+primary thresholds, the fraction of each generator's significant errors that
+fell inside the agreement region ranged from 63.33% (Kandinsky3) to 87.50%
+(SD v1.5). The held-out Dreamina v2.0 Pro slice was near the upper end at
+83.12%. Common errors accounted for 44.12% to 74.42% of significant errors in
+the seen-generator slices and 68.78% in Dreamina. These are prespecified
+descriptive slices; the seen-generator samples are only 104--106 images each,
+so they are not treated as separately powered generator-level tests.
+
 ## Interpretation
 
 The formal test supports the problem diagnosis more strongly than the proposed
@@ -111,3 +122,11 @@ not a claim that the combined method is universally or significantly better.
 
 All numbers above are aggregate. Row-level formal labels and joined error data
 remain ignored by Git.
+
+## Reproducible aggregate tables
+
+Run `python scripts/export_formal_test_tables.py` to rebuild the selection,
+bootstrap-contrast, and generator-slice CSV tables from the three tracked
+aggregate JSON artifacts. The exporter rejects any source that does not record
+successful prereveal freeze verification, never reads the row-level label
+file, and writes a receipt containing source and output SHA-256 hashes.

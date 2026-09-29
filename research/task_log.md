@@ -1,5 +1,16 @@
 # 项目任务记录
 
+## 2026-09-30 — 正式结果表导出与生成器失败结构整理
+
+- 审核 `plan.md` 与正式产物后确认：E1/E2/E3/E4 的核心聚合统计均已完成，但缺少可直接用于论文和答辩、并可从原始聚合 JSON 重建的平面表格。本节点未重新读取逐样本标签，也未改变揭示前冻结的选择、阈值、预算或比较。
+- 新增 `scripts/export_formal_test_tables.py`，只接受三份带有 `selection_freeze_verified_before_labels_read=true` 的聚合 JSON；输出 selection results、paired bootstrap contrasts、generator error structure 三份 CSV，并生成记录输入/输出 SHA-256 的 receipt。输出不含 `sample_id` 或任何逐样本标签。
+- 新增 `tests/test_export_formal_test_tables.py`，覆盖正常导出、非空表、无逐样本 ID，以及未验证 freeze 的输入必须 fail-closed；聚焦测试 `2/2` 通过。
+- 生成表格：`evalmuse_test_2600_selection_results.csv`、`evalmuse_test_2600_bootstrap_contrasts.csv`、`evalmuse_test_2600_generator_error_structure.csv`；对应 SHA-256 为 `fd8164afad1533a2e73aec932482536f370d8229e3aa800bff27683e925637b1`、`5156c7e6f4224ef9fd205aebb91545151e4d45602cf4b9d6c9c499d443da35ef`、`924f35e8b9d5b0f95beb83be5e1942702294f313d9df88c23c8941ed07848132`。
+- 生成器切片进一步表明 shared-error 机制并非单一生成器驱动：在主阈值下，各 seen generator 的显著错误落入 agreement region 的比例为 `63.33%–87.50%`，held-out Dreamina 为 `83.12%`；common-error 占显著错误比例在 seen slices 为 `44.12%–74.42%`，Dreamina 为 `68.78%`。这些是预注册的描述性切片；每个 seen slice 仅 104–106 张，不作为独立充分功效的显著性检验。
+- 更新 `research/formal_test_results_v1.md`，加入生成器切片、样本量限制和可复现表格说明。下一步执行全套回归测试和一致性检查后提交、推送；随后建立明确标为 exploratory 的失败案例人工复核协议，且逐样本复核清单继续留在 Git 之外。
+
+---
+
 项目：有限人工预算下的 T2I 评估器错误审核
 时区：Asia/Shanghai（UTC+08:00）
 日志建立时间：2026-09-25 21:16:56
