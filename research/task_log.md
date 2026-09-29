@@ -1801,3 +1801,10 @@
 - 用户重新连接 VPN 后复查远端：完整文件计数为 `868`、目录载荷 `1,367,721,765` bytes；与关机前 `869` 的一张差异来自中断时的未完成临时文件清理，不是已完成文件丢失。
 - 按原两个互不重叠目录集合重新启动 rsync 会话 `39059` 与 `44181`，继续使用 `--partial`、SSH keepalive 及失败后 15 秒自动重连。rsync 秒级跳过已完整同步的 SDXL-Lightning 与 Playground_v2.5 目录，并从未完成文件续传，证明断点机制按预期工作。
 - 恢复后首次远端复核已增长至 `875/2600`、`1,378,155,880` bytes；正式问题 final artifact 已冻结，当前唯一关键路径仍为图片上传与其后的远端强校验。
+
+## 2026-09-29 — 2,600 张图片上传闭环与正式图像推理启动
+
+- 两条续传会话 `39059`、`44181` 均以退出码 `0` 结束；rsync 在恢复初期跳过已完整目录并补齐所有剩余目录。远端最终文件计数为 `2600`。
+- 将本地下载报告用 rsync 同步至 SuperPOD 后，在远端真实环境运行 `validate_image_manifest.py`，逐项核对 frozen manifest、download report、文件存在性、大小、CRC/SHA 关联及 Pillow 解码。结果为 `valid=true`：`2600/2600`、全部 PNG、精确总载荷 `3,536,831,567` bytes，与本地强校验完全一致。
+- 远端强校验报告为 `artifacts/evalmuse_test_2600_image_validation_superpod.json`，SHA-256 `24f19112b30b7bddc9e2481c8f3fd8d19e24380f6dc1722150c16c85f971f6cf`。至此图片输入门禁关闭，不能再把文件数或 rsync 成功本身替代内容校验。
+- 三个正式推理脚本均通过 `bash -n` 与 `sbatch --test-only`。受当前 QoS 最多 1 个运行、2 个已提交限制，先提交 Qwen3-VL holistic `625023` 与 Gemma-3 holistic `625024`；检查时 `625023` 已在 `dgx-45` 运行，`625024` 因 `QOSMaxJobsPerUserLimit` 排队并将在前者结束后自动启动。Atomic scoring 等一个提交槽释放后补交。
