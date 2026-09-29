@@ -1755,3 +1755,21 @@
 - 校验器按 manifest 首次出现顺序去重 prompt groups，支持 `offset/limit` shard，严格检查 schema-v9、records/failures 类型、组唯一/互斥、目标组集合与 prompt 文本精确覆盖；不读取图片或标签。
 - 更新 array 与 retry batch wrapper：仅接受 generator 退出码 `0` 或 `2`；随后必须通过上述覆盖校验才以成功结束。其他退出码、缺失/截断 artifact、少组/多组/重复组或 prompt 不一致仍保持作业失败。已在运行的 `619768_2/_3` 使用提交时旧脚本，不修改、不取消；新逻辑从最后 task 4 和 retry 起生效。
 - 三项测试覆盖合法失败组 shard、缺失组拒绝、manifest 同组 prompt 冲突拒绝；全套测试增至 `102/102`，`py_compile` 与 `git diff --check` 通过。
+## 2026-09-28 23:34 — 正式 test 双流水线实时检查点
+
+- 本机 selective image fetch 会话 `32500` 经实时轮询仍在持续输出，递归计数为 `556/2600` 张、`679,732,610` bytes；最终报告尚未生成，符合任务仍在运行的状态。目录未清空，已有文件继续作为可校验断点复用。
+- SuperPOD array `619768_[2-3%1]` 经 `squeue`、`sacct`、`scontrol` 与实时 stdout 交叉确认：task 2 的内部 Slurm job ID 为 `619769`，在 `dgx-09` 正常运行，检查时进度 `177/400`；task 3 以 `JobArrayTaskLimit` 等待同一 array 的并发槽，task 2 结束后将自动接续。
+- `scontrol` 确认 task 2 的时限为 `04:00:00`，当前无重启、无异常退出，标准输出位于 `artifacts/slurm-qwen3vl-atomic-q-test400-619768_2.out`。此前把 array master ID 与内部 task job ID 混读会造成 `sacct` 看似矛盾；本检查点已明确二者映射，不取消、不重复提交。
+- 当前两条线互相独立：prompt-only question generation 不读取图片；后续正式图像推理则同时依赖完整问题集以及 2,600 张图片在 SuperPOD 上的强校验。现阶段无需人工介入。
+## 2026-09-29 — 正式 test 图片下载完成与本地强校验
+
+- 独立后台下载进程 PID `32636` 已正常结束；目录递归计数为 `2600/2600`，总载荷 `3,536,831,567` bytes，stderr 为空。最终下载报告 `Temp/evalmuse-test-2600-download-local.json` 已生成：`758` 张由断点执行 size + ZIP CRC 校验后复用，`1,842` 张为本轮新下载，报告 SHA-256 为 `679d76a593b33c25ada6a1db90b9406a15d76194b593afd19dde430da75be90a`。
+- 使用 `scripts/validate_image_manifest.py` 对正式 manifest、下载报告和全部本地图片执行独立强校验；结果 `valid=true`、`manifest_rows=2600`、`unique_sample_ids=2600`、`unique_image_paths=2600`、`PNG=2600`、总字节数一致，且下载报告关联检查通过。
+- 本地校验报告为 `Temp/evalmuse-test-2600-image-validation-local.json`，SHA-256 `09b4002f57b66a02815e527d8afd46ecf8519b58bfb84165b7ce9efca2b11ca5`。下一步需在 VPN 可用后，用项目内 rsync 将图片和必要报告同步至 SuperPOD，再在远端重新执行独立校验；不能仅以传输成功代替远端验证。
+
+## 2026-09-29 — SuperPOD 续接：后两片回收、末片提交与图片上传
+
+- VPN 恢复后确认 `slogin-01` 可达，账户本月为 `9.80 / 160.00` GPU-hours，作业队列起初为空。array task 2/3 分别运行 `01:40:35` 与 `01:43:10`，均完整处理 `400/400` 后因旧 wrapper 对协议失败项返回码 `2` 而显示 `FAILED`；stdout 明确写出 task 2 为 `369 records + 31 failures`，task 3 为 `376 records + 24 failures`。
+- 使用 rsync 回收 task 2/3 artifacts，本地按 frozen manifest 的 `offset=800/1200, limit=400` 运行精确覆盖校验，两片均 `valid=true`。连同已回收的 task 0/1，前四片共精确覆盖 `1600` 个 prompt groups，无需重跑。
+- 远端代码 HEAD 为 `0d48eda`，末片脚本通过 `bash -n` 与 `sbatch --test-only`；normal 分区存在多台空闲 H800。正式提交仅含 task 4 的作业 `624049_4`，它使用新版 wrapper，在 artifact 精确覆盖通过时接受生成器预期退出码 `2`，因此不会再把完整含失败项的产物误标为作业失败。
+- 首次图片 rsync 试传暴露 cwRsync 3.4.1 与 Windows 原生 OpenSSH 管道不兼容，连接在 0 bytes 时退出，未形成部分数据。改用项目内 cwRsync 自带 SSH 并显式指定现有 Ed25519 密钥后，小文件试传成功。由于单流仅约 `60–120 KiB/s`，随后改为两个目录集合互不重叠的并行 rsync 流；已传文件保留并由 rsync 增量跳过。上传结束后仍须执行远端 2600-row 强校验。
