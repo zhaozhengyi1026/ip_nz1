@@ -1773,3 +1773,11 @@
 - 使用 rsync 回收 task 2/3 artifacts，本地按 frozen manifest 的 `offset=800/1200, limit=400` 运行精确覆盖校验，两片均 `valid=true`。连同已回收的 task 0/1，前四片共精确覆盖 `1600` 个 prompt groups，无需重跑。
 - 远端代码 HEAD 为 `0d48eda`，末片脚本通过 `bash -n` 与 `sbatch --test-only`；normal 分区存在多台空闲 H800。正式提交仅含 task 4 的作业 `624049_4`，它使用新版 wrapper，在 artifact 精确覆盖通过时接受生成器预期退出码 `2`，因此不会再把完整含失败项的产物误标为作业失败。
 - 首次图片 rsync 试传暴露 cwRsync 3.4.1 与 Windows 原生 OpenSSH 管道不兼容，连接在 0 bytes 时退出，未形成部分数据。改用项目内 cwRsync 自带 SSH 并显式指定现有 Ed25519 密钥后，小文件试传成功。由于单流仅约 `60–120 KiB/s`，随后改为两个目录集合互不重叠的并行 rsync 流；已传文件保留并由 rsync 增量跳过。上传结束后仍须执行远端 2600-row 强校验。
+
+## 2026-09-29 — 五片问题集合并与唯一一次重试启动
+
+- 末片作业 `624049_4` 完整处理 `400/400`，产物为 `367 records + 33 failures`；新版 wrapper 随后运行 exact shard validator，报告 `valid=true` 并将生成器预期退出码 `2` 接受为作业成功。产物已用 rsync 回收，本地以 `offset=1600, limit=400` 再次独立验证通过。
+- 五片按 frozen manifest 顺序合并为 `research/artifacts/qwen3vl-atomic-claim-questions-test-base.json`：精确覆盖 `2000` 个 prompt groups，其中 `1851 records + 149 failures`；成功记录含 `8296` claims、`8134` valid claims 与 `8134` questions，问题数与有效 claim 数严格一致。base SHA-256 为 `1cf063906b5f580b22dd1b05101d5783d8c1158005beb63ed92151b452da147c`。
+- 从 base artifact 仅提取 149 个失败 prompt groups，生成一次性 retry manifest `evalmuse_test_2600_atomic_retry_manifest.csv`（SHA-256 `65c02f5b2778152fd0957156ca92e6cfc65221993120630485db6376030adcfa`）及 preparation report（SHA-256 `94598b4cb71072f9d01f25c79fbb26bb5a416b21e9903aaaaac8036a4a9cd558`）。失败阶段为 `claim_repair=148`、`questions=1`，未改变 frozen schema、prompt 或模型 revision。
+- 三项 artifact 通过 rsync 同步至 SuperPOD，远端 SHA-256 与本地逐项一致；retry batch script 通过 `bash -n` 与 `sbatch --test-only`，正式唯一一次重试作业为 `624391`。该重试之后无论仍有多少失败，都按预注册策略合并并冻结，不进行第二轮提示词调试或重试。
+- 两条图片 rsync 曾同时遭遇一次 `Connection reset by peer`，已完成文件未损坏；恢复时加入 `--partial`、SSH keepalive 及逐目录失败后 15 秒自动重连。恢复前远端已有 `134` 张、约 `215 MiB`，两条互不重叠的传输流继续运行。

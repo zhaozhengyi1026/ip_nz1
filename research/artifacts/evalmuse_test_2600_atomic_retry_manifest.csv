@@ -1,0 +1,150 @@
+sample_id,prompt_group,prompt,generator,img_path,split,experiment_pool,paired_holdout_prompt
+b25fda41edd990d84e0e,03538,"a fashion designer is right of an artist, and the fashion designer is taller than the artist",LCM-PixArt,LCM-PixArt/03538.png,test_seen_generators,test_seen_generators,true
+d9f55062615a51dd00a8,02369,"A pair of trousers at a ranch, sketch, sunny, afternoon",SD_v2.1,SD_v2.1/02369.png,test_seen_generators,test_seen_generators,true
+78894dcc598b8e9d5811,02730,Earrings are designed by a designer and the Earrings are elegant than the designer,Playground_v2.5,Playground_v2.5/02730.png,test_seen_generators,test_seen_generators,true
+1ea1ac2854582873b724,03235,"a blackboard with text ' -' on it ,Art style",IF,IF/03235.png,test_seen_generators,test_seen_generators,true
+edeca996adb46b35bdab,03232,"a blackboard with text ' +' on it ,Regular script font",LCM-SSD1B,LCM-SSD1B/03232.png,test_seen_generators,test_seen_generators,true
+2810fbead77074bec55c,02103,"A Hairdryer is Between a T-shirt, and the Hairdryer is larger than the T-shirt",SDXL-Turbo,SDXL-Turbo/02103.png,test_seen_generators,test_seen_generators,true
+c8e83418947a5aafe6d0,02361,"A pair of gloves is inside a tractor, and the gloves are smaller than the tractor.",Playground_v2.5,Playground_v2.5/02361.png,test_seen_generators,test_seen_generators,true
+631010f1f968862453e6,03078,"The Swim ring is between the monk, and the Swim ring is larger than the monk.",SSD1B,SSD1B/03078.png,test_seen_generators,test_seen_generators,true
+756cd5b3ac5f57af0e1b,02132,"A backpack is parallel to a lipstick, and the backpack is larger than the lipstick.",PixArt-alpha,PixArt-alpha/02132.png,test_seen_generators,test_seen_generators,true
+bcf6ec0a9cbfab95e3cb,02541,"An E-reader is right of a reporter, and the E-reader is thinner than the reporter",SSD1B,SSD1B/02541.png,test_seen_generators,test_seen_generators,true
+32865a30e48a6f80cb54,02367,"A pair of sunglasses on a mountain peak, sculptural style, on a clear sunny day, at dawn",Kolors,Kolors/02367.png,test_seen_generators,test_seen_generators,true
+e3c63e45652df4ccbefd,03212,"a VR headset is bottom a pair of sneakers, and the VR headset is larger than the sneakers",LCM-SSD1B,LCM-SSD1B/03212.png,test_seen_generators,test_seen_generators,true
+db434c010ee18e246fc6,02498,"A train is between a snail, and the train is longer than the snail.",SDXL-Lightning,SDXL-Lightning/02498.png,test_seen_generators,test_seen_generators,true
+d2016e3c4f461a628b43,03541,"a florist is nearby a designer, and the florist is taller than the designer",LCM-SSD1B,LCM-SSD1B/03541.png,test_seen_generators,test_seen_generators,true
+596e83a143ab6005b63b,03086,"The architect is down the horse, and the architect is taller than the horse",Playground_v2.5,Playground_v2.5/03086.png,test_seen_generators,test_seen_generators,true
+e0ad13bc0fc66e0f723c,03073,"The Ring is up the Masseur, and the Ring is rounder than the Masseur",Kandinsky3,Kandinsky3/03073.png,test_seen_generators,test_seen_generators,true
+683977e0fc3e91321cd5,03206,"a Pearl is behind a photographer, and the Pearl is shiny",Kolors,Kolors/03206.png,test_seen_generators,test_seen_generators,true
+f27f1decbe8302fa70b5,03537,"a fashion designer is partially obstructing a Blush, and the fashion designer is taller than the Blush",PixArt-Sigma,PixArt-Sigma/03537.png,test_seen_generators,test_seen_generators,true
+8a0cbb0cdcbc55ce7e5b,02178,"A carpenter is between a snake, and the carpenter is taller than the snake",SD3,SD3/02178.png,test_seen_generators,test_seen_generators,true
+349c498cc47e393857ef,02473,"A sunscreen is nearby another sunscreen, and the sunscreen is larger than the other sunscreen.",SSD1B,SSD1B/02473.png,test_seen_generators,test_seen_generators,true
+4cee27d5b291d8c2684b,03555,"a motorcycle is beside a sun hat, and the motorcycle is larger than the sun hat",SDXL,SDXL/03555.png,test_seen_generators,test_seen_generators,true
+823feba9ecbcb349f624,03513,"a blackboard with text 'π ' on it ,Art style",SD3,SD3/03513.png,test_seen_generators,test_seen_generators,true
+18502234c4e3033895ce,02295,"A librarian is beside a farmer, and the librarian is shorter than the farmer",IF,IF/02295.png,test_seen_generators,test_seen_generators,true
+ed2ffd9ccf5069eacbc4,02156,"A broker is beside a Mountain bike, and the broker is taller than the Mountain bike",LCM-SSD1B,LCM-SSD1B/02156.png,test_seen_generators,test_seen_generators,true
+c1bb0d082ad02edca739,03113,The geologist is down the VR headset and the geologist is taller than the VR headset,SDXL,SDXL/03113.png,test_seen_generators,test_seen_generators,true
+421988fe328e1db0f970,02104,"A Leather shoes is in Front of a Baseball cap, and the Leather shoes is larger than the Baseball cap",SDXL-Lightning,SDXL-Lightning/02104.png,test_seen_generators,test_seen_generators,true
+3ef29ff75195a4c380de,03527,"a designer is on the right of a programmer, and the designer is taller than the programmer",Midjourney_v6.1,Midjourney_v6.1/03527.png,test_seen_generators,test_seen_generators,true
+7b0da1191bb039ac4735,02288,A large quantity movie star and 1 Baseball cap,SSD1B,SSD1B/02288.png,test_seen_generators,test_seen_generators,true
+f03bd0201be9b000131f,02293,"A lawyer is beside a coffee machine, and the lawyer is taller than the coffee machine.",HunyuanDiT,HunyuanDiT/02293.png,test_seen_generators,test_seen_generators,true
+f5631a3696b27a96b8a7,02460,"A speaker is on the left of a motorcycle, and the speaker is bigger than the motorcycle",LCM-SDXL,LCM-SDXL/02460.png,test_seen_generators,test_seen_generators,true
+49f212e3e017a69be0ac,02124,"A Turtle is next to a Surveying Technician, and the Turtle is smaller than the Surveying Technician.",IF,IF/02124.png,test_seen_generators,test_seen_generators,true
+00e39ae0932c09ce1509,02189,"A chef is between a mobile phone, and the chef is taller than the mobile phone",SDXL,SDXL/02189.png,test_seen_generators,test_seen_generators,true
+db454e3ebb32249b90d6,02356,"A pair of earrings by the river, 2D style, on a sunny autumn day in the afternoon",SDXL-Turbo,SDXL-Turbo/02356.png,test_seen_generators,test_seen_generators,true
+ee65e85848e4ca709a5d,03528,"a director is on the right of a facial cleanser, and the director is taller than the facial cleanser",Playground_v2.5,Playground_v2.5/03528.png,test_seen_generators,test_seen_generators,true
+db654204520636a457d9,03552,"a miner is between an ant, and the miner is larger than the ant",LCM-SSD1B,LCM-SSD1B/03552.png,test_seen_generators,test_seen_generators,true
+d5ecd82d432868329cc6,03819,none one electrician and 4 shoemaker,SD3,SD3/03819.png,test_seen_generators,test_seen_generators,true
+be11b01a6659f30e1642,03518,"a budget preparer is beside a Mammoth, and the budget preparer is smaller than the Mammoth",SDXL-Turbo,SDXL-Turbo/03518.png,test_seen_generators,test_seen_generators,true
+5db089b253d99c1f88d9,03063,"The Eagle is behind the Smartwatch, and the Eagle is larger than the Smartwatch.",SDXL,SDXL/03063.png,test_seen_generators,test_seen_generators,true
+29af844e7f57ed738fb3,02447,"A skateboard is nearby a cartoonist, and the skateboard is smaller than the cartoonist.",SDXL-Lightning,SDXL-Lightning/02447.png,test_seen_generators,test_seen_generators,true
+32379d8deeb07502a2ec,02370,"A pair of trousers is parallel to a musician, and the pair of trousers is longer than the musician",Kolors,Kolors/02370.png,test_seen_generators,test_seen_generators,true
+6f669d58720f1a308762,02322,"A minister of foreign affairs at Noon, Cyberpunk, rainy, midnight",LCM-SDXL,LCM-SDXL/02322.png,test_seen_generators,test_seen_generators,true
+1d9817509e0ce2e46b2f,03517,"a broker is down a model, and the broker is taller than the model",PixArt-alpha,PixArt-alpha/03517.png,test_seen_generators,test_seen_generators,true
+d44b6a9c8ad214295c03,03065,"The Mermaid is between the Mobile phone, and the Mermaid is sleek than the Mobile phone.",SDXL,SDXL/03065.png,test_seen_generators,test_seen_generators,true
+d3929ede6607abfda93e,03253,"a blackboard with text ' |' on it ,Regular script font",SDXL-Lightning,SDXL-Lightning/03253.png,test_seen_generators,test_seen_generators,true
+ca822e36659b95318e9d,02046,4 Crab and A large quantity Camera,Playground_v2.5,Playground_v2.5/02046.png,test_seen_generators,test_seen_generators,true
+71dda94e75c6bebcf96d,03022,Some Receptionist and Some Receptionist,LCM-PixArt,LCM-PixArt/03022.png,test_seen_generators,test_seen_generators,true
+8961b11d327edf31567f,00499,"a head and shoulders portrait painting of an anthropomorphic amazon milk frog wearing a colonial outfit without a hat looking off camera, a character portrait, romanticism, oil on canvas, visible brushstrokes, soft colors",SDXL-Turbo,SDXL-Turbo/00499.png,test_seen_generators,test_seen_generators,false
+a87cf4f94f04ddf06047,03067,"The Oiler is beside the architect, and the Oiler is taller than the architect.",IF,IF/03067.png,test_seen_generators,test_seen_generators,false
+bf75de0f07521258974c,01949,your name,PixArt-alpha,PixArt-alpha/01949.png,test_seen_generators,test_seen_generators,false
+12a46889e4032bfcdde9,00352,"a black bean with the face of jack black on it, jack black and black bean hybrid, macro shot, tilt - shift photography, high detail",LCM-SSD1B,LCM-SSD1B/00352.png,test_seen_generators,test_seen_generators,false
+bd1bf4ed8d430520817a,01361,"looking up at a gigantic three - dimensional thick impasto oil painting / sculpture in the shape of an woman's head, with no eyes, lots of thick encrusted paint, wet paint is oozing down over the face like wax on a candle, lots and lots of wax - like lines of dripping oil paint cover nearly everything, no skin or hair, or frame visible, lit from",PixArt-Sigma,PixArt-Sigma/01361.png,test_seen_generators,test_seen_generators,false
+805c059b06c750474912,03222,"a blackboard with text ' &' on it ,Art style",Kolors,Kolors/03222.png,test_seen_generators,test_seen_generators,false
+d655f85dbd3ac97a0060,02567,"An airplane is parallel to a turtle, and the airplane is longer than the turtle",Midjourney_v6.1,Midjourney_v6.1/02567.png,test_seen_generators,test_seen_generators,false
+1de44b94fa05b1a3b648,01417,"modern japan in the year 1 9 8 0 with flying cars, octane render, 4 k, soft light, by mesh monde, unreal engine 5, concept art",SD_v1.2,SD_v1.2/01417.png,test_seen_generators,test_seen_generators,false
+e18ad0bab488df1bac0a,02360,"A pair of gloves in a shopping mall, 3D CGI, sunny, afternoon",SD_v1.2,SD_v1.2/02360.png,test_seen_generators,test_seen_generators,false
+ef90e5419718787982a2,00497,"a handmade collage portrait painting with magazines of a gothic women at a dance club in 1 9 9 4 listening to nine inch nails, high detailed, blood, weird, retro style painting, retro goth colored palette, grain and texture, illustration, oil pastel drawing, symmetrical, in the middle, looking to camera, extremely elegant drawing, traditional painting, funny mood, looking straight, sharp focus, 8 k",PixArt-alpha,PixArt-alpha/00497.png,test_seen_generators,test_seen_generators,false
+a268c4c26670d46a7ed8,00432,"a demonic archangel wielding a sword, splatter paint, spray paint, colorful, neon, tones of black in background, light blue foreground, high contrast, technicolor, 2. 5 - dimensional, 2. 5 d",IF,IF/00432_1.png,test_seen_generators,test_seen_generators,false
+f4915cb03787ba9bf07e,01329,"kyle is a hoe written in the clouds, highly detailed sky clouds shot, hyper realistic",SD_v1.5,SD_v1.5/01329.png,test_seen_generators,test_seen_generators,false
+4ec76c27a360267c4210,01035,does this thing accept line breaks?,SDXL-Turbo,SDXL-Turbo/01035.png,test_seen_generators,test_seen_generators,false
+94ff69a314c1558fe669,02362,"A pair of leather shoes at a waterfall, cyberpunk style, during a rainy evening in autumn.",Midjourney_v6.1,Midjourney_v6.1/02362.png,test_seen_generators,test_seen_generators,false
+2ab10ee2ffce12b424fd,01009,delete this now,Playground_v2.5,Playground_v2.5/01009.png,test_seen_generators,test_seen_generators,false
+a355b41fbc9e2e5d89e1,00978,could you not please,SD_v2.1,SD_v2.1/00978.png,test_seen_generators,test_seen_generators,false
+0a2effee408846e152ce,02368,"A pair of sweatpants in the galaxy, 2D style, clear night, midnight",SD3,SD3/02368.png,test_seen_generators,test_seen_generators,false
+47872f52ff50a76b7d4a,03221,"a blackboard with text ' #' on it ,Portrait orientation",Midjourney_v6.1,Midjourney_v6.1/03221.png,test_seen_generators,test_seen_generators,false
+7d4bdb4187944ec08352,01342,leave your life like a candle in the wind,SDXL,SDXL/01342.png,test_seen_generators,test_seen_generators,false
+0dd54bdf1eb2629a1f52,00146,Anime style illustration of an anthropomorphic boulder,SDXL,SDXL/00146.png,test_seen_generators,test_seen_generators,false
+4a3939b2802d10480f8c,01262,i don't know what i expected,PixArt-alpha,PixArt-alpha/01262.png,test_seen_generators,test_seen_generators,false
+4718f0374038a27db864,01807,"thousands of oranges, fruit, product photo",Kandinsky3,Kandinsky3/01807.png,test_seen_generators,test_seen_generators,false
+dccf980b80c37238c38a,02511,"A wallet is near an air conditioner, and the wallet is smaller than the air conditioner.",SD3,SD3/02511.png,test_seen_generators,test_seen_generators,false
+1fcf35e98062b014bc44,00557,a multiple of 6 4,PixArt-Sigma,PixArt-Sigma/00557.png,test_seen_generators,test_seen_generators,false
+70f744078319293024b8,00299,What Are You Syncing About?,Kandinsky3,Kandinsky3/00299.png,test_seen_generators,test_seen_generators,false
+c41e06a2580b8a208050,02097,A Car Truck is Between a veterinary and the Car Truck is larger than the veterinary,LCM-SSD1B,LCM-SSD1B/02097.png,test_seen_generators,test_seen_generators,false
+66d2d77af098dc21e7aa,03526,"a dentist is in front of a Signed CD, and the dentist is taller than the Signed CD",Kolors,Kolors/03526.png,test_seen_generators,test_seen_generators,false
+05ef90261f2431f095dd,01211,"hands and fingers, forming the shape of a woman, sunlight dappling on her, she holds a hand puppet, in ancient airy building, everything is hands, award-winning photo",PixArt-Sigma,PixArt-Sigma/01211.png,test_seen_generators,test_seen_generators,false
+2f2efe4f9490b443492a,01907,what does not move cannot usually catch the fly.,SDXL,SDXL/01907.png,test_seen_generators,test_seen_generators,false
+684dd900f2766a29c570,02985,Several Snail and A large quantity model,HunyuanDiT,HunyuanDiT/02985.png,test_seen_generators,test_seen_generators,false
+f2ab85413975a42be4b1,02464,"A sports car is left of a jellyfish, and the sports car is sleeker than the jellyfish",SSD1B,SSD1B/02464.png,test_seen_generators,test_seen_generators,false
+a5828c00053adaba109f,02012,1 fisherman and Several veterinary,SD3,SD3/02012.png,test_seen_generators,test_seen_generators,false
+3b44a03dbf6ffafcf90b,03821,none one singer and Some cartoonist,Kandinsky3,Kandinsky3/03821.png,test_seen_generators,test_seen_generators,false
+a601c12fe492e393fe1c,01728,that really rustled my jimmies,PixArt-alpha,PixArt-alpha/01728.png,test_seen_generators,test_seen_generators,false
+a069a45d1e5a792a511f,00798,"architectural shot, no decaying lines, alabaster gothic cathedral, gothic black opal skin woman, macro head face",IF,IF/00798.png,test_seen_generators,test_seen_generators,false
+d88c1c9c666b554b053c,00453,"a fantasy tavern building, from the outside it looks folksy, cheerful and well maintained. stacked stones and thick stone beams make up most of the building's outer structure, digital art",LCM-SDXL,LCM-SDXL/00453.png,test_seen_generators,test_seen_generators,false
+6b7b4077f8b0a260b592,00023,2 0 1 3 civic si coupe with no wheels and ultra realistic mirror paint unreal engine,LCM-SDXL,LCM-SDXL/00023.png,test_seen_generators,test_seen_generators,false
+41b0d8bd48a24ebc1329,01863,unique artwork of the atmospheric indie music album titled :'road down the coast '.,SDXL-Turbo,SDXL-Turbo/01863.png,test_seen_generators,test_seen_generators,false
+9547ddab930c5e1540b4,02363,"A pair of sneakers by the river, 2D style, sunny weather, mid-afternoon",SD3,SD3/02363.png,test_seen_generators,test_seen_generators,false
+82d8786533ef3ad7281e,00003,$ - - path,LCM-SSD1B,LCM-SSD1B/00003.png,test_seen_generators,test_seen_generators,false
+296d49b0de91af4b6ddf,01267,ill be back,LCM-SSD1B,LCM-SSD1B/01267.png,test_seen_generators,test_seen_generators,false
+7dd4c93f49ede36bf186,02085,6 Water monster and Some engineer,Midjourney_v6.1,Midjourney_v6.1/02085.png,test_seen_generators,test_seen_generators,false
+8540c9a736b8339c78c7,01259,i am simply not going to say anything that can be put into the ai,Kandinsky3,Kandinsky3/01259.png,test_seen_generators,test_seen_generators,false
+9d9ddd0a6ef9a2d55bbd,03016,Some Airplane and Several sailor,HunyuanDiT,HunyuanDiT/03016.png,test_seen_generators,test_seen_generators,false
+cfd641ff54c113b070ad,00869,"borrowed brain of silver pewter, fear lips in a blue frenzy oil painting dabs art",SD_v2.1,SD_v2.1/00869.png,test_seen_generators,test_seen_generators,false
+3ef322bd12c698f19cb2,02648,Bronze metal crab and bronze plastic speaker,Playground_v2.5,Playground_v2.5/02648.png,test_seen_generators,test_seen_generators,false
+11a911f09f72ccbfbd3c,02352,"A nurse is inside a firemen, and the nurse is smaller than the firemen.",IF,IF/02352.png,test_seen_generators,test_seen_generators,false
+5626938d4d31c0fb93c8,03238,"a blackboard with text ' .' on it ,Landscape orientation",Midjourney_v6.1,Midjourney_v6.1/03238.png,test_seen_generators,test_seen_generators,false
+4ff771a036cf99b9afa9,00997,"cyberpunk robotic concept inspired tank, futuristic look, highly detailed body, very powerful, photorealistic camera shot, bright studio setting, studio lighting, crisp quality and light reflections, unreal engine 5 quality render",SDXL-Lightning,SDXL-Lightning/00997.png,test_seen_generators,test_seen_generators,false
+f954185bd69c53031f12,00898,"cargo ship, foreshortening photography, foreshortened photography, grainy photo, old photo",SDXL-Lightning,SDXL-Lightning/00898.png,test_seen_generators,test_seen_generators,false
+d01dcccc5985323c4e2e,00229,"Liminal space in outer space, eye macro photography!!!!!",LCM-SSD1B,LCM-SSD1B/00229_1.png,test_seen_generators,test_seen_generators,false
+e2a73e5539ed52ce7c5d,00738,"an alien with a face that looks like a fuzzy peach the peach is fuzzy pink warm and ripe the alien has horns and a mean smile, 4k, highly detailed, high quality, amazing",PixArt-Sigma,PixArt-Sigma/00738.png,test_seen_generators,test_seen_generators,false
+4eed13bc0f593f5aaab1,00962,come on,IF,IF/00962.png,test_seen_generators,test_seen_generators,false
+3cf942333189f31d990a,02906,Periwinkle plastic mop and periwinkle shell turtle,Midjourney_v6.1,Midjourney_v6.1/02906.png,test_seen_generators,test_seen_generators,false
+26733ba8c660eeca801f,00589,a photorealistic dog character is wearing a shirt which writes'win',SD_v2.1,SD_v2.1/00589_1.png,test_seen_generators,test_seen_generators,false
+6510893814eb2c442a20,01886,watching a $ 2 0 dollar bill on weed,PixArt-Sigma,PixArt-Sigma/01886.png,test_seen_generators,test_seen_generators,false
+04e5ffdb6c2470c9be26,02258,"A horse is beside a tent, and the horse is taller than the tent",IF,IF/02258.png,test_seen_generators,test_seen_generators,false
+4172b78f38217fcea023,01125,fish with wings flying in the air,SDXL-Lightning,SDXL-Lightning/01125.png,test_seen_generators,test_seen_generators,false
+3431c1c52d6a91342f23,01313,"intricate detailed full-page comic book cover illustration of a cyborg punk street kid with a pet dinosaur, no speech bubbles, cyberpunk",PixArt-alpha,PixArt-alpha/01313.png,test_seen_generators,test_seen_generators,false
+653cab91272fae07f339,03146,"The sports car is on the left of the operator, and the sports car is sleek, the operator.",SDXL,SDXL/03146.png,test_seen_generators,test_seen_generators,false
+763d76099e37ca322bd7,02831,Many E-reader and none one Cat,SD3,SD3/02831.png,test_seen_generators,test_seen_generators,false
+4f5a76e2778d051c8ac8,01969,"“red bull sticker bomb, cluttered, sticker, highly detailed, colorful, illustration, intricate, smooth and clean vector curves, no jagged lines, vector art, logo”",PixArt-alpha,PixArt-alpha/01969.png,test_seen_generators,test_seen_generators,false
+90867830e61091713f66,01129,flash photography of a unnaturally expansive empty foggy carpark that goes on forever with no cars,LCM-SDXL,LCM-SDXL/01129.png,test_seen_generators,test_seen_generators,false
+afe726faaf4d0a50a1b7,03184,"Unicorn discovers treasure, Dutch angle shot",SDXL-Lightning,SDXL-Lightning/03184.png,test_seen_generators,test_seen_generators,false
+3f5028fd037587693fe6,03205,"a Diamond is nearby an astronaut, and the Diamond is larger than the astronaut",HunyuanDiT,HunyuanDiT/03205.png,test_seen_generators,test_seen_generators,false
+45cde9c54c6b2ff9dce5,02863,Movie poster is at the edge of Earrings and the Movie poster is larger than the Earrings,Kolors,Kolors/02863.png,test_seen_generators,test_seen_generators,false
+4720a584c2ff087dc0a5,01012,"design a logo of letter N for a car company, octane rendering",IF,IF/01012.png,test_seen_generators,test_seen_generators,false
+498327ab2e2997378570,00498,"a head and shoulders portrait painting of an anthropomorphic amazon milk frog wearing a black colonial outfit without a hat looking off camera, a character portrait, romanticism, oil on canvas, visible hatched brushstrokes, intense color",IF,IF/00498.png,test_seen_generators,test_seen_generators,false
+6fc0fced1a05bf144e00,01538,plant fairy | digital painting | highly detailed | ultra realistic | dark fantasy | vivid colors | cinematic atmosphere | hyper detailed | black and white | strong lines,PixArt-Sigma,PixArt-Sigma/01538.png,test_seen_generators,test_seen_generators,false
+2556e2c7118ce6cfcdaa,01285,"impressionism dizzy portrait of a young dude 2 7 years old, with mound",LCM-SSD1B,LCM-SSD1B/01285.png,test_seen_generators,test_seen_generators,false
+9d81d6271da4d4682d95,00081,"A delicious ramen with chicken, eggs, and veggies, photorealistic imagery, 35mm photography, 4k, 8k",SDXL-Turbo,SDXL-Turbo/00081.png,test_seen_generators,test_seen_generators,false
+290abfb12d52ae0b6956,00160,"Butterfly from which blooms many vines and blossoms, dramatic light, painted in the style of the old masters, painterly, thick heavy impasto, expressive impressionist style, painted with a palette knife",LCM-PixArt,LCM-PixArt/00160.png,test_seen_generators,test_seen_generators,false
+720dd6010e169f26c8bc,01549,portrait photo of the person holding a sign with the famous quote from the famous speech,SDXL-Lightning,SDXL-Lightning/01549.png,test_seen_generators,test_seen_generators,false
+2d154c13e0fdc5d3e879,01909,what is my name,SD_v2.1,SD_v2.1/01909_1.png,test_seen_generators,test_seen_generators,false
+d62d19cc45606e235673,00888,"buy one get one half off, in store only, exclusions apply, void where prohibited, not valid with any other offer",PixArt-alpha,PixArt-alpha/00888.png,test_seen_generators,test_seen_generators,false
+e7c32e7d5978acb7861f,01798,the weirdest most horrifying thing ever,LCM-SSD1B,LCM-SSD1B/01798.png,test_seen_generators,test_seen_generators,false
+59515d04290f7580ff7e,01264,ice ice baby,SD_v1.5,SD_v1.5/01264.png,test_seen_generators,test_seen_generators,false
+f7bf0d8929da9f79ade0,02502,"A typist in the American West, sculptural style, during a dry summer afternoon",SDXL-Turbo,SDXL-Turbo/02502.png,test_seen_generators,test_seen_generators,false
+084d35e1d8dba9b5fdd5,02402,"A repairman is between a unicorn, and the repairman is taller than the unicorn",SDXL,SDXL/02402.png,test_seen_generators,test_seen_generators,false
+a9d6740c67e22313e0db,00719,all that glitters is gold only shooting stars break the mold,SSD1B,SSD1B/00719.png,test_seen_generators,test_seen_generators,false
+55c2d83dec838c2fbff1,02228,"A drone is between a shell, and the drone is smaller than the shell.",Kandinsky3,Kandinsky3/02228.png,test_seen_generators,test_seen_generators,false
+e2336c87c6303582bf6f,01008,definition of woman,SD_v2.1,SD_v2.1/01008.png,test_seen_generators,test_seen_generators,false
+79cf0d45b379c52fc0b9,00189,Flash Tattoo Reference,SD_v1.5,SD_v1.5/00189.png,test_seen_generators,test_seen_generators,false
+1cfab24a364af45d9a1c,01164,generate a python snippet that prints hello world,SDXL,SDXL/01164.png,test_seen_generators,test_seen_generators,false
+59a498b428e746c52735,00720,am i allowed to use the word boudoir,LCM-SDXL,LCM-SDXL/00720.png,test_seen_generators,test_seen_generators,false
+7d07556b4013d5806265,00521,"a large three - dimensional thick impasto oil painting in the shape of a woman's head, lots of thick encrusted paint, no skin or hair, or frame visible, lit from top right",LCM-PixArt,LCM-PixArt/00521_1.png,test_seen_generators,test_seen_generators,false
+903c63d79a02208a2f2c,00035,"3D octane render a car, ultra realistic 8k, studio photo, studio lighting, far up, ultra hight texture detail.",SD_v1.5,SD_v1.5/00035.png,test_seen_generators,test_seen_generators,false
+77a3e3b4aaffc7d4b727,00774,an oil painting of a tortoise paladin,LCM-SSD1B,LCM-SSD1B/00774.png,test_seen_generators,test_seen_generators,false
+c2fbf39a979d79da7787,00827,"beautiful night view of a town from a hill, award - winning digital art, anime",SSD1B,SSD1B/00827.png,test_seen_generators,test_seen_generators,false
+9bb7917aafc4ecaab5c2,00173,"Cute Blonde Girl 21 years old with locks sells Strawberries in a fruit stand, oil on canvas, Impressionism",SD_v1.2,SD_v1.2/00173.png,test_seen_generators,test_seen_generators,false
+52e36592edc1af1554b5,03048,"Sweatpants is up the Anime model, and the Sweatpants are baggier the Anime model.",HunyuanDiT,HunyuanDiT/03048.png,test_seen_generators,test_seen_generators,false
+912a0e882741a7a8bf8b,01592,"realistic painting of a 1 9 2 0 s short-haired flapper woman in black satin gloves holding a long cigarette holder, at a jazz party in a dimly lit speakeasy, circa 1 9 2 4, colored realistic oil painting",SSD1B,SSD1B/01592_1.png,test_seen_generators,test_seen_generators,false
+7f7ca8c5563c203265ec,02553,"An Oven is on the edge of a Face mask, and the Oven is wider than the Face mask",SDXL-Lightning,SDXL-Lightning/02553.png,test_seen_generators,test_seen_generators,false
+e885675f77c01c7a6622,03228,"a blackboard with text ' *' on it ,Art style",SD3,SD3/03228.png,test_seen_generators,test_seen_generators,false
+265d6b28a093d9f9ffa1,03543,"a guard (human) is in front of a Priest (human), and the guard (human) is taller than the Priest (human)",HunyuanDiT,HunyuanDiT/03543.png,test_seen_generators,test_seen_generators,false
+a249db12b3e8b416407c,00675,"a vector based illustration about a hipster koala with sunglasses in the style of die cut sticker, negative space is mandatory, no gradients, black ink on white background, smooth curves, vector spline curve style",SD_v1.2,SD_v1.2/00675.png,test_seen_generators,test_seen_generators,false
+2e7e75936965b7ec75e4,01582,react native,SDXL-Turbo,SDXL-Turbo/01582.png,test_seen_generators,test_seen_generators,false
+89bfd42ac8eb02bd7f7d,00230,"Liminal space in outer space, flower macro photography, extreme close up",PixArt-alpha,PixArt-alpha/00230.png,test_seen_generators,test_seen_generators,false
+278692c9ed288330c617,01627,"sharing cheese is a serious felony, stop sign, do not do it. bad behavior. your family is ashamed. image from the bible",SSD1B,SSD1B/01627.png,test_seen_generators,test_seen_generators,false
+fb691ad717ba3ea9d61b,00358,a board game where the winner is the player who swallows the most garlic cloves without chewing,PixArt-Sigma,PixArt-Sigma/00358.png,test_seen_generators,test_seen_generators,false
+19cdbe59fbb5493b64c3,02492,"A tractor is to the right of a drone, and the tractor is larger than the drone",Kolors,Kolors/02492.png,test_seen_generators,test_seen_generators,false
+cc52b818b90c61eb5070,03554,"a monk is nearby an eagle, and the monk is taller than the eagle",LCM-SSD1B,LCM-SSD1B/03554.png,test_seen_generators,test_seen_generators,false
+a44db9905ec47b568789,02090,6 the scientist and Some actress,Midjourney_v6.1,Midjourney_v6.1/02090.png,test_seen_generators,test_seen_generators,false
