@@ -1,5 +1,15 @@
 # 项目任务记录
 
+## 2026-09-30 — 逐项完成度证据审计
+
+- 新增 `research/project_completion_audit_2026-09-30.md`，按 `plan.md` 将 E1–E4、数据隔离、推理、成本、报告和复现交付逐项映射到权威 artifact/receipt/job/test，而不是以“代码很多”代替完成证明。
+- 审计结论：E1/E2/E4、主 bootstrap、阈值敏感性、数据/标签隔离、三路正式推理、成本统计、主表和图已验证；E3 仅完成 frozen signal/cost 比较，缺少 prereveal cost-matched extra judge、alternate atomic backend 和 validated uncertainty，因此永久不能把 matched-cost/robustness superiority 写成正式结论。
+- 数据许可边界保持明确：官方 GitHub 代码许可和 dataset-card 许可不能自动证明所有上游生成图片的再分发权；因此 raw EvalMuse 图片继续不进 Git，仅发布 manifest、哈希和聚合结果。
+- 当前真正未完成的退出项仅剩：64-case 人工盲评与探索性汇总、全文论文/参考文献、最终 fresh-directory 复现和泄漏/hash 审计。Oracle 已补成明确 post-reveal 描述上界，不计正式 E1–E4。
+- 该矩阵同时记录主动删除的扩展及原因，防止后续为了“补齐”在标签揭示后重跑第三 judge/新模板并错误升级为正式结果。
+
+---
+
 ## 2026-09-30 — 揭示后探索性 oracle 上界
 
 - `plan.md` 将 true-error Oracle 列为不可部署上界，但揭示前正式分析协议没有冻结它。新增 `scripts/compute_exploratory_oracle_ceiling.py` 时固定标记 `exploratory_post_reveal_non_deployable_oracle_ceiling`，不把它并入 E1–E4 或用来改变主张。
