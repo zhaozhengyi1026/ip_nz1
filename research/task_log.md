@@ -1789,3 +1789,9 @@
 - 使用 `merge_atomic_claim_retries.py` 将 retry 终态并入 base，冻结正式问题集 `qwen3vl-atomic-claim-questions-test-final.json`：完整覆盖 `2000` prompt groups，保留 `1851 records + 149 failures`、`8296` claims、`8134` valid claims/questions；剩余失败阶段仍为 `claim_repair=148`、`questions=1`。final SHA-256 为 `88dcdb8c6df19417970a671c671def43a9aa4a86d3439aceb75530412b4ce64a`。
 - 对 final artifact 再运行全量 manifest validator，`2000/2000` 覆盖通过，validation SHA-256 为 `94598b4cb71072f9d01f25c79fbb26bb5a416b21e9903aaaaac8036a4a9cd558`。final 与 validation 已用 rsync 同步至 SuperPOD，远端 SHA-256 与本地逐项一致。
 - 此时图片上传已达到 `704/2600`、约 `1.1 GiB`，两条自动重连 rsync 仍在运行；正式 Qwen/Gemma holistic 与 atomic image scoring 必须继续等待远端图片完整强校验，问题生成不再是阻塞项。
+
+## 2026-09-29 — 关机前图片上传安全断点
+
+- 用户需要关闭电脑，因此主动向两条 rsync 会话发送中断，而非等待操作系统强制终止。两条会话均已退出；已完成文件保留，正在传输的文件由 `--partial` 保留并将在下次 rsync 中复核/续传。
+- 停止后通过独立 SSH 查询确认远端断点为 `869/2600` 个文件、目录载荷 `1,369,658,565` bytes。正式问题生成、唯一一次重试及 final artifact 均已完成，不受本机关机影响；当前 SuperPOD 无需维持运行中的 GPU 作业。
+- 下次开机后先连接 VPN，再以原来两个互不重叠的目录集合重新启动带 `--partial`、SSH keepalive 和自动重连循环的 rsync。不得清空远端目录；rsync 将跳过完整文件并恢复未完成文件。完成后必须以远端 manifest + download report 运行 2600-row 强校验。
