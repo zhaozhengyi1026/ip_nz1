@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-01 — 探索性 GPU canary Slurm 脚本准备
+
+- 新增 `superpod/exploratory_canary_job.sbatch`，复用已验证容器/venv/checkpoint/image 路径，单 GPU 顺序运行开发/测试各十条的 Qwen/Gemma 替代整体评分与 Gemma 原子评分。
+- 每个 job ID 使用独立输出目录；任务内生成并哈希小样本输入，整体评分包含 repeat/batch 检查。仅请求主 GPU 资源，wall-time 1 小时。
+- 脚本尚未在集群运行，未提交 sbatch；资源可用性、GPU token/概率行为仍需 VPN 恢复后的实际验证。
+
 ## 2026-10-01 — 冻结输入的小样本准备工具
 
 - 新增 `scripts/prepare_exploratory_canary.py`：按固定 SHA-256(sample ID) 顺序选十行，同步筛选原子 questions records/failures，拒绝带标签/分数字段、重复 ID、源问题集合不一致和覆盖已有输出。
