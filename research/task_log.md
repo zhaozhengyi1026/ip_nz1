@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-01 — 输入差异确认为换行格式
+
+- 远端实际运行 `compare_input_serialization.py`：manifest 与 questions 两份结构化内容均完全相等。manifest 远端 60,859 bytes/401 LF，本地 61,260 bytes/401 CRLF；questions 远端 3,035,033 bytes/62,868 LF，本地 3,097,901 bytes/62,868 CRLF，差值精确等于 CR 字节数。
+- 原始远端文件未覆盖；freeze 保留真实字节哈希。校验器增加仅 CRLF→LF 的明确等价路径，其他不匹配继续拒绝，不忽略任意内容差异。
+- 旧生产 freeze 校验为 11 项通过（2 项换行等价）；刷新 savail 后重新提交 `627809`，相同协议、相同模型与输入语义，normal 单 GPU 3 小时上限。
+
 ## 2026-10-01 — 生产 freeze 哈希不一致与中止
 
 - `627778` 确认 Running；回收 runtime-freeze，新增 `verify_exploratory_runtime.py` 校验完整 11 文件集合。远端两份开发输入与本地 SHA 不同：replacement development manifest 和 replacement final questions，其余九项一致。

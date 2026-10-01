@@ -24,11 +24,18 @@ def main():
         "qwen3vl-atomic-claim-questions-test-final.json"))
     if set(artifact["sha256"]) != expected:
         raise ValueError("incomplete or unexpected frozen file set")
-    mismatches = [name for name, digest in artifact["sha256"].items()
-                  if hashlib.sha256((root / name).read_bytes()).hexdigest() != digest]
+    mismatches, newline_equivalent = [], []
+    for name, digest in artifact["sha256"].items():
+        data = (root / name).read_bytes()
+        if hashlib.sha256(data).hexdigest() == digest:
+            continue
+        if hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest() == digest:
+            newline_equivalent.append(name)
+        else:
+            mismatches.append(name)
     if mismatches:
         raise ValueError(f"runtime source mismatch: {mismatches}")
-    print(f"OK: {len(expected)} runtime source hashes match")
+    print(f"OK: {len(expected)} sources verified; {len(newline_equivalent)} match after CRLF-to-LF normalization")
 
 
 if __name__ == "__main__":
