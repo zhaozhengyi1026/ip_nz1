@@ -16,10 +16,13 @@ class BuildFailureReviewUiTests(unittest.TestCase):
         shutil.rmtree(self.temp, ignore_errors=True)
 
     def test_builds_complete_local_blind_review(self):
+        review = self.root / "research/artifacts/evalmuse_test_2600_failure_review_hidden_labels.csv"
+        images = self.root / "data/evalmuse_test_2600/images"
+        if not review.is_file() or not images.is_dir():
+            self.skipTest("private review manifest or local EvalMuse images are unavailable")
         output = self.temp / "review_hidden_labels.html"
         receipt = build(
-            self.root / "research/artifacts/evalmuse_test_2600_failure_review_hidden_labels.csv",
-            self.root / "data/evalmuse_test_2600/images", output,
+            review, images, output,
         )
         document = output.read_text(encoding="utf-8")
         self.assertEqual(receipt["case_count"], 64)

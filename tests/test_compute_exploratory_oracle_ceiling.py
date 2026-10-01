@@ -7,6 +7,15 @@ from scripts.compute_exploratory_oracle_ceiling import compute
 class ComputeExploratoryOracleCeilingTests(unittest.TestCase):
     def test_real_formal_artifacts_produce_aggregate_ceiling(self):
         root = Path(__file__).resolve().parents[1] / "research" / "artifacts"
+        required = [
+            root / "evalmuse_test_2600_calibrated_automatic_features.csv",
+            root / "evalmuse_test_2600_manifest.csv",
+            root / "evalmuse_test_2600_hidden_labels.csv",
+            root / "evalmuse_test_2600_selection_freeze.json",
+            root / "evalmuse_test_2600_calibration_application_receipt.json",
+        ]
+        if not all(path.is_file() for path in required):
+            self.skipTest("private formal row-level artifacts are unavailable")
         result = compute(
             feature_path=root / "evalmuse_test_2600_calibrated_automatic_features.csv",
             manifest_path=root / "evalmuse_test_2600_manifest.csv",

@@ -19,6 +19,15 @@ class PrepareExploratoryFailureReviewTests(unittest.TestCase):
 
     def test_real_aggregate_inputs_produce_fixed_shortfall(self):
         artifacts = self.root / "research" / "artifacts"
+        required = [
+            artifacts / "evalmuse_test_2600_calibrated_automatic_features.csv",
+            artifacts / "evalmuse_test_2600_manifest.csv",
+            artifacts / "evalmuse_test_2600_hidden_labels.csv",
+            artifacts / "evalmuse_test_2600_selection_freeze.json",
+            artifacts / "evalmuse_test_2600_calibration_application_receipt.json",
+        ]
+        if not all(path.is_file() for path in required):
+            self.skipTest("private formal row-level artifacts are unavailable")
         output = self.temp / "review_hidden_labels.csv"
         kwargs = dict(
             feature_path=artifacts / "evalmuse_test_2600_calibrated_automatic_features.csv",
