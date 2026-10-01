@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-02 — 全量来源核验与校准通道绑定
+
+- 同一生产任务 `628291` 最新 sacct 确认 Running、elapsed 2:55；当前开发 holistic 日志 153/400。继续观察原任务，不重启或提交重复推理。
+- rsync 回收 runtime-freeze（1,722 bytes）；新独立 verifier 验证 10 项精确文件集合、固定模型 revision 及各哈希全部通过。开发 manifest/questions 两项仅 CRLF→LF 等价，其余精确匹配；未读标签。
+- 增强新校准 receipt 的 channel_identity，绑定模型 ID、revision、atomic/holistic 类型及模板 SHA；apply 对新 receipt 强制对应，阻止误用其他模板映射。历史 receipt 保留原独立开发来源重建路径，不修改旧产物。
+- 三个通道绑定测试与既有回归合计 138/138 通过；另两个 runtime freeze 测试通过，覆盖换行等价、内容改变、来源缺项和模型版本改变拒绝。新增工具仅本地分析使用，不改当前集群推理来源。
+- 下一节点仍为开发三路完成后的输出身份/覆盖/格式验证及开发映射拟合；测试结果尚未完成，不提前读取标签评估或声明资源相近。
+
 ## 2026-10-02 — VPN 恢复、canary 完整通过及生产任务提交
 
 - 用户确认 VPN 后恢复 SSH；原 canary `628263` 已 Completed/0:0，batch elapsed 3:12、srun 3:17，未重复提交。远端生产 sbatch `bash -n` 通过。

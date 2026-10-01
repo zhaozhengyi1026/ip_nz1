@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 from calibrate_automatic_features import predict
 from atomic_availability import unavailable_reasons
+from exploratory_channel_identity import verify_binding
 
 
 def main():
@@ -17,6 +18,7 @@ def main():
     args = parser.parse_args()
     artifact = json.loads(args.artifact.read_text(encoding="utf-8"))
     receipt = json.loads(args.calibration.read_text(encoding="utf-8"))
+    verify_binding(receipt, artifact)
     if receipt.get("analysis_status") != "exploratory_post_reveal_development_only" or receipt.get("test_labels_read") is not False:
         raise ValueError("not a development-only exploratory calibration")
     if artifact["failures"]:

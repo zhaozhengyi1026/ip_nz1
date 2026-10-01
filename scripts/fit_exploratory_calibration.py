@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 from calibrate_automatic_features import fit_isotonic
 from atomic_availability import unavailable_reasons
+from exploratory_channel_identity import identity
 
 
 def main():
@@ -45,6 +46,7 @@ def main():
         raise ValueError("no available development scores")
     digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
     receipt = {"analysis_status": "exploratory_post_reveal_development_only",
+               "channel_identity": identity(artifact),
                "calibration_method": "fixed_isotonic", "fit_rows": len(xs),
                "unavailable_rows": unavailable, "test_labels_read": False,
                "source_artifact_sha256": digest(args.artifact),
