@@ -5,8 +5,12 @@ import json
 import math
 from datetime import datetime, timezone
 from pathlib import Path
-from exploratory_signals import acquisition_signals
-from select_for_audit import select
+try:
+    from .exploratory_signals import acquisition_signals
+    from .select_for_audit import select
+except ImportError:
+    from exploratory_signals import acquisition_signals
+    from select_for_audit import select
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / 'Temp/exploratory-production-627809'

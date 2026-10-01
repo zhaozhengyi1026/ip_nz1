@@ -1,6 +1,6 @@
 # Exploratory compute and backend supplement — first analysis
 
-Status: post-reveal exploratory, not a new blinded confirmatory experiment. Original formal results and audited target are unchanged. This report is preliminary until calibration, common-available-subset, and per-image cost sensitivities are complete.
+Status: post-reveal exploratory, not a new blinded confirmatory experiment. Original formal results and audited target are unchanged. Calibration and common-available-subset point sensitivities are complete; independent freeze verification, sensitivity uncertainty, and per-image costs remain open.
 
 ## Design and integrity
 
@@ -28,8 +28,18 @@ Gemma minus Qwen backend recall differences in the full pool are −1.12 [−2.8
 
 Test extra holistic passes: Qwen 233.10 seconds and Gemma 273.68 seconds, totaling 506.78 inference seconds and 5200 visual calls. Original Qwen atomic: 877.85 seconds and 10462 visual calls. Gemma atomic: 1687.32 seconds and 10462 visual calls. These whole-pass totals include images outside the paired call-control eligibility stratum, exclude loading and atomic question generation, and come from separate executions; they do not establish end-to-end matched-cost efficiency. Additional per-image accounting remains open.
 
+## Calibration and common-available sensitivity
+
+Supplemental sensitivity selections are independently persisted before this script reads test labels, retaining the post-reveal designation. We reuse the primary development-only isotonic maps without refitting at alternative availability thresholds. The identity comparison applies no mapping; neither variant is selected as a new winner after inspecting labels. All cases retain the original formal audited target.
+
+At threshold 0.5, full-pool 10% review recall is 13.95% for raw Qwen versus 14.07% for raw Gemma; after isotonic calibration the corresponding values are 15.69% versus 13.20%. On the 2222 common-available images, with review budgets recomputed as 10% of that subset, raw Qwen/Gemma recall is 13.75%/14.04%; calibrated Qwen/Gemma recall is 14.90%/13.32%. These subset rates have different denominators from full-pool rates and are not direct cross-population performance improvements.
+
+Common-available pool sizes at mass thresholds 0.1/0.5/0.9 are 2230/2222/2129. At full-pool 10% review, calibrated Qwen/Gemma recall is 15.69%/13.20%, 15.69%/13.20%, and 16.06%/13.57%, respectively. The modest threshold change does not remove the calibrated ranking difference; switching to identity calibration does. This implicates the score calibration/scale interaction as a material sensitivity, not proof that the underlying Gemma visual backend is intrinsically worse. Raw probabilities also do not share a calibrated scale with the audited target, so identity results are diagnostic rather than a preferred analysis. These sensitivities currently have point estimates, not new uncertainty intervals.
+
+The complete 216 aggregate rows cover all/seen/heldout pools, three budgets, three thresholds, two calibration rules, two eligibility scopes, and two backends in `exploratory_backend_sensitivity_metrics.csv`.
+
 ## Reproduction and outstanding work
 
 Build: `python scripts/build_exploratory_selection_freeze.py`; evaluate: `python scripts/evaluate_exploratory_freeze.py`. Both create outputs exclusively to avoid overwriting a freeze. Private full outputs and calibration receipts reside under `Temp/exploratory-production-627809`; public aggregate metrics and bootstrap results reside under `research/artifacts/exploratory_compute_robustness_*`.
 
-Outstanding: independently validate supplemental selection IDs and calibration/channel provenance; identity-vs-isotonic sensitivity; availability thresholds and common-available subset; eligible-image and cumulative GPU/token cost accounting; targeted new tests; manuscript integration. Existing regression suite: 123 tests passed. No claim of project completion.
+Outstanding: independently validate supplemental selection IDs and calibration/channel provenance; sensitivity uncertainty; eligible-image and cumulative GPU/token cost accounting; manuscript integration. Five targeted sensitivity tests passed in addition to the earlier 123-test regression run. No claim of project completion.

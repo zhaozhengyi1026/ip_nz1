@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-02 — 后端校准/可用性敏感性完成首轮
+
+- 新增 `exploratory_backend_sensitivity.py`：先持久化 108 对探索选样再读取测试标签，生成 216 行 aggregate metrics；冻结 SHA `57237e69...165b1`，指标 SHA `cc85024b...57b66b`。覆盖三阈值、两校准、full fallback/common available、三池、三预算和两后端。
+- 可用性阈值 0.1/0.5/0.9 下共同可用全池为 2230/2222/2129；保留原主分析开发映射，不随测试敏感性重新拟合。
+- 关键发现：全池 10% 下 identity Qwen/Gemma recall 为 13.95%/14.07%，isotonic 为 15.69%/13.20%；主阈值共同可用子集分别为 13.75%/14.04% 与 14.90%/13.32%。校准会实质改变后端排序，不能把校准后的差异简单归因于视觉模型能力。子集预算与错误分母不同，不做跨池直接优劣比较。
+- 更新探索结果报告；五个专项测试通过，覆盖目标保留、固定校准、两路共同回退、阈值和非法聚合拒绝。仍需独立 freeze/provenance 核验、敏感性区间、逐图成本和论文整合，项目保持进行中。
+- 补充验收：全套 128/128 测试通过；敏感性主配置独立重算的 18 行后端指标与首轮主分析在 recall/precision/error mass/common error recall 四项上全部吻合（容差 1e-12）；`git diff --check` 通过。
+
 ## 2026-10-02 — 探索指标及 paired bootstrap 首轮完成
 
 - 72 组冻结选样完成指标评估；18 组对照均完成 2000 次 prompt-cluster paired bootstrap（seed 6910），写入独立 exploratory aggregate CSV/JSON，未覆盖 formal 结果。
