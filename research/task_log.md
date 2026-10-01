@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-01 — Canary v2 完成与 unknown 规则实现
+
+- sacct 确认 `627771` Completed/0:0，约 3 分 22 秒；完整产物回收。开发/测试 Qwen 与 Gemma 替代整体评分各 10/0，repeat 差值均 0。测试 Gemma 最低 answer mass 0.999999762、batch 差值 0.000002503；测试 Qwen mass 1.0、batch 差值 0.000000834。
+- 新增 `scripts/atomic_availability.py` 实现协议 v2 的全问题集可用性和 paired unavailable union，拒绝非法概率、重复 ID、两后端 ID 不一致；三个有意义的单测通过。
+- 原子 abstention 保留为 unavailable，不修改原始问题回答或原始 formal 结果。诊断脚本新增不可用样本数。下一生产门槛为完整 freeze receipt、产物完整性验证和全量 Slurm 配置；尚未提交全量任务。
+
 ## 2026-10-01 — Canary v2 开发结果与 atomic 可用性规则
 
 - `627771` 确认 Running 约 2 分 17 秒；回收开发三条路线各 10/0。Gemma 替代整体最低 answer mass 0.999999523，repeat 差值 0，batch 最大差值 0.00002408；Qwen 最低 mass 1.0，repeat/batch 差值 0。

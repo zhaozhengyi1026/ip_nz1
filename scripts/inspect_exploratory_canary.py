@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+from atomic_availability import unavailable_reasons
 
 
 def main():
@@ -25,6 +26,7 @@ def main():
         questions = [q for row in artifact["results"] for q in row["questions"]]
         print(json.dumps({"file": str(path), "rows": len(artifact["results"]),
             "failures": len(artifact["failures"]), "questions": len(questions),
+            "unavailable_samples": sum(bool(unavailable_reasons(row)) for row in artifact["results"]),
             "minimum_answer_mass": min(q["yes_no_total_probability_mass"] for q in questions),
             "generated_answers": sorted({q["generated_text"] for q in questions})}))
 
