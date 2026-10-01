@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-01 — Canary 静态检查与子集来源说明
+
+- 使用 Git Bash 对 `exploratory_canary_job.sbatch` 执行 `bash -n`，通过；三个准备/推理脚本 `py_compile` 通过。
+- 检查原子 runner 对实际 runtime failure 返回非零，批处理 `set -e` 能中止后续路线；预先存在的 question-generation failure 保持允许且显式缺失。
+- 修正 canary question artifact 的元数据歧义：新增 subset provenance，声明继承的 generation runtime/source-job 元数据属于完整源文件，不能当十条子集的计算成本。后续集群运行将生成新版小样本产物。
+- GPU 兼容性、token 单一性、概率质量、batch 一致性依然没有运行证据，需恢复 VPN 后执行 canary。
+
 ## 2026-10-01 — 探索性 GPU canary Slurm 脚本准备
 
 - 新增 `superpod/exploratory_canary_job.sbatch`，复用已验证容器/venv/checkpoint/image 路径，单 GPU 顺序运行开发/测试各十条的 Qwen/Gemma 替代整体评分与 Gemma 原子评分。

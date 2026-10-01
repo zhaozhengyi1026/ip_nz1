@@ -39,6 +39,12 @@ def main():
     artifact = json.loads(args.questions.read_text(encoding="utf-8"))
     artifact["records"] = [item for item in artifact["records"] if item["prompt_group"] in groups]
     artifact["failures"] = [item for item in artifact["failures"] if item["prompt_group"] in groups]
+    artifact["subset_provenance"] = {
+        "source_questions_sha256": hashlib.sha256(args.questions.read_bytes()).hexdigest(),
+        "source_manifest_sha256": hashlib.sha256(args.manifest.read_bytes()).hexdigest(),
+        "selected_prompt_groups": sorted(groups),
+        "note": "Records/failures are a subset; inherited generation runtime and source-job metadata describe the original full artifact, not this subset.",
+    }
     args.output_dir.mkdir(parents=True, exist_ok=True)
     outputs = [args.output_dir / name for name in ("manifest.csv", "questions.json", "receipt.json")]
     if any(path.exists() for path in outputs):
