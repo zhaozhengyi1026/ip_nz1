@@ -1,5 +1,10 @@
 # 项目任务记录
 
+## 2026-10-01 — 协议 v2 与第二次 canary 提交
+
+- 新增 `exploratory_compute_robustness_protocol_v2.md`，明确替代模板变更依据是输出格式，不是标签相对性能；mass<0.5 仅作诊断标记。Gemma atomic abstention 可用性规则仍是生产前待完成门槛。
+- rsync 同步协议与修订 runner，刷新 savail 后提交 `627771`，同一固定十样本、normal 单 GPU、1 小时上限。未提交全量实验。
+
 ## 2026-10-01 — Canary 完成、回答格式问题与模板修订
 
 - sacct 确认 `627766` Completed/0:0，约 3 分 50 秒；六条评分路线各 10 行、0 runtime failure。完整产物已 rsync 回收。
