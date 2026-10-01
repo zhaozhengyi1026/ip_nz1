@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 派生特征与敏感性冻结独立重建
+
+- 扩展 independent verifier，不调用生产 acquisition_signals：独立重建全部 2600 行目标、分歧、四分数范围、原正式 atomic compute 信号、新校准 backend 信号及两类回退；与保存特征全部吻合，10400 通道行和 72 组选样仍通过。
+- 新增敏感性 verifier：核对六份来源哈希，独立重建 108 对的 pool membership、union unavailable counts、identity/isotonic 排名和具体选样 ID，不读标签；全部通过。
+- 两个专项测试证明 original atomic calibration 与 backend calibration 不混用，以及单题场景只令 compute 回退、不影响已可用 backend 比较。
+- 重新读取原计划 §5.3/E3：相近资源额外整体对照、成本—效果曲线和 atomic question-template robustness 尚未完整完成；现有低调用次数整体对照及 alternative holistic 措辞不替代这些要求。下一步推进敏感性区间及完整成本/模板实验设计，继续保持原范围。
+
 ## 2026-10-02 — 独立校准/选样核验与相同图片成本核算
 
 - 新增独立 verifier，未读标签：六份源 CSV 哈希、10400 行 raw→calibrated 输出、开发来源哈希及模型/revision 对应、缺失留空和 72 组选样精确排名全部通过。尚不覆盖派生特征独立重建及敏感性冻结，明确保留该验收缺口。

@@ -19,6 +19,26 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def independently_derived(original, channels):
+    first, second = float(original['judge_1_score']), float(original['judge_2_score'])
+    target, disagreement = (first + second) / 2, abs(first - second)
+    alternative = [float(channels[k]['calibrated_score']) for k in ('qwen_holistic', 'gemma_holistic')]
+    four_range = max(first, second, *alternative) - min(first, second, *alternative)
+    qavailable = channels['qwen_atomic']['available'] == 'True'
+    gavailable = channels['gemma_atomic']['available'] == 'True'
+    values = {'audited_score': target, 'original_disagreement': disagreement,
+              'alternative_disagreement': abs(alternative[0] - alternative[1]),
+              'four_score_range': four_range}
+    for family in ('qwen', 'gemma'):
+        values[family + '_backend_discrepancy'] = (
+            abs(target - float(channels[family + '_atomic']['calibrated_score']))
+            if qavailable and gavailable else disagreement)
+    eligible = qavailable and int(original['atomic_question_count']) >= 2
+    values['call_budget_holistic'] = four_range if eligible else disagreement
+    values['call_budget_atomic'] = abs(target - float(original['atomic_score'])) if eligible else disagreement
+    return values
+
+
 def main():
     freeze = json.loads((BASE / 'selection-freeze.json').read_text(encoding='utf-8'))
     paths = {'original': ROOT / 'research/artifacts/evalmuse_test_2600_calibrated_automatic_features.csv',
@@ -70,6 +90,18 @@ def main():
     manifest = read(paths['manifest'])
     if set(features) != set(manifest):
         raise ValueError('feature ID mismatch')
+    channel_rows = {k: read(paths[k]) for k in ('qwen_holistic', 'gemma_holistic', 'qwen_atomic', 'gemma_atomic')}
+    for sid, feature in features.items():
+        if any(feature[k] != manifest[sid][k] for k in ('prompt_group', 'experiment_pool')):
+            raise ValueError('derived feature manifest identity mismatch')
+        expected = independently_derived(original[sid], {k: rows[sid] for k, rows in channel_rows.items()})
+        for field, value in expected.items():
+            actual = float(feature[field])
+            if not math.isfinite(actual) or abs(actual - value) > 1e-12:
+                raise ValueError(f'derived feature mismatch: {field}')
+        for family in ('qwen', 'gemma'):
+            if feature[family + '_atomic_available'] != channel_rows[family + '_atomic'][sid]['available']:
+                raise ValueError('derived availability mismatch')
     keys = set()
     for entry in freeze['selections']:
         key = entry['pool'], entry['fraction'], entry['method']
@@ -87,6 +119,7 @@ def main():
     if len(keys) != 72:
         raise ValueError('missing selection groups')
     print(json.dumps({'valid': True, 'calibrated_rows_verified': verified_rows,
+                      'derived_feature_rows_verified': len(features),
                       'ranked_selection_groups_verified': len(keys), 'human_labels_read': False}))
 
 
