@@ -50,7 +50,7 @@ manual review, full manuscript, and final reproducibility audit remain open.
 | Automated tests | Verified | 114/114 tests on 2026-10-01, repository-local TEMP/MPL cache | Rerun after final reproducibility edits. |
 | Failure-case protocol/UI | Verified | Frozen 64-case deterministic sample, completed local blind pass, validation/summarization CLI | One reviewer only; no reliability estimate or adjudication. |
 | Failure-case findings | Verified as exploratory | 64/64 validated annotations; aggregate JSON, report and deterministic figure | Deliberately stratified sample; cannot estimate dataset prevalence or replace the frozen labels. |
-| Final reproducibility audit | Not yet achieved | Individual gates exist | Requires clean-clone or fresh-directory rebuild of aggregate tables/figures and a final tracked-artifact hash audit. |
+| Final reproducibility audit | Verified | Fresh GitHub clone at `bc25692`: 111 pass + 3 explicit private-input skips; four tables and three figures rebuilt with exact SHA matches; `final_reproducibility_audit_2026-10-01.md` | Public clone cannot and should not reproduce private row-level label operations. |
 
 ## Planned items deliberately omitted from the formal claim
 
@@ -71,7 +71,5 @@ manual review, full manuscript, and final reproducibility audit remain open.
 
 ## Exit criteria still open
 
-1. Complete the bibliography, citation pass, and reproducibility appendix for
+1. Complete the bibliography, citation pass, and final venue formatting for
    the full manuscript.
-2. Run a final clean reproduction and leakage/hash audit, then update this
-   matrix with terminal evidence.

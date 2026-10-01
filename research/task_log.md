@@ -10,6 +10,14 @@
 - 新增确定性绘图脚本 `scripts/plot_failure_review_summary.py` 与 `research/figures/failure_review_by_stratum.png`；首版经视觉检查发现底注重叠，调整边距后重绘并再次确认无重叠。
 - 为使全套测试在当前环境可运行，将 `run_atomic_smoke.py` 的 GPU/Transformers 依赖改为仅在真正启动推理时延迟导入，并新增本地 `tests` package 标记以消除外部同名包冲突；推理路径不变。最终 `114/114` 测试通过，相关脚本 `py_compile` 和 `git diff --check` 通过。
 
+## 2026-10-01 — GitHub 干净副本最终复现与泄漏审计
+
+- 从已推送 GitHub `main` 在仓库 `Temp/final_repro_18c0c16` 建立干净副本，最终更新至 commit `bc25692`；未提供 VPN、SuperPOD、原始图片或私有人工标签。
+- 首次 clean-clone 测试暴露 3 个测试错误假定私有输入存在。将这些真实数据集成测试改为 prerequisite-aware skip：本地私有环境仍为 `114/114` 通过；公开干净副本为 `111 passed + 3 skipped + 0 failed`。
+- 在干净副本仅用 tracked aggregate inputs 重建四张正式 CSV 表和三张 PNG 图；`selection/sensitivity/bootstrap/generator` 四表及 `formal_budget_curves/agreement_errors_by_generator/failure_review_by_stratum` 三图 SHA-256 均与正式产物逐项完全一致。
+- `git ls-files` 审计确认无 `hidden_labels` 或 `failure_review_annotations` 文件被跟踪；两份私有标注副本 SHA 同为 `94fefbde...d41271`，聚合 summary SHA 为 `fef555ef...c6542a9`。新增 `.gitignore` 规则已阻止误提交。
+- 新增 `research/final_reproducibility_audit_2026-10-01.md` 记录完整证据，并将 completion audit 的 final reproducibility 状态改为 Verified。剩余开放项收敛为论文 bibliography/citation/final venue formatting。
+
 ## 2026-09-30 — 盲审页面增加中英文显示切换
 
 - 修改 `research/artifacts/evalmuse_test_2600_failure_review_hidden_labels.html`，新增“中文版 / English”切换按钮；语言偏好保存在浏览器 localStorage 中。
