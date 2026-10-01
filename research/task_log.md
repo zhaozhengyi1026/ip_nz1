@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-01 — Canary 中间产物与概率质量问题
+
+- `627766` 在 dgx-21 确认 Running；回收中间产物到仓库 Temp。开发 Qwen/Gemma 替代整体评分各 10/0，Gemma 原子评分 10/0、34 个有效回答；测试 Qwen 替代整体评分 10/0。
+- 新增 `inspect_exploratory_canary.py` 输出只读诊断。整体 repeat 差值均 0；开发 Gemma batch 最大差值 0.00042558，开发 Qwen 为 0，测试 Qwen 为 0.00001657。
+- 发现开发 Gemma 替代整体提问 Yes/No 概率总质量最低仅 0.0000019256；Gemma 原子最低 0.9028，Qwen 整体最低约 0.9995。低概率质量意味着条件化分数需检查生成文本/首 token，不能仅凭零 runtime failure 放行全量对照。
+- 测试 Gemma 产物仍待任务完成后回收核查。尚未提交生产补充实验。
+
 ## 2026-10-01 — VPN 恢复并启动探索性 GPU canary
 
 - 用户确认 VPN 已连接；SSH 成功到 slogin-01。加载 slurm 后 quota 显示本月 normal 0/160 GPU-hour，savail normal 有空闲 GPU，当前用户队列为空；开发/测试图片目录均存在。
