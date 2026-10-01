@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-01 — Qwen 原子开发对照校准与测试 2080/2600
+
+- `627809` Running 约 13 分 18 秒，测试第一条 holistic 推进至 2080/2600。
+- 复核原始 Qwen development atomic 400 行产物：完整题目覆盖/身份/概率检查通过，SHA `bb53107e...e8a7e37`。按同一 availability 规则拟合 exploratory isotonic，363 可用、37 无有效问题；有效回答无非二元首词，无 mass<0.5，最低 mass 0.9411。
+- 原始 Qwen 开发 atomic 1,581 visual calls、1,431,123 input tokens、推理 129.08 秒；新 Gemma 同题集 257.86 秒，均为实际开发测量。后端 paired 测试将共享 unavailable union，避免仅依靠选择性缺失产生效果差异。
+- 原始正式校准保持不变；新增 Qwen 映射仅用于 post-reveal 后端稳健性对照。
+
 ## 2026-10-01 — 开发整体全量格式质量与测试 1448/2600
 
 - `627809` Running 约 11 分 55 秒，测试第一条 holistic 路线推进至 1448/2600；未新增或重启 GPU 任务。
