@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-02 — 用户要求暂停：恢复检查点
+
+- 用户明确要求“先停一下、记录当前进度”；停止后续分析、传输及新任务提交。未取消已经提交的 SuperPOD 作业。
+- 当前集群作业 `628291`：最后成功观察为 Running、elapsed 5:22，开发 Qwen verification atomic 257/400；这是最后观察状态，不代表暂停时的实时进度。集群作业可以继续独立运行。
+- 已完成并保存：运行来源 10 项核验；canary 六路质量验收；开发 Qwen/Gemma verification holistic 各400行校验及开发专用 isotonic 校准；两/四额外调用选样逻辑；回归145/145通过。正式结果不变；论文已更新 Draft v2。
+- 本地新产物：`Temp/resource-template-production-628291/runtime-freeze.json`、`development/{qwen,gemma}-verification-holistic.json`、`{qwen,gemma}-verification-calibration.json`；旧补充全量产物在 `Temp/exploratory-production-627809`。截至本次暂停没有活跃本地 rsync session。
+- 代码及此前日志已推送 GitHub，最近提交 `dedb92f`。恢复时先确认 VPN，再用 sacct 检查原作业 `628291`，不要重复提交；回收完整开发 atomic/test三路，校验身份/题目覆盖/格式及来源后再拟合和评估。成本曲线、原子措辞稳健性分析及最终论文整合仍未完成。
+
 ## 2026-10-02 — 两路 verification 开发整体校准完成
 
 - 同一 `628291` 最新 sacct 确认 Running、elapsed 5:22，开发 atomic 257/400；question-generation unavailable 仍显式保留，未当运行故障处理。
