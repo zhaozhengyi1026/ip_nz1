@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-01 — 全量探索性补充任务提交
+
+- 新增 `freeze_exploratory_runtime.py`，在任何生产评分前记录 11 个协议/实现/输入文件 SHA-256、模型 revision 和 UTC 时间；exclusive create 防止覆盖已有 freeze。本地实际生成 receipt 成功。
+- 新增 `exploratory_production_job.sbatch`：开发 400 + 测试 2600，两种替代 holistic + Gemma atomic 顺序执行，normal 单 GPU，3 小时上限；Git Bash/远端 bash -n 与 diff whitespace 检查通过。
+- rsync 同步补充源文件并刷新 savail，提交任务 `627778`。尚未核验 Running、runtime freeze 或全量结果，后续必须回收并对照本地哈希，完成行集合/概率/成本校验后才进入探索性分析。
+
 ## 2026-10-01 — Canary v2 完成与 unknown 规则实现
 
 - sacct 确认 `627771` Completed/0:0，约 3 分 22 秒；完整产物回收。开发/测试 Qwen 与 Gemma 替代整体评分各 10/0，repeat 差值均 0。测试 Gemma 最低 answer mass 0.999999762、batch 差值 0.000002503；测试 Qwen mass 1.0、batch 差值 0.000000834。
