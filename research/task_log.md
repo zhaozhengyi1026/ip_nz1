@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-01 — 测试集 749/2600 与探索选择信号实现
+
+- `627809` Running 约 10 分 23 秒；测试第一条 holistic 路线日志到 749/2600，未重启或增加任务。
+- 新增 `exploratory_signals.py`：冻结原始二评分均值为 audited target；计算 original/alternative disagreement、四评分 range、call-budget 两路信号及 paired atomic backend 两路信号。
+- 明确 backend 比较的 unavailable union 不应抹掉 compute 比较中仍可用的 Qwen 原子信号；不足两次调用或 Qwen 原子不可用时，compute 两路共享原分歧回退。四个测试覆盖目标保持、预算不足、backend union 与缺失回退，全部通过。
+- 该信号实现尚未在完整测试产物上构建选择表；需等待两条 holistic 与 atomic 全量完成。
+
 ## 2026-10-01 — 开发 atomic 400 条核验、校准与成本
 
 - `627809` Running 约 8 分 48 秒，已进入 test holistic；开发 Gemma atomic 400 条已回收，通过完整冻结问题覆盖/概率映射校验，artifact SHA `1a6aec55...56ce55`。
