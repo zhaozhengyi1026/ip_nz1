@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-01 — VPN 恢复并启动探索性 GPU canary
+
+- 用户确认 VPN 已连接；SSH 成功到 slogin-01。加载 slurm 后 quota 显示本月 normal 0/160 GPU-hour，savail normal 有空闲 GPU，当前用户队列为空；开发/测试图片目录均存在。
+- 远端 Git HTTPS 无凭据，未清理历史未跟踪文件。改用项目 cwrsync 配套 SSH、显式现有 identity/known_hosts 路径同步四个本轮脚本；rsync 成功，共 35,792 字节文件内容。
+- 远端 bash -n 通过，提交小样本任务 `627766`，normal 单 GPU、1 小时上限。随后 squeue 确认 Running、dgx-21，日志显示容器导入阶段；尚无评分结果，尚未提交全量补充任务。
+
 ## 2026-10-01 — 等待 SuperPOD 连通恢复的任务节点
 
 - SSH 超时/端口不通后，连续多个任务轮次已完成本地入口、模型分派测试、十样本输入、Slurm 脚本和静态检查；当前下一实验门槛是 GPU canary，无运行结果可用于判断 tokenizer/概率/吞吐。
