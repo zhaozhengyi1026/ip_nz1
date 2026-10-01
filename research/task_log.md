@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-01 — Gemma 原子模型入口与集群连通检查
+
+- 原子 runner 增加 Qwen/Gemma 显式模型家族分派，沿用已有 bfloat16/device/revision 参数与评分公式，并拒绝 Yes/No token 集合重叠。代码入口完成不等于 Gemma GPU 行为已验证。
+- `py_compile` 与 atomic question loader 三项测试通过；本地未运行 GPU 推理。
+- SSH `BatchMode=yes / ConnectTimeout=5` 连接 `zzhaodn@superpod.ust.hk` 返回 port 22 Connection timed out。按用户既有指示停止远程操作，等待 VPN 连通恢复；尚未提交任何补充 Slurm 任务。
+
 ## 2026-10-01 — 替代整体提问推理入口实现
 
 - `run_holistic_smoke.py` 新增 `--question-template original|alternative`，默认 original；alternative 文本与探索方案一致，single/repeat/batch 三条路径均使用同一已选择模板。

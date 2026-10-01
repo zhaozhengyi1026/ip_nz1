@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score validated atomic questions against smoke images with Qwen3-VL."""
+"""Score validated atomic questions against images with Qwen3-VL or Gemma 3."""
 
 from __future__ import annotations
 
@@ -22,11 +22,23 @@ QUESTION_TEMPLATE = "Answer the following question about the image. Answer Yes o
 
 def load_runtime_dependencies() -> None:
     """Import GPU/model dependencies only when inference is actually launched."""
-    global torch, transformers, Image, AutoProcessor, Qwen3VLForConditionalGeneration
+    global torch, transformers, Image, AutoProcessor, Qwen3VLForConditionalGeneration, Gemma3ForConditionalGeneration
     import torch
     import transformers
     from PIL import Image
-    from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
+    from transformers import AutoProcessor, Qwen3VLForConditionalGeneration, Gemma3ForConditionalGeneration
+
+
+def load_model(model_id: str, revision: str) -> Any:
+    if model_id.startswith("Qwen/Qwen3-VL-"):
+        model_class = Qwen3VLForConditionalGeneration
+    elif model_id.startswith("google/gemma-3-"):
+        model_class = Gemma3ForConditionalGeneration
+    else:
+        raise ValueError(f"unsupported model family: {model_id}")
+    return model_class.from_pretrained(
+        model_id, revision=revision, dtype=torch.bfloat16, device_map="cuda:0"
+    ).eval()
 
 
 def file_sha256(path: Path) -> str:
@@ -179,17 +191,14 @@ def main() -> None:
 
     load_started = time.perf_counter()
     processor = AutoProcessor.from_pretrained(args.model, revision=args.revision)
-    model = Qwen3VLForConditionalGeneration.from_pretrained(
-        args.model,
-        revision=args.revision,
-        dtype=torch.bfloat16,
-        device_map="cuda:0",
-    ).eval()
+    model = load_model(args.model, args.revision)
     torch.cuda.synchronize()
     load_seconds = time.perf_counter() - load_started
     torch.cuda.reset_peak_memory_stats()
     yes_ids = answer_token_ids(processor.tokenizer, YES_VARIANTS)
     no_ids = answer_token_ids(processor.tokenizer, NO_VARIANTS)
+    if set(yes_ids) & set(no_ids):
+        raise ValueError("Yes and No variant token sets overlap")
 
     results: list[dict[str, Any]] = []
     failures: list[dict[str, Any]] = []
