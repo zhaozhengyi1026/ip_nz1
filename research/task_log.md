@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-01 — 开发整体产物核验与新增渠道校准
+
+- `627809` Running 约 3 分 39 秒；开发 Qwen/Gemma alternative holistic 均完成 400/0，经 rsync 回收并通过完整 manifest 顺序、身份、revision、概率范围校验。SHA 分别为 `41144cf5...ed5af2`、`4bf7f51b...50a74af`。
+- 新增 `fit_exploratory_calibration.py`，固定读取 replacement development 400 manifest/私有标签，拒绝非完整开发产物，使用既有 isotonic 算法。两种 holistic 映射均实际拟合 400 行并保存独立 receipt；不读取测试标签。
+- 新原子渠道校准按协议排除 unavailable 样本，后续待产物完成后运行；已拟合结果在 Temp，尚未据此产生测试效果结论。
+
 ## 2026-10-01 — 全量开发首路线完成与校准接口确认
 
 - `627809` sacct 确认 Running 约 2 分 22 秒；日志显示开发 Qwen alternative holistic 完成 400/400、failures=0，已写出结果文件。其他路线仍运行，未重新启动任务。
