@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — Canary 开发结果验收、生产脚本准备与连接重置
+
+- 同一 canary `628263` 多次 sacct 确认 Running，最新成功观察 elapsed 3:10；日志测试集进入最后 Qwen verification atomic（4/10）。没有将中间日志当作全量完成。
+- rsync 回收已完成的开发三路及两池 subset inputs。开发每路十图身份/revision/manifest 检查通过，atomic 同时完成冻结问题覆盖核验；Qwen/Gemma holistic 最低 mass 均 1.0、首词均二元、0 runtime failure。Qwen atomic 34 calls、最低 mass 0.999996543、无新增格式异常，仅一图原 question-generation unavailable。
+- 新增 `freeze_resource_template_runtime.py`（10 项精确来源哈希、模型版本、UTC、exclusive create）及 `resource_template_production.sbatch`（六条 dev/test 路线、normal 单 GPU、2 小时上限）。本地 freeze 实际生成成功，diff whitespace 通过；两文件 rsync 成功，尚未提交全量任务。
+- 最后 SSH 状态检查返回 `kex_exchange_identification: Connection reset`。按用户约定停止后续远程调用，需确认 VPN；这不证明集群任务中断。等待恢复后先检查原任务 `628263`，不要重复提交；再回收完整 canary 测试结果/来源日志、质量验收及远端 bash -n。
+
 ## 2026-10-02 — 相近资源/原子回答措辞补充 canary 已启动
 
 - SSH 确认 VPN 可连接 slogin-01；最新 normal quota 为 1.03/160 GPU-hour，用户队列为空，刷新 savail 后存在空闲 normal GPU。
