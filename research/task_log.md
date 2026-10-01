@@ -1,5 +1,14 @@
 # 项目任务记录
 
+## 2026-10-01 — 论文书目、引用覆盖与复现声明终审
+
+- 逐项用论文原始页面、arXiv 元数据和正式会议页面核对 20 条参考文献，补齐作者、正式题名、会议或 arXiv 编号、年份、页码与 DOI；将稿件更新为 Draft v1。
+- 修正两处实质性书目错误：`Correlated Errors in Large Language Models` 的作者由错误的 Goel et al. 改为 Kim et al.；EvalMuse-40K 改用 AAAI 2026 正式题名和 DOI。
+- 新增 `scripts/check_manuscript_citations.py`，支持单条、逗号组合和范围引用；检查结果为 20/20 参考文献均在正文出现，且无越界引用。
+- 在正文新增 reproducibility statement，明确公开与私有产物边界，并引用 clean-clone 审计的 111 passed、3 skipped、四表三图哈希完全一致证据。
+- 更新 completion audit：书目、引用覆盖和复现声明均已完成；唯一剩余的论文交付项是确定目标 venue 后套用其当前投稿模板。本阶段不需要 SuperPOD 或 VPN。
+- 回归验证：引用检查通过，`python -m unittest discover -s tests -v` 为 `114/114` 通过，`py_compile` 通过。另记录测试发现器差异：省略 `-s tests` 会以 package 模式加载并使 5 个顶层 fixture 导入失败，不是产品代码回归；仓库权威命令继续使用显式 start directory。
+
 ## 2026-10-01 — 64-case 人工盲审完成、校验与论文整合
 
 - 收到审阅者 `zzy` 导出的 `failure_review_annotations_hidden_labels.csv`，与冻结私有参考清单执行严格校验：`64/64` 行完整覆盖，sample ID、review order、stratum、pool、generator 与英文 taxonomy 全部一致；无重复、缺失或非法 `no_clear_failure/not_applicable` 组合。

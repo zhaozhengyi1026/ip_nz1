@@ -46,7 +46,7 @@ manual review, full manuscript, and final reproducibility audit remain open.
 | Main figures | Verified | Two deterministic PNGs, visual inspection, stable hashes | Formal bootstrap intervals remain in tables/report rather than the budget curve. |
 | Negative-result reporting | Verified | Combined fails to beat discrepancy; report and paper outline state this directly | Must preserve this wording in the full manuscript. |
 | Post-result novelty search | Current as of 2026-09-30 | `literature_update_2026-09-30.md` | Repeat immediately before submission; arXiv:2609.22512 is the closest conceptual threat. |
-| Paper structure | Implemented | `paper_outline_v1.md`; `manuscript_v0.md`, including exploratory review results | Bibliography, reproducibility appendix and final venue formatting remain open. |
+| Paper structure | Verified as repository manuscript | `paper_outline_v1.md`; `manuscript_v0.md`, including audited bibliography, exploratory review results, and reproducibility statement | Conversion to a venue template remains pending until a target venue/template is selected. |
 | Automated tests | Verified | 114/114 tests on 2026-10-01, repository-local TEMP/MPL cache | Rerun after final reproducibility edits. |
 | Failure-case protocol/UI | Verified | Frozen 64-case deterministic sample, completed local blind pass, validation/summarization CLI | One reviewer only; no reliability estimate or adjudication. |
 | Failure-case findings | Verified as exploratory | 64/64 validated annotations; aggregate JSON, report and deterministic figure | Deliberately stratified sample; cannot estimate dataset prevalence or replace the frozen labels. |
@@ -71,5 +71,6 @@ manual review, full manuscript, and final reproducibility audit remain open.
 
 ## Exit criteria still open
 
-1. Complete the bibliography, citation pass, and final venue formatting for
-   the full manuscript.
+1. Select the target venue and convert the repository manuscript to that
+   venue's current submission template. The bibliography, citation-coverage
+   pass, and reproducibility statement are complete as of 2026-10-01.

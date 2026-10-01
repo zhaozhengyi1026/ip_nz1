@@ -2,11 +2,11 @@
 
 Zhengyi Zhao
 
-Draft v0 — 2026-09-30
+Draft v1 — 2026-10-01
 
 > This draft is grounded in the frozen formal-test artifacts. The 64-case
 > failure review is included only as a post-reveal exploratory analysis.
-> Citations and venue formatting require a final pass.
+> The bibliography and numeric citation coverage were audited on 2026-10-01.
 
 ## Abstract
 
@@ -121,7 +121,7 @@ alignment metric.
 ### 2.2 Judge reliability and dependent errors
 
 Agreement is informative only to the extent that judge errors supply
-independent evidence. Goel et al. study correlated errors in language models
+independent evidence. Kim et al. study correlated errors in language models
 [9]. Hossain et al. measure error-dependence in banks of LLM judges, estimate
 effective ensemble size, and use a small trusted set to choose among
 dependence-aware preference filters [6]. This is the closest conceptual
@@ -442,7 +442,19 @@ redistribution rights for every generated image. Reproduction therefore
 requires obtaining EvalMuse from its source and validating file hashes rather
 than downloading images from this repository.
 
-## 8. Conclusion
+## 8. Reproducibility statement
+
+The repository contains the frozen protocol, selection manifests, label-free
+model outputs, aggregate formal results, analysis scripts, and deterministic
+figure builders. Row-level human labels, completed review annotations, and
+source images are intentionally excluded because of privacy and redistribution
+constraints. A clean-clone audit rebuilt four aggregate tables and three
+figures with byte-identical SHA-256 hashes; 111 public tests passed and three
+private-input integration tests were explicitly skipped. The exact commands,
+artifact hashes, software-boundary caveats, and expected private prerequisites
+are recorded in `research/final_reproducibility_audit_2026-10-01.md`.
+
+## 9. Conclusion
 
 In this frozen T2I audit, holistic judge agreement hides rather than resolves
 many large evaluator errors. Holistic--atomic discrepancy is a useful but
@@ -454,25 +466,25 @@ should be judged against their strongest component and their full inference
 cost. The resulting contribution is a bounded empirical diagnosis and a
 reproducible negative result, not a universal solution to evaluator drift.
 
-## References (working list)
+## References
 
-1. Hessel et al. CLIPScore: A Reference-free Evaluation Metric for Image Captioning. EMNLP 2021.
-2. Hu et al. TIFA: Accurate and Interpretable Text-to-Image Faithfulness Evaluation with Question Answering. ICCV 2023.
-3. Cho et al. Davidsonian Scene Graph: Improving Reliability in Fine-grained Evaluation for Text-to-Image Generation. 2023.
-4. Lin et al. Evaluating Text-to-Visual Generation with Image-to-Text Generation. ECCV 2024.
-5. Han et al. EvalMuse-40K: A Reliable and Fine-Grained Benchmark with Comprehensive Human Annotations for Text-to-Image Generation Model Evaluation. AAAI 2026.
-6. Hossain, Yousefi, and Lim. Agreement Overstates Evidence: Error Dependence in LLM Judge Consensus. arXiv:2609.22512, 2026.
-7. Yang, Hou, and Yang. When the Judge Changes, So Does the Measurement: Auditing LLM-as-Judge Reliability. arXiv:2607.08535, 2026.
-8. Kamath et al. GenEval 2: Addressing Benchmark Drift in Text-to-Image Evaluation. arXiv:2512.16853.
-9. Goel et al. Correlated Errors in Large Language Models. 2025.
-10. Kumar et al. VLM Judges Can Rank but Cannot Score: Task-Dependent Uncertainty in Multimodal Evaluation. arXiv:2604.25235, 2026.
-11. Seung, Opper, and Sompolinsky. Query by Committee. COLT 1992.
-12. Kossen et al. Active Testing: Sample-Efficient Model Evaluation. ICML 2021.
-13. Kossen et al. Active Surrogate Estimators. 2022.
-14. Ruan et al. Better than Random: Reliable NLG Human Evaluation with Constrained Active Sampling. AAAI 2024.
-15. Unell et al. Metric Match: A Subset Selection Approach to Evaluating LLM Judge Reliability. 2026.
-16. Prediction-Powered Ranking of Large Language Models. 2024.
-17. Gao et al. Which Metrics Save the Most Human Annotation? Prediction-Powered Evaluation and Meta-Evaluation. 2026.
-18. Chen et al. FailureAtlas: Actively Discovering T2I Failure Slices. 2025.
-19. Yin et al. DefaultShift: Auditing Semantic Default Shift in Accelerated Text-to-Image Models. arXiv:2608.21784, 2026.
-20. Abdel Magid et al. Bias at the End of the Score. CVPR 2026.
+1. J. Hessel, A. Holtzman, M. Forbes, R. Le Bras, and Y. Choi. “CLIPScore: A Reference-free Evaluation Metric for Image Captioning.” *EMNLP*, 2021, pp. 7514–7528. doi:10.18653/v1/2021.emnlp-main.595.
+2. Y. Hu, B. Liu, J. Kasai, Y. Wang, M. Ostendorf, R. Krishna, and N. A. Smith. “TIFA: Accurate and Interpretable Text-to-Image Faithfulness Evaluation with Question Answering.” *ICCV*, 2023, pp. 20406–20417.
+3. J. Cho, Y. Hu, R. Garg, P. Anderson, R. Krishna, J. Baldridge, M. Bansal, J. Pont-Tuset, and S. Wang. “Davidsonian Scene Graph: Improving Reliability in Fine-grained Evaluation for Text-to-Image Generation.” *ICLR*, 2024. arXiv:2310.18235.
+4. Z. Lin, D. Pathak, B. Li, J. Li, X. Xia, G. Neubig, P. Zhang, and D. Ramanan. “Evaluating Text-to-Visual Generation with Image-to-Text Generation.” *ECCV*, 2024. arXiv:2404.01291.
+5. S. Han, H. Fan, J. Fu, L. Li, T. Li, J. Cui, Y. Wang, Y. Tai, J. Sun, C. Guo, and C. Li. “EvalMuse-40K: A Fine-Grained Benchmark with Comprehensive Human Annotations for Text-to-Image Generation Model Alignment Evaluation.” *AAAI*, 2026. doi:10.1609/aaai.v40i6.42458.
+6. E. Hossain, N. Yousefi, and S.-N. Lim. “Agreement Overstates Evidence: Error Dependence in LLM Judge Consensus.” arXiv:2609.22512, 2026.
+7. Z. Yang, Y. Hou, and X. Yang. “When the Judge Changes, So Does the Measurement: Auditing LLM-as-Judge Reliability.” arXiv:2607.08535, 2026.
+8. A. Kamath, K.-W. Chang, R. Krishna, L. Zettlemoyer, Y. Hu, and M. Ghazvininejad. “GenEval 2: Addressing Benchmark Drift in Text-to-Image Evaluation.” arXiv:2512.16853, 2025.
+9. E. Kim, A. Garg, K. Peng, and N. Garg. “Correlated Errors in Large Language Models.” *ICML*, 2025. arXiv:2506.07962.
+10. D. Kumar, S. Tayebati, D. Naik, R. Krishnan, and A. R. Trivedi. “VLM Judges Can Rank but Cannot Score: Task-Dependent Uncertainty in Multimodal Evaluation.” arXiv:2604.25235, 2026.
+11. H. S. Seung, M. Opper, and H. Sompolinsky. “Query by Committee.” *Proceedings of the Fifth Annual Workshop on Computational Learning Theory*, 1992, pp. 287–294.
+12. J. Kossen, S. Farquhar, Y. Gal, and T. Rainforth. “Active Testing: Sample-Efficient Model Evaluation.” *ICML*, 2021, pp. 5753–5763.
+13. J. Kossen, S. Farquhar, Y. Gal, and T. Rainforth. “Active Surrogate Estimators: An Active Learning Approach to Label-Efficient Model Evaluation.” *NeurIPS*, 2022. arXiv:2202.06881.
+14. J. Ruan, X. Pu, M. Gao, X. Wan, and Y. Zhu. “Better than Random: Reliable NLG Human Evaluation with Constrained Active Sampling.” *AAAI*, 2024, pp. 18915–18923. doi:10.1609/aaai.v38i17.29857.
+15. A. Unell, N. Dullerud, N. Boneh, M. Jagadeesan, T. Hashimoto, N. Shah, and S. Koyejo. “Metric Match: A Subset Selection Approach to Evaluating LLM Judge Reliability.” arXiv:2606.15029, 2026.
+16. I. Chatzi, E. Straitouri, S. Thejaswi, and M. Gomez Rodriguez. “Prediction-Powered Ranking of Large Language Models.” arXiv:2402.17826, 2024.
+17. M. Gao, A. Sicilia, and W. Shi. “Which Metrics Save the Most Human Annotation? Prediction-Powered Evaluation and Meta-Evaluation.” arXiv:2608.26638, 2026.
+18. M. Chen, Z. Zhang, C. Zhao, M. Chen, W. Jiang, T. Jiang, J. Zhuo, Y. Tang, Q. Xiao, J. Zhang, and Q. Xu. “FailureAtlas: Mapping the Failure Landscape of T2I Models via Active Exploration.” arXiv:2509.21995, 2025.
+19. X. Yin, C. Xu, S. Mao, W. Guo, and W. Cai. “DefaultShift: Auditing Semantic Default Shift in Accelerated Text-to-Image Models.” arXiv:2608.21784, 2026.
+20. S. Abdel Magid, G. Guo, E. Tureci, A. Dharmasiri, V. V. Ramaswamy, H. Pfister, and O. Russakovsky. “Bias at the End of the Score.” *CVPR*, 2026, pp. 24460–24470.
