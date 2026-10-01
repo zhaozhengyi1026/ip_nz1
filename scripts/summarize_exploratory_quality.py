@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import json
+import re
 from pathlib import Path
 from atomic_availability import unavailable_reasons
 
@@ -25,6 +26,9 @@ def main():
               "measured_inference_seconds": sum(q["inference_seconds"] for q in scores),
               "load_seconds": artifact["load_seconds"],
               "minimum_answer_mass": min(q["yes_no_total_probability_mass"] for q in scores),
+              "nonbinary_first_word_answers": sum(not bool(re.match(
+                  r"^(yes|no)\b", q["generated_text"].strip(), re.I)) for q in scores),
+              "answers_below_mass_0_5": sum(q["yes_no_total_probability_mass"] < 0.5 for q in scores),
               "unavailable_reason_counts": dict(reasons),
               "availability_threshold_sensitivity": {
                   str(threshold): sum(bool(unavailable_reasons(row, threshold)) for row in rows)
