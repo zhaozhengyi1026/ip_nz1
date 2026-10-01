@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-01 — 重新提交任务 freeze 验证与产物校验工具
+
+- `627809` 通过 sacct 确认 Running；回收其 runtime-freeze，11 项来源核验通过，其中两项为先前确认的 CRLF/LF 等价。
+- 新增 `validate_exploratory_output.py`，核验 manifest hash（明确换行等价）、模型/revision、零 runtime failure、精确结果顺序/数量、身份字段和有限 [0,1] 概率；在 canary test Gemma holistic/atomic 各十条真实产物上执行通过。
+- 该工具为基本产物完整性检查，尚不代替 atomic frozen-question mapping/覆盖审计或评分质量分析。全量任务仍等待运行，未产生可报告方法效果。
+
 ## 2026-10-01 — 输入差异确认为换行格式
 
 - 远端实际运行 `compare_input_serialization.py`：manifest 与 questions 两份结构化内容均完全相等。manifest 远端 60,859 bytes/401 LF，本地 61,260 bytes/401 CRLF；questions 远端 3,035,033 bytes/62,868 LF，本地 3,097,901 bytes/62,868 CRLF，差值精确等于 CR 字节数。
