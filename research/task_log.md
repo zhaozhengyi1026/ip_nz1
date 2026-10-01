@@ -1,5 +1,21 @@
 # 项目任务记录
 
+## 2026-10-02 — 探索指标及 paired bootstrap 首轮完成
+
+- 72 组冻结选样完成指标评估；18 组对照均完成 2000 次 prompt-cluster paired bootstrap（seed 6910），写入独立 exploratory aggregate CSV/JSON，未覆盖 formal 结果。
+- 全池 10%/20% 预算下，原子 call-control 相比额外整体评分的大误差召回分别高 4.36/5.48 个百分点，未校正多重比较的区间为 [1.04,7.93]/[1.23,9.95]。5% 区间触及零；seen 子集全部跨零，不能泛化为所有场景稳定优势。
+- Gemma 替换后端在全池 10%/20% 的召回低于 Qwen；heldout 后端差异区间全部跨零。真实成本并不匹配：额外整体两路合计 506.78 秒，Qwen atomic 877.85 秒，Gemma atomic 1687.32 秒，暂不声明等 GPU 时间优势。
+- 新增 `research/exploratory_compute_robustness_results_v1.md`，明确 post-reveal 性质、缺失回退、原正式校准保留与待补敏感性；回归 123/123 通过，临时目录位于仓库 Temp。
+- 尚需独立冻结核验、identity 校准及 common-available 子集敏感性、逐图成本、专项新测试及论文整合；无需用户当前操作，不再提交重复 GPU 推理任务。
+
+## 2026-10-02 — 全量回收完成与探索选样冻结
+
+- rsync session `96341` 已正常结束（exit 0），三份测试 JSON 均已回收；不需要重新运行 GPU 推理。
+- 最后一份 Qwen alternative holistic 完成 2600 行身份、revision、manifest 和概率校验：SHA `03656bc2...5db4c8`，0 runtime failures，所有回答首词为 Yes/No，最低 answer mass 0.999999881。
+- 该路线实测 2600 visual calls、2,568,232 input tokens、推理 233.10 秒、加载 11.25 秒；应用冻结开发映射生成 CSV SHA `140f3a4a...ff913a`，未读取测试标签。
+- 新增探索选样构建器：计算成本对照保留原正式 Qwen atomic 校准，后端对照使用各自新增开发校准；原正式 discrepancy 保留原 selector 的失败分层，不将空值伪造为分数。已生成 2600 行探索特征和 72 组选样冻结，paired unavailable 378。产物暂存仓库 Temp，明确 post-reveal 探索性质，未冒充新盲测。
+- 下一节点：验证冻结来源后进行效果评估、paired prompt bootstrap、实际成本与校准敏感性分析；项目尚未完成。
+
 ## 2026-10-02 — 两原子后端测试核验与可用性/成本
 
 - Gemma test atomic 2600 行完整题目覆盖/身份/概率映射核验通过，SHA `b38b60f2...8a54e31`，0 runtime failure。10462 visual calls、3009066 input tokens、推理 1687.32 秒。
