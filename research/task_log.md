@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-02 — Gemma 测试整体校准应用
+
+- rsync session `96341` 仍运行，当前接收 atomic，未以无新输出当作进程终止。
+- 新增 `apply_exploratory_calibration.py`，只加载模型输出和开发映射，对 unavailable atomic 显式留空，拒绝重复 ID/非法分数/runtime failures，exclusive create 防止覆盖。
+- 已将 Gemma test holistic 2600 行用冻结开发映射转换，未读取任何测试标签；calibration SHA `cb730bf6...0a8aa65`，生成 CSV SHA `a34098df...1e05ab0`。暂存 Temp，后续构建选择信号并冻结选样 ID 后再执行标签评测。
+
 ## 2026-10-02 — 同一传输恢复进展与测试 Gemma holistic 核验
 
 - 持续观察 session `96341`，远端 rsync 进程确认存活；未根据短暂无输出重启。随后第一份 4,877,260-byte Gemma test holistic 完成接收，当前继续同一 session 接收 atomic。
