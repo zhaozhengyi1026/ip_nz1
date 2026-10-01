@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-02 — 两路 verification 开发整体校准完成
+
+- 同一 `628291` 最新 sacct 确认 Running、elapsed 5:22，开发 atomic 257/400；question-generation unavailable 仍显式保留，未当运行故障处理。
+- rsync session `97706` 正常完成（1,494,960 bytes），回收 Qwen/Gemma verification holistic 各 400 行；完整身份/manifest/revision/概率检查通过，SHA 分别 `be517fe4...7a1964c` / `d786d7dc...9f6172b`。无 runtime failures、非二元首词或 mass<0.5，最低 mass 0.999999762/0.999999344。
+- 按固定开发 400 标签各拟合 isotonic，fit_rows=400、unavailable=0，新增 receipt 含模型/revision/评分类型/模板通道绑定；未读取测试标签。两路实测 inference 33.98/39.18 秒，input tokens 380186/138103，仅开发成本，暂不外推测试成本。
+- 新增 `resource_template_signals.py`：固定六评分范围、两/四调用 paired eligibility、原正式 atomic compute 校准与 wrapper 后端校准独立、union fallback 不影响可用 compute。五个专项测试覆盖目标保留、三题边界、wrapper 缺失、unrestricted 对照及非法值。
+- 完整回归 145/145 通过，临时数据和校准产物仍在仓库 Temp；下一步回收开发 atomic 并按完整题集校验后拟合，随后等待测试三路完成及冻结选样。
+
 ## 2026-10-02 — 全量来源核验与校准通道绑定
 
 - 同一生产任务 `628291` 最新 sacct 确认 Running、elapsed 2:55；当前开发 holistic 日志 153/400。继续观察原任务，不重启或提交重复推理。
