@@ -68,6 +68,7 @@ scores used by the second panel.
 
 Choose one primary category and zero or more secondary categories:
 
+- `no_clear_failure`: the image reasonably satisfies the prompt and the reviewer sees no clear error; secondary categories must be empty and severity, locality, and pixel verifiability are recorded as `not_applicable`;
 - `count_or_cardinality`: wrong number of entities or repeated objects;
 - `attribute_binding`: attribute attached to the wrong entity;
 - `spatial_relation`: incorrect relative position, containment, or direction;
@@ -78,12 +79,16 @@ Choose one primary category and zero or more secondary categories:
 - `global_scene`: broad scene or subject mismatch;
 - `style_or_rendering`: requested medium, style, lighting, or rendering property fails;
 - `prompt_ambiguity`: the prompt reasonably admits the produced interpretation;
-- `human_label_questionable`: displayed human score appears inconsistent with the image;
 - `other`: none of the fixed categories fits, with a required note.
 
 Also record `severity` (`minor`, `material`, `catastrophic`), `locality`
 (`local`, `distributed`, `global`), and whether the failure is clearly
 pixel-verifiable (`yes`, `no`, `uncertain`).
+
+After the blind visual judgment is locked and the benchmark reference score is
+revealed, separately record `reference_score_questionable` (`yes`, `no`, or
+`uncertain`). This is not a visual failure category because the reviewer cannot
+assess the reference score before reveal.
 
 ## Reliability and reporting
 

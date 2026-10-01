@@ -222,8 +222,9 @@ These are hypotheses and limitations, not formally isolated causal findings.
 - Atomic backend overlap with holistic judge A.
 - Prompt-generation failures and lower-bound timing.
 - No prereveal matched-cost third-judge baseline.
-- Exploratory failure-case taxonomy pending; it must not be presented as
-  confirmatory evidence.
+- Exploratory 64-case review completed by one reviewer: 39/64 visible failures,
+  25/64 no clear failure, and 25/64 reference scores judged unreasonable. It
+  must not be presented as confirmatory evidence or a replacement gold label.
 
 ## 8. Conclusion
 
@@ -234,4 +235,3 @@ signal alone. Limited human review should therefore be allocated using
 validated acquisition objectives rather than treating consensus as evidence
 of safety, and proposed audit signals should be compared against their
 strongest component as well as disagreement and random review.
-

@@ -10,6 +10,7 @@ FIELDS = [
     "review_order", "sample_id", "stratum", "experiment_pool", "generator",
     "reviewer_id", "primary_category", "secondary_categories", "severity",
     "locality", "pixel_verifiable", "blind_visual_note", "revealed_mechanistic_note",
+    "reference_score_questionable",
 ]
 
 
@@ -39,7 +40,7 @@ class SummarizeFailureReviewTests(unittest.TestCase):
         rows = []
         metadata = [("1","a","common","seen","g1"),("2","b","disagreement","held","g2"),("3","c","false_positive","seen","g1")]
         for meta, category, severity in zip(metadata, categories, severities):
-            rows.append([*meta, reviewer, category, "", severity, "local", "yes", "note", "mechanism"])
+            rows.append([*meta, reviewer, category, "", severity, "local", "yes", "note", "mechanism", "uncertain"])
         self._write(path, FIELDS, rows); return path
 
     def test_one_reviewer_aggregate_contains_no_rows(self):
@@ -48,6 +49,7 @@ class SummarizeFailureReviewTests(unittest.TestCase):
         self.assertEqual(result["reviewer_count"], 1)
         self.assertIsNone(result["inter_reviewer_reliability"])
         self.assertEqual(result["per_reviewer"][0]["primary_category_counts"]["global_scene"], 2)
+        self.assertEqual(result["per_reviewer"][0]["reference_score_questionable_counts"]["uncertain"], 3)
         self.assertNotIn("sample_id", str(result))
 
     def test_two_reviewers_compute_reliability(self):
@@ -58,6 +60,22 @@ class SummarizeFailureReviewTests(unittest.TestCase):
         self.assertAlmostEqual(reliability["severity_raw_agreement"], 2/3)
         self.assertIsNotNone(reliability["primary_cohen_kappa"])
         self.assertIsNotNone(reliability["severity_weighted_kappa"])
+
+    def test_no_clear_failure_uses_not_applicable_fields(self):
+        path = self.annotations("none.csv", "r1", ["no_clear_failure", "global_scene", "other"], ["not_applicable", "material", "minor"])
+        with path.open(encoding="utf-8") as handle:
+            rows = list(csv.DictReader(handle))
+        rows[0]["locality"] = "not_applicable"
+        rows[0]["pixel_verifiable"] = "not_applicable"
+        with path.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=FIELDS); writer.writeheader(); writer.writerows(rows)
+        validated = validate(self.reference, path)
+        self.assertEqual(validated[0]["primary_category"], "no_clear_failure")
+        rows[0]["severity"] = "minor"
+        with path.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=FIELDS); writer.writeheader(); writer.writerows(rows)
+        with self.assertRaisesRegex(ValueError, "no_clear_failure"):
+            validate(self.reference, path)
 
     def test_rejects_incomplete_and_invalid_annotations(self):
         path = self.annotations("bad.csv", "r1", ["not_a_category","global_scene","global_scene"], ["minor","material","catastrophic"])

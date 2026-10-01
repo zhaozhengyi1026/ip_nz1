@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "analysis_status": "exploratory_post_reveal",
+  "contains_row_level_data": false,
+  "reviewer_count": 1,
+  "per_reviewer": [
+    {
+      "reviewer_id": "zzy",
+      "rows": 64,
+      "primary_category_counts": {
+        "action_or_interaction": 4,
+        "attribute_binding": 1,
+        "count_or_cardinality": 1,
+        "fine_grained_entity": 6,
+        "global_scene": 14,
+        "no_clear_failure": 25,
+        "other": 2,
+        "prompt_ambiguity": 1,
+        "spatial_relation": 3,
+        "style_or_rendering": 2,
+        "text_or_symbol": 5
+      },
+      "severity_counts": {
+        "catastrophic": 22,
+        "material": 13,
+        "minor": 4,
+        "not_applicable": 25
+      },
+      "locality_counts": {
+        "distributed": 7,
+        "global": 25,
+        "local": 7,
+        "not_applicable": 25
+      },
+      "pixel_verifiable_counts": {
+        "no": 1,
+        "not_applicable": 25,
+        "uncertain": 1,
+        "yes": 37
+      },
+      "reference_score_questionable_counts": {
+        "no": 34,
+        "uncertain": 5,
+        "yes": 25
+      },
+      "category_by_stratum": {
+        "common_error_missed_by_disagreement": {
+          "action_or_interaction": 3,
+          "fine_grained_entity": 1,
+          "global_scene": 7,
+          "no_clear_failure": 8,
+          "text_or_symbol": 1
+        },
+        "disagreement_true_positive": {
+          "action_or_interaction": 1,
+          "fine_grained_entity": 1,
+          "global_scene": 4,
+          "no_clear_failure": 9,
+          "spatial_relation": 1,
+          "style_or_rendering": 1,
+          "text_or_symbol": 3
+        },
+        "discrepancy_false_positive": {
+          "attribute_binding": 1,
+          "count_or_cardinality": 1,
+          "fine_grained_entity": 3,
+          "global_scene": 2,
+          "no_clear_failure": 7,
+          "other": 2,
+          "prompt_ambiguity": 1,
+          "spatial_relation": 1,
+          "style_or_rendering": 1,
+          "text_or_symbol": 1
+        },
+        "discrepancy_unique_true_positive": {
+          "fine_grained_entity": 1,
+          "global_scene": 1,
+          "no_clear_failure": 1,
+          "spatial_relation": 1
+        }
+      },
+      "category_by_pool": {
+        "test_heldout_generator": {
+          "action_or_interaction": 1,
+          "fine_grained_entity": 1,
+          "global_scene": 4,
+          "no_clear_failure": 7,
+          "spatial_relation": 1,
+          "style_or_rendering": 1,
+          "text_or_symbol": 3
+        },
+        "test_seen_generators": {
+          "action_or_interaction": 3,
+          "attribute_binding": 1,
+          "count_or_cardinality": 1,
+          "fine_grained_entity": 5,
+          "global_scene": 10,
+          "no_clear_failure": 18,
+          "other": 2,
+          "prompt_ambiguity": 1,
+          "spatial_relation": 2,
+          "style_or_rendering": 1,
+          "text_or_symbol": 2
+        }
+      },
+      "reference_score_questionable_by_stratum": {
+        "common_error_missed_by_disagreement": {
+          "no": 8,
+          "uncertain": 1,
+          "yes": 11
+        },
+        "disagreement_true_positive": {
+          "no": 16,
+          "yes": 4
+        },
+        "discrepancy_false_positive": {
+          "no": 9,
+          "uncertain": 4,
+          "yes": 7
+        },
+        "discrepancy_unique_true_positive": {
+          "no": 1,
+          "yes": 3
+        }
+      },
+      "reference_score_questionable_by_pool": {
+        "test_heldout_generator": {
+          "no": 8,
+          "uncertain": 1,
+          "yes": 9
+        },
+        "test_seen_generators": {
+          "no": 26,
+          "uncertain": 4,
+          "yes": 16
+        }
+      }
+    }
+  ],
+  "inter_reviewer_reliability": null
+}

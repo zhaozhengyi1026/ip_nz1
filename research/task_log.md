@@ -1,5 +1,42 @@
 # 项目任务记录
 
+## 2026-10-01 — 64-case 人工盲审完成、校验与论文整合
+
+- 收到审阅者 `zzy` 导出的 `failure_review_annotations_hidden_labels.csv`，与冻结私有参考清单执行严格校验：`64/64` 行完整覆盖，sample ID、review order、stratum、pool、generator 与英文 taxonomy 全部一致；无重复、缺失或非法 `no_clear_failure/not_applicable` 组合。
+- 私有逐行标注归档为 `research/artifacts/evalmuse_test_2600_failure_review_annotations_zzy.csv`；生成不含 sample ID 和自由文本的聚合摘要 `evalmuse_test_2600_failure_review_summary.json`。汇总器新增参考评分合理性总体、按 stratum 和按 pool 计数。
+- 主要探索性结果：`39/64`（60.9%）存在清晰可见错误，`25/64`（39.1%）无明显错误；可见错误中 catastrophic/material/minor 为 `22/13/4`，`37/39` 可直接由像素验证。参考分被判合理/不确定/不合理为 `34/5/25`。
+- 分层结果：common-error `12/20` 可见失败、`11/20` 参考分不合理；disagreement-TP `11/20` 与 `4/20`；discrepancy-only TP `3/4` 与 `3/4`；nominal discrepancy-FP `13/20` 与 `7/20`。后者不改变冻结 formal precision，而提示部分 apparent false positive 可能含构念错配或参考分噪声。
+- 新增 `research/exploratory_failure_review_results_v1.md`，并将探索性结果写入 `manuscript_v0.md` 与 `paper_outline_v1.md`；所有文字明确限制为单审阅者、post-reveal、分层抽样、不可替代 gold label。
+- 新增确定性绘图脚本 `scripts/plot_failure_review_summary.py` 与 `research/figures/failure_review_by_stratum.png`；首版经视觉检查发现底注重叠，调整边距后重绘并再次确认无重叠。
+- 为使全套测试在当前环境可运行，将 `run_atomic_smoke.py` 的 GPU/Transformers 依赖改为仅在真正启动推理时延迟导入，并新增本地 `tests` package 标记以消除外部同名包冲突；推理路径不变。最终 `114/114` 测试通过，相关脚本 `py_compile` 和 `git diff --check` 通过。
+
+## 2026-09-30 — 盲审页面增加中英文显示切换
+
+- 修改 `research/artifacts/evalmuse_test_2600_failure_review_hidden_labels.html`，新增“中文版 / English”切换按钮；语言偏好保存在浏览器 localStorage 中。
+- 根据人工使用反馈，将语言按钮从右下角悬浮位置移至顶部操作区“重置”按钮右侧，并复用 `.btn` 样式，使其外观与“重置”完全一致。
+- 根据盲审可用性反馈，为全部错误 taxonomy 增加括号内定义，并新增英文编码 `no_clear_failure`。选择“无明显错误”时，页面自动清空并禁用次要错误，将严重程度、错误范围和像素可验证性写为 `not_applicable`；汇总校验器同步验证这一组合，避免将“无错”误判为漏填。
+- 页面增加“可从像素验证”的就地说明：仅凭提示词与可见像素即可判断，不依赖外部知识、隐藏意图或主观偏好；中文版只翻译显示，CSV 继续保留英文编码。
+- 根据非专业审阅者反馈，将盲审页面改为逐项白话说明：解释审阅编号、主要/次要问题、严重程度、问题范围、视觉备注、像素可验证性、三个 0–1 分数、入选原因和评分后备注，并为备注提供可照写的例句。原始 `common_error_missed_by_disagreement` 等研究标签不再直接展示，而是转换成完整的自然语言说明。
+- “保存第一步判断并显示机器评分”现在会真正锁定评分揭示前的表单，避免审阅者看到机器与参考分数后回改首次判断；进入下一张图片时自动解除锁定。英文 CSV schema 与 taxonomy 编码不变。
+- 新增页面脚本静态检查通过（两个脚本均可编译，关键白话说明与锁定函数存在）；failure-review 汇总器 `4/4` 测试通过。
+- 继续修正三项人工使用问题：审阅编号明确为仅首张填写并由 localStorage 自动沿用；将无法在揭示前判断的 `human_label_questionable` 从视觉错误 taxonomy 删除，改为揭示参考分后单独记录英文列 `reference_score_questionable`（yes/no/uncertain）；“其他问题”自动隐藏与当前主要问题相同的类别，杜绝重复标注。
+- 页面、UI 生成器、协议、CSV 汇总校验器和测试 fixture 已同步。既有浏览器内未带新列的草稿会迁移为 `uncertain`；页面脚本检查通过，Python 编译通过，failure-review 测试 `4/4` 通过。
+- 为盲审页面全部 `64/64` 条英文 prompt 增加逐条人工核对的中文翻译；页面按固定 review order 映射，英文原文保留在上方，中文译文显示在其下方。翻译仅属于 DOM 显示层，不改 CASES 数据、localStorage 标注或英文 CSV。
+- 独立脚本检查确认两个页面脚本均可编译、翻译数组恰为 64 条且渲染函数存在；临时检查文件随后从仓库 `Temp` 删除。
+- 修复盲审页面刷新后看似丢失记录的问题：启动时不再强制回到第 1 张，而是根据 localStorage 中的完成记录定位第一张未完成图片；若 64 张均完成则直接进入导出页面。
+- 新增当前图片草稿自动保存：审阅编号、错误类型、三项判断、两段备注、参考分存疑选择以及是否已经揭示评分均写入独立 draft key。刷新后恢复同一图片和揭示状态；完成“保存本张”后删除该草稿。这样既保留已完成记录，也保留尚未进入下一张的当前输入。
+- 刷新恢复页面脚本静态检查通过，Python 编译通过，failure-review 汇总测试 `4/4` 通过。
+- 根据审阅交互反馈，“保存本张，查看下一张”后右侧表单自动回到顶部；窄屏设备同时将表单区域平滑滚入视口，避免每张图手动上划。
+- 将揭示后的问题改为“你觉得参考评分合理吗？”，三个选项直接显示为“合理 / 不确定 / 不合理”。为保持历史兼容，内部英文编码及 CSV 列不变：旧 `no`（不存疑）对应“合理”，`uncertain` 对应“不确定”，旧 `yes`（存疑）对应“不合理”；既有完成记录和草稿均可继续使用。
+- 页面脚本、UI 生成器和兼容 value 访问层检查通过，Python 编译通过，failure-review 测试 `4/4` 通过。
+- 按普通审阅者的信息层级反馈重做右侧表单字号：问题标题改为 16px 粗体并取消全大写/宽字距，答案选项统一为 14px，辅助解释降为 12px 浅色；当前私有 HTML 与 UI 生成器同步。`frontend-design` 规范用于确保问题、操作与说明各自只承担一个清晰层级。
+- CSS 静态检查、生成器 `py_compile` 与 `git diff --check` 均通过。
+- 强化参考评分合理性选项的选中态：三个框中任一项被选中后使用深黑背景、白色粗体文字和深黑边框；该规则以 `#referenceQuestionable` 限定，不影响其他题目的青色选中态。当前页面与生成器同步。
+- 新增顶部“重新评上一张”操作，区别于会清空全部数据的“清空重来”。进入上一张时暂存当前图片草稿并载入上一张已保存答案；重新揭示评分并保存后，自动返回原图片并恢复草稿。全部 64 张完成后的导出页也可通过一次 reload 定位回最后一张进行修改。
+- 重新评导航、saved-answer 回填、edit-target reload 与草稿返回路径的脚本静态检查通过，`git diff --check` 通过。该交互遵循 `frontend-design` 的单一职责命名，避免把改单张与全量重置混为一谈。
+- 中文仅作用于界面文本显示，明确排除提示词正文；表单控件的英文 `value`、已有标注状态、字段名和 CSV 导出逻辑均未修改，因此 `failure_review_annotations_hidden_labels.csv` 继续输出英文分类值。
+- 已通过独立 Node 语法与静态不变量检查：`language_script_syntax=ok`、英文 taxonomy value 存在、CSV 仍读取英文表单 value、切换控件存在。验证脚本仅置于仓库 `Temp`，检查后删除。
+
 ## 2026-09-30 — 全文论文初稿 v0
 
 - 将 `paper_outline_v1.md` 展开为 `research/manuscript_v0.md`，形成 abstract、introduction、related work、problem formulation、experimental design、results、discussion、limitations、conclusion 和 working references 的完整正文骨架。

@@ -13,17 +13,20 @@ import time
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-import torch
-import transformers
-from PIL import Image
-from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
-
-
 DEFAULT_MODEL = "Qwen/Qwen3-VL-8B-Instruct"
 DEFAULT_REVISION = "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
 YES_VARIANTS = ("Yes", " yes", "YES")
 NO_VARIANTS = ("No", " no", "NO")
 QUESTION_TEMPLATE = "Answer the following question about the image. Answer Yes or No. {question}"
+
+
+def load_runtime_dependencies() -> None:
+    """Import GPU/model dependencies only when inference is actually launched."""
+    global torch, transformers, Image, AutoProcessor, Qwen3VLForConditionalGeneration
+    import torch
+    import transformers
+    from PIL import Image
+    from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
 
 
 def file_sha256(path: Path) -> str:
@@ -156,6 +159,7 @@ def score_question(
 
 
 def main() -> None:
+    load_runtime_dependencies()
     args = parse_args()
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required")

@@ -21,12 +21,14 @@ REQUIRED_FIELDS = {
     "review_order", "sample_id", "stratum", "experiment_pool", "generator",
     "reviewer_id", "primary_category", "secondary_categories", "severity",
     "locality", "pixel_verifiable", "blind_visual_note", "revealed_mechanistic_note",
+    "reference_score_questionable",
 }
 ALLOWED = {
     "primary_category": set(CATEGORIES),
-    "severity": {"minor", "material", "catastrophic"},
-    "locality": {"local", "distributed", "global"},
-    "pixel_verifiable": {"yes", "no", "uncertain"},
+    "severity": {"minor", "material", "catastrophic", "not_applicable"},
+    "locality": {"local", "distributed", "global", "not_applicable"},
+    "pixel_verifiable": {"yes", "no", "uncertain", "not_applicable"},
+    "reference_score_questionable": {"yes", "no", "uncertain"},
 }
 
 
@@ -66,6 +68,12 @@ def validate(reference_path: Path, annotation_path: Path) -> list[dict[str, str]
         secondaries = [value for value in row["secondary_categories"].split("|") if value]
         if len(secondaries) != len(set(secondaries)) or not set(secondaries) <= set(CATEGORIES):
             raise ValueError(f"invalid secondary_categories for {sample_id}")
+        is_no_failure = row["primary_category"] == "no_clear_failure"
+        auxiliary = (row["severity"], row["locality"], row["pixel_verifiable"])
+        if is_no_failure and (secondaries or auxiliary != ("not_applicable",) * 3):
+            raise ValueError(f"no_clear_failure must use empty secondaries and not_applicable fields for {sample_id}")
+        if not is_no_failure and "not_applicable" in auxiliary:
+            raise ValueError(f"not_applicable is only valid with no_clear_failure for {sample_id}")
     return sorted(annotations, key=lambda row: int(row["review_order"]))
 
 
@@ -108,8 +116,11 @@ def summarize(reference_path: Path, annotation_paths: list[Path]) -> dict:
             "severity_counts": dict(sorted(Counter(r["severity"] for r in rows).items())),
             "locality_counts": dict(sorted(Counter(r["locality"] for r in rows).items())),
             "pixel_verifiable_counts": dict(sorted(Counter(r["pixel_verifiable"] for r in rows).items())),
+            "reference_score_questionable_counts": dict(sorted(Counter(r["reference_score_questionable"] for r in rows).items())),
             "category_by_stratum": cross_counts(rows, "stratum", "primary_category"),
             "category_by_pool": cross_counts(rows, "experiment_pool", "primary_category"),
+            "reference_score_questionable_by_stratum": cross_counts(rows, "stratum", "reference_score_questionable"),
+            "reference_score_questionable_by_pool": cross_counts(rows, "experiment_pool", "reference_score_questionable"),
         })
     reliability = None
     if len(reviews) == 2:
@@ -120,7 +131,7 @@ def summarize(reference_path: Path, annotation_paths: list[Path]) -> dict:
             "primary_raw_agreement": sum(left[i]["primary_category"] == right[i]["primary_category"] for i in ids)/len(ids),
             "primary_cohen_kappa": cohen_kappa([left[i]["primary_category"] for i in ids], [right[i]["primary_category"] for i in ids], CATEGORIES),
             "severity_raw_agreement": sum(left[i]["severity"] == right[i]["severity"] for i in ids)/len(ids),
-            "severity_weighted_kappa": cohen_kappa([left[i]["severity"] for i in ids], [right[i]["severity"] for i in ids], ["minor","material","catastrophic"], "linear"),
+            "severity_weighted_kappa": cohen_kappa([left[i]["severity"] for i in ids], [right[i]["severity"] for i in ids], ["not_applicable","minor","material","catastrophic"], "linear"),
         }
     elif len(reviews) > 2:
         raise ValueError("this version supports one or two reviewers")

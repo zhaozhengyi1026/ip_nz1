@@ -4,9 +4,9 @@ Zhengyi Zhao
 
 Draft v0 — 2026-09-30
 
-> This draft is grounded in the frozen formal-test artifacts. The failure-case
-> section remains intentionally incomplete until the registered 64-case blind
-> review is finished. Citations and venue formatting require a final pass.
+> This draft is grounded in the frozen formal-test artifacts. The 64-case
+> failure review is included only as a post-reveal exploratory analysis.
+> Citations and venue formatting require a final pass.
 
 ## Abstract
 
@@ -365,10 +365,26 @@ specify a way to achieve it.
 
 ### 5.6 Exploratory failure-case review
 
-Pending completion of the frozen 64-case blind review. This section will report
-only aggregate category counts by stratum and pool, plus reviewer reliability
-if a second independent annotation is available. It will not alter the formal
-method ranking.
+One reviewer completed all 64 frozen cases, with exact coverage and taxonomy
+validation. The sample was deliberately stratified and is not a prevalence
+sample. Overall, 39/64 cases (60.9%) had a clear visible prompt--image failure,
+while 25/64 (39.1%) were marked `no_clear_failure`. Among the 39 visible
+failures, 22 were catastrophic, 13 material, and 4 minor; 37/39 were judged
+directly pixel-verifiable. The largest primary categories were global-scene
+failure (14), fine-grained entity failure (6), text or symbol failure (5), and
+action or interaction failure (4).
+
+Visible failures occurred in 12/20 common errors missed by disagreement, 11/20
+disagreement true positives, 3/4 discrepancy-unique true positives, and 13/20
+nominal discrepancy false positives. After score reveal, the reviewer judged
+25/64 benchmark reference scores unreasonable and 5/64 uncertain. In the
+nominal discrepancy-false-positive stratum, 7/20 reference scores were judged
+unreasonable and 4/20 uncertain. These observations do not replace the frozen
+human labels or change formal precision. They suggest that some apparent false
+positives can arise from construct mismatch or reference-score noise, which is
+precisely why high-risk items still require human inspection. With one reviewer
+and no adjudication, the taxonomy and reference-score judgments remain
+exploratory.
 
 ## 6. Discussion
 
@@ -417,8 +433,9 @@ claims.
 
 The human scores are existing multi-rater dataset labels, so “10% budget” means
 offline access to 10% of image-level aggregate labels, not one new annotation
-operation per image. The 64-case failure review is exploratory and, if performed
-by one reviewer, cannot establish a new multi-rater taxonomy or gold standard.
+operation per image. The 64-case failure review is exploratory and was performed
+by one reviewer; it cannot establish a new multi-rater taxonomy or replacement
+gold standard.
 
 Finally, the public code and metadata licenses do not necessarily grant
 redistribution rights for every generated image. Reproduction therefore
@@ -459,4 +476,3 @@ reproducible negative result, not a universal solution to evaluator drift.
 18. Chen et al. FailureAtlas: Actively Discovering T2I Failure Slices. 2025.
 19. Yin et al. DefaultShift: Auditing Semantic Default Shift in Accelerated Text-to-Image Models. arXiv:2608.21784, 2026.
 20. Abdel Magid et al. Bias at the End of the Score. CVPR 2026.
-

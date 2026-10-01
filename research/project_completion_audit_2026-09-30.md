@@ -46,10 +46,10 @@ manual review, full manuscript, and final reproducibility audit remain open.
 | Main figures | Verified | Two deterministic PNGs, visual inspection, stable hashes | Formal bootstrap intervals remain in tables/report rather than the budget curve. |
 | Negative-result reporting | Verified | Combined fails to beat discrepancy; report and paper outline state this directly | Must preserve this wording in the full manuscript. |
 | Post-result novelty search | Current as of 2026-09-30 | `literature_update_2026-09-30.md` | Repeat immediately before submission; arXiv:2609.22512 is the closest conceptual threat. |
-| Paper structure | Implemented | `paper_outline_v1.md` | Full prose manuscript, bibliography and final formatting remain open. |
-| Automated tests | Verified | 113/113 tests at this snapshot, repository-local TEMP/MPL cache | Must rerun after annotations and final report edits. |
-| Failure-case protocol/UI | Verified | Frozen 64-case deterministic sample, local blind UI, validation/summarization CLI | Actual human annotations are pending. |
-| Failure-case findings | Not yet achieved | No annotation export exists | Requires completion of the 64-case blind pass; single reviewer must be disclosed as exploratory. |
+| Paper structure | Implemented | `paper_outline_v1.md`; `manuscript_v0.md`, including exploratory review results | Bibliography, reproducibility appendix and final venue formatting remain open. |
+| Automated tests | Verified | 114/114 tests on 2026-10-01, repository-local TEMP/MPL cache | Rerun after final reproducibility edits. |
+| Failure-case protocol/UI | Verified | Frozen 64-case deterministic sample, completed local blind pass, validation/summarization CLI | One reviewer only; no reliability estimate or adjudication. |
+| Failure-case findings | Verified as exploratory | 64/64 validated annotations; aggregate JSON, report and deterministic figure | Deliberately stratified sample; cannot estimate dataset prevalence or replace the frozen labels. |
 | Final reproducibility audit | Not yet achieved | Individual gates exist | Requires clean-clone or fresh-directory rebuild of aggregate tables/figures and a final tracked-artifact hash audit. |
 
 ## Planned items deliberately omitted from the formal claim
@@ -71,11 +71,7 @@ manual review, full manuscript, and final reproducibility audit remain open.
 
 ## Exit criteria still open
 
-1. Complete and validate the 64-case exploratory blind review.
-2. Produce aggregate failure-category tables/figure and add a clearly limited
-   interpretation to the report.
-3. Turn the outline into a full manuscript with citations and reproducibility
-   appendix.
-4. Run a final clean reproduction and leakage/hash audit, then update this
+1. Complete the bibliography, citation pass, and reproducibility appendix for
+   the full manuscript.
+2. Run a final clean reproduction and leakage/hash audit, then update this
    matrix with terminal evidence.
-
