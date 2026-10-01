@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-01 — 冻结输入的小样本准备工具
+
+- 新增 `scripts/prepare_exploratory_canary.py`：按固定 SHA-256(sample ID) 顺序选十行，同步筛选原子 questions records/failures，拒绝带标签/分数字段、重复 ID、源问题集合不一致和覆盖已有输出。
+- 在仓库 Temp 中实际生成 test/development 各十行输入：test 十组问题成功；development 九组成功、一组保留既有生成失败，可用于检查 missing-question 路径。
+- 工具保存源输入、选中 manifest/questions 与实现哈希，不读取人工标签。GPU 验证仍待 VPN 连通；当前准备产物不代表模型已跑通。
+
 ## 2026-10-01 — 原子后端模型分派回归验证
 
 - 为新 Qwen/Gemma 入口增加无 GPU 的模拟加载测试，验证选择正确模型类、精确传递 revision/bfloat16/device 参数，以及未知模型在加载前被拒绝。
