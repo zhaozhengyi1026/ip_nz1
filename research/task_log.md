@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-01 — 替代整体提问推理入口实现
+
+- `run_holistic_smoke.py` 新增 `--question-template original|alternative`，默认 original；alternative 文本与探索方案一致，single/repeat/batch 三条路径均使用同一已选择模板。
+- 输出增加 template name 与 SHA-256，保留原 `question_template` 字段便于兼容现有读取器。每次 main 启动显式恢复所选模板，避免同进程重复调用残留状态。
+- Python 编译与 diff whitespace 检查通过。尚未在 GPU 上验证替代提问输出；Gemma 原子后端 runner 尚待实现，不能认为推理入口已全部完成。
+
 ## 2026-10-01 — 补充计算对照与原子后端实验方案 v1
 
 - 检查当前 holistic runner、正式 Slurm 脚本和开发校准实现：整体评分为确定性流程，原样重复提问不能提供有意义的新信息基线。

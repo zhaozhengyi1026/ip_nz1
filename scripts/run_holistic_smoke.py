@@ -32,6 +32,14 @@ QUESTION = (
     "attributes in the prompt below? Ignore purely aesthetic preference unless "
     "the prompt explicitly requests a style. Answer Yes or No. Prompt: {prompt}"
 )
+ORIGINAL_QUESTION = QUESTION
+ALTERNATIVE_QUESTION = (
+    "Compare the image with the description below. Does the image satisfy the "
+    "described objects, their counts, attributes, actions, and relationships? "
+    "Include requested text and style when present. Evaluate the complete "
+    "description rather than visual quality alone. Answer Yes or No. "
+    "Description: {prompt}"
+)
 
 
 def file_sha256(path: Path) -> str:
@@ -48,6 +56,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-new-tokens", type=int, default=8)
     parser.add_argument("--repeat-first", action="store_true")
     parser.add_argument("--batch-check-size", type=int, default=0)
+    parser.add_argument("--question-template", choices=("original", "alternative"), default="original")
     return parser.parse_args()
 
 
@@ -239,7 +248,9 @@ def load_model(model_id: str, revision: str) -> Any:
 
 
 def main() -> None:
+    global QUESTION
     args = parse_args()
+    QUESTION = ALTERNATIVE_QUESTION if args.question_template == "alternative" else ORIGINAL_QUESTION
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required for this smoke test")
     torch.manual_seed(0)
@@ -346,6 +357,8 @@ def main() -> None:
         "torch_version": torch.__version__,
         "transformers_version": transformers.__version__,
         "question_template": QUESTION,
+        "question_template_name": args.question_template,
+        "question_template_sha256": hashlib.sha256(QUESTION.encode("utf-8")).hexdigest(),
         "manifest_sha256": file_sha256(args.manifest),
         "answer_token_variants": variants,
         "yes_token_ids_deduplicated": yes_ids,
