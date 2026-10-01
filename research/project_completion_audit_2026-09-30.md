@@ -2,8 +2,10 @@
 
 This matrix evaluates the current repository against `plan.md`. “Implemented”
 means an artifact exists; “verified” additionally requires an appropriate gate,
-test, receipt, or external job record. The project is not complete while the
-manual review, full manuscript, and final reproducibility audit remain open.
+test, receipt, or external job record. The manual review, repository manuscript,
+and clean-clone audit are complete. The original plan's compute-fair comparison
+and robustness requirements remain incomplete; a bounded manuscript does not
+by itself satisfy those experimental requirements.
 
 ## Core research questions
 
@@ -71,6 +73,15 @@ manual review, full manuscript, and final reproducibility audit remain open.
 
 ## Exit criteria still open
 
-1. Select the target venue and convert the repository manuscript to that
+1. Resolve the mandatory cost-control gap in plan sections 1.1, 5.3, 6/E3,
+   and 8: measured cost accounting exists, but no matched-cost extra holistic
+   evaluation has been run. A post-reveal comparison must be frozen before its
+   new outputs are inspected and reported as exploratory. It cannot supply
+   prereveal formal evidence retroactively.
+2. Resolve the planned small-scale atomic backend/template/calibration
+   robustness checks (sections 5.1 and 6/E3), with the same exploratory status
+   for new runs. The optional learned predictor and external dataset do not
+   need to be implemented merely to complete the project.
+3. Select the target venue and convert the repository manuscript to that
    venue's current submission template. The bibliography, citation-coverage
    pass, and reproducibility statement are complete as of 2026-10-01.
