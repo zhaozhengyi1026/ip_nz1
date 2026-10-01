@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-01 — 全量 atomic 进度与冻结问题覆盖核验
+
+- `627809` sacct 确认 Running 约 5 分 20 秒；开发 Gemma atomic 日志到 140/400，已显示回答样本 runtime failures=0，预期 question-generation failure 保留。
+- 产物校验器新增 `--questions`，核验原始问题哈希、逐样本完整题目数量/顺序/所有冻结字段、expected-answer 概率映射与聚合均值，并拒绝空问题的伪造聚合值；开发/测试 canary 各十条实际产物均通过。
+- 补充概率与聚合有限性检查，避免 NaN 逃过差值校验。全量原子产物完成后必须使用该覆盖核验，不仅检查行数。
+
 ## 2026-10-01 — 开发整体产物核验与新增渠道校准
 
 - `627809` Running 约 3 分 39 秒；开发 Qwen/Gemma alternative holistic 均完成 400/0，经 rsync 回收并通过完整 manifest 顺序、身份、revision、概率范围校验。SHA 分别为 `41144cf5...ed5af2`、`4bf7f51b...50a74af`。
