@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-02 — 相近资源/原子回答措辞补充 canary 已启动
+
+- SSH 确认 VPN 可连接 slogin-01；最新 normal quota 为 1.03/160 GPU-hour，用户队列为空，刷新 savail 后存在空闲 normal GPU。
+- 固定 `exploratory_resource_template_protocol_v1.md`，不改正式结果：新增两路 holistic verification，将额外整体调用扩展为 0/2/4 层；四调用路线仅作为 closer-resource 对照，仍以实测时间判断，不预称 matched-time。新增 Qwen atomic answering-wrapper verification；保留原冻结 claim questions，不误称已检验问题生成模板变化。
+- 两 runner 默认 original 保持不变；新增模板来源、atomic template name/hash 输出及两项纯模板测试；全套 135/135 通过。
+- 使用 rsync 同步五份必要文件（13,580 bytes 实际增量），远端 bash -n 通过。提交 canary `628263`，随后 squeue 确認 Running/dgx-25；development/test 各固定十图、单 GPU、1 小时上限。尚无完整质量结果，未提交全量。
+- 下一门槛：回收该 canary 的完整结果和日志来源哈希，核验二元回答/mass/失败/题目覆盖，再决定是否全量运行；任务保持进行中。
+
 ## 2026-10-02 — 108 对敏感性置信区间完成
 
 - 新增充分统计量 paired prompt bootstrap，在固定选样下使用与原实现一致的 Python RNG cluster draws，缓存抽样、矩阵聚合加速；108 对各 2000 次全部完成，保存独立 exploratory JSON。

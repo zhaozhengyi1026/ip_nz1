@@ -12,12 +12,16 @@ import platform
 import time
 from pathlib import Path, PurePosixPath
 from typing import Any
+try:
+    from .exploratory_prompt_templates import ATOMIC_ORIGINAL, ATOMIC_VERIFICATION
+except ImportError:
+    from exploratory_prompt_templates import ATOMIC_ORIGINAL, ATOMIC_VERIFICATION
 
 DEFAULT_MODEL = "Qwen/Qwen3-VL-8B-Instruct"
 DEFAULT_REVISION = "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
 YES_VARIANTS = ("Yes", " yes", "YES")
 NO_VARIANTS = ("No", " no", "NO")
-QUESTION_TEMPLATE = "Answer the following question about the image. Answer Yes or No. {question}"
+QUESTION_TEMPLATE = ATOMIC_ORIGINAL
 
 
 def load_runtime_dependencies() -> None:
@@ -55,6 +59,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--revision", default=DEFAULT_REVISION)
+    parser.add_argument("--question-template", choices=("original", "verification"), default="original")
     return parser.parse_args()
 
 
@@ -171,8 +176,10 @@ def score_question(
 
 
 def main() -> None:
+    global QUESTION_TEMPLATE
     load_runtime_dependencies()
     args = parse_args()
+    QUESTION_TEMPLATE = ATOMIC_VERIFICATION if args.question_template == "verification" else ATOMIC_ORIGINAL
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required")
     rows = read_rows(args.manifest)
@@ -330,6 +337,8 @@ def main() -> None:
         "torch_version": torch.__version__,
         "transformers_version": transformers.__version__,
         "question_template": QUESTION_TEMPLATE,
+        "question_template_name": args.question_template,
+        "question_template_sha256": hashlib.sha256(QUESTION_TEMPLATE.encode("utf-8")).hexdigest(),
         "question_artifact": str(args.questions),
         "question_artifact_sha256": file_sha256(args.questions),
         "manifest_sha256": file_sha256(args.manifest),

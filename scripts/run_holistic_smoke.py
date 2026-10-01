@@ -12,6 +12,10 @@ import platform
 import time
 from pathlib import Path, PurePosixPath
 from typing import Any
+try:
+    from .exploratory_prompt_templates import HOLISTIC_VERIFICATION
+except ImportError:
+    from exploratory_prompt_templates import HOLISTIC_VERIFICATION
 
 import torch
 import transformers
@@ -56,7 +60,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-new-tokens", type=int, default=8)
     parser.add_argument("--repeat-first", action="store_true")
     parser.add_argument("--batch-check-size", type=int, default=0)
-    parser.add_argument("--question-template", choices=("original", "alternative"), default="original")
+    parser.add_argument("--question-template", choices=("original", "alternative", "verification"), default="original")
     return parser.parse_args()
 
 
@@ -250,7 +254,8 @@ def load_model(model_id: str, revision: str) -> Any:
 def main() -> None:
     global QUESTION
     args = parse_args()
-    QUESTION = ALTERNATIVE_QUESTION if args.question_template == "alternative" else ORIGINAL_QUESTION
+    QUESTION = {"original": ORIGINAL_QUESTION, "alternative": ALTERNATIVE_QUESTION,
+                "verification": HOLISTIC_VERIFICATION}[args.question_template]
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required for this smoke test")
     torch.manual_seed(0)
