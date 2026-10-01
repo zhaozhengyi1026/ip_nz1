@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-01 — 原子后端模型分派回归验证
+
+- 为新 Qwen/Gemma 入口增加无 GPU 的模拟加载测试，验证选择正确模型类、精确传递 revision/bfloat16/device 参数，以及未知模型在加载前被拒绝。
+- 完整本地回归 `python -m unittest discover -s tests -q` 为 `116/116` 通过，临时目录和 Matplotlib cache 均位于仓库 `Temp`。
+- 本地测试只证明模型加载路由与参数，不证明 Gemma tokenizer/图像输入/输出概率可用；GPU canary 仍待 VPN 恢复。没有新增集群任务。
+
 ## 2026-10-01 — Gemma 原子模型入口与集群连通检查
 
 - 原子 runner 增加 Qwen/Gemma 显式模型家族分派，沿用已有 bfloat16/device/revision 参数与评分公式，并拒绝 Yes/No token 集合重叠。代码入口完成不等于 Gemma GPU 行为已验证。
