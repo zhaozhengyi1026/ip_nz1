@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-01 — 开发 atomic 接近完成、全套回归
+
+- 两次观察同一 `627809`，sacct/squeue 均确认 Running/dgx-21；开发 Gemma atomic 从 259/400 前进到 366/400（约 8 分 02 秒），日志中这些样本 runtime failures=0，未重启或新增 GPU 作业。
+- 新增 availability 测试后的全套本地回归为 `119/119` 通过；校准/产物校验/来源核验三个脚本 py_compile 通过。测试临时目录仍全部位于仓库 Temp。
+- 开发原子完整 JSON 尚未完成回收与覆盖审计，因此暂未拟合该渠道，继续等待同一任务。
+
 ## 2026-10-01 — 全量 atomic 进度与冻结问题覆盖核验
 
 - `627809` sacct 确认 Running 约 5 分 20 秒；开发 Gemma atomic 日志到 140/400，已显示回答样本 runtime failures=0，预期 question-generation failure 保留。
