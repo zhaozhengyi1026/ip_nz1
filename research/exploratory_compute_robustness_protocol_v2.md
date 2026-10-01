@@ -27,3 +27,21 @@ explicitly define and implement availability for abstentions and low answer
 mass; preserve the observed absence rather than interpreting it as a failed
 visual condition. Any rule must be shared by compared routes and be recorded
 before production selection. This amendment does not yet clear that gate.
+
+## Availability rule fixed before production
+
+For exploratory atomic backend comparisons, a question is unavailable if its
+Yes/No probability mass is below 0.5 or its stripped generated text does not
+begin with the whole word Yes or No (case insensitive). A sample with any
+unavailable valid question has no usable atomic aggregate for this comparison;
+do not average the remaining subset, impute a failure score, or reinterpret an
+abstention as No. Apply this rule to both existing Qwen and new Gemma outputs.
+For a paired backend comparison, take the union of unavailable samples and use
+the original disagreement fallback for both routes on those samples. Preserve
+the formal analysis separately, and report each backend's unavailable count,
+union count, and rank/metric sensitivity on the common-available subset.
+
+The threshold is an answer-format diagnostic chosen without human-error tuning.
+Report sensitivity of unavailable counts at 0.1 and 0.9; the primary fallback
+threshold remains 0.5. This is a deliberately conservative full-question-set
+availability definition, whose selection consequences must be reported.
