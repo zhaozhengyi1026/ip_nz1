@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-02 — 同一传输恢复进展与测试 Gemma holistic 核验
+
+- 持续观察 session `96341`，远端 rsync 进程确认存活；未根据短暂无输出重启。随后第一份 4,877,260-byte Gemma test holistic 完成接收，当前继续同一 session 接收 atomic。
+- 测试 Gemma alternative holistic 2600 行身份/manifest/revision/概率核验通过，SHA `61f5afce...701b9f0`；0 runtime failure、0 非二元首词、0 mass<0.5，最低 mass 0.999996662。
+- 测试该路线实测推理 273.68 秒、加载 13.34 秒，2,600 visual calls、899,431 input tokens。其他测试路线仍待回收，未进入标签相对效果分析。
+
 ## 2026-10-02 00:24 +08:00 — 全量任务完成、结果回收进行中
 
 - sacct 确认 `627809` Completed/0:0，主任务 52 分 08 秒，srun 52 分 15 秒；末尾日志为 test Gemma atomic 2600/2600、runtime failures=0。
