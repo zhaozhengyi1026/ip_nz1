@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 两原子后端测试核验与可用性/成本
+
+- Gemma test atomic 2600 行完整题目覆盖/身份/概率映射核验通过，SHA `b38b60f2...8a54e31`，0 runtime failure。10462 visual calls、3009066 input tokens、推理 1687.32 秒。
+- Gemma unavailable 378/2600：209 无有效问题，167 样本低 mass、161 样本非二元首词（可重叠）；问题级低 mass 194、非二元首词 185。阈值 0.1/0.5/0.9 不可用 370/378/471。新后端保留这些 unknown，不伪造数值。
+- 原始 Qwen test atomic 2600 行亦通过覆盖核验，unavailable 209，最低 answer mass 0.8186、有效问题无非二元首词；同题集推理 877.85 秒。此差异仍需 paired 回退与成本解释，不能直接声称新后端更优。
+- 两后端均应用冻结各自开发 isotonic 并生成标签无关测试 CSV；Gemma/Qwen 输出 SHA 为 `7bcff457...ee3c9b21` / `40116193...1e9f3de3`。最后一份 Qwen alternative holistic 仍在 session 96341 接收，尚未构建选择表。
+
 ## 2026-10-02 — Gemma 测试整体校准应用
 
 - rsync session `96341` 仍运行，当前接收 atomic，未以无新输出当作进程终止。
