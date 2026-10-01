@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-01 — 全量开发首路线完成与校准接口确认
+
+- `627809` sacct 确认 Running 约 2 分 22 秒；日志显示开发 Qwen alternative holistic 完成 400/400、failures=0，已写出结果文件。其他路线仍运行，未重新启动任务。
+- 检查既有 `fit_isotonic/predict` 实现和私有开发标签字段，确认可以复用单调映射，新增渠道拟合只读取 replacement development 400 labels，不读取 formal test labels。
+- 尚未回收并验证本轮 400 行完整产物；运行日志是进度证据，不构成结果完整性或校准完成证据。
+
 ## 2026-10-01 — 重新提交任务 freeze 验证与产物校验工具
 
 - `627809` 通过 sacct 确认 Running；回收其 runtime-freeze，11 项来源核验通过，其中两项为先前确认的 CRLF/LF 等价。
