@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-01 — 生产 freeze 哈希不一致与中止
+
+- `627778` 确认 Running；回收 runtime-freeze，新增 `verify_exploratory_runtime.py` 校验完整 11 文件集合。远端两份开发输入与本地 SHA 不同：replacement development manifest 和 replacement final questions，其余九项一致。
+- 在约 2 分 35 秒取消新任务，sacct 确认 Cancelled。保留该任务目录和冻结记录，未将产物用于分析；取消原因是来源差异待确认，尚不能断言内容有误。
+- 将本地两份开发输入传至远端 Temp 供后续安全比较，不覆盖原始远端文件。下一步对比结构化内容与换行/序列化差异，再明确生产使用版本并重新提交。
+
 ## 2026-10-01 — 全量探索性补充任务提交
 
 - 新增 `freeze_exploratory_runtime.py`，在任何生产评分前记录 11 个协议/实现/输入文件 SHA-256、模型 revision 和 UTC 时间；exclusive create 防止覆盖已有 freeze。本地实际生成 receipt 成功。
