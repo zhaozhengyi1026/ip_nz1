@@ -1,6 +1,6 @@
 # Exploratory compute and backend supplement — first analysis
 
-Status: post-reveal exploratory, not a new blinded confirmatory experiment. Original formal results and audited target are unchanged. Calibration and common-available-subset point sensitivities are complete; independent freeze verification, sensitivity uncertainty, and per-image costs remain open.
+Status: post-reveal exploratory, not a new blinded confirmatory experiment. Original formal results and audited target are unchanged. Calibration/common-available sensitivities, their pointwise bootstrap intervals, independent freeze verification, and identical-image cost accounting are complete. Closer-resource controls, cost–effect curves, atomic-template robustness and manuscript integration remain open.
 
 ## Design and integrity
 
@@ -48,8 +48,14 @@ The complete 216 aggregate rows cover all/seen/heldout pools, three budgets, thr
 
 ## Reproduction and outstanding work
 
+### Sensitivity uncertainty supplement
+
+All 108 frozen sensitivity pairs now have 2000 paired prompt-cluster bootstrap replicates, seed 6910, in `exploratory_backend_sensitivity_bootstrap.json`. This supersedes the earlier point-estimate-only status. Intervals remain exploratory and unadjusted for multiple comparisons. A sufficient-statistic implementation reuses exactly the same Python random cluster draws as the original implementation; a reference-equivalence test verifies its metrics and intervals to 12 decimal places on a multi-image-per-prompt fixture.
+
+At mass threshold 0.5 and full-pool 10% review, Gemma-minus-Qwen recall under identity calibration is +0.12 percentage points, 95% CI [−2.34, 2.67]. On the common-available subset it is +0.29 [−2.31, 2.91]. Both are inconclusive. Under isotonic calibration the full-pool difference is −2.49 [−4.62, −0.38], reproducing the original supplemental interval; the common-available-subset difference is −1.58 [−3.75, 0.57], again inconclusive. Thus the apparent full-pool calibrated disadvantage does not establish an intrinsic backend ranking and does not persist as clear evidence when fallback images are removed. Different subset denominators and budgets still prohibit direct cross-population improvement claims.
+
 Build: `python scripts/build_exploratory_selection_freeze.py`; evaluate: `python scripts/evaluate_exploratory_freeze.py`. Both create outputs exclusively to avoid overwriting a freeze. Private full outputs and calibration receipts reside under `Temp/exploratory-production-627809`; public aggregate metrics and bootstrap results reside under `research/artifacts/exploratory_compute_robustness_*`.
 
 The independent verifier checks hashes of all six frozen source CSVs, all 10400 calibrated channel rows against raw test outputs and development-map provenance/model identity, independently reconstructs all 2600 derived feature rows, and checks exact rankings of 72 selection groups without reading labels. It passed. A separate sensitivity verifier independently rebuilds common-available memberships, missingness counts, scores and selected IDs for all 108 sensitivity pairs, including source hashes; it also passed without reading labels.
 
-Outstanding: sensitivity uncertainty; closer-resource extra-holistic control and cost–effect curves required by original plan §5.3; atomic question-template robustness required by E3; manuscript integration. Existing fewer-call control and alternative holistic wording do not substitute for those missing experiments. No claim of project completion.
+Outstanding: closer-resource extra-holistic control and cost–effect curves required by original plan §5.3; atomic question-template robustness required by E3; manuscript integration. Existing fewer-call control and alternative holistic wording do not substitute for those missing experiments. No claim of project completion.
