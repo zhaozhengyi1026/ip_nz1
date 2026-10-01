@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-01 — Canary 完成、回答格式问题与模板修订
+
+- sacct 确认 `627766` Completed/0:0，约 3 分 50 秒；六条评分路线各 10 行、0 runtime failure。完整产物已 rsync 回收。
+- Gemma 替代整体评分低质量样本生成 `Here's an evaluation...`，首 token 主要是 Here/Okay/Let；因此单纯条件化 Yes/No 分数不能视为通过评分质量门槛。测试 Gemma 原子 43 问中也出现 `It is impossible to`，最低 answer mass 0.00768，必须继续处理 unknown/回答格式。
+- 替代整体模板改为直接问句并在提示词末尾要求单词 Yes/No、首词约束和禁止解释。此修改属于 canary 格式诊断驱动，需新版协议与重新验证，不使用它调优测试误差。
+- 生产补充实验依然未提交，正式冻结结果不变。
+
 ## 2026-10-01 — Canary 中间产物与概率质量问题
 
 - `627766` 在 dgx-21 确认 Running；回收中间产物到仓库 Temp。开发 Qwen/Gemma 替代整体评分各 10/0，Gemma 原子评分 10/0、34 个有效回答；测试 Qwen 替代整体评分 10/0。

@@ -10,6 +10,11 @@ def main():
     args = parser.parse_args()
     for path in sorted(args.directory.glob("*/*holistic.json")):
         artifact = json.loads(path.read_text(encoding="utf-8"))
+        for row in artifact["results"]:
+            if row["yes_no_total_probability_mass"] < 0.5:
+                print(json.dumps({"file": str(path), "low_mass_answer": row["generated_text"],
+                    "answer_mass": row["yes_no_total_probability_mass"],
+                    "top_tokens": row["top_next_tokens"][:3]}))
         print(json.dumps({"file": str(path), "rows": len(artifact["results"]),
             "failures": len(artifact["failures"]),
             "repeat_difference": artifact["determinism_repeat"]["absolute_difference"],

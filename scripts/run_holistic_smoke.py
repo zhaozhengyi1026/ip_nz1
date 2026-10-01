@@ -34,11 +34,11 @@ QUESTION = (
 )
 ORIGINAL_QUESTION = QUESTION
 ALTERNATIVE_QUESTION = (
-    "Compare the image with the description below. Does the image satisfy the "
+    "Does this image satisfy the complete description below, including the "
     "described objects, their counts, attributes, actions, and relationships? "
-    "Include requested text and style when present. Evaluate the complete "
-    "description rather than visual quality alone. Answer Yes or No. "
-    "Description: {prompt}"
+    "Include requested text and style when present. Description: {prompt}\n"
+    "Answer with exactly one word: Yes or No. Do not provide an explanation, "
+    "introduction, or formatting. Your first word must be Yes or No."
 )
 
 
