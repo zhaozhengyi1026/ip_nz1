@@ -28,7 +28,15 @@ Gemma minus Qwen backend recall differences in the full pool are −1.12 [−2.8
 
 Test extra holistic passes: Qwen 233.10 seconds and Gemma 273.68 seconds, totaling 506.78 inference seconds and 5200 visual calls. Original Qwen atomic: 877.85 seconds and 10462 visual calls. Gemma atomic: 1687.32 seconds and 10462 visual calls. These whole-pass totals include images outside the paired call-control eligibility stratum, exclude loading and atomic question generation, and come from separate executions; they do not establish end-to-end matched-cost efficiency. Additional per-image accounting remains open.
 
-## Calibration and common-available sensitivity
+## Identical-image incremental cost accounting
+
+The call-control eligibility stratum contains 2344 images. On precisely those images, the extra holistic pair uses 4688 visual calls, 456.97 measured inference seconds, and 3,125,010 input tokens. Qwen atomic uses 10415 calls, 874.11 seconds, and 9,612,263 tokens: approximately 1.91 times the measured inference time. This is a fewer-calls holistic control, not equal calls and not matched GPU time. Both signals fall back outside this stratum; the actual production run nevertheless scored the entire pool, whose full costs must also be disclosed.
+
+On 2222 images available to both backends, Qwen/Gemma atomic each uses 9466 calls, taking 799.99/1524.45 seconds respectively. The Gemma replacement is therefore approximately 1.91 times slower on this exact common image/question set. Token totals are processor/model specific and not interchangeable compute units. These costs exclude shared original holistic scoring, model loading, failed generation attempts not logged as visual results, and question-generation preprocessing; they are incremental measured inference sums, not end-to-end GPU billing or matched-resource causal comparisons.
+
+The 27-row aggregate cost table is `exploratory_measured_compute_cost.csv`. This accounting is not a cost-budget selection experiment and does not establish a matched-time advantage.
+
+## Calibration and common-available sensitivity results
 
 Supplemental sensitivity selections are independently persisted before this script reads test labels, retaining the post-reveal designation. We reuse the primary development-only isotonic maps without refitting at alternative availability thresholds. The identity comparison applies no mapping; neither variant is selected as a new winner after inspecting labels. All cases retain the original formal audited target.
 
@@ -42,4 +50,6 @@ The complete 216 aggregate rows cover all/seen/heldout pools, three budgets, thr
 
 Build: `python scripts/build_exploratory_selection_freeze.py`; evaluate: `python scripts/evaluate_exploratory_freeze.py`. Both create outputs exclusively to avoid overwriting a freeze. Private full outputs and calibration receipts reside under `Temp/exploratory-production-627809`; public aggregate metrics and bootstrap results reside under `research/artifacts/exploratory_compute_robustness_*`.
 
-Outstanding: independently validate supplemental selection IDs and calibration/channel provenance; sensitivity uncertainty; eligible-image and cumulative GPU/token cost accounting; manuscript integration. Five targeted sensitivity tests passed in addition to the earlier 123-test regression run. No claim of project completion.
+The independent verifier checks hashes of all six frozen source CSVs, all 10400 calibrated channel rows against raw test outputs and development-map provenance/model identity, and exact rankings of 72 selection groups without reading labels. It passed. It does not yet independently reconstruct every derived feature from source channels or check the separate sensitivity freeze, which remain verification work.
+
+Outstanding: independently reconstruct derived feature values and sensitivity selections; sensitivity uncertainty; genuinely matched-time resource experiment if required by the original plan; manuscript integration. No claim of project completion.

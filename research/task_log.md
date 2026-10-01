@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 独立校准/选样核验与相同图片成本核算
+
+- 新增独立 verifier，未读标签：六份源 CSV 哈希、10400 行 raw→calibrated 输出、开发来源哈希及模型/revision 对应、缺失留空和 72 组选样精确排名全部通过。尚不覆盖派生特征独立重建及敏感性冻结，明确保留该验收缺口。
+- 新增逐图成本汇总，输出三池×三 eligibility scope×三路线共 27 行。相同 call-control eligible 2344 张图：额外整体 4688 calls/456.97 秒/3,125,010 tokens；Qwen atomic 10415 calls/874.11 秒/9,612,263 tokens。原子时间约为 1.91 倍，不能宣称等 GPU 时间效率优势。
+- 后端共同可用 2222 图上同为 9466 calls，Qwen/Gemma atomic 799.99/1524.45 秒，替换后端也约慢 1.91 倍。成本仅为记录到的增量 inference sums，未含模型加载、原整体评分、问题生成等完整账单。
+- 报告补充相同图片成本及原始计划 matched-time 验收缺口；继续推进统计敏感性区间、独立派生重建及论文整合，暂不标记完成。
+
 ## 2026-10-02 — 后端校准/可用性敏感性完成首轮
 
 - 新增 `exploratory_backend_sensitivity.py`：先持久化 108 对探索选样再读取测试标签，生成 216 行 aggregate metrics；冻结 SHA `57237e69...165b1`，指标 SHA `cc85024b...57b66b`。覆盖三阈值、两校准、full fallback/common available、三池、三预算和两后端。
