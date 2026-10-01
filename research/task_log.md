@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-01 — 开发 atomic 400 条核验、校准与成本
+
+- `627809` Running 约 8 分 48 秒，已进入 test holistic；开发 Gemma atomic 400 条已回收，通过完整冻结问题覆盖/概率映射校验，artifact SHA `1a6aec55...56ce55`。
+- 原子校准拟合 340 个可用开发样本，60 个 unavailable；其中 37 个无有效问题，23 个低 answer mass，20 个非二元首词（原因可重叠）。原始 atomic_failure_count 包括 generation unavailable，不能等同 runtime failure；artifact runtime failures 为 0。
+- 新增无标签质量/成本汇总工具：开发 atomic 1,581 visual calls、454,820 input tokens、实测推理 257.86 秒、加载 13.33 秒；可用性阈值 0.1/0.5/0.9 的不可用数为 57/60/78。
+
 ## 2026-10-01 — 开发 atomic 接近完成、全套回归
 
 - 两次观察同一 `627809`，sacct/squeue 均确认 Running/dgx-21；开发 Gemma atomic 从 259/400 前进到 366/400（约 8 分 02 秒），日志中这些样本 runtime failures=0，未重启或新增 GPU 作业。
