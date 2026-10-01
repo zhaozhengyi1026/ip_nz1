@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-02 — VPN 恢复、canary 完整通过及生产任务提交
+
+- 用户确认 VPN 后恢复 SSH；原 canary `628263` 已 Completed/0:0，batch elapsed 3:12、srun 3:17，未重复提交。远端生产 sbatch `bash -n` 通过。
+- rsync 完整回收测试三路（73,355 bytes 实际增量），三路各十图身份/revision/manifest 校验通过，atomic 冻结题目覆盖校验通过；0 runtime failures、0 非二元首词、0 mass<0.5。测试 holistic 两路最低 mass 均 0.999999881，atomic 0.999998391（43 calls）。开发 atomic 仅保留原一图无题缺失。
+- 四路 holistic repeat 差均 0，batch 最大差 0.000102818；生产保持单图路径，不用 batch 差异调参。完整 canary 达到格式与运行质量门槛，未评估人类错误标签。
+- 刷新 savail 后提交全量 `628291`（development400/test2600，新 Qwen/Gemma holistic 和 Qwen answering-wrapper atomic；normal 单 GPU、2h 上限）。来源 runtime-freeze 仍待回收核验，不能仅凭提交成功宣称生产已完成。
+- 同期论文升至 Draft v2，新增 §5.7 已验证探索性计算/后端分析及限制：后揭示性质、1.91 倍成本、校准及缺失敏感性明确写入，不将新补实验或问题生成模板稳健性提前视为已完成。
+
 ## 2026-10-02 — Canary 开发结果验收、生产脚本准备与连接重置
 
 - 同一 canary `628263` 多次 sacct 确认 Running，最新成功观察 elapsed 3:10；日志测试集进入最后 Qwen verification atomic（4/10）。没有将中间日志当作全量完成。

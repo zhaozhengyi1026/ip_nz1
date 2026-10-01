@@ -2,10 +2,11 @@
 
 Zhengyi Zhao
 
-Draft v1 — 2026-10-01
+Draft v2 — 2026-10-02
 
 > This draft is grounded in the frozen formal-test artifacts. The 64-case
 > failure review is included only as a post-reveal exploratory analysis.
+> Additional compute/backend studies are also explicitly post-reveal exploratory.
 > The bibliography and numeric citation coverage were audited on 2026-10-01.
 
 ## Abstract
@@ -386,6 +387,48 @@ precisely why high-risk items still require human inspection. With one reviewer
 and no adjudication, the taxonomy and reference-score judgments remain
 exploratory.
 
+### 5.7 Post-reveal compute and backend supplements
+
+After the formal label reveal, we ran two additional holistic passes with a
+fixed alternative full-description template, and Gemma atomic scoring on the
+unchanged claim-question set. These analyses do not constitute new blinded
+confirmation. Channel calibrations use development labels only; supplementary
+selected IDs were persisted before the supplemental evaluation script read
+test labels. The audited target remains the original calibrated holistic mean.
+
+For the extra-call control, four-score range is compared with original
+Qwen atomic discrepancy. Both routes fall back to original disagreement when
+fewer than two valid questions exist or Qwen atomic is unavailable. At overall
+5/10/20% review budgets, atomic recall is 8.59/15.57/27.15%, versus
+6.10/11.21/21.67% for extra holistic scoring. Paired prompt-cluster difference
+intervals are [0.00,5.07], [1.04,7.93], and [1.23,9.95] percentage points,
+respectively (2000 replicates, seed 6910, exploratory unadjusted intervals).
+Seen-generator intervals all cross zero; this is not uniform subgroup evidence.
+On precisely the same 2344 eligible images, extra holistic scoring takes
+456.97 measured inference seconds, versus 874.11 for Qwen atomic scoring.
+Thus this control is not GPU-time matched and does not establish compute-fair
+superiority. Full-pool acquisition cost remains payable before human selection.
+
+Backend comparisons apply the same full-question-set availability rule:
+any nonbinary first word or Yes/No mass below 0.5 makes that image's atomic
+aggregate unavailable. Both backends share disagreement fallback on the union
+of 378 unavailable images. At the full-pool 10% budget, separately isotonic-
+calibrated Gemma-minus-Qwen recall is −2.49 percentage points, CI
+[−4.62,−0.38]. Without calibration it is +0.12, CI [−2.34,2.67]. On the
+2222 common-available images, calibrated difference is −1.58, CI
+[−3.75,0.57]. These results show sensitivity to calibration and missingness,
+not an intrinsic ordering of backend visual ability. Common-subset budgets
+and error denominators differ from full-pool ones. On that exact common set,
+Qwen/Gemma atomic inference takes 799.99/1524.45 seconds for 9466 calls each.
+
+Supplemental sources, calibrations, derived features and frozen selections
+were independently verified. Three mass thresholds, two calibration rules,
+two eligibility scopes, three pools and three budgets yield 108 paired
+sensitivity comparisons. Complete aggregates, intervals and limitations are
+recorded in `research/exploratory_compute_robustness_results_v1.md`.
+Closer-resource holistic controls, cost–effect curves and atomic wording
+robustness are not yet completed and are not credited as finished results here.
+
 ## 6. Discussion
 
 The strongest result is diagnostic. Two cross-family holistic judges agree on
@@ -417,8 +460,9 @@ inference and prompt-construction cost alongside human-label efficiency.
 
 ## 7. Limitations
 
-The study uses one dataset, one human-score construct, two holistic models, and
-one atomic backend. Qwen3-VL and Gemma 3 were released after EvalMuse became
+The formal study uses one dataset, one human-score construct, two holistic models,
+and one atomic backend; the post-reveal supplement adds a second atomic backend.
+Qwen3-VL and Gemma 3 were released after EvalMuse became
 public; their disclosed training corpora are not sufficiently granular to rule
 out exposure. The experiment therefore cannot be described as a clean
 zero-shot audit.
@@ -428,8 +472,11 @@ sampling uncertainty in the observed pool, not variability over a population of
 future generators. The atomic backend overlaps with holistic judge A, and 149
 prompt groups fail strict question generation. The prompt-generation runtime is
 a lower bound. No prereveal cost-matched extra-judge baseline or alternate
-atomic backend exists, limiting compute-fair and implementation-robustness
-claims.
+atomic backend exists in the formal experiment, limiting confirmatory
+compute-fair and implementation-robustness claims. Post-reveal controls do not
+repair that temporal limitation; their backend differences also depend on
+calibration and fallback treatment. Atomic question-generation-template
+robustness remains untested by the current supplementary analyses.
 
 The human scores are existing multi-rater dataset labels, so “10% budget” means
 offline access to 10% of image-level aggregate labels, not one new annotation
