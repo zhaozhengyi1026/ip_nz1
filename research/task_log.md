@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 回答措辞敏感性与论文整合
+
+- 新增 `exploratory_wrapper_sensitivity.py`：在读取测试标签之前持久化 108 对 fixed selections，覆盖 identity/isotonic、shared fallback/common available、三 mass 阈值、三池、三预算；216 metrics 和108组2000次 prompt bootstrap 已完成。
+- `verify_wrapper_sensitivity.py` 不调用构建评分函数，独立核对来源 SHA、paired missingness、池成员、排序、全部配置覆盖；108对通过。原/新校准来源同时重新核验通过。
+- 10%全池预算下 identity/isotonic 差值 +0.125/+0.249pp，CI[-1.378,1.754]/[-1.643,2.128]；2391共同可用子集差值均+0.405pp，CI均跨零。不能声明改善或等效。
+- 新资源/措辞结果已整合论文 §5.8 和结果报告；仍明确回答模板不等同问题生成模板。下一步完善实测成本可视化/来源、问题生成模板稳健性和完整完成审计，项目未完成。
+
 ## 2026-10-02 — 新校准重建、配对统计与成本效果点
 
 - `verify_resource_calibration.py` 独立重新拟合三路开发 isotonic，核对开发来源 SHA、模型/模板绑定、363/400 可用行及 7800 测试映射；不读测试标签，全部通过。

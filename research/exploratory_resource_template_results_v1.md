@@ -18,7 +18,9 @@ Full-pool upfront incremental visual inference costs are 506.78 s for two extra 
 
 Verification-minus-original wrapper recall differences on the full pool are -0.12/+0.25/+0.37 percentage points, with intervals [-1.43,1.18]/[-1.64,2.13]/[-1.84,2.68] at 5/10/20%. No clear improvement or equivalence is established. New wrapper costs 871.65 s, 10462 calls and 9,850,683 input tokens. It introduces no nonbinary first words or mass<0.5 answers; lowest mass is 0.9999851. All 209 unavailable images come from existing missing generated questions, unchanged at mass thresholds 0.1/0.5/0.9.
 
-This changes only answer instructions for the same questions. It does not test a different claim-question-generation template. Identity-calibration and common-available wrapper sensitivity, broader question-generation robustness, development/peak-memory/generated-token accounting, cost plots and manuscript integration remain pending.
+Independent wrapper sensitivity reconstruction verifies 108 pairs (216 metric rows), each bootstrapped with 2000 prompt-cluster replicates. At 10% budget and mass threshold 0.5, identity shared-fallback recall difference is +0.125pp, CI [-1.378,1.754]; identity common-available +0.405pp, CI [-1.423,2.148]; isotonic shared-fallback +0.249pp, CI [-1.643,2.128]; isotonic common-available +0.405pp, CI [-1.446,2.362]. Common availability is 2391 images. These checks do not establish superiority or equivalence.
+
+This changes only answer instructions for the same questions. It does not test a different claim-question-generation template. Broader question-generation robustness, development/peak-memory/generated-token accounting and cost plots remain pending. Verified resource/wrapper findings are integrated in manuscript section 5.8.
 
 ## Artifacts
 

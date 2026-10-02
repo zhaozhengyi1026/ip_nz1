@@ -429,6 +429,37 @@ recorded in `research/exploratory_compute_robustness_results_v1.md`.
 Closer-resource holistic controls, cost–effect curves and atomic wording
 robustness are not yet completed and are not credited as finished results here.
 
+### 5.8 Closer-resource and answering-wrapper sensitivity
+
+A further post-reveal supplement adds two verification-worded holistic
+channels and a verification-worded Qwen atomic answering wrapper, preserving
+the original questions and audited two-score mean. Three development-only
+isotonic maps were independently rebuilt; all 7800 mapped test rows and 90
+fixed selection groups were verified before evaluating the new selections.
+
+Against the four-extra-holistic-call control, original atomic recall is
+8.09/14.07/25.53% versus 5.85/12.08/22.17% at 5/10/20% human budgets. The
+paired differences are +2.24/+1.99/+3.36 percentage points, with unadjusted
+95% prompt-cluster intervals [-0.25,4.68]/[-1.15,5.08]/[-0.65,7.32]. Thus
+superiority remains unestablished under this closer-resource comparison.
+Both routes fall back to original disagreement when original atomic is
+unavailable or has fewer than four questions (1806 images are eligible).
+Full-pool incremental visual inference costs are 980.44 s for the four
+holistic calls and 877.85 s for original atomic, a ratio of 1.117. This is
+not exact matched compute; costs exclude shared original holistic scoring,
+loading and question generation, and are charged upfront for the pool.
+
+Answering-wrapper sensitivity covers identity/development isotonic maps,
+shared-unavailable fallback/common-available subsets, three mass thresholds,
+three generator pools and three budgets (108 pairs, 2000 bootstrap replicates
+each). At 10% budget on the full pool, verification-minus-original recall
+differences are +0.12pp for identity and +0.25pp for isotonic, with intervals
+[-1.38,1.75]/[-1.64,2.13]. On the 2391 common-available images they are
++0.40pp for both maps, with intervals [-1.42,2.15]/[-1.45,2.36]. Neither
+improvement nor equivalence is established. Both wrappers leave the same
+209 question-generation failures unavailable. This changes answer wording
+only and does not establish question-generation-template robustness.
+
 ## 6. Discussion
 
 The strongest result is diagnostic. Two cross-family holistic judges agree on
