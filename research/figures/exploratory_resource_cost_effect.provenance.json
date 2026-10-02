@@ -1,0 +1,7 @@
+{
+  "source_sha256": "84b748e17a50d04e2477834803af9d6d2e1e4f0f97244abfa484235824ba26c3",
+  "implementation_sha256": "d0f42df21bc6d97bc969783a2659c244b54a3ca57382c52b60d3205a712dbabc",
+  "analysis_status": "exploratory_post_reveal",
+  "point_count": 15,
+  "uncertainty": "point estimates only; paired intervals in bootstrap artifact"
+}

@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-02 — 成本图生成与问题生成实验设计
+
+- 新增 `plot_resource_template_cost.py`，从已冻结的90成本效果点抽取全池三预算/五固定路线的15点，产出 PNG/SVG 与来源/实现SHA receipt；已实际查看图片，标题、坐标、图例完整，明确仅点估计及排除加载/题目生成，共享基础成本不重复计入。
+- 回读 plan.md §5.3/E3：保留相近成本、时间+调用量、问题模板稳健性与成本曲线要求；已有回答wrapper实验不替代问题生成变化。
+- 固定下一轮 `exploratory_question_generation_protocol_v1.md`：对原冻结claims改变claim-to-question生成指令、保持源片段/答案/顺序/严格validator；不是重新分解claims。先canary语义验收，不读取测试误差选择模板，再按开发校准/paired缺失规则评价。尚未提交新集群任务。
+
 ## 2026-10-02 — 回答措辞敏感性与论文整合
 
 - 新增 `exploratory_wrapper_sensitivity.py`：在读取测试标签之前持久化 108 对 fixed selections，覆盖 identity/isotonic、shared fallback/common available、三 mass 阈值、三池、三预算；216 metrics 和108组2000次 prompt bootstrap 已完成。
