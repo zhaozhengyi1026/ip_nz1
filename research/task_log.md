@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-02 — 固定管线补充验证协议与无标签样本冻结
+
+- 写入fixed_pipeline_followup_protocol_v1.md：单独post-original-reveal研究，沿用原模型/映射/alpha/目标，不替换正式结果；完整source此前审计明确披露。按全2991组cosine≥0.8及符号保留等价形成连通簇，排除触及已用清单簇，不根据效果选择阈值。
+- 新增freeze_fixed_pipeline_followup_sample.py并实际执行：保留363组/362组件，确定性组件round-robin抽2500seen、保留100Dreamina，共2600；为可配对Dreamina先保留seen，清单不含评分。预设≥2000图/≥100组件门槛通过。
+- 新清单/receipt保存在research/artifacts/fixed_pipeline_followup_manifest.csv及fixed_pipeline_followup_sample_freeze.json，过程无标签无推理；尚未独立完整重建样本或冻结runtime，不把sample-ready当GPU-ready，不称语义无重复或修复原test。
+- 实际冻结后发现包导入测试需relative fallback及未知reserve输入校验，补实现；既有receipt保留原执行实现SHA，不覆盖冻结、不伪称对应后改版。新增均衡/配对/非法reserve/小池不重复四项测试，后续需比较新版重建与原ID。
+- 当前实现从冻结组件及原清单重新抽样，2600个ID与原冻结按序一致；这不是独立分组核验。全套199/199通过（11.278s）、diff --check通过；未提交集群作业。
+
 ## 2026-10-02 — 候选提示词连通分组与低于0.9阈值的语义风险
 
 - 新增audit_unused_prompt_components.py，核对前一inventory全部来源SHA，完整2991组计算词法边/符号保留等价边、连通分组；排除与已用组相连组件，实际剩379组/378组件（38条边），候选内02937/02938合并为一个组件。

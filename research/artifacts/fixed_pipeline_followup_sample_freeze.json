@@ -1,0 +1,2202 @@
+{
+  "analysis_status": "post_original_reveal_fixed_pipeline_followup_sample_only",
+  "human_labels_read": false,
+  "model_inference_started": false,
+  "original_split_modified": false,
+  "feasible": true,
+  "threshold": 0.8,
+  "eligible_components": 362,
+  "eligible_groups": 363,
+  "eligible_image_rows": 4643,
+  "selected_seen": 2500,
+  "selected_heldout": 100,
+  "selected_total": 2600,
+  "reserved_seen_pairs": 100,
+  "components": [
+    {
+      "component": "lexical_00004",
+      "groups": [
+        "00004"
+      ]
+    },
+    {
+      "component": "lexical_00006",
+      "groups": [
+        "00006"
+      ]
+    },
+    {
+      "component": "lexical_00016",
+      "groups": [
+        "00016"
+      ]
+    },
+    {
+      "component": "lexical_00017",
+      "groups": [
+        "00017"
+      ]
+    },
+    {
+      "component": "lexical_00036",
+      "groups": [
+        "00036"
+      ]
+    },
+    {
+      "component": "lexical_00045",
+      "groups": [
+        "00045"
+      ]
+    },
+    {
+      "component": "lexical_00056",
+      "groups": [
+        "00056"
+      ]
+    },
+    {
+      "component": "lexical_00083",
+      "groups": [
+        "00083"
+      ]
+    },
+    {
+      "component": "lexical_00085",
+      "groups": [
+        "00085"
+      ]
+    },
+    {
+      "component": "lexical_00088",
+      "groups": [
+        "00088"
+      ]
+    },
+    {
+      "component": "lexical_00089",
+      "groups": [
+        "00089"
+      ]
+    },
+    {
+      "component": "lexical_00092",
+      "groups": [
+        "00092"
+      ]
+    },
+    {
+      "component": "lexical_00103",
+      "groups": [
+        "00103"
+      ]
+    },
+    {
+      "component": "lexical_00110",
+      "groups": [
+        "00110"
+      ]
+    },
+    {
+      "component": "lexical_00118",
+      "groups": [
+        "00118"
+      ]
+    },
+    {
+      "component": "lexical_00136",
+      "groups": [
+        "00136"
+      ]
+    },
+    {
+      "component": "lexical_00140",
+      "groups": [
+        "00140"
+      ]
+    },
+    {
+      "component": "lexical_00145",
+      "groups": [
+        "00145"
+      ]
+    },
+    {
+      "component": "lexical_00163",
+      "groups": [
+        "00163"
+      ]
+    },
+    {
+      "component": "lexical_00164",
+      "groups": [
+        "00164"
+      ]
+    },
+    {
+      "component": "lexical_00177",
+      "groups": [
+        "00177"
+      ]
+    },
+    {
+      "component": "lexical_00187",
+      "groups": [
+        "00187"
+      ]
+    },
+    {
+      "component": "lexical_00194",
+      "groups": [
+        "00194"
+      ]
+    },
+    {
+      "component": "lexical_00196",
+      "groups": [
+        "00196"
+      ]
+    },
+    {
+      "component": "lexical_00205",
+      "groups": [
+        "00205"
+      ]
+    },
+    {
+      "component": "lexical_00207",
+      "groups": [
+        "00207"
+      ]
+    },
+    {
+      "component": "lexical_00209",
+      "groups": [
+        "00209"
+      ]
+    },
+    {
+      "component": "lexical_00220",
+      "groups": [
+        "00220"
+      ]
+    },
+    {
+      "component": "lexical_00223",
+      "groups": [
+        "00223"
+      ]
+    },
+    {
+      "component": "lexical_00253",
+      "groups": [
+        "00253"
+      ]
+    },
+    {
+      "component": "lexical_00257",
+      "groups": [
+        "00257"
+      ]
+    },
+    {
+      "component": "lexical_00260",
+      "groups": [
+        "00260"
+      ]
+    },
+    {
+      "component": "lexical_00265",
+      "groups": [
+        "00265"
+      ]
+    },
+    {
+      "component": "lexical_00269",
+      "groups": [
+        "00269"
+      ]
+    },
+    {
+      "component": "lexical_00283",
+      "groups": [
+        "00283"
+      ]
+    },
+    {
+      "component": "lexical_00291",
+      "groups": [
+        "00291"
+      ]
+    },
+    {
+      "component": "lexical_00298",
+      "groups": [
+        "00298"
+      ]
+    },
+    {
+      "component": "lexical_00300",
+      "groups": [
+        "00300"
+      ]
+    },
+    {
+      "component": "lexical_00306",
+      "groups": [
+        "00306"
+      ]
+    },
+    {
+      "component": "lexical_00309",
+      "groups": [
+        "00309"
+      ]
+    },
+    {
+      "component": "lexical_00314",
+      "groups": [
+        "00314"
+      ]
+    },
+    {
+      "component": "lexical_00330",
+      "groups": [
+        "00330"
+      ]
+    },
+    {
+      "component": "lexical_00337",
+      "groups": [
+        "00337"
+      ]
+    },
+    {
+      "component": "lexical_00351",
+      "groups": [
+        "00351"
+      ]
+    },
+    {
+      "component": "lexical_00368",
+      "groups": [
+        "00368"
+      ]
+    },
+    {
+      "component": "lexical_00372",
+      "groups": [
+        "00372"
+      ]
+    },
+    {
+      "component": "lexical_00373",
+      "groups": [
+        "00373"
+      ]
+    },
+    {
+      "component": "lexical_00377",
+      "groups": [
+        "00377"
+      ]
+    },
+    {
+      "component": "lexical_00379",
+      "groups": [
+        "00379"
+      ]
+    },
+    {
+      "component": "lexical_00382",
+      "groups": [
+        "00382"
+      ]
+    },
+    {
+      "component": "lexical_00389",
+      "groups": [
+        "00389"
+      ]
+    },
+    {
+      "component": "lexical_00399",
+      "groups": [
+        "00399"
+      ]
+    },
+    {
+      "component": "lexical_00401",
+      "groups": [
+        "00401"
+      ]
+    },
+    {
+      "component": "lexical_00408",
+      "groups": [
+        "00408"
+      ]
+    },
+    {
+      "component": "lexical_00410",
+      "groups": [
+        "00410"
+      ]
+    },
+    {
+      "component": "lexical_00411",
+      "groups": [
+        "00411"
+      ]
+    },
+    {
+      "component": "lexical_00414",
+      "groups": [
+        "00414"
+      ]
+    },
+    {
+      "component": "lexical_00425",
+      "groups": [
+        "00425"
+      ]
+    },
+    {
+      "component": "lexical_00436",
+      "groups": [
+        "00436"
+      ]
+    },
+    {
+      "component": "lexical_00463",
+      "groups": [
+        "00463"
+      ]
+    },
+    {
+      "component": "lexical_00465",
+      "groups": [
+        "00465"
+      ]
+    },
+    {
+      "component": "lexical_00467",
+      "groups": [
+        "00467"
+      ]
+    },
+    {
+      "component": "lexical_00471",
+      "groups": [
+        "00471"
+      ]
+    },
+    {
+      "component": "lexical_00472",
+      "groups": [
+        "00472"
+      ]
+    },
+    {
+      "component": "lexical_00479",
+      "groups": [
+        "00479"
+      ]
+    },
+    {
+      "component": "lexical_00505",
+      "groups": [
+        "00505"
+      ]
+    },
+    {
+      "component": "lexical_00529",
+      "groups": [
+        "00529"
+      ]
+    },
+    {
+      "component": "lexical_00537",
+      "groups": [
+        "00537"
+      ]
+    },
+    {
+      "component": "lexical_00538",
+      "groups": [
+        "00538"
+      ]
+    },
+    {
+      "component": "lexical_00543",
+      "groups": [
+        "00543"
+      ]
+    },
+    {
+      "component": "lexical_00553",
+      "groups": [
+        "00553"
+      ]
+    },
+    {
+      "component": "lexical_00562",
+      "groups": [
+        "00562"
+      ]
+    },
+    {
+      "component": "lexical_00563",
+      "groups": [
+        "00563"
+      ]
+    },
+    {
+      "component": "lexical_00566",
+      "groups": [
+        "00566"
+      ]
+    },
+    {
+      "component": "lexical_00599",
+      "groups": [
+        "00599"
+      ]
+    },
+    {
+      "component": "lexical_00604",
+      "groups": [
+        "00604"
+      ]
+    },
+    {
+      "component": "lexical_00614",
+      "groups": [
+        "00614"
+      ]
+    },
+    {
+      "component": "lexical_00620",
+      "groups": [
+        "00620"
+      ]
+    },
+    {
+      "component": "lexical_00639",
+      "groups": [
+        "00639"
+      ]
+    },
+    {
+      "component": "lexical_00651",
+      "groups": [
+        "00651"
+      ]
+    },
+    {
+      "component": "lexical_00654",
+      "groups": [
+        "00654"
+      ]
+    },
+    {
+      "component": "lexical_00657",
+      "groups": [
+        "00657"
+      ]
+    },
+    {
+      "component": "lexical_00660",
+      "groups": [
+        "00660"
+      ]
+    },
+    {
+      "component": "lexical_00665",
+      "groups": [
+        "00665"
+      ]
+    },
+    {
+      "component": "lexical_00669",
+      "groups": [
+        "00669"
+      ]
+    },
+    {
+      "component": "lexical_00676",
+      "groups": [
+        "00676"
+      ]
+    },
+    {
+      "component": "lexical_00680",
+      "groups": [
+        "00680"
+      ]
+    },
+    {
+      "component": "lexical_00687",
+      "groups": [
+        "00687"
+      ]
+    },
+    {
+      "component": "lexical_00693",
+      "groups": [
+        "00693"
+      ]
+    },
+    {
+      "component": "lexical_00699",
+      "groups": [
+        "00699"
+      ]
+    },
+    {
+      "component": "lexical_00708",
+      "groups": [
+        "00708"
+      ]
+    },
+    {
+      "component": "lexical_00709",
+      "groups": [
+        "00709"
+      ]
+    },
+    {
+      "component": "lexical_00714",
+      "groups": [
+        "00714"
+      ]
+    },
+    {
+      "component": "lexical_00723",
+      "groups": [
+        "00723"
+      ]
+    },
+    {
+      "component": "lexical_00729",
+      "groups": [
+        "00729"
+      ]
+    },
+    {
+      "component": "lexical_00731",
+      "groups": [
+        "00731"
+      ]
+    },
+    {
+      "component": "lexical_00736",
+      "groups": [
+        "00736"
+      ]
+    },
+    {
+      "component": "lexical_00753",
+      "groups": [
+        "00753"
+      ]
+    },
+    {
+      "component": "lexical_00758",
+      "groups": [
+        "00758"
+      ]
+    },
+    {
+      "component": "lexical_00784",
+      "groups": [
+        "00784"
+      ]
+    },
+    {
+      "component": "lexical_00796",
+      "groups": [
+        "00796"
+      ]
+    },
+    {
+      "component": "lexical_00801",
+      "groups": [
+        "00801"
+      ]
+    },
+    {
+      "component": "lexical_00802",
+      "groups": [
+        "00802"
+      ]
+    },
+    {
+      "component": "lexical_00807",
+      "groups": [
+        "00807"
+      ]
+    },
+    {
+      "component": "lexical_00808",
+      "groups": [
+        "00808"
+      ]
+    },
+    {
+      "component": "lexical_00810",
+      "groups": [
+        "00810"
+      ]
+    },
+    {
+      "component": "lexical_00811",
+      "groups": [
+        "00811"
+      ]
+    },
+    {
+      "component": "lexical_00815",
+      "groups": [
+        "00815"
+      ]
+    },
+    {
+      "component": "lexical_00817",
+      "groups": [
+        "00817"
+      ]
+    },
+    {
+      "component": "lexical_00821",
+      "groups": [
+        "00821"
+      ]
+    },
+    {
+      "component": "lexical_00835",
+      "groups": [
+        "00835"
+      ]
+    },
+    {
+      "component": "lexical_00837",
+      "groups": [
+        "00837"
+      ]
+    },
+    {
+      "component": "lexical_00838",
+      "groups": [
+        "00838"
+      ]
+    },
+    {
+      "component": "lexical_00852",
+      "groups": [
+        "00852"
+      ]
+    },
+    {
+      "component": "lexical_00854",
+      "groups": [
+        "00854"
+      ]
+    },
+    {
+      "component": "lexical_00870",
+      "groups": [
+        "00870"
+      ]
+    },
+    {
+      "component": "lexical_00890",
+      "groups": [
+        "00890"
+      ]
+    },
+    {
+      "component": "lexical_00893",
+      "groups": [
+        "00893"
+      ]
+    },
+    {
+      "component": "lexical_00900",
+      "groups": [
+        "00900"
+      ]
+    },
+    {
+      "component": "lexical_00911",
+      "groups": [
+        "00911"
+      ]
+    },
+    {
+      "component": "lexical_00915",
+      "groups": [
+        "00915"
+      ]
+    },
+    {
+      "component": "lexical_00925",
+      "groups": [
+        "00925"
+      ]
+    },
+    {
+      "component": "lexical_00932",
+      "groups": [
+        "00932"
+      ]
+    },
+    {
+      "component": "lexical_00933",
+      "groups": [
+        "00933"
+      ]
+    },
+    {
+      "component": "lexical_00953",
+      "groups": [
+        "00953"
+      ]
+    },
+    {
+      "component": "lexical_00973",
+      "groups": [
+        "00973"
+      ]
+    },
+    {
+      "component": "lexical_00983",
+      "groups": [
+        "00983"
+      ]
+    },
+    {
+      "component": "lexical_00984",
+      "groups": [
+        "00984"
+      ]
+    },
+    {
+      "component": "lexical_00987",
+      "groups": [
+        "00987"
+      ]
+    },
+    {
+      "component": "lexical_00998",
+      "groups": [
+        "00998"
+      ]
+    },
+    {
+      "component": "lexical_01005",
+      "groups": [
+        "01005"
+      ]
+    },
+    {
+      "component": "lexical_01027",
+      "groups": [
+        "01027"
+      ]
+    },
+    {
+      "component": "lexical_01038",
+      "groups": [
+        "01038"
+      ]
+    },
+    {
+      "component": "lexical_01043",
+      "groups": [
+        "01043"
+      ]
+    },
+    {
+      "component": "lexical_01046",
+      "groups": [
+        "01046"
+      ]
+    },
+    {
+      "component": "lexical_01053",
+      "groups": [
+        "01053"
+      ]
+    },
+    {
+      "component": "lexical_01056",
+      "groups": [
+        "01056"
+      ]
+    },
+    {
+      "component": "lexical_01057",
+      "groups": [
+        "01057"
+      ]
+    },
+    {
+      "component": "lexical_01067",
+      "groups": [
+        "01067"
+      ]
+    },
+    {
+      "component": "lexical_01068",
+      "groups": [
+        "01068"
+      ]
+    },
+    {
+      "component": "lexical_01082",
+      "groups": [
+        "01082"
+      ]
+    },
+    {
+      "component": "lexical_01086",
+      "groups": [
+        "01086"
+      ]
+    },
+    {
+      "component": "lexical_01099",
+      "groups": [
+        "01099"
+      ]
+    },
+    {
+      "component": "lexical_01101",
+      "groups": [
+        "01101"
+      ]
+    },
+    {
+      "component": "lexical_01104",
+      "groups": [
+        "01104"
+      ]
+    },
+    {
+      "component": "lexical_01112",
+      "groups": [
+        "01112"
+      ]
+    },
+    {
+      "component": "lexical_01113",
+      "groups": [
+        "01113"
+      ]
+    },
+    {
+      "component": "lexical_01121",
+      "groups": [
+        "01121"
+      ]
+    },
+    {
+      "component": "lexical_01128",
+      "groups": [
+        "01128"
+      ]
+    },
+    {
+      "component": "lexical_01141",
+      "groups": [
+        "01141"
+      ]
+    },
+    {
+      "component": "lexical_01142",
+      "groups": [
+        "01142"
+      ]
+    },
+    {
+      "component": "lexical_01156",
+      "groups": [
+        "01156"
+      ]
+    },
+    {
+      "component": "lexical_01189",
+      "groups": [
+        "01189"
+      ]
+    },
+    {
+      "component": "lexical_01198",
+      "groups": [
+        "01198"
+      ]
+    },
+    {
+      "component": "lexical_01199",
+      "groups": [
+        "01199"
+      ]
+    },
+    {
+      "component": "lexical_01204",
+      "groups": [
+        "01204"
+      ]
+    },
+    {
+      "component": "lexical_01208",
+      "groups": [
+        "01208"
+      ]
+    },
+    {
+      "component": "lexical_01210",
+      "groups": [
+        "01210"
+      ]
+    },
+    {
+      "component": "lexical_01215",
+      "groups": [
+        "01215"
+      ]
+    },
+    {
+      "component": "lexical_01216",
+      "groups": [
+        "01216"
+      ]
+    },
+    {
+      "component": "lexical_01220",
+      "groups": [
+        "01220"
+      ]
+    },
+    {
+      "component": "lexical_01222",
+      "groups": [
+        "01222"
+      ]
+    },
+    {
+      "component": "lexical_01242",
+      "groups": [
+        "01242"
+      ]
+    },
+    {
+      "component": "lexical_01248",
+      "groups": [
+        "01248"
+      ]
+    },
+    {
+      "component": "lexical_01284",
+      "groups": [
+        "01284"
+      ]
+    },
+    {
+      "component": "lexical_01288",
+      "groups": [
+        "01288"
+      ]
+    },
+    {
+      "component": "lexical_01292",
+      "groups": [
+        "01292"
+      ]
+    },
+    {
+      "component": "lexical_01296",
+      "groups": [
+        "01296"
+      ]
+    },
+    {
+      "component": "lexical_01304",
+      "groups": [
+        "01304"
+      ]
+    },
+    {
+      "component": "lexical_01307",
+      "groups": [
+        "01307"
+      ]
+    },
+    {
+      "component": "lexical_01332",
+      "groups": [
+        "01332"
+      ]
+    },
+    {
+      "component": "lexical_01351",
+      "groups": [
+        "01351"
+      ]
+    },
+    {
+      "component": "lexical_01352",
+      "groups": [
+        "01352"
+      ]
+    },
+    {
+      "component": "lexical_01362",
+      "groups": [
+        "01362"
+      ]
+    },
+    {
+      "component": "lexical_01368",
+      "groups": [
+        "01368"
+      ]
+    },
+    {
+      "component": "lexical_01371",
+      "groups": [
+        "01371"
+      ]
+    },
+    {
+      "component": "lexical_01373",
+      "groups": [
+        "01373"
+      ]
+    },
+    {
+      "component": "lexical_01375",
+      "groups": [
+        "01375"
+      ]
+    },
+    {
+      "component": "lexical_01387",
+      "groups": [
+        "01387"
+      ]
+    },
+    {
+      "component": "lexical_01394",
+      "groups": [
+        "01394"
+      ]
+    },
+    {
+      "component": "lexical_01396",
+      "groups": [
+        "01396"
+      ]
+    },
+    {
+      "component": "lexical_01399",
+      "groups": [
+        "01399"
+      ]
+    },
+    {
+      "component": "lexical_01404",
+      "groups": [
+        "01404"
+      ]
+    },
+    {
+      "component": "lexical_01405",
+      "groups": [
+        "01405"
+      ]
+    },
+    {
+      "component": "lexical_01420",
+      "groups": [
+        "01420"
+      ]
+    },
+    {
+      "component": "lexical_01431",
+      "groups": [
+        "01431"
+      ]
+    },
+    {
+      "component": "lexical_01432",
+      "groups": [
+        "01432"
+      ]
+    },
+    {
+      "component": "lexical_01441",
+      "groups": [
+        "01441"
+      ]
+    },
+    {
+      "component": "lexical_01446",
+      "groups": [
+        "01446"
+      ]
+    },
+    {
+      "component": "lexical_01455",
+      "groups": [
+        "01455"
+      ]
+    },
+    {
+      "component": "lexical_01457",
+      "groups": [
+        "01457"
+      ]
+    },
+    {
+      "component": "lexical_01465",
+      "groups": [
+        "01465"
+      ]
+    },
+    {
+      "component": "lexical_01467",
+      "groups": [
+        "01467"
+      ]
+    },
+    {
+      "component": "lexical_01501",
+      "groups": [
+        "01501"
+      ]
+    },
+    {
+      "component": "lexical_01503",
+      "groups": [
+        "01503"
+      ]
+    },
+    {
+      "component": "lexical_01524",
+      "groups": [
+        "01524"
+      ]
+    },
+    {
+      "component": "lexical_01526",
+      "groups": [
+        "01526"
+      ]
+    },
+    {
+      "component": "lexical_01527",
+      "groups": [
+        "01527"
+      ]
+    },
+    {
+      "component": "lexical_01535",
+      "groups": [
+        "01535"
+      ]
+    },
+    {
+      "component": "lexical_01537",
+      "groups": [
+        "01537"
+      ]
+    },
+    {
+      "component": "lexical_01547",
+      "groups": [
+        "01547"
+      ]
+    },
+    {
+      "component": "lexical_01552",
+      "groups": [
+        "01552"
+      ]
+    },
+    {
+      "component": "lexical_01556",
+      "groups": [
+        "01556"
+      ]
+    },
+    {
+      "component": "lexical_01559",
+      "groups": [
+        "01559"
+      ]
+    },
+    {
+      "component": "lexical_01565",
+      "groups": [
+        "01565"
+      ]
+    },
+    {
+      "component": "lexical_01585",
+      "groups": [
+        "01585"
+      ]
+    },
+    {
+      "component": "lexical_01591",
+      "groups": [
+        "01591"
+      ]
+    },
+    {
+      "component": "lexical_01606",
+      "groups": [
+        "01606"
+      ]
+    },
+    {
+      "component": "lexical_01613",
+      "groups": [
+        "01613"
+      ]
+    },
+    {
+      "component": "lexical_01614",
+      "groups": [
+        "01614"
+      ]
+    },
+    {
+      "component": "lexical_01616",
+      "groups": [
+        "01616"
+      ]
+    },
+    {
+      "component": "lexical_01618",
+      "groups": [
+        "01618"
+      ]
+    },
+    {
+      "component": "lexical_01628",
+      "groups": [
+        "01628"
+      ]
+    },
+    {
+      "component": "lexical_01632",
+      "groups": [
+        "01632"
+      ]
+    },
+    {
+      "component": "lexical_01635",
+      "groups": [
+        "01635"
+      ]
+    },
+    {
+      "component": "lexical_01637",
+      "groups": [
+        "01637"
+      ]
+    },
+    {
+      "component": "lexical_01642",
+      "groups": [
+        "01642"
+      ]
+    },
+    {
+      "component": "lexical_01648",
+      "groups": [
+        "01648"
+      ]
+    },
+    {
+      "component": "lexical_01652",
+      "groups": [
+        "01652"
+      ]
+    },
+    {
+      "component": "lexical_01657",
+      "groups": [
+        "01657"
+      ]
+    },
+    {
+      "component": "lexical_01671",
+      "groups": [
+        "01671"
+      ]
+    },
+    {
+      "component": "lexical_01672",
+      "groups": [
+        "01672"
+      ]
+    },
+    {
+      "component": "lexical_01678",
+      "groups": [
+        "01678"
+      ]
+    },
+    {
+      "component": "lexical_01682",
+      "groups": [
+        "01682"
+      ]
+    },
+    {
+      "component": "lexical_01687",
+      "groups": [
+        "01687"
+      ]
+    },
+    {
+      "component": "lexical_01688",
+      "groups": [
+        "01688"
+      ]
+    },
+    {
+      "component": "lexical_01694",
+      "groups": [
+        "01694"
+      ]
+    },
+    {
+      "component": "lexical_01704",
+      "groups": [
+        "01704"
+      ]
+    },
+    {
+      "component": "lexical_01711",
+      "groups": [
+        "01711"
+      ]
+    },
+    {
+      "component": "lexical_01712",
+      "groups": [
+        "01712"
+      ]
+    },
+    {
+      "component": "lexical_01716",
+      "groups": [
+        "01716"
+      ]
+    },
+    {
+      "component": "lexical_01725",
+      "groups": [
+        "01725"
+      ]
+    },
+    {
+      "component": "lexical_01740",
+      "groups": [
+        "01740"
+      ]
+    },
+    {
+      "component": "lexical_01749",
+      "groups": [
+        "01749"
+      ]
+    },
+    {
+      "component": "lexical_01756",
+      "groups": [
+        "01756"
+      ]
+    },
+    {
+      "component": "lexical_01764",
+      "groups": [
+        "01764"
+      ]
+    },
+    {
+      "component": "lexical_01797",
+      "groups": [
+        "01797"
+      ]
+    },
+    {
+      "component": "lexical_01809",
+      "groups": [
+        "01809"
+      ]
+    },
+    {
+      "component": "lexical_01816",
+      "groups": [
+        "01816"
+      ]
+    },
+    {
+      "component": "lexical_01817",
+      "groups": [
+        "01817"
+      ]
+    },
+    {
+      "component": "lexical_01822",
+      "groups": [
+        "01822"
+      ]
+    },
+    {
+      "component": "lexical_01828",
+      "groups": [
+        "01828"
+      ]
+    },
+    {
+      "component": "lexical_01834",
+      "groups": [
+        "01834"
+      ]
+    },
+    {
+      "component": "lexical_01852",
+      "groups": [
+        "01852"
+      ]
+    },
+    {
+      "component": "lexical_01867",
+      "groups": [
+        "01867"
+      ]
+    },
+    {
+      "component": "lexical_01870",
+      "groups": [
+        "01870"
+      ]
+    },
+    {
+      "component": "lexical_01874",
+      "groups": [
+        "01874"
+      ]
+    },
+    {
+      "component": "lexical_01889",
+      "groups": [
+        "01889"
+      ]
+    },
+    {
+      "component": "lexical_01904",
+      "groups": [
+        "01904"
+      ]
+    },
+    {
+      "component": "lexical_01910",
+      "groups": [
+        "01910"
+      ]
+    },
+    {
+      "component": "lexical_01911",
+      "groups": [
+        "01911"
+      ]
+    },
+    {
+      "component": "lexical_01913",
+      "groups": [
+        "01913"
+      ]
+    },
+    {
+      "component": "lexical_01916",
+      "groups": [
+        "01916"
+      ]
+    },
+    {
+      "component": "lexical_01930",
+      "groups": [
+        "01930"
+      ]
+    },
+    {
+      "component": "lexical_01937",
+      "groups": [
+        "01937"
+      ]
+    },
+    {
+      "component": "lexical_01939",
+      "groups": [
+        "01939"
+      ]
+    },
+    {
+      "component": "lexical_01942",
+      "groups": [
+        "01942"
+      ]
+    },
+    {
+      "component": "lexical_01948",
+      "groups": [
+        "01948"
+      ]
+    },
+    {
+      "component": "lexical_01956",
+      "groups": [
+        "01956"
+      ]
+    },
+    {
+      "component": "lexical_01961",
+      "groups": [
+        "01961"
+      ]
+    },
+    {
+      "component": "lexical_01962",
+      "groups": [
+        "01962"
+      ]
+    },
+    {
+      "component": "lexical_01975",
+      "groups": [
+        "01975"
+      ]
+    },
+    {
+      "component": "lexical_01981",
+      "groups": [
+        "01981"
+      ]
+    },
+    {
+      "component": "lexical_01996",
+      "groups": [
+        "01996"
+      ]
+    },
+    {
+      "component": "lexical_02070",
+      "groups": [
+        "02070"
+      ]
+    },
+    {
+      "component": "lexical_02096",
+      "groups": [
+        "02096"
+      ]
+    },
+    {
+      "component": "lexical_02143",
+      "groups": [
+        "02143"
+      ]
+    },
+    {
+      "component": "lexical_02158",
+      "groups": [
+        "02158"
+      ]
+    },
+    {
+      "component": "lexical_02184",
+      "groups": [
+        "02184"
+      ]
+    },
+    {
+      "component": "lexical_02185",
+      "groups": [
+        "02185"
+      ]
+    },
+    {
+      "component": "lexical_02188",
+      "groups": [
+        "02188"
+      ]
+    },
+    {
+      "component": "lexical_02197",
+      "groups": [
+        "02197"
+      ]
+    },
+    {
+      "component": "lexical_02218",
+      "groups": [
+        "02218"
+      ]
+    },
+    {
+      "component": "lexical_02225",
+      "groups": [
+        "02225"
+      ]
+    },
+    {
+      "component": "lexical_02244",
+      "groups": [
+        "02244"
+      ]
+    },
+    {
+      "component": "lexical_02284",
+      "groups": [
+        "02284"
+      ]
+    },
+    {
+      "component": "lexical_02286",
+      "groups": [
+        "02286"
+      ]
+    },
+    {
+      "component": "lexical_02307",
+      "groups": [
+        "02307"
+      ]
+    },
+    {
+      "component": "lexical_02324",
+      "groups": [
+        "02324"
+      ]
+    },
+    {
+      "component": "lexical_02339",
+      "groups": [
+        "02339"
+      ]
+    },
+    {
+      "component": "lexical_02344",
+      "groups": [
+        "02344"
+      ]
+    },
+    {
+      "component": "lexical_02357",
+      "groups": [
+        "02357"
+      ]
+    },
+    {
+      "component": "lexical_02384",
+      "groups": [
+        "02384"
+      ]
+    },
+    {
+      "component": "lexical_02401",
+      "groups": [
+        "02401"
+      ]
+    },
+    {
+      "component": "lexical_02406",
+      "groups": [
+        "02406"
+      ]
+    },
+    {
+      "component": "lexical_02409",
+      "groups": [
+        "02409"
+      ]
+    },
+    {
+      "component": "lexical_02410",
+      "groups": [
+        "02410"
+      ]
+    },
+    {
+      "component": "lexical_02414",
+      "groups": [
+        "02414"
+      ]
+    },
+    {
+      "component": "lexical_02434",
+      "groups": [
+        "02434"
+      ]
+    },
+    {
+      "component": "lexical_02435",
+      "groups": [
+        "02435"
+      ]
+    },
+    {
+      "component": "lexical_02471",
+      "groups": [
+        "02471"
+      ]
+    },
+    {
+      "component": "lexical_02491",
+      "groups": [
+        "02491"
+      ]
+    },
+    {
+      "component": "lexical_02510",
+      "groups": [
+        "02510"
+      ]
+    },
+    {
+      "component": "lexical_02526",
+      "groups": [
+        "02526"
+      ]
+    },
+    {
+      "component": "lexical_02536",
+      "groups": [
+        "02536"
+      ]
+    },
+    {
+      "component": "lexical_02578",
+      "groups": [
+        "02578"
+      ]
+    },
+    {
+      "component": "lexical_02579",
+      "groups": [
+        "02579"
+      ]
+    },
+    {
+      "component": "lexical_02581",
+      "groups": [
+        "02581"
+      ]
+    },
+    {
+      "component": "lexical_02608",
+      "groups": [
+        "02608"
+      ]
+    },
+    {
+      "component": "lexical_02722",
+      "groups": [
+        "02722"
+      ]
+    },
+    {
+      "component": "lexical_02725",
+      "groups": [
+        "02725"
+      ]
+    },
+    {
+      "component": "lexical_02734",
+      "groups": [
+        "02734"
+      ]
+    },
+    {
+      "component": "lexical_02740",
+      "groups": [
+        "02740"
+      ]
+    },
+    {
+      "component": "lexical_02763",
+      "groups": [
+        "02763"
+      ]
+    },
+    {
+      "component": "lexical_02790",
+      "groups": [
+        "02790"
+      ]
+    },
+    {
+      "component": "lexical_02807",
+      "groups": [
+        "02807"
+      ]
+    },
+    {
+      "component": "lexical_02810",
+      "groups": [
+        "02810"
+      ]
+    },
+    {
+      "component": "lexical_02829",
+      "groups": [
+        "02829"
+      ]
+    },
+    {
+      "component": "lexical_02853",
+      "groups": [
+        "02853"
+      ]
+    },
+    {
+      "component": "lexical_02879",
+      "groups": [
+        "02879"
+      ]
+    },
+    {
+      "component": "lexical_02905",
+      "groups": [
+        "02905"
+      ]
+    },
+    {
+      "component": "lexical_02909",
+      "groups": [
+        "02909"
+      ]
+    },
+    {
+      "component": "lexical_02910",
+      "groups": [
+        "02910"
+      ]
+    },
+    {
+      "component": "lexical_02937",
+      "groups": [
+        "02937",
+        "02938"
+      ]
+    },
+    {
+      "component": "lexical_02950",
+      "groups": [
+        "02950"
+      ]
+    },
+    {
+      "component": "lexical_03001",
+      "groups": [
+        "03001"
+      ]
+    },
+    {
+      "component": "lexical_03006",
+      "groups": [
+        "03006"
+      ]
+    },
+    {
+      "component": "lexical_03007",
+      "groups": [
+        "03007"
+      ]
+    },
+    {
+      "component": "lexical_03010",
+      "groups": [
+        "03010"
+      ]
+    },
+    {
+      "component": "lexical_03041",
+      "groups": [
+        "03041"
+      ]
+    },
+    {
+      "component": "lexical_03058",
+      "groups": [
+        "03058"
+      ]
+    },
+    {
+      "component": "lexical_03066",
+      "groups": [
+        "03066"
+      ]
+    },
+    {
+      "component": "lexical_03088",
+      "groups": [
+        "03088"
+      ]
+    },
+    {
+      "component": "lexical_03091",
+      "groups": [
+        "03091"
+      ]
+    },
+    {
+      "component": "lexical_03109",
+      "groups": [
+        "03109"
+      ]
+    },
+    {
+      "component": "lexical_03110",
+      "groups": [
+        "03110"
+      ]
+    },
+    {
+      "component": "lexical_03115",
+      "groups": [
+        "03115"
+      ]
+    },
+    {
+      "component": "lexical_03124",
+      "groups": [
+        "03124"
+      ]
+    },
+    {
+      "component": "lexical_03128",
+      "groups": [
+        "03128"
+      ]
+    },
+    {
+      "component": "lexical_03153",
+      "groups": [
+        "03153"
+      ]
+    },
+    {
+      "component": "lexical_03158",
+      "groups": [
+        "03158"
+      ]
+    },
+    {
+      "component": "lexical_03181",
+      "groups": [
+        "03181"
+      ]
+    },
+    {
+      "component": "lexical_03201",
+      "groups": [
+        "03201"
+      ]
+    },
+    {
+      "component": "lexical_03296",
+      "groups": [
+        "03296"
+      ]
+    },
+    {
+      "component": "lexical_03313",
+      "groups": [
+        "03313"
+      ]
+    },
+    {
+      "component": "lexical_03323",
+      "groups": [
+        "03323"
+      ]
+    },
+    {
+      "component": "lexical_03324",
+      "groups": [
+        "03324"
+      ]
+    },
+    {
+      "component": "lexical_03337",
+      "groups": [
+        "03337"
+      ]
+    },
+    {
+      "component": "lexical_03360",
+      "groups": [
+        "03360"
+      ]
+    },
+    {
+      "component": "lexical_03411",
+      "groups": [
+        "03411"
+      ]
+    },
+    {
+      "component": "lexical_03412",
+      "groups": [
+        "03412"
+      ]
+    },
+    {
+      "component": "lexical_03420",
+      "groups": [
+        "03420"
+      ]
+    },
+    {
+      "component": "lexical_03443",
+      "groups": [
+        "03443"
+      ]
+    },
+    {
+      "component": "lexical_03461",
+      "groups": [
+        "03461"
+      ]
+    },
+    {
+      "component": "lexical_03492",
+      "groups": [
+        "03492"
+      ]
+    },
+    {
+      "component": "lexical_03522",
+      "groups": [
+        "03522"
+      ]
+    },
+    {
+      "component": "lexical_03546",
+      "groups": [
+        "03546"
+      ]
+    },
+    {
+      "component": "lexical_03549",
+      "groups": [
+        "03549"
+      ]
+    },
+    {
+      "component": "lexical_03553",
+      "groups": [
+        "03553"
+      ]
+    },
+    {
+      "component": "lexical_03557",
+      "groups": [
+        "03557"
+      ]
+    },
+    {
+      "component": "lexical_03580",
+      "groups": [
+        "03580"
+      ]
+    },
+    {
+      "component": "lexical_03618",
+      "groups": [
+        "03618"
+      ]
+    },
+    {
+      "component": "lexical_03659",
+      "groups": [
+        "03659"
+      ]
+    },
+    {
+      "component": "lexical_03689",
+      "groups": [
+        "03689"
+      ]
+    },
+    {
+      "component": "lexical_03691",
+      "groups": [
+        "03691"
+      ]
+    },
+    {
+      "component": "lexical_03718",
+      "groups": [
+        "03718"
+      ]
+    },
+    {
+      "component": "lexical_03780",
+      "groups": [
+        "03780"
+      ]
+    },
+    {
+      "component": "lexical_03795",
+      "groups": [
+        "03795"
+      ]
+    },
+    {
+      "component": "lexical_03859",
+      "groups": [
+        "03859"
+      ]
+    },
+    {
+      "component": "lexical_03904",
+      "groups": [
+        "03904"
+      ]
+    },
+    {
+      "component": "lexical_03944",
+      "groups": [
+        "03944"
+      ]
+    },
+    {
+      "component": "lexical_03974",
+      "groups": [
+        "03974"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "evalmuse_full_manifest.csv": "f4df3a9106e2974fadca64a123c145c1165a9ed03eaa8975951d15439bc81611",
+    "evalmuse_experiment_manifest_3000.csv": "2956a23fab10fdf5a6197dcd1f82e4cb9dbf08b4a7cfcbcf2d3c84eeba4251a6",
+    "evalmuse_replacement_development_400_manifest.csv": "353c41324790684b3656f18b4508787d5621c0d97664a347eac3e3fa1e00c26d",
+    "evalmuse_pilot_400_manifest.csv": "6893e43f9b0642cb3d5b9fdaa09e4f190d5620f5fbf1074cec9ea554fa9b0832",
+    "evalmuse_smoke_manifest_10.csv": "a77cd5f2c0256b43fb0c4291ad0e56dc3863ae699e6124e00ad724e3529eca84"
+  },
+  "inventory_sha256": "5d28eaade80985afd6e0cfbf580f2830fa90422623a350236d5e7bcc40efc320",
+  "protocol_sha256": "fd9f1b02a792cbbc4c93b2006d0523a36d2c98b3a88b1b0d79173652ed49ed6a",
+  "implementation_sha256": "7668af15fd90c500ead104c27a2155ff7e8e12d38cf174d0d0e5b00458cd7402",
+  "limitations": "Lexical grouping is not semantic certification; prior source-label audit disclosed; no runtime freeze yet.",
+  "manifest_sha256": "3fab3c793130e9ccc07bb0b73e5d92b613902d2b144a15c45be2e86c0dad90f0"
+}
