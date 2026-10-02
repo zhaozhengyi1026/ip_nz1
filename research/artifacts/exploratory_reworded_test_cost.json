@@ -1,0 +1,30 @@
+{
+  "human_labels_read": false,
+  "generation": {
+    "attempted_groups": 1851,
+    "new_validation_failures": 1,
+    "inherited_failed_groups": 149,
+    "inference_seconds": 3855.0848668112885,
+    "input_tokens": 594340,
+    "generated_tokens": 233118,
+    "load_seconds": 10.696899623959325,
+    "peak_allocated_bytes": 17805631488
+  },
+  "visual": {
+    "images": 2600,
+    "calls": 10457,
+    "inference_seconds": 860.4434039174812,
+    "input_tokens": 9652190,
+    "generated_tokens": null,
+    "generated_token_status": "not recorded; no estimate",
+    "runtime_failures": 0,
+    "load_seconds": 11.843024635105394,
+    "peak_allocated_bytes": 17932151296
+  },
+  "incremental_inference_seconds": 4715.52827072877,
+  "scope": "new claim-to-question generation plus visual scoring; excludes inherited claim extraction, shared holistic and loading",
+  "source_sha256": {
+    "questions": "f02de9270a147e1e84145f04dc47065bba4e7758479dd069609173143dcb5b09",
+    "scoring": "4403e32931b1552c8a31dd323319202fe7ffa5b50614cf82853693e0d40ff24e"
+  }
+}

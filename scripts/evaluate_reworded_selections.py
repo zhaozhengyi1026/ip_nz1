@@ -41,8 +41,10 @@ def main():
         ys = {sid: labels[sid] for sid in ids}
         metadata = {k: v for k, v in entry.items() if k not in ('pool_ids', 'selected')}
         for method, selected in entry['selected'].items():
-            metrics.append(dict(**metadata, method=method,
-                                **evaluate(subset, ys, {sid: {'sample_id': sid} for sid in selected}, .25, .10)))
+            result = evaluate(subset, ys, {sid: {'sample_id': sid} for sid in selected}, .25, .10)
+            if result['budget'] != entry['budget']:
+                raise ValueError('evaluated budget differs from frozen budget')
+            metrics.append({**metadata, 'method': method, **result})
         comparisons.append(dict(**metadata, method_a='reworded', method_b='original',
                                 **paired(subset, ys, set(entry['selected']['reworded']),
                                          set(entry['selected']['original']))))
