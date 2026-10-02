@@ -95,9 +95,12 @@ failed-verification rejection paths have dedicated tests. These checks do not
 constitute semantic-equivalence proof or independent replication of model inference.
 
 Complete production, map application, selection freezing and paired statistics
-are now available. Remaining work includes independent aggregate-effect checks,
-additional source/question semantic review, manuscript integration and final
-reproducibility/number audit. Structural/numeric validation is not semantic proof;
+are now available. All216 point-metric rows and108 observed comparisons were
+independently reconstructed; all324 bootstrap metric intervals were independently
+rebuilt using direct resampled cluster sums and a separate quantile implementation.
+The manuscript incorporates these results in§5.11. Remaining work includes
+additional source/question semantic review and final reproducibility/number audit.
+Structural/numeric validation is not semantic proof;
 claim extraction was held fixed, so this is wording sensitivity, not full
 decomposition robustness. No superiority, equivalence or project-completion claim
 is warranted by the current evidence.

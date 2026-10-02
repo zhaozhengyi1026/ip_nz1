@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-02 — 全部bootstrap区间独立重算
+
+- 新增 `verify_reworded_bootstrap_intervals.py`，不用production paired/draw-count矩阵/percentile函数，按同seed直接抽取prompt-group序列、逐个重采样向量求和，再用独立线性quantile重算区间。
+- 实际108项比较、324个指标区间、每项2000replicate全部通过，有效/跳过replicate计数一致。该证据验证同一统计设计实现的一致性，不证明统计假设正确或题目语义等价。
+- 开发映射/选样/点估计/区间均已有独立重建；接下来仍需语义抽查、完整最终审计及公开复现更新。
+
 ## 2026-10-02 — 全部效果点估计独立重算与论文整合
 
 - 新增 `verify_reworded_effect_metrics.py`，不调用evaluate或paired，从freeze/原评分/labels手工重建全部216条召回/精度/错误质量/共同错误/剩余错误指标，以及108项比较的观测方向与差；实际全部通过，核对freeze及labels SHA和bootstrap固定设置。
