@@ -37,3 +37,21 @@ The remaining project contribution is the bounded T2I measurement protocol and
 its positive/negative empirical findings, not a new broad oversight algorithm.
 No direct implementation of our entire protocol was observed in the inspected
 methods; this is not an exhaustive non-duplication proof.
+
+## Subsequent source inspection
+
+Cloned the author repository into workspace Temp; verified HEAD
+`ad81b6afb66d5523218e95edfb8c54af47b21a21`. Read README, preregistration,
+`build_stratum.py`, `build_active_sample_packet.py`, `four_judge_ensemble.py`
+and the learned-router interface. Source confirms flagged-plus-random strata,
+seed42 disagreement adjudication, and unanimity-selected automatic decisions.
+Ensemble metrics are computed on retained cases, not our full-pool score-error
+acquisition objective. The checked files do not implement T2I atomic questions.
+[Source repository](https://github.com/JamesL404/synca-audit).
+
+Its input datasets are deferred, and scripts contain author-workspace paths.
+No scripts were imported or executed: some read inputs or create outputs at
+module scope. No API/model requests were made. This is bounded source inspection,
+not reproduction of headline numbers or proof of repository-wide absence.
+The preregistration's parity language must not be copied: our zero-crossing
+intervals remain inconclusive, not equivalence evidence.
