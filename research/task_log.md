@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 最终验收发现近重复隔离证据缺口
+
+- 重新验证72旧补充选样、90resource选样、108wrapper配对及93描述切片均通过；manifest400/2600、group400/2000、编号重叠0、开发Dreamina0、留出600重新检查。
+- 编号不重叠不等于文本近重复隔离。新增无标签文本诊断：char_wb TF-IDF3–5 cosine≥0.9发现10跨池pair/9测试组，其中1pair空格/大小写等价（开发01098与测试00185，F1 racetrack）。其余为模板高相似候选而非证明语义相同。
+- 初步删除全部标点的canonical会把黑板不同文字误合并，明确不采用为等价证明；正式诊断仅移除空白并casefold，保留符号。没有修改原split或按标签重选样。
+- 论文§4.1修为prompt-group-ID隔离并披露近重复缺口。此项影响原计划§4.2，不能标为已满足；下一步预先记录移除候选组的探索性敏感性，不用补分析冒充原先完全隔离。
+
 ## 2026-10-02 — SQL近邻实际源码核对
 
 - clone作者仓库到D盘项目Temp，HEAD ad81b6afb66d5523218e95edfb8c54af47b21a21；阅读README/PREREGISTRATION、stratum/packet/ensemble源码及learned-router接口。

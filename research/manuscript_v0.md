@@ -215,11 +215,15 @@ Precision@B and mean residual error among unselected rows are secondary.
 
 We use EvalMuse overall human alignment scores. The source audit contains
 32,717 usable image--prompt rows, 2,991 prompt groups, and 20 generators. Each
-overall score has three or six underlying ratings. We use 400 prompt-disjoint
+overall score has three or six underlying ratings. We use 400 prompt-group-ID-disjoint
 replacement-development rows for calibration and rule selection. The formal
 test contains 2,600 images: 2,000 from generators represented in development
 and 600 Dreamina v2.0 Pro images from a generator completely excluded from
-development. Development and formal test have no prompt overlap. Each held-out
+development. Development and formal test have no prompt-group-ID overlap. A final
+label-free text audit found10 highly similar cross-split pairs affecting9 test
+groups, including one differing only in whitespace/case. Thus group-ID separation
+does not establish near-duplicate prompt isolation; the frozen split was not
+changed after reveal. Each held-out
 prompt has a matched seen-generator prompt group, so prompt group rather than
 image is the uncertainty-resampling unit.
 

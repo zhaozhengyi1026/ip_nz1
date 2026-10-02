@@ -1,0 +1,96 @@
+{
+  "analysis_status": "post_reveal_label_free_split_diagnostic",
+  "human_labels_read": false,
+  "split_modified": false,
+  "development_groups": 400,
+  "test_groups": 2000,
+  "exact_group_id_overlap": 0,
+  "diagnostic_threshold": 0.9,
+  "similarity": "char_wb TF-IDF cosine, ngrams3\u20135, joint fit, lowercase",
+  "pairs": [
+    {
+      "development_group": "00956",
+      "test_group": "00955",
+      "development_prompt": "color photograph of a dining table, breakfast, glass of milk, mess, 1 9 9 0 photo magazines",
+      "test_prompt": "color photograph of a dining table, breakfast, glass of milk, bacon, mess, dirty, 1 9 9 0 photo magazines",
+      "whitespace_case_equivalent": false,
+      "cosine_similarity": 0.9018293017239761
+    },
+    {
+      "development_group": "03223",
+      "test_group": "03238",
+      "development_prompt": "a blackboard with text ' &' on it ,Landscape orientation",
+      "test_prompt": "a blackboard with text ' .' on it ,Landscape orientation",
+      "whitespace_case_equivalent": false,
+      "cosine_similarity": 0.9003946222784944
+    },
+    {
+      "development_group": "00054",
+      "test_group": "00061",
+      "development_prompt": "A 34 year old tree, fantasy painting, lots of detail",
+      "test_prompt": "A 9 year old tree, fantasy painting, lots of detail",
+      "whitespace_case_equivalent": false,
+      "cosine_similarity": 0.9507829066256052
+    },
+    {
+      "development_group": "00054",
+      "test_group": "00055",
+      "development_prompt": "A 34 year old tree, fantasy painting, lots of detail",
+      "test_prompt": "A 38 year old tree, fantasy painting, lots of detail",
+      "whitespace_case_equivalent": false,
+      "cosine_similarity": 0.9159366476155002
+    },
+    {
+      "development_group": "00054",
+      "test_group": "00060",
+      "development_prompt": "A 34 year old tree, fantasy painting, lots of detail",
+      "test_prompt": "A 6 year old tree, fantasy painting, lots of detail",
+      "whitespace_case_equivalent": false,
+      "cosine_similarity": 0.9501943319847287
+    },
+    {
+      "development_group": "01696",
+      "test_group": "01695",
+      "development_prompt": "studio shot of green apple shaped like a cube isometric perspective, green background",
+      "test_prompt": "studio shot of green apple shaped like a banana , isometric perspective, green background",
+      "whitespace_case_equivalent": false,
+      "cosine_similarity": 0.9091474557905274
+    },
+    {
+      "development_group": "01098",
+      "test_group": "00185",
+      "development_prompt": "f 1 racetrack over pools of bright blue water, birds eye view",
+      "test_prompt": "F1 racetrack over pools of bright blue water, birds eye view",
+      "whitespace_case_equivalent": true,
+      "cosine_similarity": 0.9608350934048202
+    },
+    {
+      "development_group": "03217",
+      "test_group": "03238",
+      "development_prompt": "a blackboard with text ' \"' on it ,Landscape orientation",
+      "test_prompt": "a blackboard with text ' .' on it ,Landscape orientation",
+      "whitespace_case_equivalent": false,
+      "cosine_similarity": 0.9003946222784944
+    },
+    {
+      "development_group": "03248",
+      "test_group": "03260",
+      "development_prompt": "a blackboard with text ' ]' on it ,Regular script font",
+      "test_prompt": "a blackboard with text ' \u00a9' on it ,Regular script font",
+      "whitespace_case_equivalent": false,
+      "cosine_similarity": 0.9000448207002083
+    },
+    {
+      "development_group": "03248",
+      "test_group": "03264",
+      "development_prompt": "a blackboard with text ' ]' on it ,Regular script font",
+      "test_prompt": "a blackboard with text ' \u00ae' on it ,Regular script font",
+      "whitespace_case_equivalent": false,
+      "cosine_similarity": 0.9000448207002083
+    }
+  ],
+  "source_sha256": {
+    "evalmuse_replacement_development_400_manifest.csv": "353c41324790684b3656f18b4508787d5621c0d97664a347eac3e3fa1e00c26d",
+    "evalmuse_test_2600_manifest.csv": "450e7a4c27bf344237c9332ed27692f5932023e4a86f76b1f76c9690f62952be"
+  }
+}
