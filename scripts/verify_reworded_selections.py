@@ -9,6 +9,7 @@ from pathlib import Path
 from atomic_availability import paired_unavailable_ids
 from calibrate_automatic_features import predict
 from question_generation_channel import verify_mapping
+from verify_atomic_probability_aggregates import verify as verify_probabilities
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -44,6 +45,7 @@ def main():
     verify_mapping(data['new_map'], data['new'], paths['new_questions'].read_bytes())
     raw = {}
     for channel in ('old', 'new'):
+        verify_probabilities(data[channel])
         rows = data[channel]['results']
         raw[channel] = {r['sample_id']: r for r in rows}
         if data[channel]['failures'] or len(rows) != 2600 or len(raw[channel]) != len(rows):
