@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-02 — 问题生成canary完整验收
+
+- 原629061 Completed/0:0，batch2:58/srun3:03；rsync完整回收测试新增输出，开发/测试独立验证34/43问题通过，0新增失败，原开发1组缺失保留，39/77问题文本完全未变。
+- 已逐题阅读77项claim→question，记录 `question_generation_canary_review_629061.md`：一处top-view元存在问题变为摄影俯视style解释，不宣称严格等价；继承8K/年代/抽象主题等原claim局限及覆盖遗漏，不看标签排除或修复。
+- 新生成耗时18.18/22.95s、generated tokens961/1219、峰值显存17.67/17.72GB；不计继承旧claim计算。验收决定仅进入小样本视觉canary，完整生产尚未授权。
+
 ## 2026-10-02 — 生成校验器和canary开发阶段完成
 
 - 同一作业629061再次sacct确认Running（2:26）；开发9个原可用prompt组均valid=True，已写开发reworded questions；原1个无claims组保留。测试阶段已准备10个可用组并加载模型，尚不能声明全canary完成。
