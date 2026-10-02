@@ -49,3 +49,28 @@ and training-budget controls if a learned selector is later introduced.
 Last observed job629825: Running, elapsed9:58, development question generation
 255/365 original available prompt groups. This is a historical observation, not
 an estimate of completion. Check the same job before any transfer or resubmission.
+
+## Subsequent verified updates (same date)
+
+- E1 complexity/human-score-spread: raw individual-score joins verified for2600
+  images,93 fixed-bin aggregates independently reconstructed; manuscript§5.9
+  integrates these as post-reveal descriptive evidence, not formal slicing.
+- Conditional uncertainty: fixed mean response-entropy candidate evaluated only
+  on development400. Primary10% recall13.46% versus uniform expected10%, paired
+  difference95% CI[-2.60,10.41]pp; fixed gate fails. This provides a bounded
+  reason not to promote this candidate, not proof all uncertainty is unusable.
+  Manuscript§5.10 discloses timing and limitations.
+- Clean checkout: a11f7a0,174tests/171pass/3private-input skips, public costPNG
+  reproduced byte-identically and deterministicSVG reproduced across local/clone.
+  Later code and the still-live question experiment require a renewed final audit.
+- Question generation: development365groups/1581questions complete,0new generation
+  failures;400visual rows validated,363available development isotonic rebuilt
+  independently. Test phase remains incomplete. Last observation629825 Running
+  elapsed30:00, test generation388/1851. Do not interpret an earlier checkpoint
+  above as current progress.
+
+Primary open work is now full question-generation test completion/evaluation,
+final source/cost/number/reproducibility verification and eventual venue format.
+Missing historical atomic generated-token measurements remain a disclosure,
+not values that may be fabricated. None of these updates upgrades post-reveal
+supplements into original formal evidence.
