@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-02 — 新问题校准通道防误用
+
+- 原629825仍Running（最新2:45），开发问题生成45/365；没有完整dev输出，不提前拟合或读取新测试效果。
+- 审计发现：既有channel绑定区分模型/回答wrapper，但不能单独区分相同wrapper下的不同问题生成指令。新增独立 `question_generation_channel.py`，同时绑定问题生成指令SHA、生成模型revision、pipeline及实际questions artifact SHA，再匹配评分/校准通道；不修改正在运行的12项冻结源文件。
+- 四项测试通过：正确绑定、旧receipt拒绝、其他questions artifact拒绝、另一回答wrapper拒绝。下一步开发输出完成后用此绑定生成专门校准receipt及应用工具，原历史产物不变。
+
 ## 2026-10-02 — 全量生成运行来源验收
 
 - 同一629825两次sacct确认Running，最新1:58；开发问题生成22/365原可用prompt groups，当前日志所示均valid=True，不把局部成功当完整结果。
