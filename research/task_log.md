@@ -1,5 +1,29 @@
 # 项目任务记录
 
+## 2026-10-02 — 新校准重建、配对统计与成本效果点
+
+- `verify_resource_calibration.py` 独立重新拟合三路开发 isotonic，核对开发来源 SHA、模型/模板绑定、363/400 可用行及 7800 测试映射；不读测试标签，全部通过。
+- `evaluate_resource_template.py` 在校准/选样验证后读取测试标签，产出 90 行 metrics、36 组配对 prompt-cluster bootstrap（各 2000 次、seed6910，未多重校正）。原正式输出不变。
+- 四额外 holistic 调用对照下，atomic 全池 recall 优势为 2.24/1.99/3.36pp（5/10/20%预算），95% CI 均跨零；不能声明相近资源下优势或等效。新回答 wrapper 差值 -0.12/0.25/0.37pp，CI 同样跨零。
+- `summarize_resource_template_cost.py` 产出 45 行成本和 90 成本效果点，按全池 upfront 计费：两额外整体 506.78s、四额外整体 980.44s、原 atomic 877.85s；四调用整体/atomic 比为1.117，非严格等算力。1806 个四题可用样本上为683.01/751.13s。
+- 新结果报告 `research/exploratory_resource_template_results_v1.md` 明确剩余 identity/common-available 措辞敏感性、问题生成模板稳健性、更完整成本及论文整合，尚未完成项目。
+
+## 2026-10-02 — 资源/措辞选样冻结与独立重算
+
+- 新增 `build_resource_template_freeze.py`：固定原始两评分平均目标、原正式 atomic 校准、2/4 调用资格回退、双方不可用回退、sample-ID 排序及正式 failure-stratum selector；不读人工标签，生成 2600 行特征与 90 组选样冻结。
+- 新增独立 `verify_resource_template_freeze.py`，不用信号构建函数，逐行重算全部分数并逐组核对样本排序、预算与完整组覆盖；2600 行/90 组通过。
+- 新 atomic 测试 10462 次调用、9850683 input tokens、871.65 秒推理；209 个不可用全部来自原问题生成缺失。零非 Yes/No 首词、零 mass<0.5，最低 mass 0.9999851；0.1/0.5/0.9 缺失数均 209。
+- 新 Qwen/Gemma holistic 各 2600 次调用，推理 221.85/251.81 秒，input tokens 2565632/896831；均零格式异常、零运行故障。以上是推理阶段成本，不含题目生成与加载，不据此声称端到端等算力。
+- 下一步先独立核验新校准来源和映射，再读取标签评估固定选样、bootstrap 及成本曲线；尚未得出新效果结论。
+
+## 2026-10-02 — 恢复工作：628291 全量回收与开发校准
+
+- 用户要求继续后恢复；SSH/sacct 确认原作业 `628291` COMPLETED，batch elapsed 34:47，退出码 0:0；未重新提交推理。
+- rsync 已完整回收六路 dev/test 输出到 `Temp/resource-template-production-628291`，本次接收 17,721,847 bytes，正常退出。运行来源十项核验通过，两项仅 CRLF/LF 等价。
+- 新开发 atomic 400 行身份、冻结题目覆盖及概率映射核验通过；开发专用 isotonic 拟合 363 行，37 行不可用，保留模型/revision/模板通道绑定，未读取测试标签。
+- 新测试三路各 2600 行身份/模型版本/manifest/概率核验通过；atomic 同时核验完整冻结题目映射，均无 runtime failures。固定开发映射已应用到三路测试 CSV，无测试标签参与。
+- 下一步：建立并独立验证新资源/模板选样冻结，然后计算效果、配对 bootstrap、0/2/4 额外调用成本曲线与回答措辞敏感性。回答措辞实验不等同于问题生成模板稳健性，正式结论保持不变。
+
 ## 2026-10-02 — 用户要求暂停：恢复检查点
 
 - 用户明确要求“先停一下、记录当前进度”；停止后续分析、传输及新任务提交。未取消已经提交的 SuperPOD 作业。
