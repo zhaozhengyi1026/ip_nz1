@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 三组prompt-only GPU测试已提交并实际运行
+
+- 本地13源freeze再次验证通过，cwrsync按显式文件清单传source/protocol/manifest/map/receipt/batch，exit0；远端python3严格13源匹配、bash -n通过。未reset/pull远端工作树。
+- 提交前实际刷新squeue（空）、savail -p normal（有空闲）、squota（显示3.39/160当前窗口GPU-hour）。sbatch --test-only产生632220计划编号，明确不是提交。
+- 独立正式sbatch返回Submitted batch job632221；随后实际squeue/sacct显示Running，dgx-21，elapsed00:00:04，stderr仅pyxis导入容器，无完成结论。
+- 同时本机下载PID2340仍存活，已存在60/2600PNG；不把文件存在数当CRC/解码全量通过。三组question smoke不读图片，可与下载并行。后续观察同一632221至终态并回收source/runtime/结构结果，不因暂时无输出重投。
+
 ## 2026-10-02 — 下载并行期间冻结源文件与准备三组问题GPU测试
 
 - 下载PID2340实际仍存活，当前存在35张PNG（只是文件计数，不是完成强校验）。继续本机D盘下载，不等待2600图才开展prompt-only步骤。
