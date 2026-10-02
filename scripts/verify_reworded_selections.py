@@ -10,6 +10,7 @@ from atomic_availability import paired_unavailable_ids
 from calibrate_automatic_features import predict
 from question_generation_channel import verify_mapping
 from verify_atomic_probability_aggregates import verify as verify_probabilities
+from verify_atomic_question_membership import verify as verify_questions
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -43,6 +44,8 @@ def main():
     original, manifest = [read_rows(paths[k]) for k in ('original', 'manifest')]
     data = {k: json.loads(paths[k].read_text(encoding='utf-8')) for k in ('old', 'new', 'old_map', 'new_map')}
     verify_mapping(data['new_map'], data['new'], paths['new_questions'].read_bytes())
+    question_bytes = paths['new_questions'].read_bytes()
+    verify_questions(data['new'], json.loads(question_bytes), list(manifest.values()), question_bytes)
     raw = {}
     for channel in ('old', 'new'):
         verify_probabilities(data[channel])
