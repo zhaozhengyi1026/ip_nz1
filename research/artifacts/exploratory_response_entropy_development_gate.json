@@ -1,0 +1,44 @@
+{
+  "analysis_status": "exploratory_post_reveal_development_only",
+  "test_labels_read": false,
+  "signal": "mean normalized binary response entropy; not calibrated error confidence",
+  "primary_budget": 0.1,
+  "gate_passed": false,
+  "reports": [
+    {
+      "fraction": 0.05,
+      "budget": 20,
+      "events": 104,
+      "captured_events": 9,
+      "error_recall": 0.08653846153846154,
+      "expected_uniform_random_recall": 0.05,
+      "difference_ci95_low": -0.012502920560747668,
+      "difference_ci95_high": 0.09432989690721648
+    },
+    {
+      "fraction": 0.1,
+      "budget": 40,
+      "events": 104,
+      "captured_events": 14,
+      "error_recall": 0.1346153846153846,
+      "expected_uniform_random_recall": 0.1,
+      "difference_ci95_low": -0.025959595959595967,
+      "difference_ci95_high": 0.1040871187184551
+    },
+    {
+      "fraction": 0.2,
+      "budget": 80,
+      "events": 104,
+      "captured_events": 30,
+      "error_recall": 0.28846153846153844,
+      "expected_uniform_random_recall": 0.2,
+      "difference_ci95_low": 0.009052315608919361,
+      "difference_ci95_high": 0.175
+    }
+  ],
+  "sources_sha256": {
+    "features": "e1396dbf98afe061f38530a0ee951f77164b5b3aa14420fe0801f7e76c16ac53",
+    "labels": "7c45b70009528d0b3c54622c79d9eb34b53025c5c965b9a877c325a7ed6a0727",
+    "protocol": "91f806b1e407c70280dd16d7019b27813569e956db31ea4457085b06719d44d4"
+  }
+}

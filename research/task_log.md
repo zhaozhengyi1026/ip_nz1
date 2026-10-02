@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 不确定性候选实际开发验证
+
+- 原629825仍Running（26:19），测试问题生成279/1851；未读新测试效果。
+- 固定 `exploratory_uncertainty_gate_v1.md` 后实现平均双judge原始Yes/No二元熵开发检查：不是低分、不是校准错误置信度。仅原开发400标签，主10%预算和2000 prompt bootstrap规则固定，不能改用表现更好的预算过门禁。
+- 实际主10%捕获14/104错误（13.46%），相对均匀随机期望10%差值CI[-2.60,10.41]pp，gate未通过。20%描述性差值CI为正不替代主门禁；不提升为validated formal/test baseline，不宣称不确定性普遍无效。
+- 初次JSON序列化numpy bool失败，部分receipt可恢复移动到仓库Temp，修正原生float/bool后完整aggregate receipt生成；未删除历史实验或私有数据。该分析明确post-reveal开发探索。
+
 ## 2026-10-02 — 当前补充公开clean-clone验证
 
 - 原629825仍Running（23:51），测试问题生成204/1851；无完整测试新结果。
