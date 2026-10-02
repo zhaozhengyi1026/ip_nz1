@@ -88,3 +88,27 @@ final source/cost/number/reproducibility verification and eventual venue format.
 Missing historical atomic generated-token measurements remain a disclosure,
 not values that may be fabricated. None of these updates upgrades post-reveal
 supplements into original formal evidence.
+
+## Completed production update
+
+Job629825 is now Completed, elapsed1:38:45;2600visual rows,10457calls and0runtime
+failures. Test generation1850successful groups/149inherited failed/1new failed;
+8129questions/4662identical strings. Failed questions were not repaired post-effect.
+Runtime12sources, full question membership, probability aggregates, fixed original
+and reworded development maps, and108paired frozen rankings passed independent
+checks. All216 point metrics/108observed comparisons and324bootstrap metric
+intervals were independently reconstructed. Test measured incremental inference
+4715.53s includes failed generation but excludes inherited extraction/shared
+holistic/loading. The report and manuscript§5.11 disclose no stable improvement
+and no equivalence claim.
+
+An agent-only20-question hash-selected changed-wording review identifies possible
+resolution literalization and appearance-to-description shifts, plus inherited
+extraction concerns. This is not independent human adjudication or a population
+semantic error-rate estimate. The manuscript limitation now reflects that wording
+sensitivity was tested while extraction robustness was not.
+
+Remaining completion evidence: renewed final clean-checkout/numeric/report audit,
+complete current plan-to-deliverable inspection, submission-time literature refresh
+and user-selected venue formatting when required. Earlier live-job observations
+above are historical and must not be treated as current waiting requirements.

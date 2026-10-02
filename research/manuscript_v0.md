@@ -573,8 +573,10 @@ a lower bound. No prereveal cost-matched extra-judge baseline or alternate
 atomic backend exists in the formal experiment, limiting confirmatory
 compute-fair and implementation-robustness claims. Post-reveal controls do not
 repair that temporal limitation; their backend differences also depend on
-calibration and fallback treatment. Atomic question-generation-template
-robustness remains untested by the current supplementary analyses.
+calibration and fallback treatment. The post-reveal claim-to-question supplement
+tests wording changes with extraction fixed, not full semantic decomposition
+robustness. Agent-only spot checks identify possible resolution literalization
+and appearance-to-description shifts; structural validity is not semantic proof.
 
 The human scores are existing multi-rater dataset labels, so “10% budget” means
 offline access to 10% of image-level aggregate labels, not one new annotation

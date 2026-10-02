@@ -22,6 +22,7 @@ excluded from Git.
 ## Local verification
 
 ```bash
+mkdir -p Temp
 python -m unittest discover -s tests -v
 ```
 
@@ -37,6 +38,32 @@ Raw inference, calibration and selection verification additionally require the
 private artifacts listed in the research protocols; public figure reproduction
 does not reproduce private row-level analyses. See
 `research/supplement_reproducibility_audit_2026-10-02.md` for the audited revision.
+
+## Completed question-wording supplement
+
+The post-reveal claim-to-question production job completed2600-image scoring.
+Results and limitations are in
+`research/exploratory_question_generation_results_v1.md`; the manuscript includes
+them in§5.11. Aggregate metrics, paired intervals and measured costs are committed.
+No stable error-recall improvement or equivalence was established. This intervention
+holds claim extraction fixed and is not full decomposition robustness.
+
+With the private prerequisites restored at their recorded paths, verification is:
+
+```bash
+python scripts/verify_original_atomic_development_calibration.py
+python scripts/verify_reworded_development_calibration.py
+python scripts/verify_reworded_selections.py
+python scripts/verify_reworded_effect_metrics.py
+python scripts/verify_reworded_bootstrap_intervals.py
+```
+
+These commands require the excluded development/test labels, original automatic
+features and private production/calibration/freeze files under `Temp`; they are
+not runnable from aggregate files alone. Tests and public aggregates do not
+independently reproduce GPU inference or establish semantic equivalence. Production
+semantic concerns are documented in
+`research/question_generation_production_semantic_review_629825.md`.
 
 ## SuperPOD
 
