@@ -1,0 +1,13 @@
+{
+  "analysis_status": "exploratory_post_reveal_descriptive",
+  "images_verified": 2600,
+  "aggregate_rows": 93,
+  "individual_scores_read": true,
+  "sources_sha256": {
+    "raw": "a3ea6941fd5f727a81fc2bbdd6d2360726c6fdd3d8546213b6a43ae46a26bf86",
+    "manifest": "450e7a4c27bf344237c9332ed27692f5932023e4a86f76b1f76c9690f62952be",
+    "labels": "92bbdc21a67e17e4df3da7d8ad556004b8dea8dbf1133a2ecebaba932e2b6205",
+    "features": "4aff053121cb681e41ac846dc56360b24163992550096eb560231558f58093b9",
+    "protocol": "b8a1a0e039591f769980f1775e8d90c262a43f7ca76f1a66ae57bed005987a4e"
+  }
+}
