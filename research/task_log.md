@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-02 — 开发成本独立复核
+
+- 原629825仍Running（34:01），测试问题生成513/1851。12项runtime来源和363开发map重建再次通过，未改变正在运行源码。
+- 新增 `verify_question_generation_cost.py`，不用汇总函数，独立从全部new attempts和逐题visual calls重建每项成本/失败/加载/显存字段、两来源SHA与合计；365 generation attempts、1581 visual calls、882.97528896s增量通过。
+- 旧claim history不参与新成本，无记录atomic generated tokens保持null；等待完整测试产物后复用同样source/aggregate核验，不提前外推时间或读取测试效果。
+
 ## 2026-10-02 — 新问题开发成本与阶段报告
 
 - 原629825仍Running（32:28），测试问题生成465/1851；1851组之后同一脚本自动开始2600图片评分，效果须完整评分后计算，当前仍可并行做记录/验证。
