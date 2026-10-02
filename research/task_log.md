@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 16:40（UTC+8）— 当前问题生成工具干净仓库回归
+
+- GitHub独立clone到项目Temp，实际HEAD `332c8b9114e52406794f827a92a909feb7c5dde9`，没有复制私有数据或production输出。180 tests：177pass、3明确private-input skip、0fail（5.031s）。新拒绝路径测试在干净checkout运行通过。
+- 本地克隆首先因Git ownership检查失败，改为GitHub成功；没有修改全局safe.directory。测试缓存与临时目录仍在D盘项目Temp。
+- 新增专项复现记录，限定证据为公开代码回归，不宣称GPU/校准/最终效果端到端复现。
+- 集群629825 Running elapsed50:57，问题1000/1851；保持同一任务，后续完整产物仍待验收。
+
 ## 2026-10-02 — 当前完成审计与报告同步
 
 - 同一629825 Running elapsed49:13，测试问题951/1851，最近四条valid=True；尚未进入完整测试评分产物验收。
