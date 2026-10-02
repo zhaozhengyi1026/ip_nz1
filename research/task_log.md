@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 全量开发结果验收和真实校准完成
+
+- 同一629825仍Running（17:02），已进入测试新问题生成3/1851；开发400图片评分完整完成，未重复提交。
+- rsync两次回收开发questions/atomic正常退出（3,351,573及1,070,199接收bytes）。源questions本地CRLF/集群LF导致严格CLI SHA拒绝；独立比较原字节和CRLF→LF SHA确认仅换行等价后调用同一validator，365成功组/35继承失败组、1581问题、904文本相同、0新增生成失败通过，未跳过来源验证。
+- 开发atomic400行身份/manifest/revision/新题目SHA及逐题映射通过，1581 visual calls、129.97s推理、1432213 input tokens；0运行故障、0非二元首词、0mass<0.5，最低mass0.941112。37不可用图全部原题缺失，0.1/0.5/0.9阈值均37。
+- 专用新问题generation-bound isotonic实际拟合363开发可用图、37不可用，receipt `Temp/question-generation-production-629825/reworded-calibration.json`；没有读取测试标签。下一步独立重建此映射，等待完整测试新questions及2600评分后应用并冻结选样。
+
 ## 2026-10-02 — E1切片汇总生成与开发图片评分
 
 - 同一629825最新Running（15:33），开发问题生成已结束，开发新问题图片评分234/400；未把阶段完成当全任务完成。
