@@ -491,6 +491,42 @@ The descriptive20% result does not replace the primary gate. This is neither
 a retrospective prereveal validation nor evidence that all uncertainty methods
 are ineffective. No test labels are used in this check.
 
+### 5.11 Claim-to-question wording sensitivity
+
+A further post-reveal exploratory supplement regenerated questions from the same
+frozen claims, preserving source spans, claim IDs, expected answers and order.
+The original visual answering wrapper, model revision and holistic target were
+held fixed. Separate fixed isotonic maps were fitted on development data only.
+This changes question wording, not claim extraction or semantic decomposition.
+
+Of1851 originally available test prompt groups,1850 passed generation and one
+failed strict validation;149 inherited failures remained unavailable. Of8129
+successful questions,4662 (57.35%) exactly matched their original wording.
+The2600-image scoring pass made10457 calls with no runtime failures. At the
+primary answer-mass threshold0.5,210 images were union-unavailable, with shared
+disagreement fallback for both channels; the common-available subset had2390.
+All108 paired selection configurations were frozen without reading test labels
+and independently reconstructed before evaluation.
+
+With development isotonic calibration and shared fallback, original versus
+reworded all-pool error recall was8.47% versus7.97% at5% budget,14.82% versus15.32%
+at10%, and27.90% versus27.40% at20%. Reworded-minus-original differences were
+−0.50pp (95% CI[−1.74,0.76]),0.50pp [−1.12,2.16], and−0.50pp [−2.34,1.23].
+All nine primary pool/budget error-recall intervals crossed zero: this does not
+establish either improvement or equivalence. At all-pool10%, identity/shared
+fallback gave−0.75pp [−1.64,0.13], while isotonic/common-available gave0.41pp
+[−1.13,2.03]. These are exploratory pointwise prompt-cluster intervals, without
+multiplicity correction, not a new confirmatory blind test.
+
+Measured test question generation took3855.08s including the failed attempt;
+visual scoring took860.44s. Their4715.53s incremental inference total excludes
+inherited claim extraction, shared holistic scoring and loading. Visual generated
+token counts were not recorded. Structural validation and numeric reconstruction
+do not prove semantic equivalence: an earlier canary included an interpretive
+top-view-to-style reformulation, and abstract claims were deliberately inherited.
+Thus the supplement supports a bounded wording-sensitivity observation, not
+full decomposition robustness or a superior replacement pipeline.
+
 ## 6. Discussion
 
 The strongest result is diagnostic. Two cross-family holistic judges agree on
