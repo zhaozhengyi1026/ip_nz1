@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 新问题开发成本与阶段报告
+
+- 原629825仍Running（32:28），测试问题生成465/1851；1851组之后同一脚本自动开始2600图片评分，效果须完整评分后计算，当前仍可并行做记录/验证。
+- `summarize_question_generation_cost.py` 已实际汇总开发：新问题生成753.00s、116588 input/45610 generated tokens；图片评分129.97s、1432213 input tokens，合计882.98s增量推理；排除继承原claim extraction、共享holistic及load，atomic generated token未知保持null。
+- 汇总工具验证实际questions hash；专项测试确认验证失败新attempt也计费、继承claim历史不重复计费。aggregate receipt包含两个原始来源SHA，不含逐图私有评分。
+- 新阶段报告 `exploratory_question_generation_results_v1.md` 明确开发363映射验证、35失败组/37缺失图、解释性改写和测试结果仍待完成，不提前给效果结论。
+
 ## 2026-10-02 — 完成审计状态与原任务观察
 
 - 同一629825 Running（30:00），测试问题生成388/1851；继续原作业，无重复推理提交。
