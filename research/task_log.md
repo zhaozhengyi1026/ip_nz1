@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 三组GPU测试完成及全量问题生成准备
+
+- 实际sacct632221 Completed0:0、作业elapsed1:59（step2:04）；回收runtime/smoke两产物，固定模型revision和source-freeze SHA一致。原claim/question独立validator核对3groups/21manifestrows、13claims/13validquestions、0fail，最低覆盖0.918367。
+- 实际阅读全部13题：三组均黑板文字，涉及文字/字体/画幅，语义审查仅agent且样本同质；存在exact-text/presence层次重叠，未因此改prompt/validator/规则，不称广泛质量证明或独立人工审查。
+- 运行记录python3.12.3、torch2.8.0a0+34c6371d24.nv25.08、transformers5.17.0、CUDA13.0、H800。原13源核验通过后执行；无图片/标签输入。
+- 新增run_followup_question_production.py与4h/1GPU batch：固定363组base，exit2必须对应结构失败记录，经validate后才一次retry，merge并全量结构校验，其他runtime错误拒绝。记录额外执行/validator/batch源码SHA于推理前；新输出目录拒绝复用。新增三项exit处理测试。
+
 ## 2026-10-02 — 三组prompt-only GPU测试已提交并实际运行
 
 - 本地13源freeze再次验证通过，cwrsync按显式文件清单传source/protocol/manifest/map/receipt/batch，exit0；远端python3严格13源匹配、bash -n通过。未reset/pull远端工作树。
