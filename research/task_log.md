@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-02 — 问题生成小样本任务提交
+
+- 新增 `regenerate_atomic_questions.py`：只从原冻结有效claims重新生成问题，复用严格 `validate_questions`，保持schema9、源claims、原缺失组；记录新生成原文、成功/验证失败耗时和token、模板及来源SHA，继承旧claim历史不算新增计算。运行时依赖延迟导入，本地三项纯逻辑测试通过。
+- 新增 `question_generation_canary.sbatch`：原固定hash十图dev/test子集、只重生成问题，normal单GPU/30分钟，不自动启动图片评分或全量任务。
+- SSH确认可连接、用户队列为空；刷新normal可用资源，quota1.67/160GPUh。选定三文件rsync上传、远端bash-n通过，提交作业 `629061`；下一步查原作业并回收语义/结构验收，不重复提交。
+
 ## 2026-10-02 — 成本图生成与问题生成实验设计
 
 - 新增 `plot_resource_template_cost.py`，从已冻结的90成本效果点抽取全池三预算/五固定路线的15点，产出 PNG/SVG 与来源/实现SHA receipt；已实际查看图片，标题、坐标、图例完整，明确仅点估计及排除加载/题目生成，共享基础成本不重复计入。
