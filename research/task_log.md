@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 下载并行期间冻结源文件与准备三组问题GPU测试
+
+- 下载PID2340实际仍存活，当前存在35张PNG（只是文件计数，不是完成强校验）。继续本机D盘下载，不等待2600图才开展prompt-only步骤。
+- 前节点新增freeze_followup_inference_sources.py并实际冻结13个源/协议/清单/映射文件与五route固定command，Temp/followup-inference-source-freeze.json本地verify通过。未将source-preflight称完整runtime ready。
+- 新增followup_question_smoke.sbatch：1GPU/normal/30min，容器内先严格核对13源，再记录python/torch/transformers/CUDA/GPU、冻结command及batch SHA，按冻结question_smoke仅处理3组，不读取图片或人工标签；输出路径含真实jobid且拒绝复用目录。
+- 下一步rsync指定源/receipt/batch、远端source核验及bash/test-only，刷新资源配额后才提交；不重置远端Git、不重复提交原作业。
+
 ## 2026-10-02 21:15–21:16 — 新图片覆盖与后台按需下载启动
 
 - 本机查三个既有缓存根，follow-up2600图existing=0；D盘可用273965596672bytes。通过cwrsync将新manifest和轻量existence-check脚本传到集群，两个rsync均exit0，未更改集群Git历史。
