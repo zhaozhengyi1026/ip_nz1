@@ -539,6 +539,26 @@ top-view-to-style reformulation, and abstract claims were deliberately inherited
 Thus the supplement supports a bounded wording-sensitivity observation, not
 full decomposition robustness or a superior replacement pipeline.
 
+### 5.12 Cross-split prompt-similarity exclusion sensitivity
+
+A post-reveal label-free text audit identified ten high-similarity development/test
+pairs involving nine test prompt groups, including one whitespace/case-equivalent
+pair. We froze two exclusions before computing their subset effects: remove the
+equivalent group only, or remove all nine candidate groups. Original calibration,
+target, alpha0.25 and failure-stratum rules were retained without new inference.
+The remaining full pools contain2599/2590 images and803/799 large errors.
+
+At10% full-pool budget, discrepancy recall is15.44/15.52% and combined recall
+13.20/13.39%, respectively. Across all18 exclusion/pool/budget configurations,
+combined recall remains below discrepancy. All methods and100random seeds are
+reported rather than selecting a favorable configuration. The1890 metric rows,
+54 observed paired comparisons and162 bootstrap metric intervals were independently
+reconstructed. Full results are in `exploratory_prompt_similarity_results_v1.md`.
+These exploratory exclusions do not erase possible calibration influence, prove
+the remaining prompts semantically unrelated, or retroactively repair the original
+near-duplicate isolation requirement. A prospectively isolated study remains
+necessary for that stronger claim.
+
 ## 6. Discussion
 
 The strongest result is diagnostic. Two cross-family holistic judges agree on

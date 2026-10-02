@@ -1,5 +1,28 @@
 # 项目任务记录
 
+## 2026-10-02 — 近重复敏感性区间独立重算与完整报告
+
+- 新增verify_prompt_similarity_intervals.py，按同seed直接抽取prompt-group序列并求和，使用独立线性quantile，不调用生产paired/draw-count/percentile；实际54比较、162指标区间、每项2000次全部通过，来源SHA及配置覆盖同时检查。
+- 新增仅读取aggregate的报告工具，生成全部18配置召回/100随机种子均值与样本标准差，以及54项召回差和区间；完整precision/mass/common-error等保留在CSV/JSON。随机种子离散度明确不是数据采样置信区间。
+- 全18配置combined召回均低于discrepancy；不将跨零区间写成等价，不据效果挑选排除名单。论文新增§5.12及当前完成审计近重复缺口，资源报告的旧question-generation待办同步为已完成固定claim改写、未测试完整提取。
+- 原计划§4.2完整近重复隔离仍不满足；回顾性排除不能修复原正式split。下一步回归、源码/报告提交及最新公开checkout核验；未启动GPU作业。
+- 本节点全套本地回归186/186通过（11.172s），引用检查22项全部引用且无未知编号，git diff --check通过。临时目录及matplotlib缓存均设置到D盘项目Temp。
+
+## 2026-10-02 — 恢复：近重复排除效果计算及独立点估计核验
+
+- 用户要求继续；再次独立核验1890组选样通过后才读取此次分析标签。新增evaluate_prompt_similarity_sensitivity.py，实际生成1890条指标和54项配对prompt-cluster bootstrap（2000次、seed6910），独占写入新产物，不覆盖原正式结果。
+- 新增verify_prompt_similarity_effects.py，不调用生产evaluate/paired，独立核对全部1890条指标及54项比较的观测值；实际valid=true。尚未独立重算此次bootstrap区间，不能将点估计验证写成区间验证。
+- 全池10%：仅排除等价组保留2599张、803错误，discrepancy召回15.4421%、combined13.2005%；排除全部候选组保留2590张、799错误，两者15.5194%与13.3917%。该点上的方法排序未反转，但完整配置报告及区间核验待完成。
+- 产物research/artifacts/exploratory_prompt_similarity_metrics.csv和exploratory_prompt_similarity_bootstrap.json；原split/calibration/正式结果不变。无需新GPU、未提交SuperPOD作业。下一步独立区间核验、所有池/预算报告及论文/完成审计更新。
+
+## 2026-10-02 18:24 — 用户要求记录节点并暂停
+
+- 已完成的集群生产任务629825：此前确认COMPLETED，耗时1:38:45；1851组问题改写尝试已结束，1850组成功、1组新增结构失败（另有149组继承缺失），2600张图片评分完成、运行失败0。产物已回收，效果、成本及独立核验已记录；目前无需等待1851条运行。
+- 当前工作转为开发/测试提示词近重复排除敏感性分析：发现10对高相似候选涉及9个测试组，其中1对空白/大小写等价。已冻结两种排除规则及1890组选样，不读取标签、不修改原正式实验。
+- 新增独立核验脚本scripts/verify_prompt_similarity_selections.py；此前实际运行结果valid=true、selection_groups_verified=1890、human_labels_read=false。冻结文件保存在Temp/prompt-similarity-selection-freeze.json；脚本当前尚未提交。
+- 尚未计算此次排除敏感性的效果指标和54项bootstrap比较。下次从已核验冻结继续：实现评估、独立复核、汇报全部配置，并更新论文及完成审计。排除敏感性不能追溯修复原划分的近重复隔离缺口。
+- 本次暂停仅更新日志，不新开agent、不提交新GPU作业、不启动效果计算；未执行取消远端作业操作。保留用户已有PDF删除及未提交核验脚本，不更改它们。后续等待用户明确继续。
+
 ## 2026-10-02 — 近重复排除敏感性方案与无标签选样冻结
 
 - 在计算新子集效果之前固定协议：equivalent-only排除1组/all candidates排除9组，全部测试图片按组排除，保留原target/map/alpha0.25/失败层/种子，不refit、不新推理、不替换图片。

@@ -89,6 +89,22 @@ Missing historical atomic generated-token measurements remain a disclosure,
 not values that may be fabricated. None of these updates upgrades post-reveal
 supplements into original formal evidence.
 
+## Current near-duplicate isolation gap and sensitivity
+
+Original plan§4.2 requires exact and near-duplicate prompt isolation. Group-ID
+disjointness is verified, but does not prove that requirement: the label-free
+text audit found ten similarity candidates involving nine test groups, including
+one whitespace/case-equivalent development/test pair. Thus full isolation is
+not achieved; the manuscript explicitly discloses this limitation.
+
+Post-reveal exclusions of the equivalent group and all candidate groups are now
+complete:1890 frozen rankings,1890 metric rows,54 observed comparisons and162
+bootstrap intervals independently reconstructed. All18 configurations are
+reported; combined recall remains below discrepancy. This is retrospective
+sensitivity, not a repaired formal split or proof that no further near-duplicates
+exist. Prospective isolation would require a separate study, not relabeling these
+results. Current deliverable scope must retain this unmet requirement explicitly.
+
 ## Completed production update
 
 Job629825 is now Completed, elapsed1:38:45;2600visual rows,10457calls and0runtime
