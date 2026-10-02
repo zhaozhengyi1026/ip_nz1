@@ -29,6 +29,11 @@ class DownloadSnapshotTests(unittest.TestCase):
             first = subprocess.run(command, capture_output=True, text=True)
             self.assertEqual(first.returncode,0,first.stderr)
             self.assertEqual((root/'snapshot.files.txt').read_text(encoding='utf-8'),'complete.png\n')
+            exclusion = root/'exclude.txt'
+            exclusion.write_text('complete.png\n',encoding='utf-8')
+            excluded_command = command[:-1]+[str(root/'excluded'),'--exclude-files-from',str(exclusion)]
+            self.assertNotEqual(subprocess.run(excluded_command,capture_output=True).returncode,0)
+            self.assertFalse((root/'excluded.files.txt').exists())
             self.assertNotEqual(subprocess.run(command,capture_output=True).returncode,0)
             (images/'complete.png').write_bytes(b'corrupt')
             command[-1] = str(root/'second')

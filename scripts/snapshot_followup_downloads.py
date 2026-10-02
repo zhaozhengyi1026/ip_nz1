@@ -17,6 +17,7 @@ def main():
     parser.add_argument('--image-root',type=Path,required=True)
     parser.add_argument('--log',type=Path,required=True)
     parser.add_argument('--output-prefix',type=Path,required=True)
+    parser.add_argument('--exclude-files-from',type=Path,action='append',default=[])
     args=parser.parse_args()
     outputs=[Path(str(args.output_prefix)+suffix) for suffix in ('.files.txt','.receipt.json')]
     if any(p.exists() for p in outputs):
@@ -27,6 +28,11 @@ def main():
     if len(paths)!=len(rows):
         raise ValueError('duplicate image paths')
     completed={}
+    excluded = set()
+    for path in args.exclude_files_from:
+        excluded.update(path.read_text(encoding='utf-8').splitlines())
+    if excluded - set(paths):
+        raise ValueError('excluded paths absent from frozen manifest')
     for line in args.log.read_text(encoding='utf-8',errors='strict').splitlines():
         match=re.fullmatch(r'(?:downloaded|reused_verified) (.+): (\d+) bytes, sha256=([a-f0-9]{64})',line)
         if match:
@@ -36,6 +42,8 @@ def main():
             completed[relative]=(int(size),sha)
     files=[]
     for relative,(size,sha) in sorted(completed.items()):
+        if relative in excluded:
+            continue
         payload=safe_path(args.image_root,relative).read_bytes()
         if len(payload)!=size or hashlib.sha256(payload).hexdigest()!=sha:
             raise ValueError('completed image byte mismatch: '+relative)
