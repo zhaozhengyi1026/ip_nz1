@@ -20,7 +20,11 @@ Verification-minus-original wrapper recall differences on the full pool are -0.1
 
 Independent wrapper sensitivity reconstruction verifies 108 pairs (216 metric rows), each bootstrapped with 2000 prompt-cluster replicates. At 10% budget and mass threshold 0.5, identity shared-fallback recall difference is +0.125pp, CI [-1.378,1.754]; identity common-available +0.405pp, CI [-1.423,2.148]; isotonic shared-fallback +0.249pp, CI [-1.643,2.128]; isotonic common-available +0.405pp, CI [-1.446,2.362]. Common availability is 2391 images. These checks do not establish superiority or equivalence.
 
-This changes only answer instructions for the same questions. It does not test a different claim-question-generation template. Broader question-generation robustness, development/peak-memory/generated-token accounting and cost plots remain pending. Verified resource/wrapper findings are integrated in manuscript section 5.8.
+This changes only answer instructions for the same questions. It does not test a different claim-question-generation template. Broader question-generation robustness remains pending. Verified resource/wrapper findings are integrated in manuscript section 5.8.
+
+## Runtime inventory and figure
+
+`exploratory_resource_runtime_inventory.csv` records ten development/test route measurements with source hashes, calls, input tokens, loading and peak allocated inference memory. Holistic generated-token counts come from stored IDs. Atomic outputs did not store generated IDs/counts: these entries are explicitly unrecorded, not reconstructed from decoded text. The cost figure `research/figures/exploratory_resource_cost_effect.png` shows 15 fixed full-pool route/budget points; it is point estimates only, with paired uncertainty in the separate bootstrap artifact. These additions do not provide complete end-to-end billing or missing atomic token measurements.
 
 ## Artifacts
 

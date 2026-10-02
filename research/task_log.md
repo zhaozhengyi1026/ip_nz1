@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 补充实测runtime清单与报告状态校正
+
+- 原629825仍Running（7:52），开发问题生成193/365，尚无完整dev输出。
+- 新增 `summarize_resource_runtime_inventory.py` 并实际从旧alternative/新verification输出生成10路dev/test成本清单：包含源SHA、calls/input tokens、load时间、allocated显存峰值、失败及缺失。
+- 明确atomic历史输出没有generated-token IDs/count，保留空值和“not recorded; no estimate”，不从decoded文本伪造数量。Holistic按实际保存IDs计数。
+- 结果报告修正旧“成本图待完成”表述：图已完成，runtime现有字段已汇总，原子生成token未记录与端到端计费仍是限制。
+
 ## 2026-10-02 — 开发标签校验补强与持续运行
 
 - 原629825再次sacct确认Running（6:27），开发问题生成153/365；尚无全开发输出，继续原作业，不重复提交。
