@@ -30,12 +30,13 @@ class RewordedEvaluationGateTests(unittest.TestCase):
             argv = ['evaluate', '--output-dir', directory, '--base', directory]
             error = subprocess.CalledProcessError(1, ['verify'])
             with patch.object(sys, 'argv', argv), \
-                    patch.object(evaluator.subprocess, 'run', side_effect=[None, error]) as run, \
+                    patch.object(evaluator.subprocess, 'run', side_effect=[None, None, error]) as run, \
                     patch.object(evaluator, 'read_unique') as read:
                 with self.assertRaises(subprocess.CalledProcessError):
                     evaluator.main()
-                self.assertEqual(run.call_count, 2)
-                self.assertIn('verify_reworded_development_calibration.py', run.call_args_list[0].args[0][1])
-                self.assertIn('verify_reworded_selections.py', run.call_args_list[1].args[0][1])
+                self.assertEqual(run.call_count, 3)
+                self.assertIn('verify_original_atomic_development_calibration.py', run.call_args_list[0].args[0][1])
+                self.assertIn('verify_reworded_development_calibration.py', run.call_args_list[1].args[0][1])
+                self.assertIn('verify_reworded_selections.py', run.call_args_list[2].args[0][1])
                 read.assert_not_called()
             self.assertEqual(list(Path(directory).iterdir()), [])

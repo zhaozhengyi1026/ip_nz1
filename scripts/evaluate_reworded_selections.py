@@ -21,6 +21,7 @@ def main():
                for suffix in ('metrics.csv', 'bootstrap.json')]
     if any(p.exists() for p in outputs):
         raise FileExistsError('refusing to overwrite prior results')
+    subprocess.run([sys.executable, str(ROOT / 'scripts/verify_original_atomic_development_calibration.py')], check=True)
     subprocess.run([sys.executable, str(ROOT / 'scripts/verify_reworded_development_calibration.py'),
                     '--base', str(args.base)], check=True)
     # No test labels are opened until source hashes and all 108 rankings pass.
