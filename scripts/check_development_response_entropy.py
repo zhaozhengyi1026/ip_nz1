@@ -4,15 +4,20 @@ import json
 import math
 from pathlib import Path
 import numpy as np
-from evaluate_audit_selection import read_unique
-from bootstrap_exploratory_sensitivity import draws
-from bootstrap_audit_difference import percentile
+try:
+    from .evaluate_audit_selection import read_unique
+    from .bootstrap_exploratory_sensitivity import draws
+    from .bootstrap_audit_difference import percentile
+except ImportError:
+    from evaluate_audit_selection import read_unique
+    from bootstrap_exploratory_sensitivity import draws
+    from bootstrap_audit_difference import percentile
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def entropy(p):
-    if not math.isfinite(p) or not 0 <= p <= 1:
+    if type(p) not in (int, float) or not math.isfinite(p) or not 0 <= p <= 1:
         raise ValueError('invalid binary response probability')
     return 0. if p in (0., 1.) else -(p*math.log(p)+(1-p)*math.log1p(-p))/math.log(2)
 

@@ -258,8 +258,8 @@ We compare:
 
 Budgets are 5%, 10%, and 20%, with 10% primary. Selections are frozen
 separately for all, seen-generator, and held-out pools. An uncertainty method
-is omitted because no available label-free confidence signal passed a
-development validation gate; low alignment score is not renamed uncertainty.
+is omitted from the formal experiment because no validated confidence signal
+was frozen before reveal; low alignment score is not renamed uncertainty.
 
 ### 4.4 Label isolation and statistics
 
@@ -477,6 +477,19 @@ Human dispersion does not identify which score is correct; reference averaging,
 generator mix and bounded-score effects can influence these descriptions.
 Rater count is reported separately, not treated as disagreement. These are
 exploratory associations without a causal or per-slice superiority claim.
+
+### 5.10 Development-only response-entropy candidate
+
+A post-reveal development-only check evaluates the fixed mean normalized
+binary entropy of the two original raw Yes/No probabilities. This is answer-
+distribution entropy, not calibrated evaluator-error confidence. The fixed
+primary10% budget captures14 of104 development large errors (13.46% recall).
+Relative to uniform-random expected recall10%, the2000 prompt-cluster bootstrap
+95% interval is[-2.60,10.41] percentage points. The prespecified exploratory
+gate (positive lower endpoint) fails; no new validated test baseline is claimed.
+The descriptive20% result does not replace the primary gate. This is neither
+a retrospective prereveal validation nor evidence that all uncertainty methods
+are ineffective. No test labels are used in this check.
 
 ## 6. Discussion
 
