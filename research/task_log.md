@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 生成校验器和canary开发阶段完成
+
+- 同一作业629061再次sacct确认Running（2:26）；开发9个原可用prompt组均valid=True，已写开发reworded questions；原1个无claims组保留。测试阶段已准备10个可用组并加载模型，尚不能声明全canary完成。
+- 新增 `validate_reworded_questions.py`：核对源SHA/模板SHA、完整组覆盖、原缺失不变、冻结claim历史不变、问题答案/顺序映射与生成尝试耗时/token记录；明确结构通过不证明语义等价，需要逐题review。
+- 原回归148/148通过，新增验证器三个缺失保持/遗漏拒绝/篡改拒绝测试通过；临时目录均在仓库Temp。
+- 已启动rsync回收当前canary输出；完成后逐题查看源claim及新问题，再决定后续，不以进程成功代替语义验收。
+
 ## 2026-10-02 — 问题生成小样本任务提交
 
 - 新增 `regenerate_atomic_questions.py`：只从原冻结有效claims重新生成问题，复用严格 `validate_questions`，保持schema9、源claims、原缺失组；记录新生成原文、成功/验证失败耗时和token、模板及来源SHA，继承旧claim历史不算新增计算。运行时依赖延迟导入，本地三项纯逻辑测试通过。
