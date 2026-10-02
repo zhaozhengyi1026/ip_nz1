@@ -150,6 +150,14 @@ rank systems. We instead measure deliberate discovery of high-error individual
 items. This distinction does not imply priority; it defines the acquisition
 objective and appropriate metrics.
 
+Budgeted inspection of correlated LLM-agent outputs also precedes this work:
+Zavattari et al. study confidence-based audits and sequential transfer across
+persistent agents [21]. Liu et al. audit text-to-SQL judges using human reference
+sets, disagreement adjudication and unanimity-based human routing [22]. We do
+not claim novelty for budgeted oversight or disagreement-guided review. Our
+specific evaluation concerns one-shot discovery of continuous T2I alignment-score
+errors, not sequential fleet inspection or retained-set judge agreement.
+
 ### 2.4 T2I audit landscape
 
 FailureAtlas actively searches a prompt space for systematic generator failure
@@ -635,3 +643,5 @@ reproducible negative result, not a universal solution to evaluator drift.
 18. M. Chen, Z. Zhang, C. Zhao, M. Chen, W. Jiang, T. Jiang, J. Zhuo, Y. Tang, Q. Xiao, J. Zhang, and Q. Xu. “FailureAtlas: Mapping the Failure Landscape of T2I Models via Active Exploration.” arXiv:2509.21995, 2025.
 19. X. Yin, C. Xu, S. Mao, W. Guo, and W. Cai. “DefaultShift: Auditing Semantic Default Shift in Accelerated Text-to-Image Models.” arXiv:2608.21784, 2026.
 20. S. Abdel Magid, G. Guo, E. Tureci, A. Dharmasiri, V. V. Ramaswamy, H. Pfister, and O. Russakovsky. “Bias at the End of the Score.” *CVPR*, 2026, pp. 24460–24470.
+21. C. Zavattari, A. Tommasi, and G. Prencipe. “One Human, N Agents: Audit-Budget Allocation for LLM Agent Fleets under Miscalibrated, Correlated Confidence.” arXiv:2607.28317, 2026.
+22. H. Liu, H.-T. Wu, and Y. Fang. “Auditing and Repairing LLM-as-Judge Failures in a Production Text-to-SQL Pipeline.” arXiv:2609.30290, 2026.
