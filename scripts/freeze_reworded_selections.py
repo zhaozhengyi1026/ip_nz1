@@ -18,6 +18,7 @@ def main():
     paths = dict(original=ROOT / 'research/artifacts/evalmuse_test_2600_calibrated_automatic_features.csv',
                  manifest=ROOT / 'research/artifacts/evalmuse_test_2600_manifest.csv',
                  old=ROOT / 'research/artifacts/qwen3vl-atomic-test-2600-625151.json',
+                 old_questions=ROOT / 'research/artifacts/qwen3vl-atomic-claim-questions-test-final.json',
                  new=args.base / 'test/qwen-reworded-atomic.json',
                  new_questions=args.base / 'test/reworded-questions.json',
                  old_map=ROOT / 'Temp/exploratory-production-627809/qwen-atomic-calibration.json',

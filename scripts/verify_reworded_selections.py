@@ -31,6 +31,7 @@ def main():
     paths = dict(original=ROOT / 'research/artifacts/evalmuse_test_2600_calibrated_automatic_features.csv',
                  manifest=ROOT / 'research/artifacts/evalmuse_test_2600_manifest.csv',
                  old=ROOT / 'research/artifacts/qwen3vl-atomic-test-2600-625151.json',
+                 old_questions=ROOT / 'research/artifacts/qwen3vl-atomic-claim-questions-test-final.json',
                  new=args.base / 'test/qwen-reworded-atomic.json',
                  new_questions=args.base / 'test/reworded-questions.json',
                  old_map=ROOT / 'Temp/exploratory-production-627809/qwen-atomic-calibration.json',
@@ -44,8 +45,9 @@ def main():
     original, manifest = [read_rows(paths[k]) for k in ('original', 'manifest')]
     data = {k: json.loads(paths[k].read_text(encoding='utf-8')) for k in ('old', 'new', 'old_map', 'new_map')}
     verify_mapping(data['new_map'], data['new'], paths['new_questions'].read_bytes())
-    question_bytes = paths['new_questions'].read_bytes()
-    verify_questions(data['new'], json.loads(question_bytes), list(manifest.values()), question_bytes)
+    for channel in ('old', 'new'):
+        question_bytes = paths[channel + '_questions'].read_bytes()
+        verify_questions(data[channel], json.loads(question_bytes), list(manifest.values()), question_bytes)
     raw = {}
     for channel in ('old', 'new'):
         verify_probabilities(data[channel])
