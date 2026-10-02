@@ -101,6 +101,11 @@ rebuilt using direct resampled cluster sums and a separate quantile implementati
 The manuscript incorporates these results in§5.11. Remaining work includes
 additional source/question semantic review and final reproducibility/number audit.
 Structural/numeric validation is not semantic proof;
+an agent-only production spot check of20 hash-selected changed questions found
+potential resolution literalization and an appearance-to-“described as” shift,
+alongside inherited role/texture verifiability concerns. The sample is diagnostic,
+not a population failure-rate estimate or independent human adjudication (see
+`question_generation_production_semantic_review_629825.md`).
 claim extraction was held fixed, so this is wording sensitivity, not full
 decomposition robustness. No superiority, equivalence or project-completion claim
 is warranted by the current evidence.

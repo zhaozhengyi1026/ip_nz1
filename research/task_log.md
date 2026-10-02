@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-02 — 完整生产改写语义抽查
+
+- 不读取评分/labels，按SHA256(prompt_group/claim_id)选择3467条改写题中的前20条，对照source span/claim/原题/新题逐项审阅；首次打印因GBK遇emoji失败，改ASCII转义后完整读取20条。
+- 新增agent-only审阅记录：大多为存在句语法调整；明确8k→8k resolution可能字面化、sleek→described as sleek可能从视觉属性转为描述语句；职业识别/tree bark texture→tree为继承提取疑点。
+- 不作为独立人工标签，不将2项疑点除以20当总体失败率，不据此重跑或选择有利配置。报告补充具体语义限制；统计一致性不证明逐题等义。
+
 ## 2026-10-02 — 全部bootstrap区间独立重算
 
 - 新增 `verify_reworded_bootstrap_intervals.py`，不用production paired/draw-count矩阵/percentile函数，按同seed直接抽取prompt-group序列、逐个重采样向量求和，再用独立线性quantile重算区间。
