@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-02 — 新问题选样冻结工具准备
+
+- 原629825仍Running（35:24），测试问题生成556/1851；还没有完整test评分。
+- 新增 `freeze_reworded_selections.py`，不读取test labels；固定原目标、original/reworded开发isotonic或identity、union缺失同回退/common可用子集、三mass阈值/三池/三预算、ID tie-break，预期108对；新map强制question-generation channel绑定，完整2600/0runtime failure门禁，exclusive冻结及source/实现SHA。
+- CLI帮助和编译检查通过；未实际运行生成freeze，不能将工具就绪称为test选样已完成。待完整评分及独立问题/映射核验后再执行，并补独立重建和统计。
+
 ## 2026-10-02 — 开发成本独立复核
 
 - 原629825仍Running（34:01），测试问题生成513/1851。12项runtime来源和363开发map重建再次通过，未改变正在运行源码。
