@@ -1,4 +1,5 @@
 """Plot upfront incremental visual cost against frozen error recall."""
+import argparse
 import csv
 import hashlib
 import json
@@ -11,6 +12,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output-dir', type=Path, default=ROOT / 'research/figures')
+    args = parser.parse_args()
+    output = args.output_dir
+    outputs = [output / ('exploratory_resource_cost_effect' + suffix)
+               for suffix in ('.png', '.svg', '.provenance.json')]
+    if any(path.exists() for path in outputs):
+        raise FileExistsError('figure outputs exist; use a new --output-dir')
+    plt.rcParams['svg.hashsalt'] = 'ip_nz1-resource-cost-effect-v1'
     source = ROOT / 'research/artifacts/exploratory_resource_template_cost_effect.csv'
     with source.open(encoding='utf-8', newline='') as handle:
         rows = list(csv.DictReader(handle))
@@ -40,8 +50,7 @@ def main():
     fig.text(.5, .14, 'Excludes shared original holistic, loading and question generation; not exact matched compute.',
              ha='center', fontsize=8)
     fig.tight_layout(rect=(0, .18, 1, .93))
-    output = ROOT / 'research/figures'
-    output.mkdir(exist_ok=True)
+    output.mkdir(parents=True, exist_ok=True)
     fig.savefig(output / 'exploratory_resource_cost_effect.png', dpi=180)
     fig.savefig(output / 'exploratory_resource_cost_effect.svg', metadata={'Date': None})
     plt.close(fig)
