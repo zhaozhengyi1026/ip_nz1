@@ -38,6 +38,14 @@ Do not extrapolate these development measurements into a claimed test cost.
 
 ## Pending
 
+Analysis tooling is prepared: the original-question development isotonic map was
+independently refitted (363available/37unavailable), and the reworded map is also
+independently verified. The label-free selection builder and independent ranking
+verifier cover108 paired configurations; the evaluation entry point checks both
+maps and the selection freeze before opening test labels. Existing-output and
+failed-verification rejection paths have dedicated tests. These checks do not
+constitute a completed test experiment or semantic-equivalence proof.
+
 Complete test1851-group generation and2600-image scoring, source/coverage/quality
 verification, fixed-map application, frozen selections, independent reconstruction,
 paired statistics, identity/common-available sensitivity and full measured test

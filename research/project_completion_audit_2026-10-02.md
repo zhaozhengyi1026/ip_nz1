@@ -68,6 +68,20 @@ an estimate of completion. Check the same job before any transfer or resubmissio
   independently. Test phase remains incomplete. Last observation629825 Running
   elapsed30:00, test generation388/1851. Do not interpret an earlier checkpoint
   above as current progress.
+- Original-question exploratory development calibration: independently refitted
+  from the source400 rows and reference labels;363available/37unavailable and
+  all isotonic thresholds match, with source/manifest/label hashes verified.
+  Reworded evaluation now checks both development maps before validating frozen
+  rankings and reading test labels.
+- Prepared question-generation analysis tools: label-free108-pair freeze,
+  independent source/membership/budget/ranking reconstruction, and216-metric/
+  108-comparison evaluation. These are implemented but have not been executed on
+  complete test outputs. Do not count tool readiness as completed test evidence.
+- Latest local regression180/180passes. Dedicated tests demonstrate that existing
+  outputs are preserved and failed verification prevents test-label reads and
+  output creation. The earlier clean-checkout audit does not cover these changes.
+- Later process observation:629825 Running elapsed49:13, test questions951/1851.
+  This is not a completion estimate; image scoring still follows generation.
 
 Primary open work is now full question-generation test completion/evaluation,
 final source/cost/number/reproducibility verification and eventual venue format.
