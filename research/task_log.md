@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-02 21:15–21:16 — 新图片覆盖与后台按需下载启动
+
+- 本机查三个既有缓存根，follow-up2600图existing=0；D盘可用273965596672bytes。通过cwrsync将新manifest和轻量existence-check脚本传到集群，两个rsync均exit0，未更改集群Git历史。
+- 实际远端python3存在检查2600rows/0existing/2600missing，manifestSHA3fab3c793130e9ccc07bb0b73e5d92b613902d2b144a15c45be2e86c0dad90f0；检查只证明缺失，不是解码/完整性验证。
+- 使用Start-Process -WindowStyle Hidden启动既有fetch_evalmuse_members.py，PID2340、启动2026-10-02 21:15:58；图到data/evalmuse_followup_2600/images，stdout/stderr到Temp/followup-download-20261002.*.log，最终report到Temp/followup-2600-download.json，临时目录D盘。
+- 后续实际进程查询PID2340仍存活，stdout已出现带CRC/SHA下载图片，stderr尾部空；按固定EvalMuse revision的HTTP Range仅取清单成员，不下载完整54.5GBarchive。支持校验并复用已有完整文件，但本机关机会停止下载，不能称集群后台任务。
+- 未提交任何GPU/CPU作业。下一步监测同一下载PID，同时准备runtime/source冻结；下载完需manifest/report解码CRC/SHA完整验证、rsync上传及远端再验证，不用文件数代替验证。
+
 ## 2026-10-02 — 新样本独立重建与SuperPOD只读预检
 
 - 新增verify_fixed_pipeline_followup_sample.py，不调用生产分组/抽样helper：radius-neighbor+union-find重建组件、rank/component-key展平重建round-robin；实际所有SHA/362组件/363组/4643可用图/2600有序ID及全部metadata/100配对一致，不读取标签。
