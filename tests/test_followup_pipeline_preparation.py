@@ -6,7 +6,8 @@ import unittest
 from unittest.mock import patch
 from scripts.freeze_followup_selections import freeze, ROOT, sha256
 from scripts.evaluate_followup_selections import verify
-from scripts.run_followup_visual_pipeline import preflight
+from scripts.run_followup_visual_pipeline import preflight, verify_question_production, decode_pixels
+from PIL import Image
 from scripts.freeze_followup_inference_sources import sources, commands
 from scripts.verify_followup_rankings import independent_ids
 from scripts.select_for_audit import select
@@ -14,6 +15,17 @@ from scripts.reveal_followup_labels import reveal
 
 
 class FollowupPreparationTests(unittest.TestCase):
+    def test_pixel_decode_and_corruption_gate(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            Image.new('RGB',(2,2)).save(root/'test.png')
+            self.assertEqual(decode_pixels([dict(img_path='test.png')],root),1)
+            (root/'test.png').write_bytes(b'corrupted image')
+            with self.assertRaises(OSError):
+                decode_pixels([dict(img_path='test.png')],root)
+    def test_base_questions_cannot_bypass_one_retry_policy(self):
+        with self.assertRaisesRegex(ValueError, 'final one-retry'):
+            verify_question_production(Path('unused'),Path('questions.json'),[],{}, {})
     def test_reveal_gate_failure_never_opens_vault(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

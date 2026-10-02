@@ -7,20 +7,64 @@ import platform
 from pathlib import Path
 import shutil
 import sys
+from PIL import Image
 try:
     from .freeze_followup_inference_sources import ROOT, sources, commands
     from .prepare_atomic_claim_retry import read_manifest, validate_artifact
-    from .validate_image_manifest import validate_images
+    from .validate_image_manifest import validate_images, safe_path
     from .run_followup_question_production import checked
+    from .merge_atomic_claim_retries import merge_artifacts, load_with_hash
 except ImportError:
     from freeze_followup_inference_sources import ROOT, sources, commands
     from prepare_atomic_claim_retry import read_manifest, validate_artifact
-    from validate_image_manifest import validate_images
+    from validate_image_manifest import validate_images, safe_path
     from run_followup_question_production import checked
+    from merge_atomic_claim_retries import merge_artifacts, load_with_hash
 
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def decode_pixels(rows, image_root):
+    for row in rows:
+        with Image.open(safe_path(image_root,row['img_path'])) as image:
+            image.load()
+            if min(image.size) <= 0:
+                raise ValueError('empty decoded image')
+    return len(rows)
+
+
+def verify_question_production(freeze_path, final_path, rows, final, validation):
+    if final_path.name != 'questions-final.json':
+        raise ValueError('only the final one-retry question artifact is eligible')
+    parent = final_path.parent
+    runtime = json.loads((parent/'runtime.json').read_text(encoding='utf-8'))
+    if (runtime.get('source_freeze_sha256') != sha(freeze_path)
+        or runtime.get('human_labels_read') is not False or runtime.get('image_inputs_read') is not False
+        or runtime.get('retry_policy') != 'at most one retry for all initial structural failures; no template change'):
+        raise ValueError('question production provenance mismatch')
+    if not runtime.get('additional_sources') or any(
+        sha(ROOT/p) != digest for p,digest in runtime['additional_sources'].items()):
+        raise ValueError('question production sources changed')
+    base = json.loads((parent/'questions.json').read_text(encoding='utf-8'))
+    retry_rows, base_validation = validate_artifact(rows, base)
+    if base_validation != json.loads((parent/'base-validation.json').read_text(encoding='utf-8')):
+        raise ValueError('base question validation mismatch')
+    retries = []
+    if base['failures']:
+        retry_path = parent/'retry-questions.json'
+        retry = load_with_hash(retry_path)
+        for key in ('pipeline','model_id','revision','dtype','claim_system_prompt',
+                    'claim_repair_system_prompt','question_system_prompt'):
+            if retry[2].get(key) != base.get(key):
+                raise ValueError('retry question model/templates changed')
+        validate_artifact(retry_rows, retry[2])
+        retries.append(retry)
+    if merge_artifacts(base,retries) != final:
+        raise ValueError('final questions do not match exactly one complete original-policy retry')
+    if validation != json.loads((parent/'final-validation.json').read_text(encoding='utf-8')):
+        raise ValueError('final question validation mismatch')
 
 
 def preflight(freeze_path, questions_path, report_path, image_root, output):
@@ -48,8 +92,11 @@ def preflight(freeze_path, questions_path, report_path, image_root, output):
     if any(questions.get(k) != v for k, v in expected.items()):
         raise ValueError('question model, schema or original templates changed')
     _, question_validation = validate_artifact(rows, questions)
+    verify_question_production(freeze_path, questions_path, rows, questions, question_validation)
     image_validation = validate_images(manifest, image_root,
         json.loads(report_path.read_text(encoding='utf-8')))
+    # Image.verify() checks file structure; explicitly load pixels as well.
+    image_validation['pixel_decoded_rows'] = decode_pixels(rows,image_root)
     return freeze, question_validation, image_validation
 
 
@@ -74,6 +121,7 @@ def main():
     additional = ('scripts/run_followup_visual_pipeline.py', 'scripts/prepare_atomic_claim_retry.py',
         'scripts/validate_inference_bundle.py', 'scripts/build_raw_automatic_features.py',
         'scripts/apply_frozen_calibration.py', 'scripts/summarize_inference_costs.py',
+        'scripts/merge_atomic_claim_retries.py',
         'superpod/followup_visual_pipeline.sbatch')
     runtime = dict(human_labels_read=False, python=platform.python_version(),
         torch=torch.__version__, transformers=transformers.__version__, cuda=torch.version.cuda,

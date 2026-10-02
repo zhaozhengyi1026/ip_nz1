@@ -1,5 +1,20 @@
 # 项目任务记录
 
+## 2026-10-02 22:53–22:54 — 问题依赖解除后的真实视觉启动门禁验证
+
+- 最新全套215/215通过（20.950s），新增像素Image.load实际解码及损坏拒绝测试。原冻结validate_image_manifest只做Image.verify结构检查，未修改此源；新视觉runner在其CRC/SHA/结构验证之后额外逐张解码像素，显式记录pixel_decoded_rows。
+- 用真实final问题、原source-freeze和真实manifest执行无GPUpreflight：所有问题/来源/完整一次retry gate通过，随后精确在尚不存在的最终下载report处FileNotFoundError停止，未创建输出目录、未启动模型或GPU。这是实际依赖门禁，不以单元测试替代真实输入核验。
+- 22:53:38下载PID2340存活、922/2600PNG，stderr空。上传94568/59240随后仍有新文件输出（Kandinsky3及LCM等），未终止/重启。视觉runner及问题结果报告rsync33861以0完成。当前确实只待图片下载/上传/全量验收，问题job已完成且校验闭环。
+
+## 2026-10-02 22:46–22:51 — 最终问题产物完成核验，补强唯一重试门禁
+
+- 本轮先权威观察PID2340与上传94568/59240，均存活/继续输出；22:46本机872张。未从旧状态猜测完成或重启。随后sacct632265明确COMPLETED0:0、elapsed1:20:33（step1:20:40），唯一retry为0成功/32失败；final331成功/32失败。
+- 全部产物rsync回收会话34287以0结束。本地按363组重验schema9/身份/prompt/claims/questions/coverage；重建唯一完整retry merge；final report与重算同值，三个关键产物SHA与远端完全一致。问题依赖已解除，不再重试32组。
+- final1468claims/1436validclaims/1436questions，mean coverage0.9706173211868236、minimum0.5；32个claim_repair失败影响230张图片（seen218、heldout12），均保留并遵循既定失败分层，不补造atomic分数。
+- 复查发现新视觉runner原先只验问题结构/模型/template，尚可能接受首轮文件。已补verify_question_production：只收questions-final.json，验证runtime冻结来源、原生产源码、base report、全部初始失败恰好一次retry、retry原模板、完整merge及final report。新回归拒绝base绕过retry；全套214/214通过（20.677s）；真实final产物也通过此gate。
+- agent实际阅读最低coverage三组01535/01222/02526，发现潜在文字遗漏、非明确蕴含人物/主观beauty问法、Front关系遗漏；仅最差覆盖诊断样本，不代表人审或总体错误率，不改冻结规则。新增followup_question_generation_results_2026-10-02.md披露数值、hash和语义边界。
+- 22:48:45本机887/2600PNG，下载/两路上传仍为实际依赖；尚未启动视觉GPU评分或读取followup标签。当前只剩输入完成及其后实际评分/冻结/分析/论文接入，目标保持active。
+
 ## 2026-10-02 22:43–22:45 — 首轮问题回收核验及新增图片并行上传
 
 - 632265首轮363/363已结束，写出331 records + 32 failures，远端base-validation覆盖363组通过；同一作业依既定政策继续唯一一次32组retry，尚无最终完成声明。已rsync回收首轮questions/base-validation/runtime/retry-manifest，实际本地prepare_atomic_claim_retry再次核验363组、331/32通过。未提交新的问题作业。
