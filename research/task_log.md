@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-02 20:54 — 完整计划交付矩阵与实际图片去重检查
+
+- 重新读取plan.md并逐项核对§1–9及E1–E4，新增plan_delivery_matrix_2026-10-02.md；区分原正式证据、post-reveal补充、可选学习器/外部数据及未满足要求，不删减原计划隔离与成本约束。
+- 纠正文献/方法对照中旧prompt-isolated措辞为编号隔离并披露近重复缺口；更新已完成邻近论文方法/源码检查的旧待办；当前审计明确旧Running节点为历史，论文补充最新公开checkout边界。
+- 新增audit_cross_split_image_duplicates.py，仅读取400开发+2600测试实际图片，检查原文件SHA及解码RGB+尺寸SHA；不读标签、不改变split、不把精确匹配检查当感知近重复证明。已启动本地session96736，尚未完成，不提前写零重复结论。
+- 引用检查22项通过、git diff --check通过；未调用SuperPOD、无需VPN/新算力。下一步观察同一实际图片审计进程并据终态结果更新矩阵。
+- 随后同一session96736以exit0结束：实际读取400+2600张，文件字节重复组0、解码RGB重复组0，跨split两类重复组均0；结果写入cross_split_image_duplicate_audit.json，矩阵同步此有限结论，感知近重复和提示词隔离未获证明。
+
 ## 2026-10-02 — 近重复敏感性版本提交与公开副本回归
 
 - 源码/aggregate/报告/论文更新提交4977162并push到GitHub；未stage用户已有PDF删除。

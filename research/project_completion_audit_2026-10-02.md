@@ -4,6 +4,12 @@ This supplements, not overwrites, the historical 2026-09-30 audit. Project
 completion is not established. Evidence is evaluated against the original
 `plan.md`, not against the subset of work already implemented.
 
+Current requirement-by-requirement status is in
+`plan_delivery_matrix_2026-10-02.md`. Older “Running/pending” entries below are
+historical snapshots; completed-production updates supersede them. In particular,
+full prompt isolation is not achieved, despite the older September30 audit's
+claim of prompt-disjointness. Only group-ID disjointness is verified.
+
 ## New evidence since the historical audit
 
 | Requirement | Current evidence | Scope and remaining work |

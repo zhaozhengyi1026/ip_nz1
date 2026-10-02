@@ -8,7 +8,7 @@
 | Acquisition | Verbal confidence, random, round-robin, Bayesian transfer | Stratified flags/random; judge disagreements; unanimity routing | Disagreement, complexity, atomic-only, discrepancy, combined |
 | Human budget | Limited audits across repeated rounds | Enriched calibration, random check, disagreement adjudication; approximately10% routing | Fixed5/10/20% aggregate-label access |
 | Objective | Undetected binary errors | Human agreement and retained coverage | Large-score-error recall and captured continuous error mass |
-| Data/transfer | GSM8K/HotpotQA traces plus simulations | SynCA, BIRD, Spider | Prompt-disjoint EvalMuse, Dreamina holdout |
+| Data/transfer | GSM8K/HotpotQA traces plus simulations | SynCA, BIRD, Spider | Prompt-group-ID-disjoint EvalMuse with disclosed near-duplicate gap; Dreamina holdout |
 | Cost | Audit budget foregrounded | Deployment cost and human routing | Recorded generation/visual costs, extra holistic controls |
 
 [One Human, N Agents](https://arxiv.org/html/2607.28317v1), §§3–6 and appendix:

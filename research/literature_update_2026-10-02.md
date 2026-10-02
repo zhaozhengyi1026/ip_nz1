@@ -41,14 +41,18 @@ exact initial publication date from the search snippet.
 ## Consequence for this project
 
 Retain the narrow empirical claim: existing T2I human alignment references,
-fixed5/10/20% label-access budgets, prompt-isolated generator holdout, comparison
+fixed5/10/20% label-access budgets, prompt-group-ID-disjoint generator holdout
+with a disclosed cross-split near-duplicate gap, comparison
 of holistic disagreement and holistic–atomic discrepancy, and a disclosed
 combined-selector negative result. Completed post-reveal controls add measured
 cost and wording/backend/calibration sensitivities, not prereveal novelty.
 No new winning method or generic human-oversight guarantee follows.
 
-Pending before final readiness: inspect both new neighbors' full methods and
-available implementation, compare task/signal/budget/split/cost/transfer fields,
-update related work where warranted, and repeat search immediately before actual
-submission if it occurs later. Current literature evidence is partial for these
-new neighbors, not a completed submission-time novelty clearance.
+Subsequent inspection completed both new neighbors' main methods and relevant
+appendices and checked the linked SQL source at ad81b6afb66d5523218e95edfb8c54af47b21a21.
+The bounded task/signal/budget/split/cost/transfer comparison and implementation
+limitations are recorded in `direct_neighbor_methods_2026-10-02.md`; manuscript
+references21/22 reflect this update. No SQL experiment was reproduced; no code
+link was found in the inspected One Human HTML, not proof that none exists.
+Repeat search immediately before actual submission if it occurs later. This is
+not exhaustive submission-time novelty clearance.

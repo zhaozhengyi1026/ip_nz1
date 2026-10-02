@@ -633,6 +633,13 @@ private-input integration tests were explicitly skipped. The exact commands,
 artifact hashes, software-boundary caveats, and expected private prerequisites
 are recorded in `research/final_reproducibility_audit_2026-10-01.md`.
 
+A subsequent clean GitHub checkout at4977162 includes the completed supplements
+and prompt-similarity exclusion analysis:183 public tests passed and three
+private-input tests were explicitly skipped;22 bibliography entries passed
+citation coverage. This later audit did not repeat the historical byte-identical
+figure/table rebuild or GPU inference. Its scope is recorded in
+`research/prompt_sensitivity_checkout_audit_2026-10-02.md`.
+
 ## 9. Conclusion
 
 In this frozen T2I audit, holistic judge agreement hides rather than resolves
