@@ -1,0 +1,3511 @@
+{
+  "human_labels_read": false,
+  "split_modified": false,
+  "model_inference_started": false,
+  "known_used_manifest_scope": [
+    "evalmuse_experiment_manifest_3000.csv",
+    "evalmuse_replacement_development_400_manifest.csv",
+    "evalmuse_pilot_400_manifest.csv",
+    "evalmuse_smoke_manifest_10.csv"
+  ],
+  "source_sha256": {
+    "evalmuse_full_manifest.csv": "f4df3a9106e2974fadca64a123c145c1165a9ed03eaa8975951d15439bc81611",
+    "evalmuse_experiment_manifest_3000.csv": "2956a23fab10fdf5a6197dcd1f82e4cb9dbf08b4a7cfcbcf2d3c84eeba4251a6",
+    "evalmuse_replacement_development_400_manifest.csv": "353c41324790684b3656f18b4508787d5621c0d97664a347eac3e3fa1e00c26d",
+    "evalmuse_pilot_400_manifest.csv": "6893e43f9b0642cb3d5b9fdaa09e4f190d5620f5fbf1074cec9ea554fa9b0832",
+    "evalmuse_smoke_manifest_10.csv": "a77cd5f2c0256b43fb0c4291ad0e56dc3863ae699e6124e00ad724e3529eca84"
+  },
+  "universe_groups": 2991,
+  "known_used_groups": 2604,
+  "candidate_groups": 387,
+  "diagnostic_retained_groups": 380,
+  "diagnostic_retained_images": 4817,
+  "diagnostic_retained_dreamina_images": 110,
+  "candidates": [
+    {
+      "prompt_group": "00004",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01241",
+      "max_text_similarity": 0.23184058644941116,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00006",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "03149",
+      "max_text_similarity": 0.2104485717612677,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00016",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01685",
+      "max_text_similarity": 0.7719227545024712,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00017",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "03544",
+      "max_text_similarity": 0.47157530775286577,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00036",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00583",
+      "max_text_similarity": 0.2637902509191712,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00045",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00461",
+      "max_text_similarity": 0.2551609050229979,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00051",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00061",
+      "max_text_similarity": 0.9511772177553748,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": false
+    },
+    {
+      "prompt_group": "00056",
+      "image_rows": 13,
+      "dreamina_rows": 0,
+      "closest_used_group": "03039",
+      "max_text_similarity": 0.277425043785132,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00083",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00261",
+      "max_text_similarity": 0.36910283641326724,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00085",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00578",
+      "max_text_similarity": 0.34013836613820475,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00088",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00015",
+      "max_text_similarity": 0.2575671143442998,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00089",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01002",
+      "max_text_similarity": 0.25386471060933413,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00092",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00768",
+      "max_text_similarity": 0.2833434006012192,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00103",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01493",
+      "max_text_similarity": 0.3309151065705933,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00110",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00245",
+      "max_text_similarity": 0.2989677540038129,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00118",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00003",
+      "max_text_similarity": 0.28407485108300956,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00136",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01915",
+      "max_text_similarity": 0.3262314693200699,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00140",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "03542",
+      "max_text_similarity": 0.27912684650813957,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00145",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00082",
+      "max_text_similarity": 0.26963475064594394,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00163",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01980",
+      "max_text_similarity": 0.3705409183137079,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00164",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00672",
+      "max_text_similarity": 0.29204270107565766,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00177",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01039",
+      "max_text_similarity": 0.36410367650389597,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00187",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00122",
+      "max_text_similarity": 0.20685809447842826,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00194",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01428",
+      "max_text_similarity": 0.5157763599564826,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00196",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00783",
+      "max_text_similarity": 0.4691686110298306,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00205",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01180",
+      "max_text_similarity": 0.21353543509394368,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00207",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "02730",
+      "max_text_similarity": 0.1763303501128269,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00209",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00132",
+      "max_text_similarity": 0.31883354103328343,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00220",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01016",
+      "max_text_similarity": 0.2743038431906461,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00223",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01644",
+      "max_text_similarity": 0.24630494008759593,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00253",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00433",
+      "max_text_similarity": 0.23227649953313836,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00257",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "02005",
+      "max_text_similarity": 0.3605224105064866,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00260",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00447",
+      "max_text_similarity": 0.19217798242871448,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00265",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "03077",
+      "max_text_similarity": 0.22583850708486797,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00269",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00960",
+      "max_text_similarity": 0.37048420218161016,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00283",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "03149",
+      "max_text_similarity": 0.12843706891881587,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00291",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00730",
+      "max_text_similarity": 0.4009956629097495,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00298",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00954",
+      "max_text_similarity": 0.25144384444954077,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00300",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01909",
+      "max_text_similarity": 0.21478708470743232,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00306",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00578",
+      "max_text_similarity": 0.37316185305010535,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00309",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00311",
+      "max_text_similarity": 0.33838957827155275,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00314",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01824",
+      "max_text_similarity": 0.2612608252878471,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00330",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01938",
+      "max_text_similarity": 0.41148020219643505,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00337",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01269",
+      "max_text_similarity": 0.42224044962018814,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00351",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01891",
+      "max_text_similarity": 0.2926631240277598,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00368",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01572",
+      "max_text_similarity": 0.38445312595620523,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00372",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01610",
+      "max_text_similarity": 0.39716549081839086,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00373",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01149",
+      "max_text_similarity": 0.4077105250415649,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00377",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00380",
+      "max_text_similarity": 0.7538551683026001,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00379",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00385",
+      "max_text_similarity": 0.3898605664531896,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00382",
+      "image_rows": 13,
+      "dreamina_rows": 0,
+      "closest_used_group": "01943",
+      "max_text_similarity": 0.23435454010420548,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00389",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01621",
+      "max_text_similarity": 0.19424787340053487,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00395",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00496",
+      "max_text_similarity": 0.8098526769312187,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00399",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00924",
+      "max_text_similarity": 0.7705197742773366,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00401",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01126",
+      "max_text_similarity": 0.30968835231335906,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00408",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00952",
+      "max_text_similarity": 0.4657341030234285,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00410",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00326",
+      "max_text_similarity": 0.23956847035894321,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00411",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01724",
+      "max_text_similarity": 0.3929422951396406,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00414",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00474",
+      "max_text_similarity": 0.24804151424199963,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00425",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01736",
+      "max_text_similarity": 0.3932837366087351,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00436",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01016",
+      "max_text_similarity": 0.36426843341201526,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00463",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01159",
+      "max_text_similarity": 0.4044865919438404,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00465",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00886",
+      "max_text_similarity": 0.35193712884779843,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00467",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00668",
+      "max_text_similarity": 0.4100807685535219,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00471",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01691",
+      "max_text_similarity": 0.3341726110816948,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00472",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00473",
+      "max_text_similarity": 0.712952723766259,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00479",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01803",
+      "max_text_similarity": 0.3082973196941322,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00505",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00653",
+      "max_text_similarity": 0.2826325192304923,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00529",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00792",
+      "max_text_similarity": 0.31711178929595424,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00537",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00094",
+      "max_text_similarity": 0.29104722366339075,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00538",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01940",
+      "max_text_similarity": 0.26341550158336796,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00543",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01426",
+      "max_text_similarity": 0.4338608368644137,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00553",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "02500",
+      "max_text_similarity": 0.3437092884542043,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00562",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00696",
+      "max_text_similarity": 0.2305761953535428,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00563",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00091",
+      "max_text_similarity": 0.3321324054215763,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00566",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01224",
+      "max_text_similarity": 0.3759449132472813,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00599",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00246",
+      "max_text_similarity": 0.4094510009457764,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00604",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01275",
+      "max_text_similarity": 0.3512273696135437,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00614",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00518",
+      "max_text_similarity": 0.272694510892779,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00620",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00122",
+      "max_text_similarity": 0.31944010326431116,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00633",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00632",
+      "max_text_similarity": 0.9095584925485919,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": false
+    },
+    {
+      "prompt_group": "00638",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00496",
+      "max_text_similarity": 0.7813453565506889,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00639",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01685",
+      "max_text_similarity": 0.4022720362002418,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00651",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00396",
+      "max_text_similarity": 0.31538159857680675,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00654",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01949",
+      "max_text_similarity": 0.7045513803620306,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00657",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00431",
+      "max_text_similarity": 0.2189939006035441,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00660",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01620",
+      "max_text_similarity": 0.4452045094972681,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00665",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01763",
+      "max_text_similarity": 0.24467565353909843,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00669",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00668",
+      "max_text_similarity": 0.36035622494637665,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00676",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01013",
+      "max_text_similarity": 0.33420914461858364,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00680",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00946",
+      "max_text_similarity": 0.30905305174605485,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00687",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01520",
+      "max_text_similarity": 0.3581799843508184,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00693",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01347",
+      "max_text_similarity": 0.24956453737504783,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00699",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00921",
+      "max_text_similarity": 0.445043681700897,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00708",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00707",
+      "max_text_similarity": 0.21685900693304924,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00709",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00711",
+      "max_text_similarity": 0.29995433155677664,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00714",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "02882",
+      "max_text_similarity": 0.2504977660716296,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00723",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01200",
+      "max_text_similarity": 0.6243113549615434,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00729",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00730",
+      "max_text_similarity": 0.44883668520217423,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00731",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00072",
+      "max_text_similarity": 0.36769100073462,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00735",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00734",
+      "max_text_similarity": 0.8593465308086278,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00736",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01767",
+      "max_text_similarity": 0.46228635361611037,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00753",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00184",
+      "max_text_similarity": 0.1763050588265182,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00758",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01192",
+      "max_text_similarity": 0.3693265333598284,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00784",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00015",
+      "max_text_similarity": 0.2460948028550946,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00796",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00958",
+      "max_text_similarity": 0.36388179408195215,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00801",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00554",
+      "max_text_similarity": 0.5584529598153611,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00802",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "03794",
+      "max_text_similarity": 0.2034611128643538,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00807",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00609",
+      "max_text_similarity": 0.240243487302822,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00808",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01881",
+      "max_text_similarity": 0.3074280109052903,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00810",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00809",
+      "max_text_similarity": 0.6824831481948236,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00811",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01192",
+      "max_text_similarity": 0.4634541312456818,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00815",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01267",
+      "max_text_similarity": 0.13334413188044214,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00817",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00671",
+      "max_text_similarity": 0.38839996452745007,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00821",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01201",
+      "max_text_similarity": 0.3176234320079961,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00835",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "02226",
+      "max_text_similarity": 0.2595274763570479,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00837",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00393",
+      "max_text_similarity": 0.31528117816606566,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00838",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00390",
+      "max_text_similarity": 0.5220186465843545,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00845",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00846",
+      "max_text_similarity": 0.8198102103425893,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00852",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00728",
+      "max_text_similarity": 0.6658716977240092,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00854",
+      "image_rows": 30,
+      "dreamina_rows": 0,
+      "closest_used_group": "00571",
+      "max_text_similarity": 0.4855848997222962,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00870",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00871",
+      "max_text_similarity": 0.38382932265537906,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00890",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "02030",
+      "max_text_similarity": 0.1374387403588475,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00893",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00353",
+      "max_text_similarity": 0.4294796500016439,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00900",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01493",
+      "max_text_similarity": 0.28899151042165555,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00911",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01798",
+      "max_text_similarity": 0.2566371410357355,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00915",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00312",
+      "max_text_similarity": 0.3694015151315809,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00925",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01354",
+      "max_text_similarity": 0.3521529086974401,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00927",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00928",
+      "max_text_similarity": 0.9898229741665917,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": false
+    },
+    {
+      "prompt_group": "00932",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00931",
+      "max_text_similarity": 0.2691830675618041,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00933",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01261",
+      "max_text_similarity": 0.23626044332833052,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00953",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00279",
+      "max_text_similarity": 0.2898367679459857,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00973",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01190",
+      "max_text_similarity": 0.20327035074407684,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00983",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00170",
+      "max_text_similarity": 0.3311737407807842,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00984",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01915",
+      "max_text_similarity": 0.629588569460673,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00987",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01892",
+      "max_text_similarity": 0.25420652508656894,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "00998",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01644",
+      "max_text_similarity": 0.30789716408743323,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01005",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01737",
+      "max_text_similarity": 0.2684111311045341,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01027",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00601",
+      "max_text_similarity": 0.2984848786587482,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01038",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01578",
+      "max_text_similarity": 0.41093232473593877,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01043",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "02195",
+      "max_text_similarity": 0.500978367702984,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01046",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00954",
+      "max_text_similarity": 0.3227992342463563,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01053",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "02228",
+      "max_text_similarity": 0.24135367242604097,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01056",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01521",
+      "max_text_similarity": 0.24035884713281414,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01057",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01115",
+      "max_text_similarity": 0.4438745418196431,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01067",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00456",
+      "max_text_similarity": 0.4109905867005335,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01068",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00952",
+      "max_text_similarity": 0.5993566870626567,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01082",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00339",
+      "max_text_similarity": 0.3377317057887824,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01086",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00287",
+      "max_text_similarity": 0.31682358686059686,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01099",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00125",
+      "max_text_similarity": 0.19232139398060033,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01101",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01382",
+      "max_text_similarity": 0.22598158450482672,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01104",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01866",
+      "max_text_similarity": 0.4797306144048664,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01112",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01111",
+      "max_text_similarity": 0.24042266216794855,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01113",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00928",
+      "max_text_similarity": 0.23850830213848898,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01121",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "03683",
+      "max_text_similarity": 0.23892266639233994,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01128",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "02836",
+      "max_text_similarity": 0.2792602339370714,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01141",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01430",
+      "max_text_similarity": 0.23569222926747305,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01142",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01569",
+      "max_text_similarity": 0.17656664344986206,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01156",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01938",
+      "max_text_similarity": 0.2891349373670224,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01189",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01190",
+      "max_text_similarity": 0.7270625025045641,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01198",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "03586",
+      "max_text_similarity": 0.24938823122144996,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01199",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00035",
+      "max_text_similarity": 0.2597861622334304,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01204",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01456",
+      "max_text_similarity": 0.1421660238341763,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01208",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01915",
+      "max_text_similarity": 0.4710663186207225,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01210",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00848",
+      "max_text_similarity": 0.4546916844539937,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01215",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00123",
+      "max_text_similarity": 0.28770200582534367,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01216",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01414",
+      "max_text_similarity": 0.2757347676560048,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01220",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00442",
+      "max_text_similarity": 0.23445791417342082,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01222",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00827",
+      "max_text_similarity": 0.17727073142875024,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01228",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01229",
+      "max_text_similarity": 0.9056744210787341,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": false
+    },
+    {
+      "prompt_group": "01242",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01241",
+      "max_text_similarity": 0.09755018331243724,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01248",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00183",
+      "max_text_similarity": 0.26227147704173837,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01284",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00560",
+      "max_text_similarity": 0.32779198591463393,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01288",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00341",
+      "max_text_similarity": 0.34553022887807816,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01292",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00026",
+      "max_text_similarity": 0.2698464652054055,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01296",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01295",
+      "max_text_similarity": 0.37795987246344986,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01304",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00256",
+      "max_text_similarity": 0.26519355724138377,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01307",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00361",
+      "max_text_similarity": 0.42335096047144094,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01318",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01317",
+      "max_text_similarity": 0.929113714541782,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": false
+    },
+    {
+      "prompt_group": "01332",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00271",
+      "max_text_similarity": 0.1716350617304315,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01351",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01350",
+      "max_text_similarity": 0.6966786935850164,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01352",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01391",
+      "max_text_similarity": 0.25985269568793185,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01362",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "02640",
+      "max_text_similarity": 0.23387618994725543,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01368",
+      "image_rows": 13,
+      "dreamina_rows": 0,
+      "closest_used_group": "00748",
+      "max_text_similarity": 0.2203572176202479,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01371",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00904",
+      "max_text_similarity": 0.22753426933043855,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01373",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01829",
+      "max_text_similarity": 0.37955168484204593,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01375",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01019",
+      "max_text_similarity": 0.40835825511399454,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01387",
+      "image_rows": 14,
+      "dreamina_rows": 0,
+      "closest_used_group": "01413",
+      "max_text_similarity": 0.39574108000311414,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01394",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01393",
+      "max_text_similarity": 0.5518450883361197,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01396",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01391",
+      "max_text_similarity": 0.38277081760599113,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01399",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00544",
+      "max_text_similarity": 0.4204178089948753,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01404",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00547",
+      "max_text_similarity": 0.45786343276824465,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01405",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01915",
+      "max_text_similarity": 0.32822938415946595,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01420",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00670",
+      "max_text_similarity": 0.41425409115508516,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01431",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00686",
+      "max_text_similarity": 0.18385061509262704,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01432",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01385",
+      "max_text_similarity": 0.26853857867195724,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01441",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00517",
+      "max_text_similarity": 0.19834092043493404,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01446",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01630",
+      "max_text_similarity": 0.23571778872839577,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01455",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00343",
+      "max_text_similarity": 0.30331080732811583,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01457",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01150",
+      "max_text_similarity": 0.2769585407481192,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01465",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01773",
+      "max_text_similarity": 0.13461870573977033,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01467",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00342",
+      "max_text_similarity": 0.30768029893155835,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01487",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01569",
+      "max_text_similarity": 0.8510466613113619,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01501",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01116",
+      "max_text_similarity": 0.35791420592586404,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01503",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00644",
+      "max_text_similarity": 0.3383664857489811,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01524",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00756",
+      "max_text_similarity": 0.23978485657421125,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01526",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "03933",
+      "max_text_similarity": 0.38516356723600326,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01527",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "02640",
+      "max_text_similarity": 0.16549534013497944,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01535",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00319",
+      "max_text_similarity": 0.3015138478049458,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01537",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00271",
+      "max_text_similarity": 0.5666476928432831,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01547",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01019",
+      "max_text_similarity": 0.27281951228839907,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01552",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01473",
+      "max_text_similarity": 0.33594790946819014,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01556",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01557",
+      "max_text_similarity": 0.517215295080714,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01559",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01560",
+      "max_text_similarity": 0.3940392864403886,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01565",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01835",
+      "max_text_similarity": 0.19139871789523083,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01585",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01593",
+      "max_text_similarity": 0.3164968591912451,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01586",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01590",
+      "max_text_similarity": 0.8442169009795462,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01587",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01590",
+      "max_text_similarity": 0.6512534039448977,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01589",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01590",
+      "max_text_similarity": 0.9546442746633319,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": false
+    },
+    {
+      "prompt_group": "01591",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00251",
+      "max_text_similarity": 0.2861645513542663,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01606",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00302",
+      "max_text_similarity": 0.2338076107045744,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01609",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01610",
+      "max_text_similarity": 0.9213138853611699,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": false
+    },
+    {
+      "prompt_group": "01613",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00442",
+      "max_text_similarity": 0.2397154586013462,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01614",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00783",
+      "max_text_similarity": 0.33467238682906464,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01616",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00905",
+      "max_text_similarity": 0.3022435381326836,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01618",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01279",
+      "max_text_similarity": 0.4828113496530289,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01628",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01629",
+      "max_text_similarity": 0.6364857371574604,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01632",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00183",
+      "max_text_similarity": 0.32748756713559035,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01635",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01788",
+      "max_text_similarity": 0.5148196977426234,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01637",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00670",
+      "max_text_similarity": 0.32013604409838514,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01642",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00954",
+      "max_text_similarity": 0.21050702955216655,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01648",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01661",
+      "max_text_similarity": 0.33181733408748426,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01652",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00546",
+      "max_text_similarity": 0.43100370969206886,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01657",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01731",
+      "max_text_similarity": 0.22011684150405342,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01671",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "02686",
+      "max_text_similarity": 0.19128597308862605,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01672",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00219",
+      "max_text_similarity": 0.2522880420993053,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01678",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00154",
+      "max_text_similarity": 0.4712309046060865,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01682",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01886",
+      "max_text_similarity": 0.3453582838470668,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01687",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01786",
+      "max_text_similarity": 0.2146373919799913,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01688",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00557",
+      "max_text_similarity": 0.4176831132699759,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01694",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00859",
+      "max_text_similarity": 0.41364996341061117,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01704",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01126",
+      "max_text_similarity": 0.2806109198202227,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01711",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00390",
+      "max_text_similarity": 0.2505507242368148,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01712",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01938",
+      "max_text_similarity": 0.12051532810659771,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01716",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01384",
+      "max_text_similarity": 0.35451037908584954,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01725",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01195",
+      "max_text_similarity": 0.34797622519221777,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01740",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01801",
+      "max_text_similarity": 0.23000388560222523,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01749",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "02520",
+      "max_text_similarity": 0.49790467296824126,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01756",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01601",
+      "max_text_similarity": 0.5564973428515549,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01764",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01761",
+      "max_text_similarity": 0.7340649665723943,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01797",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "02312",
+      "max_text_similarity": 0.3354659649194045,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01809",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00391",
+      "max_text_similarity": 0.30771555365651704,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01816",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00485",
+      "max_text_similarity": 0.4131358105285303,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01817",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00996",
+      "max_text_similarity": 0.2928453548120624,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01822",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01821",
+      "max_text_similarity": 0.3166726504162502,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01828",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01829",
+      "max_text_similarity": 0.7734112172088566,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01834",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00456",
+      "max_text_similarity": 0.2346429808069143,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01852",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00385",
+      "max_text_similarity": 0.27680753650568424,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01867",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01305",
+      "max_text_similarity": 0.2401088447102951,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01870",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01830",
+      "max_text_similarity": 0.4964830362736233,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01874",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00578",
+      "max_text_similarity": 0.5039383735264361,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01889",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01408",
+      "max_text_similarity": 0.7859512011970238,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01904",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00049",
+      "max_text_similarity": 0.3777985358686481,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01910",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01909",
+      "max_text_similarity": 0.35303679496485674,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01911",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00596",
+      "max_text_similarity": 0.3130778964018992,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01913",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01914",
+      "max_text_similarity": 0.22270552459551907,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01916",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01172",
+      "max_text_similarity": 0.44538682678872354,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01930",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01549",
+      "max_text_similarity": 0.22757311184375284,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01937",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00789",
+      "max_text_similarity": 0.3138348973073215,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01939",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01088",
+      "max_text_similarity": 0.43690053719418426,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01942",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01541",
+      "max_text_similarity": 0.4730772631768252,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01948",
+      "image_rows": 13,
+      "dreamina_rows": 0,
+      "closest_used_group": "01949",
+      "max_text_similarity": 0.28614932088035794,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01956",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00022",
+      "max_text_similarity": 0.49759978254482257,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01961",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00827",
+      "max_text_similarity": 0.4447386429715381,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01962",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "00442",
+      "max_text_similarity": 0.17866608909900492,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01975",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01660",
+      "max_text_similarity": 0.23104653158365915,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01981",
+      "image_rows": 15,
+      "dreamina_rows": 0,
+      "closest_used_group": "01977",
+      "max_text_similarity": 0.3912443793651952,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "01996",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02986",
+      "max_text_similarity": 0.6837198614807056,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02070",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02887",
+      "max_text_similarity": 0.7060746483803718,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02096",
+      "image_rows": 6,
+      "dreamina_rows": 1,
+      "closest_used_group": "02498",
+      "max_text_similarity": 0.5964656775985354,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02123",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "01982",
+      "max_text_similarity": 0.8482143020397527,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02143",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02152",
+      "max_text_similarity": 0.6452056316704396,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02158",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03032",
+      "max_text_similarity": 0.4237405580494265,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02184",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02633",
+      "max_text_similarity": 0.5773086606352634,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02185",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02180",
+      "max_text_similarity": 0.6489252993347099,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02188",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03569",
+      "max_text_similarity": 0.6861957925258514,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02197",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02335",
+      "max_text_similarity": 0.4979233767696531,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02218",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02520",
+      "max_text_similarity": 0.4308243879051415,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02225",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02168",
+      "max_text_similarity": 0.4180075758904453,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02244",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02303",
+      "max_text_similarity": 0.4112215305118797,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02284",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02285",
+      "max_text_similarity": 0.7016550775480945,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02286",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02280",
+      "max_text_similarity": 0.6210955401567249,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02307",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03118",
+      "max_text_similarity": 0.5410569910756542,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02324",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02074",
+      "max_text_similarity": 0.5858908990984858,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02339",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03555",
+      "max_text_similarity": 0.716505888381619,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02344",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02343",
+      "max_text_similarity": 0.6284474576032835,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02357",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02350",
+      "max_text_similarity": 0.48985380240088294,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02384",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03947",
+      "max_text_similarity": 0.615269788144479,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02401",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02314",
+      "max_text_similarity": 0.5173392774713147,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02406",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02963",
+      "max_text_similarity": 0.41240157704816544,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02409",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02415",
+      "max_text_similarity": 0.5120328806569909,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02410",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02194",
+      "max_text_similarity": 0.5726402502513711,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02414",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02424",
+      "max_text_similarity": 0.49220708931128315,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02434",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02573",
+      "max_text_similarity": 0.48056361679083576,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02435",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02432",
+      "max_text_similarity": 0.5825371806200977,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02471",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02368",
+      "max_text_similarity": 0.3708272970390824,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02491",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02241",
+      "max_text_similarity": 0.4534801669422526,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02510",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02912",
+      "max_text_similarity": 0.5684639419573141,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02526",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02644",
+      "max_text_similarity": 0.5408899524412494,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02536",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02923",
+      "max_text_similarity": 0.6409899341511159,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02578",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02140",
+      "max_text_similarity": 0.501017402920731,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02579",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02298",
+      "max_text_similarity": 0.4729804835249851,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02581",
+      "image_rows": 6,
+      "dreamina_rows": 1,
+      "closest_used_group": "03543",
+      "max_text_similarity": 0.7542544744490152,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02608",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02214",
+      "max_text_similarity": 0.5652109999934405,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02722",
+      "image_rows": 6,
+      "dreamina_rows": 1,
+      "closest_used_group": "03099",
+      "max_text_similarity": 0.44513068647993753,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02725",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02724",
+      "max_text_similarity": 0.41867642912807995,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02734",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02737",
+      "max_text_similarity": 0.6143107634932722,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02740",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02713",
+      "max_text_similarity": 0.42749418054027755,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02763",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02686",
+      "max_text_similarity": 0.37066920935218284,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02790",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02771",
+      "max_text_similarity": 0.3216395424754596,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02807",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02958",
+      "max_text_similarity": 0.47285021876750905,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02810",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02402",
+      "max_text_similarity": 0.42508250782537255,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02829",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "01982",
+      "max_text_similarity": 0.7525404958420328,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02853",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02020",
+      "max_text_similarity": 0.3753923443069038,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02879",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03870",
+      "max_text_similarity": 0.5825013533837549,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02881",
+      "image_rows": 6,
+      "dreamina_rows": 1,
+      "closest_used_group": "02880",
+      "max_text_similarity": 0.8247385889200507,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02905",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02906",
+      "max_text_similarity": 0.5193554831841773,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02909",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02906",
+      "max_text_similarity": 0.5296908232853513,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02910",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02911",
+      "max_text_similarity": 0.4055783352737345,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02937",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03617",
+      "max_text_similarity": 0.5502849711362838,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02938",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03617",
+      "max_text_similarity": 0.5708109458071552,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "02950",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02731",
+      "max_text_similarity": 0.6492534134695167,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03001",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02999",
+      "max_text_similarity": 0.539682319461272,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03006",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02857",
+      "max_text_similarity": 0.3897456603915722,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03007",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02049",
+      "max_text_similarity": 0.5316957072824751,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03010",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03011",
+      "max_text_similarity": 0.5261071858402396,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03041",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03045",
+      "max_text_similarity": 0.628922332302841,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03058",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03928",
+      "max_text_similarity": 0.7387824154974174,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03066",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02352",
+      "max_text_similarity": 0.5184853484789261,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03088",
+      "image_rows": 6,
+      "dreamina_rows": 1,
+      "closest_used_group": "03937",
+      "max_text_similarity": 0.5635189346334999,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03091",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03159",
+      "max_text_similarity": 0.612493284262537,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03109",
+      "image_rows": 6,
+      "dreamina_rows": 1,
+      "closest_used_group": "03111",
+      "max_text_similarity": 0.6173332423486704,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03110",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03538",
+      "max_text_similarity": 0.666074784935157,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03115",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02037",
+      "max_text_similarity": 0.5744401852809867,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03124",
+      "image_rows": 6,
+      "dreamina_rows": 1,
+      "closest_used_group": "03063",
+      "max_text_similarity": 0.6066437072581405,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03128",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03125",
+      "max_text_similarity": 0.6656815352858442,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03153",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03127",
+      "max_text_similarity": 0.6132831011855769,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03158",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02050",
+      "max_text_similarity": 0.5273931257594903,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03181",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02811",
+      "max_text_similarity": 0.4440616674309286,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03201",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02893",
+      "max_text_similarity": 0.4377585615253738,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03220",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03258",
+      "max_text_similarity": 0.8354076914280364,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03224",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03238",
+      "max_text_similarity": 0.8943104169651753,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03242",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03258",
+      "max_text_similarity": 0.8280492459924109,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03296",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03265",
+      "max_text_similarity": 0.6918311153849617,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03313",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03329",
+      "max_text_similarity": 0.7224170267276427,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03323",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03321",
+      "max_text_similarity": 0.7505363202024212,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03324",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03238",
+      "max_text_similarity": 0.7582898313140789,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03337",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03340",
+      "max_text_similarity": 0.7329251883973871,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03360",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03259",
+      "max_text_similarity": 0.6861099511687516,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03411",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03410",
+      "max_text_similarity": 0.7673076476573251,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03412",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03410",
+      "max_text_similarity": 0.7580930337649912,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03420",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03238",
+      "max_text_similarity": 0.7436460999519146,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03443",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03444",
+      "max_text_similarity": 0.7880921063200663,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03461",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03260",
+      "max_text_similarity": 0.7274778479144739,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03492",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03490",
+      "max_text_similarity": 0.7729928785303398,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03522",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03938",
+      "max_text_similarity": 0.4642374406778632,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03546",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03543",
+      "max_text_similarity": 0.7020898502614652,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03549",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02265",
+      "max_text_similarity": 0.47998746917860874,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03553",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03543",
+      "max_text_similarity": 0.6978019944569238,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03557",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02053",
+      "max_text_similarity": 0.5121707250085796,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03580",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03086",
+      "max_text_similarity": 0.6022463159336715,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03618",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "02940",
+      "max_text_similarity": 0.3391785286115152,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03637",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03636",
+      "max_text_similarity": 0.8700357758416842,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03641",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03640",
+      "max_text_similarity": 0.8554277603440721,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03659",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03979",
+      "max_text_similarity": 0.48186038633324485,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03689",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03705",
+      "max_text_similarity": 0.6003799967237918,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03691",
+      "image_rows": 6,
+      "dreamina_rows": 1,
+      "closest_used_group": "03695",
+      "max_text_similarity": 0.719740753413315,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03718",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03111",
+      "max_text_similarity": 0.6612827149771698,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03768",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03766",
+      "max_text_similarity": 0.812785158863394,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03780",
+      "image_rows": 6,
+      "dreamina_rows": 1,
+      "closest_used_group": "03776",
+      "max_text_similarity": 0.7054344823373019,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03795",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03794",
+      "max_text_similarity": 0.40892507023708313,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03859",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03883",
+      "max_text_similarity": 0.600396469089901,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03879",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03881",
+      "max_text_similarity": 0.8787789371833316,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03904",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03905",
+      "max_text_similarity": 0.7410753327365626,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03917",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03916",
+      "max_text_similarity": 0.8837230452176398,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03944",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03113",
+      "max_text_similarity": 0.5791610423244428,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    },
+    {
+      "prompt_group": "03974",
+      "image_rows": 7,
+      "dreamina_rows": 1,
+      "closest_used_group": "03975",
+      "max_text_similarity": 0.6487092174866446,
+      "whitespace_case_equivalent_to_used": false,
+      "passes_text_diagnostic": true
+    }
+  ],
+  "limitation": "Manifest-based non-use only; raw source labels were previously audited. Not new unseen labels, semantic isolation or a prospective study. Other historical exposures may exist.",
+  "similarity": "char_wb TF-IDF3\u20135 cosine, joint used/candidate fit; threshold0.9; whitespace/case equivalence retains symbols"
+}

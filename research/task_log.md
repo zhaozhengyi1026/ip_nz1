@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 未使用提示词与独立验证可行性盘点
+
+- 新增audit_unused_prompt_candidates.py，拒绝带human/score字段的清单，仅读取完整manifest及原3000实验/新400开发/旧400pilot/10smoke清单，不读候选标签或图片，不启动推理。
+- 实际2991总组、2604已列实验组，剩387候选；联合char_wb3–5 TF-IDF与空白大小写等价排除7组，保留380组/4817图/Dreamina110图。来源SHA与候选标志保存公开JSON，不按人类错误或模型效果挑选。
+- 新增unused_data_validation_feasibility_2026-10-02.md：数据规模够新补充但独立prompt仅380、Dreamina仅110；raw标签源此前已审计，不称从未接触盲测，不把词法筛查当语义隔离或修复原test。
+- 未启动新GPU；后续若设计单独验证须先冻结分组/样本预算/目标/历史接触说明，不为了强行完成或取得正结果重跑。
+
 ## 2026-10-02 — 四张已发布图表实际重建核验
 
 - 新增verify_published_figure_rebuilds.py，拒绝非项目Temp或已存在输出目录；运行三绘图脚本并比较四PNG实际字节，receipt写到新目录，不修改已发布图。
