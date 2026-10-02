@@ -14,7 +14,7 @@ Draft v2 — 2026-10-02
 Automatic vision-language judges make text-to-image evaluation scalable, but
 human review remains necessary when evaluator errors affect benchmark
 conclusions. Under a limited review budget, a common strategy is to inspect
-examples on which judges disagree. That strategy cannot expose errors the
+examples on which judges disagree. That strategy can miss errors the
 judges share. We test whether disagreement between two holistic judges misses
 large human-relative errors and whether inconsistency between holistic and
 atomic evaluation provides a better acquisition signal. Before revealing
@@ -34,8 +34,10 @@ two-holistic baseline, and prompt-only atomic-question generation dominates
 measured runtime. These results show that holistic agreement is not a low-risk
 certificate in this setting, while also showing that a more elaborate combined
 selector need not improve over a simpler discrepancy signal. We provide a
-leakage-controlled audit pipeline, immutable selection receipts, and aggregate
-reproducibility artifacts.
+label-isolated audit pipeline, immutable selection receipts, and aggregate
+reproducibility artifacts. A later text audit identifies a cross-split
+near-duplicate prompt gap; retrospective exclusions preserve the observed
+method ordering but do not repair prospective prompt isolation.
 
 ## 1. Introduction
 
