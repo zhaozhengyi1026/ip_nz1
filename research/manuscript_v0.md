@@ -654,6 +654,11 @@ should be judged against their strongest component and their full inference
 cost. The resulting contribution is a bounded empirical diagnosis and a
 reproducible negative result, not a universal solution to evaluator drift.
 
+## Acknowledgements
+
+We thank HKUST ITSO for providing the HKUST SuperPOD computing facilities used
+in this work.
+
 ## References
 
 1. J. Hessel, A. Holtzman, M. Forbes, R. Le Bras, and Y. Choi. “CLIPScore: A Reference-free Evaluation Metric for Image Captioning.” *EMNLP*, 2021, pp. 7514–7528. doi:10.18653/v1/2021.emnlp-main.595.

@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 新样本独立重建与SuperPOD只读预检
+
+- 新增verify_fixed_pipeline_followup_sample.py，不调用生产分组/抽样helper：radius-neighbor+union-find重建组件、rank/component-key展平重建round-robin；实际所有SHA/362组件/363组/4643可用图/2600有序ID及全部metadata/100配对一致，不读取标签。
+- 实际SSH成功，squeue空；savail无参数返回用法错误后改-p normal成功，有空闲GPU。squota显示当前窗口用户3.39/160 GPU-hour，非完整账单。未提交作业或传文件。
+- 初始项目内envs路径检查未命中，实际目录核对找到/scratch/mscbdtspod2026/zzhaodn/envs/pytorch2508；project data存在但新2600图覆盖及模型运行未验证，不把目录存在写成ready。
+- 重新阅读官方quick-start，维持batch/比例内存规则；论文新增设施致谢，未向support发邮件。新增followup_sample_verification_2026-10-02.md记录实际成功/错误重试和边界。下一步runtime/source冻结及图片覆盖；集群提交前须再次刷新资源/配额。
+
 ## 2026-10-02 — 固定管线补充验证协议与无标签样本冻结
 
 - 写入fixed_pipeline_followup_protocol_v1.md：单独post-original-reveal研究，沿用原模型/映射/alpha/目标，不替换正式结果；完整source此前审计明确披露。按全2991组cosine≥0.8及符号保留等价形成连通簇，排除触及已用清单簇，不根据效果选择阈值。
