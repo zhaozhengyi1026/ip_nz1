@@ -1,5 +1,19 @@
 # 项目任务记录
 
+## 2026-10-02 21:29 — 用户要求记录进度并暂停
+
+- 已完成三组GPU测试632221（Completed0:0）、13题结构/来源核验；完整问题生成632265已提交，最后实际squeue/sacct为Running、dgx-21、elapsed2:15，stdout已5/363组。作业输出目录artifacts/followup-question-production-632265，未取消、未重复提交。
+- 本机D盘图片下载PID2340实际存活，154/2600PNG文件存在，stderr尾部空；路径data/evalmuse_followup_2600/images，日志Temp/followup-download-20261002.*.log，最终report Temp/followup-2600-download.json。文件计数不是完整CRC/SHA/解码验证。电脑保持运行时下载继续；关机后需按同manifest/output恢复复用校验。
+- 当前连通簇统计工具及四项测试已实现，全套206/206通过（11.128s），diff --check通过。真实followup标签未读；源码/工具和节点日志将提交同步，保留用户已有PDF删除。
+- 下一次：先观察原632265/PID2340，不凭旧节点认定完成或重启；回收问题base/retry/final/runtime并核验；下载结束后验证图片、rsync上传及远端验证；随后安排视觉评分、冻结选样，再读取标签按lexical component统计。原正式结果与隔离缺口保持不变。
+- 按用户要求暂停助手工作，不提交新任务、不再轮询；不执行scancel或停止后台下载。等待用户明确继续。
+
+## 2026-10-02 — 运行并行期间准备连通簇统计单元
+
+- 实际632265 Running、dgx-21、elapsed00:00:58；本机下载PID2340存在、139/2600PNG、stderr尾部空。两项未结束，不重启、不提前称完成。
+- 新增bootstrap_followup_components.py：核验feature/manifest pool及prompt一致，禁止一个prompt跨component，按冻结lexical component映射的内存副本调用成对统计；原自动分数及输入文件不修改，输出明确cluster_unit，不把363prompt当362组件或2600独立图。
+- 新增四项测试：两个prompt同簇重采样、原features不变、缺成员/缺component拒绝、同prompt跨簇拒绝。仅合成标签测试；真实followup标签仍未读取。此工具不改变正在运行的13源freeze。
+
 ## 2026-10-02 — 三组GPU测试完成及全量问题生成准备
 
 - 实际sacct632221 Completed0:0、作业elapsed1:59（step2:04）；回收runtime/smoke两产物，固定模型revision和source-freeze SHA一致。原claim/question独立validator核对3groups/21manifestrows、13claims/13validquestions、0fail，最低覆盖0.918367。
