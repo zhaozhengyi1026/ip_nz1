@@ -460,6 +460,24 @@ improvement nor equivalence is established. Both wrappers leave the same
 209 question-generation failures unavailable. This changes answer wording
 only and does not establish question-generation-template robustness.
 
+### 5.9 Descriptive complexity and human-score-spread slices
+
+Post-reveal fixed-bin descriptive slices use the original automatic features
+and individual EvalMuse human scores. All 2600 image-path/prompt/reference joins
+and 93 aggregate slices were independently reconstructed. Original atomic-count
+bins 0/1--3/4--6/7+ contain 209/585/1645/161 images, with large-error rates
+30.14/37.09/29.60/22.36%. Zero questions represent generation unavailability,
+not easy prompts; these associations do not establish a complexity effect.
+
+For normalized individual-score population standard deviation bins
+0/(0,0.125]/(0.125,0.25]/>0.25, counts are 557/1204/610/229 and large-error
+rates 34.47/31.89/31.48/15.28%. Thus large evaluator/reference discrepancies
+also occur when the human raters agree exactly (192 of 557 images in that bin).
+Human dispersion does not identify which score is correct; reference averaging,
+generator mix and bounded-score effects can influence these descriptions.
+Rater count is reported separately, not treated as disagreement. These are
+exploratory associations without a causal or per-slice superiority claim.
+
 ## 6. Discussion
 
 The strongest result is diagnostic. Two cross-family holistic judges agree on
