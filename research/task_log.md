@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 全量生成运行来源验收
+
+- 同一629825两次sacct确认Running，最新1:58；开发问题生成22/365原可用prompt groups，当前日志所示均valid=True，不把局部成功当完整结果。
+- rsync回收runtime-freeze正常退出（1874 bytes）；新增 `verify_question_generation_runtime.py` 独立核对精确12文件集、模型revision、source hashes，全部通过，仅开发manifest/questions两项CRLF→LF等价；不读标签。
+- 新增2项runtime验证测试（换行等价、内容篡改及缺少来源拒绝）通过；完整回归157/157通过，测试临时目录和Matplotlib cache均在仓库Temp。
+- 当前尚无完整开发新questions/atomic输出；下一步继续查原作业，待开发完成后校验问题与图片评分，再开发专用拟合。正式结果和此前freeze不变，未重复提交任务。
+
 ## 2026-10-02 — 视觉canary通过与全量脚本准备
 
 - 原629792 Completed/0:0，batch1:46/srun1:51；rsync回收两路完整十图。身份/manifest/新questions SHA/逐题expected answer映射验证通过。
