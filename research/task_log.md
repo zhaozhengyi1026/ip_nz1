@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 人工评分分歧切片来源查验
+
+- 原629825最新Running（11:53），开发问题生成308/365；未重复提交。
+- 查验本地 `data/raw/evalmuse/train_list.json` 确实保留逐审阅者total_score数组，隐藏标签CSV仅均值/rater_count。可计算实际标准差/范围，不能把审阅人数叫人工意见分歧。
+- 固定 `exploratory_error_slices_protocol_v1.md`：exact image-path/prompt/mean/rater-count join门禁、原question-count固定bins、归一化人评分标准差固定bins、按generator/seen/heldout报告误差/一致/共同错误及分母；明确post-reveal描述性和small-slice限制。
+- 下一步实现private join与aggregate输出，正式标签/目标/选择规则不变，切片不是新增部署选择器。
+
 ## 2026-10-02 — 完成范围重新审计
 
 - 同一629825最新sacct Running（9:58），开发问题生成255/365；未产生完整dev结果。
