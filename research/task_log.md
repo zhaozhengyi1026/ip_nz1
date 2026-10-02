@@ -6,6 +6,10 @@
 - 实际阅读全部13题：三组均黑板文字，涉及文字/字体/画幅，语义审查仅agent且样本同质；存在exact-text/presence层次重叠，未因此改prompt/validator/规则，不称广泛质量证明或独立人工审查。
 - 运行记录python3.12.3、torch2.8.0a0+34c6371d24.nv25.08、transformers5.17.0、CUDA13.0、H800。原13源核验通过后执行；无图片/标签输入。
 - 新增run_followup_question_production.py与4h/1GPU batch：固定363组base，exit2必须对应结构失败记录，经validate后才一次retry，merge并全量结构校验，其他runtime错误拒绝。记录额外执行/validator/batch源码SHA于推理前；新输出目录拒绝复用。新增三项exit处理测试。
+- 全套202/202通过（11.363s）、diff --check通过。代码提交90a9891/push；5个指定执行源通过rsync回传，exit0；远端13源verify/bash -n通过。
+- 实际提交前squeue空、normal有空闲GPU、squota窗口3.42/160 GPU-hour；test-only计划号632264不是作业。随后独立正式sbatch返回632265，完整363组问题生成已提交，不依赖图下载。后续只观察同一job，不因观测超时重新提交。
+- 本机下载PID2340仍存活，127/2600图文件存在；图片尚未完成完整验证或上传。源码/运行记录及全量问题结果需在632265结束后回收核验。
+- 紧接着实际squeue/sacct确认632265 Running、dgx-21、elapsed00:00:21；不是仅凭提交意图称运行。
 
 ## 2026-10-02 — 三组prompt-only GPU测试已提交并实际运行
 
