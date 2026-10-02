@@ -25,6 +25,19 @@ excluded from Git.
 python -m unittest discover -s tests -v
 ```
 
+The post-reveal resource cost figure can be rebuilt from committed aggregate
+data alone (requires Matplotlib):
+
+```bash
+python scripts/plot_resource_template_cost.py --output-dir Temp/resource-figure-rebuild
+```
+
+Use a new output directory: the script refuses to overwrite existing figures.
+Raw inference, calibration and selection verification additionally require the
+private artifacts listed in the research protocols; public figure reproduction
+does not reproduce private row-level analyses. See
+`research/supplement_reproducibility_audit_2026-10-02.md` for the audited revision.
+
 ## SuperPOD
 
 The initial scheduled hardware check is:

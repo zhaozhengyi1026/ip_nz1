@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 当前补充公开clean-clone验证
+
+- 原629825仍Running（23:51），测试问题生成204/1851；无完整测试新结果。
+- GitHub新clone于仓库Temp，实际HEAD `a11f7a05b693ae6948a32c01d66b83bab90b6a20`，未拷贝私有原图/labels/production输出。174测试：171pass、3explicit private-input skip、0fail。
+- 从公开aggregate重建成本图成功：PNG SHA `f670b5a6...eb96a8`与已提交/本机重建一致，新deterministic SVG SHA `5dbeaf1b...52cd8`与两次本机重建一致；仅图表公开重建，不声明私人选样/推理端到端复现。
+- 新审计 `supplement_reproducibility_audit_2026-10-02.md` 与README命令/限制已更新；运行任务629825不在已完成结果审计内。
+
 ## 2026-10-02 — 成本图可重复重建验证
 
 - 原629825仍Running（22:39），测试问题生成169/1851，尚无完整测试结果。
