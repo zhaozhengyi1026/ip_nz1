@@ -23,6 +23,8 @@ def fit(scoring, questions, manifest, labels):
     by_id = {r['sample_id']: float(r['human_score_01']) for r in labels}
     if len(ids) != 400 or len(set(ids)) != 400 or len(labels) != 400 or set(by_id) != set(ids):
         raise ValueError('fixed development identities required')
+    if any(not math.isfinite(v) or not 0 <= v <= 1 for v in by_id.values()):
+        raise ValueError('invalid development label, including unavailable rows')
     if scoring['failures'] or [r['sample_id'] for r in scoring['results']] != ids:
         raise ValueError('complete successful development output required')
     xs, ys = [], []
