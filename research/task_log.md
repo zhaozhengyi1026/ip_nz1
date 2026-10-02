@@ -1,5 +1,17 @@
 # 项目任务记录
 
+## 2026-10-02 22:23–22:41 — 下载期间完成后续并行准备
+
+- 用户明确要求尽量完成所有不依赖下载/GPU结果的工作，再进入依赖等待；本轮未开子agent，未修改正在运行的13项冻结源，也未提前读取follow-up真实人工标签。
+- 新增snapshot_followup_downloads.py：只接受下载日志中的完整完成记录，逐文件复核size/SHA，再生成不可覆盖的rsync列表及receipt。22:23快照687张、857,846,569 bytes；上传会话94568使用--partial及--files-from，与下载并行，不delete。22:40远端实际49张，仅存在计数，不代表完整CRC/解码验证。
+- 新增run_followup_visual_pipeline.py及followup_visual_pipeline.sbatch：全量图片报告/CRC/SHA/解码、冻结源、最终schema9问题成员与原模型/template门禁全部通过后，才运行三路视觉评分；随后完整bundle验证、raw feature构建、应用原development参数及无标签成本汇总。新目录禁止覆盖，未提交视觉GPU任务。
+- 新增freeze_followup_selections.py：原样本freeze SHA、2600精确身份、2500/100池、lexical components、自动特征有效性与原校准来源验证后，固定945组选样。新增verify_followup_rankings.py独立重建排序，覆盖tie、失败分层与随机抽样；不调用原selector。
+- 新增reveal_followup_labels.py和evaluate_followup_selections.py：精确重算freeze并独立核验IDs后才读标签；准备8505行阈值敏感性指标和18组paired lexical-component bootstrap（2000次/seed6910）。真实数值必须等图片评分后才能产生，当前只作准备，不冒充结果。
+- 新增followup_execution_runbook.md，说明下载并行分批上传、最终远端验证、按原问题生成一次retry、GPU提交、选样freeze先提交再标签导出、统计/论文接入及VPN恢复规则。
+- 截至22:40下载PID2340实际存活，823/2600 PNG存在，stderr空；632265实际Running、dgx-21、elapsed1:13:15，stdout355/363组。原作业继续，未取消、未重启。下载/传输仍需本机运行，GPU作业不依赖本机保持开机。
+- 当前新增测试含945项端到端合成分数freeze、篡改拒绝、独立排序36组对照、输出覆盖拒绝、错误问题来源在图片读取前拒绝、标签gate失败不触碰vault、下载完整文件快照与损坏拒绝；全套213/213通过（20.440s，后续最终复测另记）。所有测试临时文件在D盘Temp，未写C盘。
+- 两轮代码rsync完成；远端bash -n和13源freeze验证通过。后续更新将继续同步。保留用户原PDF删除，未stage。
+
 ## 2026-10-02 21:29 — 用户要求记录进度并暂停
 
 - 已完成三组GPU测试632221（Completed0:0）、13题结构/来源核验；完整问题生成632265已提交，最后实际squeue/sacct为Running、dgx-21、elapsed2:15，stdout已5/363组。作业输出目录artifacts/followup-question-production-632265，未取消、未重复提交。
