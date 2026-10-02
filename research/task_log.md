@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-02 22:59–23:06 — 核实集群CPU下载替代路线，不重复失败重试
+
+- 本轮前观察PID2340与上传94568/59240均实际存活；下载970张。复查历史发现CPU615940的旧脚本本来就是native python3、没有容器，因此不能把旧0:53归因于GPU容器。远端此前smoke614654曾正常直接下载，但使用normal/GPU分区。
+- 重新阅读官方quick-start（https://hkust-hpc-docs.readthedocs.io/latest/quick-start/index.html）：CPU预处理使用cpu分区，长任务batch，不手设mem。实际id显示spodcpu组，sacctmgr显示本账户cpu_qos权限；savail CPU节点空闲、squeue无GPU作业，squota当前统计窗口4.77/160 GPU-hour。未在login节点运行下载或重计算。
+- 新增followup_cpu_access_probe.sbatch，1CPU/2分钟/cpu_qos/native Python标准库，只拟打印运行信息并读取固定HF revision的小型公开metadata，不读labels、不写images、不使用GPU。bash -n通过、rsync成功；实际633715在intel-01启动前FAILED0:53/elapsed0，没有Python输出。
+- 只读sacct确认613403/614653/615940/633715均在intel-01启动前0:53。为区分节点问题，刷新资源后仅增加一次intel-02对照633718；先实际Pending(Priority)，45秒等待后实际FAILED0:53/elapsed0，仍无Python输出。证明两个CPU节点当前都存在batch启动失败；不能证明根因，也未实际验证计算节点HF访问。停止继续CPU试投，不为下载占用GPU、不联系管理员或改变权限。
+- 23:05:56下载PID2340存活、1035/2600PNG；stderr仍空。两条原上传随后继续输出LCM-PixArt及Playground等新文件。沿用正常本机下载+rsync路线，全量图片完成/验收仍是实际依赖。两项CPU替代检查终态明确，不再等它们；整个目标有正常活跃进程，不标blocked/complete。
+
 ## 2026-10-02 22:57–22:58 — 持续核实输入传输
 
 - 本轮为verified wait，上一轮也是verified wait，不将正常运行依赖等待记为用户权限blocked。22:57观察PID2340、950/2600PNG；45秒等待后22:58:31原PID仍存活，963/2600PNG，最终download report不存在。
