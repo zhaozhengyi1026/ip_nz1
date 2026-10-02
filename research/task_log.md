@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-02 — 近重复敏感性版本提交与公开副本回归
+
+- 源码/aggregate/报告/论文更新提交4977162并push到GitHub；未stage用户已有PDF删除。
+- 新clone到D盘Temp/repro-prompt-sensitivity-4977162，实际HEAD4977162f1bdd84c74094980c580d8f4878e8f3f6。首次误在clone仍运行时检查，tests/script/HEAD缺失；随后继续观察原clone handle直至exit0，不重启，不把首次检查计为回归。
+- clone完成后实际回归186tests、183pass/3私有输入skip/0fail（4.939s），22引用通过；工作树干净、tracked hidden-label/annotation查询为空。未复制私有输入，公开回归不证明GPU复现或隔离要求。
+- 新增prompt_sensitivity_checkout_audit_2026-10-02.md记录边界。下一步继续完整plan交付要求矩阵及当前报告一致性核查；近重复隔离不满足仍须保留，不宣称项目已完成。
+
 ## 2026-10-02 — 近重复敏感性区间独立重算与完整报告
 
 - 新增verify_prompt_similarity_intervals.py，按同seed直接抽取prompt-group序列并求和，使用独立线性quantile，不调用生产paired/draw-count/percentile；实际54比较、162指标区间、每项2000次全部通过，来源SHA及配置覆盖同时检查。
