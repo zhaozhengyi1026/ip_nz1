@@ -273,6 +273,14 @@ Development-only five-fold cross-validation chooses isotonic calibration for
 both holistic channels and logistic calibration for the atomic channel. The
 formal test applies these mappings without refitting.
 
+The frozen calibration receipt records400 observations for each holistic
+channel and363 for the atomic channel after37 missing atomic rows are excluded
+from calibration fitting. Five folds are assigned deterministically by sample
+ID with seed6910; the replacement-development manifest contains400 distinct
+prompt-group IDs, one per image. The calibration candidate is chosen by
+out-of-fold RMSE, with MAE and method name as tie breakers. This procedural
+group-ID separation does not resolve the near-text isolation limitation.
+
 We compare:
 
 - **Random:** uniform sampling within the atomic-available stratum over

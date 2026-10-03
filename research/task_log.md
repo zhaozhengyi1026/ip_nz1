@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-03 21:52 — 原开发校准有效样本与折分核查
+
+- 实读calibrate_automatic_features.py：fold按sample_id/seed确定，候选按OOF RMSE、MAE及名字排序。400行开发manifest实际400个不同prompt_group，无同组多图折间复用；不据此声称近文本隔离。
+- 冻结receipt整体两通道各400行，原子363行/缺失37；isotonic RMSE分别0.2261516/0.2231773优于logistic0.2308344/0.2305119；原子logistic0.2116271优于isotonic0.2130918，选择与论文一致。
+- 方法段补充有效校准样本、确定折分和选择准则；未重新拟合、未修改冻结参数或测试评分。数字依据保存receipt与实际manifest，不声称本轮重跑私有标签校准。
+
 ## 2026-10-03 21:51 — 原始问题文件独立计数与早期报告澄清
 
 - 直接PowerShell读取questions-final.json，逐记录计数claims/visually_verifiable/questions并join冻结manifest，不沿用汇总计数函数；复现331成功记录、32失败组、1468/1436/1436计数。
