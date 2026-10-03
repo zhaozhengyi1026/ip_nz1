@@ -13,6 +13,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--run', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--manifest', type=Path)
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError(args.output)
@@ -21,7 +22,14 @@ def main():
     scores = [json.loads(line) for line in scores_path.read_text(encoding='utf-8').splitlines()]
     validation = validate(receipt, scores, 400)
     root = Path('research/artifacts')
-    manifest = root / 'evalmuse_replacement_development_400_manifest.csv'
+    canonical_manifest = root / 'evalmuse_replacement_development_400_manifest.csv'
+    manifest = args.manifest or canonical_manifest
+    if args.manifest:
+        def read_manifest(path):
+            with path.open(encoding='utf-8-sig', newline='') as handle:
+                return list(csv.DictReader(handle))
+        if read_manifest(manifest) != read_manifest(canonical_manifest):
+            raise ValueError('remote manifest content differs from canonical development manifest')
     label_path = root / 'evalmuse_replacement_development_400_hidden_labels.csv'
     with manifest.open(encoding='utf-8-sig', newline='') as handle:
         members = {r['sample_id'] for r in csv.DictReader(handle)}

@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 23:05:33 — Qwen3.8完整开发结果与首次校准
+
+- 639201 COMPLETED，3:27，400条输出；639202已自动RUNNING。rsync取回完整Qwen结果，400图数值/格式验证通过，二元质量最低0.6793996，不能只引用4图近1质量外推全量。
+- 分析首次因manifest SHA不符拒绝，保留检查；取回remote-manifest.csv后新增显式manifest参数，必须CSV逐行逐字段等于canonical且原始SHA等于GPU receipt，两个条件均通过才分析，没有放宽到仅sample_id一致。
+- 首次开发计算raw RMSE0.359203/MAE0.297318；五折OOF logistic RMSE0.215518/MAE0.178514，isotonic0.216517/0.180486，选择logistic。参数及源SHA存Temp/qwen38-development-analysis-20261003.json。
+- 这些是待独立重算的开发结果，不是测试效果或新模型优于旧模型证据；新入口完整单元测试、rank association及跨模型对照仍待完成。
+
 ## 2026-10-03 23:03 — 新VLM开发分析入口实现
 
 - 639201最近运行2:14、scores163行；639202仍QOSMaxJobsPerUserLimit排队，确认不是两个GPU同时运行。
