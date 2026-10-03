@@ -742,6 +742,16 @@ citation coverage. This later audit did not repeat the historical byte-identical
 figure/table rebuild or GPU inference. Its scope is recorded in
 `research/prompt_sensitivity_checkout_audit_2026-10-02.md`.
 
+The completed follow-up was additionally checked from GitHub revision d8f53af:
+221 public tests passed and three private-input tests were skipped; with local
+private inputs present all224 tests passed. Exact-byte artifact preservation
+was required to prevent Git line-ending conversion from invalidating frozen
+hashes. Clean-source freeze reconstruction checks945 selections, and a separate
+private-label arithmetic check reproduces8505 metric rows and18 paired lexical
+component intervals. Four published PNGs were again rebuilt byte-identically
+from aggregates. These checks do not reproduce GPU inference or certify semantic
+isolation; details are in `followup_reproducibility_audit_2026-10-03.md`.
+
 ## 9. Conclusion
 
 In this frozen T2I audit, holistic judge agreement hides rather than resolves

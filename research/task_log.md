@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 — 最新回归与干净源码私有数值复核
+
+- 本地224/224tests通过（19.911s），干净GitHub d8f53af checkout运行224tests：221通过/3private skips（13.951s）。未在public tests中补入隐藏数据以掩盖跳过。
+- 干净源码使用提交features/application/manifest重算完整selection freeze并独立核验945组ID通过；另明确提供原ignored私有标签执行独立analysis verifier，8505行/127575metric值与18项/378bootstrap值全部匹配，回执Temp/followup-clean-private-verification-20261003.json。
+- 新增followup_reproducibility_audit_2026-10-03.md，记录先前实际失败、精确字节修复、public/private/GPU边界；论文§8追加当前审计，不删除历史记录或夸为全数字/语义验证。
+- 原scope仍包含近文本隔离未达成、严格等成本与历史token/失败计时不足等边界。后续最终交付审计须保持“不满足”而非将测试通过等同于研究目标完成。
+
 ## 2026-10-03 18:26–18:29 — 论文followup数字检查与四图重建核验
 
 - 新增check_manuscript_followup_numbers，以提交的metrics/bootstrap/costs检查§5.13的23个明确主结果/对比/成本片段。首轮checker因未匹配论文中的“errors”词报格式错误，修正匹配（未改结果数字）后全部通过；范围不覆盖全文所有数字。
