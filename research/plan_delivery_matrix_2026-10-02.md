@@ -4,6 +4,11 @@ Inspected against plan.md§§1–9 on2026-10-02. This is not a completion certif
 Historical logs remain historical; current results take precedence over old
 “running/pending” observations. No requirement is removed to make this pass.
 
+Follow-up status refreshed2026-10-03: separate sample/source/protocol freezes and
+question generation are verified; full image transfer/visual scoring and actual
+follow-up evaluation are pending. Manuscript§4.5 describes the fixed design,
+not unobserved outcomes or a repair of the original split.
+
 | Plan requirement | Current evidence inspected | Status / boundary |
 |---|---|---|
 | §1 fixed-budget evaluator-error discovery | Formal protocol/results and fixed target q=(s1+s2)/2 | Implemented; not a new general T2I metric |
@@ -16,6 +21,7 @@ Historical logs remain historical; current results take precedence over old
 | §4.1 missingness and duplicate images | Generation/atomic failures retained; cross_split_image_duplicate_audit.json, actual400+2600images | Zero byte-identical and zero decoded-RGB-identical groups; perceptual duplication remains unverified |
 | §4.2 development300–500, formal2000–4000 | Replacement400; test2600,2000unique test groups | Counts verified |
 | §4.2 exact/near prompt isolation | cross_split_prompt_similarity_audit.json:10pairs/9testgroups/1equivalent pair | **Not achieved**; group-ID disjointness does not satisfy full requirement |
+| Separate fixed-pipeline follow-up, not original gap repair | fixed_pipeline_followup_protocol_v1.md; sample freeze2600images/363groups/362components; question632265final331success/32failures | In progress: all2600images retained; lexical grouping is not semantic certification; visual/label outcomes pending |
 | §4.2 prospective label separation | Freeze before reveal, commit578e830; reveal receipt | Verified for original selection; later analyses explicitly exploratory |
 | §4.2 complete generator holdout | Dreamina absent from400development;600heldout test rows | Fixed generator holdout verified; near-prompt issue still limits combined claim |
 | §4.3 budget and review accounting | 5/10/20% pools;400development labels separately;64review annotations | Offline aggregate-label access, not real annotation hours; one reviewer |

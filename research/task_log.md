@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 10:14–10:18 — 下载并行期间补齐论文follow-up方法与交付状态
+
+- 本轮为progress，不仅复述等待：检查manuscript_v0发现尚无新follow-up完整方法段，新增§4.5，写明2991文本char_wb3–5/cosine≥.8或symbol-preserving等价连通组件隔离、已用union排除、eligible4643/363/362、固定2500+100取样/100seen配对、原校准/模板/alpha复用、组件bootstrap及预定比较。明确post-original-reveal/metadata-unused，不称全新未见标签或原split修复。
+- 纳入真实完成的prompt-only结果331/32、1468claims/1436validquestions、230affectedimages（218/12）及一次retry未恢复；披露最差coverage三组的agent-only语义边界。不改冻结问题/规则，不写未产生的visual/error-discovery结果，明确2026-10-03尚待图片/评分。
+- 更新plan_delivery_matrix：新方法与问题产物已核验，视觉/标签结果pending，原exact/near隔离要求仍Not achieved。新增方法14项数量从sample freeze、candidate inventory、final validation和manifest/failure join核对；不读labels。原主表/成本58值检查仍通过，22引用全部有引用，无未知引用，diff --check通过；这些检查不等于全部论文数字或模型复现。
+- 实际10:14:05 PID3680存活、1640/2600PNG、stderr空；10:17:30为1681/2600，原上传44274/87803仍输出Playground/PixArt等新文件，未终态。当前无新完成上传批次；保留原进程和清单，仍待全量输入验收，不提交模型/CPU或读取followup labels。
+
 ## 2026-10-03 10:12–10:13 — 完整输入依赖持续核实
 
 - verified wait：10:12:12原下载PID3680存活、1613/2600PNG；45秒等待后10:13:22为1630/2600，最终download report仍无，stderr空。原44274/87803继续输出Playground/PixArt-Sigma新文件，两者未终态，无完成批次可接续；保持原进程及两路清单，不提交模型/CPU或读取labels，待全量图片/报告/远端验收，目标active。

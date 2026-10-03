@@ -289,6 +289,55 @@ minus discrepancy for overall Recall@10% and Mass@10%. Combined minus
 disagreement is the conceptual comparison. Random-seed variability is reported
 separately from sampling uncertainty.
 
+### 4.5 Separate fixed-pipeline metadata-unused follow-up
+
+To examine a pool separated from previously used prompts under an explicit
+lexical rule, we froze a separate follow-up protocol before new follow-up model
+outputs. This study is post-original-reveal, not a replacement formal test or
+a repair of its isolation gap. The full raw-label source had already been
+audited; metadata non-use must not be described as never-seen reference labels.
+
+On all 2,991 unique source prompt texts, we fit character-within-word TF-IDF
+3--5-grams. Undirected edges join cosine similarity at least 0.8 or
+symbol-preserving whitespace/case equivalence. Connected components intersecting
+the known-used union of original, replacement-development, pilot, and smoke
+manifests are excluded. This leaves 4,643 eligible images in 363 prompt groups
+and 362 lexical components. The rule is conservative lexical grouping, not
+semantic-isolation certification or an effect-selected threshold.
+
+The frozen sample contains 2,500 seen-generator and all 100 eligible Dreamina
+images. One seen image is reserved for each held-out prompt; remaining seen
+images are filled by deterministic component round-robin with SHA-256 ordering.
+No new development pool or calibration fit is introduced. Original model
+revisions, holistic and schema-v9 question templates, calibration mappings,
+audited target, combined weight 0.25, and atomic-failure handling are retained.
+All three pools, three budgets, five deterministic methods, and 100 random
+seeds are to be frozen before follow-up label export. Paired intervals use
+2,000 lexical-component bootstrap replicates, not independent images or raw
+prompt IDs. The primary overall 10% contrasts are combined minus discrepancy
+for recall and mass; discrepancy minus disagreement is a fixed secondary
+contrast. Original threshold sensitivity remains unchanged.
+
+Prompt-only generation has completed: 331 groups have valid question sets and
+32 fail strict claim repair. The single original-policy retry recovers none.
+There are 1,468 claims, 1,436 valid claims, and 1,436 questions; failed groups
+affect 230 sampled images (218 seen and 12 held-out), which remain in the pool.
+Structural compliance is not semantic completeness: an agent-only diagnostic
+inspection of the three lowest-source-coverage successes finds possible text
+omission, unsupported person presence, subjective beauty, and omitted spatial
+requirements. These are adverse diagnostic cases, not a representative human
+review or an estimated population failure rate. Frozen questions are not edited
+in response.
+
+As of 2026-10-03, full image transfer and visual scoring are pending; no
+follow-up selection or error-discovery outcome is reported here. The small
+held-out pool is descriptive, and the follow-up cannot establish exact
+matched-compute superiority, arbitrary-generator generalization, or equivalence
+from intervals crossing zero. Protocol, membership, and question-generation
+evidence are recorded in `fixed_pipeline_followup_protocol_v1.md`,
+`fixed_pipeline_followup_sample_freeze.json`, and
+`followup_question_generation_results_2026-10-02.md`.
+
 ## 5. Results
 
 ### 5.1 Agreement does not certify low risk
