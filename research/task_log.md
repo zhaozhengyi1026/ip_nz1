@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-03 22:57 — 整池随机基线完成首次指标计算
+
+- 新增evaluate_uniform_random_supplement.py，先独立复核freeze再读私有标签，严格成员对齐，δ>.25/τ≤.10，不改校准或历史baseline。
+- 原/follow-up实际各输出900个seed指标、9个聚合单元，结果存Temp/uniform-random-*-evaluation-20261003，包含recall/precision/error mass/common recall/残余MAE/选中atomic缺失数。
+- 此为首次计算、尚需独立指标复核与测试；不提前发布未经复核数字。seed标准差只解释随机选样变动，不当作总体置信区间。
+
 ## 2026-10-03 22:54 — Gemma4 MoE内核诊断与后端切换
 
 - 修正后实际提交job639181，独立新输出目录，旧639171失败结果保留。
