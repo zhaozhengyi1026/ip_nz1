@@ -27,6 +27,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     import torch
+    import transformers
     from transformers import AutoProcessor, Qwen3_5ForConditionalGeneration
     import generate_atomic_claim_questions as stage
     freeze_path = Path('research/artifacts/extraction_robustness_templates_2026-10-03.json')
@@ -43,6 +44,7 @@ def main():
     receipt = dict(model=freeze['model'],revision=freeze['revision'],prompt_groups=selected,
                    selection_rule='first eight sorted replacement development prompt groups',
                    human_labels_read=False, image_inputs_read=False,
+                   manifest_sha256=hashlib.sha256(manifest.read_bytes()).hexdigest(),
                    template_freeze_sha256=hashlib.sha256(freeze_path.read_bytes()).hexdigest(),
                    source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     (args.output/'receipt.json').write_text(json.dumps(receipt,indent=2),encoding='utf-8')
@@ -55,9 +57,11 @@ def main():
     (args.output/'load.json').write_text(json.dumps(dict(
         load_seconds=time.perf_counter()-load_started,
         torch_version=torch.__version__,
+        transformers_version=transformers.__version__,
         gpu=torch.cuda.get_device_name(0),
         peak_memory_bytes=torch.cuda.max_memory_allocated()),indent=2),encoding='utf-8')
     generation_log = args.output/'generations.jsonl'
+    active_attempt = {}
 
     def generate_json(model, processor, system_prompt, user_text, max_new_tokens):
         messages = [{'role':'system','content':[{'type':'text','text':system_prompt}]},
@@ -73,7 +77,7 @@ def main():
         raw = processor.tokenizer.decode(ids,skip_special_tokens=True)
         # Preserve every stage, including malformed JSON and failed repairs.
         with generation_log.open('a',encoding='utf-8') as generation_handle:
-            generation_handle.write(json.dumps(dict(system_prompt=system_prompt,
+            generation_handle.write(json.dumps(dict(**active_attempt,system_prompt=system_prompt,
                 user_text=user_text,raw_generation=raw,
                 input_token_count=int(inputs['input_ids'].shape[-1]),
                 generated_token_count=int(ids.shape[-1]),
@@ -90,6 +94,7 @@ def main():
             stage.CLAIM_REPAIR_SYSTEM_PROMPT = templates['claim_repair_system_prompt']
             stage.QUESTION_SYSTEM_PROMPT = templates['question_system_prompt']
             for group in selected:
+                active_attempt.update(variant=variant,prompt_group=group)
                 started = time.perf_counter()
                 result = dict(variant=variant,prompt_group=group,prompt=unique[group])
                 try:
