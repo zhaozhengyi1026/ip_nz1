@@ -306,11 +306,23 @@ We compare:
 - **Complexity:** descending number of frozen atomic questions among
   atomic-available rows, with sample-ID tie breaking. This is a question-count
   proxy, not linguistic complexity or independently validated task difficulty.
-- **Atomic only:** descending atomic risk.
+- **Atomic only:** descending atomic risk \(1-g(a_i)\); low calibrated
+  alignment is a risk proxy, not a model-confidence estimate.
 - **Discrepancy:** descending \(c_i\).
 - **Combined:** a fixed weighted average of percentile-ranked disagreement and
   discrepancy. Development selects weight 0.25 on disagreement and 0.75 on
   discrepancy.
+
+Within each pool's atomic-available stratum, percentile ranks use average ranks
+for equal values, scaled by \(n-1\) to \([0,1]\) (zero for a singleton).
+The combined score is \(0.25R(d_i)+0.75R(c_i)\), sorted descending; all
+deterministic score ties are broken by ascending sample ID. If \(F\) of
+\(N\) pool rows lack atomic scores, their review allocation is
+\(\lfloor BF/N+0.5\rfloor\), capped by stratum size, with any capacity
+overflow handled by the other stratum. Failure IDs use the same fixed
+seed6910 shuffle for every method; the remaining budget uses available-row
+rankings. These details are frozen implementation rules, not adjustments made
+in response to test labels.
 
 Budgets are 5%, 10%, and 20%, with 10% primary. Selections are frozen
 separately for all, seen-generator, and held-out pools. An uncertainty method

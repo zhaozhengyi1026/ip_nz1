@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-03 — 冻结选样规则数学口径补全
+
+- 实读select_for_audit.py与校准特征构造，确认atomic_risk=1−校准atomic，combined在当前池atomic-available层内计算平均并列百分位，缩放n−1，按0.25/0.75组合；确定方法最终按sample_id打破并列。
+- 论文补充原子风险不是置信度、并列排名/单样本规则、缺失层floor(BF/N+0.5)及容量限制/固定seed6910，避免读者误实现成全池百分位或无约束随机。
+- 只补方法描述，冻结选样与实现未改；随后以冻结缺失层验证器核查既有全部选择。
+
 ## 2026-10-03 — 统计端点定义与实现对照
 
 - 实读evaluate_audit_selection.py，确认Recall仅计error>threshold事件；Mass分子/分母使用所有绝对误差，包括阈值以下；Precision分母为选中数量，residual为未选图片均值，空分母返回None。
