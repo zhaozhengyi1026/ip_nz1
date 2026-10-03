@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 23:16 — 新模型测试阶段规则与输入入口
+
+- 新增expanded_vlm_test_protocol：完整原2600测试池，不挑子集；原audited target不变，新pair calibrated disagreement为独立信号，固定预算/排序/阈值，主探索contrast=10% recall对原disagreement，其他secondary。
+- 明确旧标签已知/post-reveal、选择后再join标签并不能恢复盲性；不把新pair平均当原target，不调alpha/prompt。需冻结开发校准及选样再评价。
+- canary独立加载器新增pool=test指向正确2600manifest/images及全文件预检，原开发默认保留；13项相关测试全部通过。
+- 尚未提交2600新作业：下一步保存校准参数/源hash冻结、测试入口全成员验证和独立batch，再执行；此条不把新协议或参数支持当测试已完成。
+
 ## 2026-10-03 23:14 — 两个最新VLM完整开发对照
 
 - Gemma4 639202 COMPLETED8:25，400条完整且通过数值/格式检查；取回D盘Temp，开发校准选isotonic。raw RMSE0.430563/MAE0.369904，五折OOF RMSE0.210319/MAE0.172618。

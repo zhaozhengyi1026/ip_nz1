@@ -12,6 +12,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--model-family', choices=('gemma4', 'qwen38'), default='gemma4')
     parser.add_argument('--sample-count', type=int, choices=(4, 400), default=4)
+    parser.add_argument('--pool', choices=('development', 'test'), default='development')
     args = parser.parse_args()
     import torch
     import transformers
@@ -27,13 +28,18 @@ def main():
         revision = '1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0'
         model_class = Qwen3_5ForConditionalGeneration
         backend = {}
-    manifest = Path('research/artifacts/evalmuse_replacement_development_400_manifest.csv')
+    manifest = Path('research/artifacts/evalmuse_replacement_development_400_manifest.csv'
+                    if args.pool == 'development' else 'research/artifacts/evalmuse_test_2600_manifest.csv')
     with manifest.open(encoding='utf-8-sig', newline='') as handle:
-        rows = sorted((r for r in csv.DictReader(handle) if r['split'] == 'replacement_development'),
-                      key=lambda r: r['sample_id'])[:args.sample_count]
-    if len(rows) != args.sample_count:
+        records = list(csv.DictReader(handle))
+        if args.pool == 'development':
+            records = [r for r in records if r['split'] == 'replacement_development']
+        count = args.sample_count if args.pool == 'development' else 2600
+        rows = sorted(records, key=lambda r: r['sample_id'])[:count]
+    if len(rows) != count or len({r['sample_id'] for r in rows}) != count:
         raise ValueError('requested development images missing')
-    image_root = Path('data/evalmuse_replacement_400/images')
+    image_root = Path('data/evalmuse_replacement_400/images' if args.pool == 'development'
+                      else 'data/evalmuse_test_2600/images')
     paths = []
     for row in rows:
         relative = Path(row['img_path'].replace('\\', '/'))
@@ -49,7 +55,7 @@ def main():
                'source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                'torch': torch.__version__, 'transformers': transformers.__version__,
                'gpu': torch.cuda.get_device_name(0), 'human_labels_read': False,
-               'selection_rule': f'first {args.sample_count} sorted replacement development sample IDs'}
+               'selection_rule': f'first {count} sorted {args.pool} sample IDs', 'pool': args.pool}
     (args.output / 'receipt.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
     print(json.dumps(receipt), flush=True)
     torch.manual_seed(6910)

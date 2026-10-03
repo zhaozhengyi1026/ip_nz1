@@ -16,7 +16,7 @@ class ExpandedCanarySafetyTests(unittest.TestCase):
         source = (ROOT / 'scripts/run_expanded_vlm_canary.py').read_text(encoding='utf-8')
         self.assertIn('4d7ae4984b7db7de8f8457170b3f1a419ee76d52', source)
         self.assertIn("r['split'] == 'replacement_development'", source)
-        self.assertIn("key=lambda r: r['sample_id'])[:args.sample_count]", source)
+        self.assertIn("key=lambda r: r['sample_id'])[:count]", source)
         self.assertIn('enable_thinking=False', source)
         self.assertIn('evalmuse_replacement_development_400_manifest.csv', source)
         self.assertLess(source.index('if not path.is_file()'), source.index('AutoProcessor.from_pretrained'))
