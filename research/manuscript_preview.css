@@ -1,0 +1,41 @@
+/* Reading preview only; no submission-format claim. */
+body {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2rem;
+  font-size: 17px;
+  line-height: 1.55;
+}
+body > p, body > h1, body > h2, body > h3,
+body > ul, body > ol, body > blockquote, body > table {
+  max-width: 46rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+figure {
+  margin: 2rem 0;
+  max-width: none;
+}
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+figcaption {
+  max-width: 46rem;
+  margin: .75rem auto 0;
+  color: #444;
+  font-size: .95rem;
+}
+table { border-collapse: collapse; }
+th, td { padding: .3rem .6rem; }
+thead { border-top: 1px solid #777; border-bottom: 1px solid #777; }
+tbody { border-bottom: 1px solid #777; }
+@media (max-width: 700px) {
+  body { padding: 1rem; font-size: 16px; }
+  table { display: block; overflow-x: auto; }
+}
+@media print {
+  body { max-width: none; padding: 0; font-size: 11pt; }
+  figure, table { break-inside: avoid; }
+}

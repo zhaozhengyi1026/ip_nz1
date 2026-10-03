@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-03 22:08 — 宽图阅读预览与实际回看
+
+- 新增manuscript_preview.css：60rem图区域/46rem正文，重建离线HTML；1400视口实际body1024px，1h1/31MathML/4已decode原图，未改论文内容或图像。
+- 实际回看成本图、公式、主表截图；图例坐标更大。首版CSS的MathML overflow导致多余滚动控件、表格列间距紧，删除该规则并补表格padding/border后二次截图确认修正。
+- 更新可重建命令，证据Temp/manuscript-cdp-review-20261003-wide-final；mobile/print CSS尚未视觉验证，不宣称移动或打印定稿。
+
 ## 2026-10-03 22:06 — CDP实际页面状态与五视图检查
 
 - 用项目Temp诊断脚本启动独立本地Chrome调试会话，等待readyState、字体与4图decode，按DOM标题滚动后截图；owned浏览器已关闭，不操作用户既有浏览器。

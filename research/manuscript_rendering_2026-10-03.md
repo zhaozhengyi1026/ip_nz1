@@ -8,7 +8,7 @@ Run from the repository root, keeping outputs on D under `Temp`:
 ```powershell
 $env:TEMP='D:\HKUST\ip_nz1\Temp'
 $env:TMP=$env:TEMP
-pandoc research/manuscript_v0.md --from=markdown+tex_math_single_backslash --to=html5 --standalone --mathml --embed-resources --resource-path=research --metadata pagetitle='When T2I Judges Agree and Are Wrong' --output=Temp/manuscript-preview-20261003.html
+pandoc research/manuscript_v0.md --from=markdown+tex_math_single_backslash --to=html5 --standalone --mathml --embed-resources --resource-path=research --css=research/manuscript_preview.css --metadata pagetitle='When T2I Judges Agree and Are Wrong' --output=Temp/manuscript-preview-20261003.html
 ```
 
 The explicit `tex_math_single_backslash` extension is required for the source's
@@ -50,3 +50,17 @@ diagnostic script `Temp/check_manuscript_preview.mjs` uses Node22 built-in fetch
 and WebSocket, no new package. The owned headless browser was closed afterward.
 Preview SHA-256 at inspection:
 `5087560704a560d3d04396d64d9f202802cc79adf8fb10f881b052004bd4c92d`.
+
+## Wider reading layout — 22:08
+
+`manuscript_preview.css` separates a60rem figure area from46rem prose and
+table widths. Rebuilt HTML still contains one h1,31 MathML elements and four
+decoded original images. CDP observes body width1024px in the1400px viewport.
+Resource, formula and primary-result screenshots were actually inspected;
+resource labels are larger, formulas readable, table columns separated.
+An initial MathML overflow rule introduced unwanted scroll controls and was
+removed; table padding and rules were added after inspecting the first wider
+render. Evidence is under `Temp/manuscript-cdp-review-20261003-wide-final/`.
+The earlier HTML hash above refers to the older default-width preview, not this
+rebuilt version. Mobile and print rules are provided but have not been visually
+validated. No manuscript content or published image bytes changed.
