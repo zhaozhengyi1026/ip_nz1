@@ -2,6 +2,13 @@
 
 ## Later full-sample reconstruction audit at81cea68
 
+Subsequent public checkout535ad6e:268 tests,265 passed/3 private-input skips
+(13.642s); full sample reconstruction and nine reported unselected residual
+values pass. Public image-screen receipt tests verify hashes, coverage and
+candidate membership, not a replay of3000 private image decodes. The actual
+local screen and agent visual inspection are separately documented in
+`image_similarity_screen_2026-10-03.md`; local268 tests pass (20.637s).
+
 Clean GitHub checkout258 tests:255 passed/3 private-input skips (13.588s); local258 passed (20.227s). No private labels/images were added to the public checkout. The full independent lexical grouping/sample reconstruction now passes, including362eligible components,363groups,4643images and2500seen+100heldout selections. This is stronger input/sampling evidence, not GPU replay.
 
 The first full upstream reconstruction atf3c2382 failed even though its public tests passed. Five byte-hashed upstream CSVs and the candidate inventory JSON had undergone Git line-ending conversion. Attributes alone did not restage old unchanged index content; explicit renormalization under-text preservation restored the original frozen bytes in690a2e7/edf4900. Frozen hashes, source metadata, selected IDs and model results were not changed. Two new public regression tests check every upstream manifest and inventory/protocol/output-manifest hash. Earlier successful five selection-input checks did not cover these upstream sampling sources; that historical verification must not be misrepresented as having done so.
