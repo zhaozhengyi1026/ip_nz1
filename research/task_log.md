@@ -2,6 +2,8 @@
 
 ## 2026-10-03 22:57 — 整池随机基线完成首次指标计算
 
+- 同次GPU终态：639181 COMPLETED，主作业1:44，4图均写评分，回答No/No/Yes/No，推理约0.95–1.51秒/图。eager后端本次避免此前grouped GEMM断言，但不能外推全量稳定性。
+- 原始概率质量有1.000000000033的小浮点越界，验证器目前严格≤1会误拒绝；后续增加明确浮点容差测试，保留原值，不裁剪/伪造。评分尚未独立验证，不提前进入正式分析。
 - 新增evaluate_uniform_random_supplement.py，先独立复核freeze再读私有标签，严格成员对齐，δ>.25/τ≤.10，不改校准或历史baseline。
 - 原/follow-up实际各输出900个seed指标、9个聚合单元，结果存Temp/uniform-random-*-evaluation-20261003，包含recall/precision/error mass/common recall/残余MAE/选中atomic缺失数。
 - 此为首次计算、尚需独立指标复核与测试；不提前发布未经复核数字。seed标准差只解释随机选样变动，不当作总体置信区间。
