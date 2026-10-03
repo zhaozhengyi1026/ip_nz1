@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-03 23:19 — 新VLM测试后处理选样入口
+
+- 639243 RUNNING，639244因QOSMaxJobsPerUserLimit等待；不重复提交、不修改被冻结的推理源或batch。
+- 扩展独立输出checker支持2600。新增freeze_recent_vlm_test_selections.py：验证完整输出/model/revision/inference source/manifest SHA，再应用已冻结开发校准，降序差值+sampleID tie，3池×3预算，不读标签，拒绝输出覆盖。
+- 13项已有相关测试通过、选样脚本编译通过；该新脚本尚需端到端测试，也未在未完成的2600输出上执行。后处理入口不等同选样已冻结。
+
 ## 2026-10-03 23:17 — 新VLM2600测试阶段冻结并提交
 
 - 实际保存expanded_vlm_stage_freeze_2026-10-03.json，固定两开发校准参数、revision、开发分析SHA及测试加载器/batch/协议/manifest SHA；本机verify通过，freeze SHA dedb32ed6466a262d55ac70e63e4d543181ee024aff83c83b18703f53f4572f0。

@@ -7,7 +7,7 @@ from pathlib import Path
 
 def validate(receipt, rows, expected_count=4):
     expected = receipt['sample_ids']
-    if expected_count not in (4, 400):
+    if expected_count not in (4, 400, 2600):
         raise ValueError('unsupported development run size')
     if len(expected) != expected_count or len(set(expected)) != expected_count:
         raise ValueError('unexpected development ID count')
@@ -40,7 +40,7 @@ def validate(receipt, rows, expected_count=4):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('run', type=Path)
-    parser.add_argument('--expected-count', type=int, choices=(4, 400), default=4)
+    parser.add_argument('--expected-count', type=int, choices=(4, 400, 2600), default=4)
     args = parser.parse_args()
     receipt = json.loads((args.run / 'receipt.json').read_text(encoding='utf-8'))
     rows = [json.loads(line) for line in (args.run / 'scores.jsonl').read_text(encoding='utf-8').splitlines()]
