@@ -1,5 +1,27 @@
 # 项目任务记录
 
+## 2026-10-03 17:27–17:28 — Gemma整体通道正在执行
+
+- 637651原作业Running，elapsed8:08时第二整体通道87/2600，elapsed9:11到299/2600。前一Qwen通道完整写出2600结果/0失败；第二通道仍未写出完整产物。
+- 本轮核实特定活跃作业、等待45秒并再次观察推进，属verified wait；无重复提交或标签读取。将远端全量验收、Qwen通道完成及当前Gemma节点的任务日志同步保存至Git。
+
+## 2026-10-03 17:24–17:27 — Qwen整体通道完成
+
+- 原作业637651持续Running；elapsed5:39/6:39时Qwen整体进度1734/2285，elapsed7:41日志确认已写qwen-holistic.json：results=2600、failures=0。首个通道完成，完整三通道bundle尚未产生，仍不得用于标签揭示或最终效果结论。
+- 继续同一作业自动进入Gemma整体及Qwen原子评分，未重启或重复提交。此轮为原作业的实时核实等待与首通道完成证据。
+
+## 2026-10-03 17:23–17:24 — 保存并核对视觉运行回执
+
+- 637651原作业继续Running，elapsed3:50时Qwen整体到740/2600，elapsed5:06到1439/2600；仅进度日志，未将部分评分作为完整产物。
+- rsync成功取回runtime.json至Temp/followup-visual-runtime-637651.json，exit 0。独立本地逐项核对3个输入哈希（source freeze、最终questions、最终download report）、8个additional source哈希全部匹配；image_validation有效且manifest_rows=pixel_decoded_rows=2600，human_labels_read=false。
+- 后续仍等待同一作业完成三个通道及bundle/calibration门禁；未重复提交、未冻结部分结果或读取标签。
+
+## 2026-10-03 17:20–17:22 — 远端全量验收通过，视觉评分实际启动
+
+- 原作业637651连续squeue/sacct检查为Running，dgx-25；容器导入完成。elapsed3:07时runtime.json已生成，image_validation有效：2600唯一ID/路径、3288148002字节、完整报告逐文件大小/CRC32/SHA256/结构校验及pixel_decoded_rows=2600，远端输入门禁通过。
+- 原问题生产谱系和最终schema9校验通过：363组完整覆盖，331成功/32失败，1468claims、1436有效questions；输入冻结SHA与最终问题SHA均和之前核验值一致。运行库Python3.12.3、torch2.8.0a0+34c6371d24.nv25.08、transformers5.17.0、CUDA13.0、NVIDIA H800已记录于runtime。human_labels_read=false。
+- 日志显示Qwen整体评分实际到346/2600，无已观察的终态失败。后续按同一作业顺序执行Gemma整体及Qwen原子评分，再校验输出/构建特征/应用原development映射。尚无完整评分产物，不能提前冻结选择或揭示人工标签；保留当前作业，不重复提交。
+
 ## 2026-10-03 17:18–17:20 — 全量上传完成，提交强制校验的视觉批处理
 
 - 用户取消五分钟等待，恢复主动推进。最后1359张上传会话25443已exit 0，发送1744537063字节；远端2600张，当前无其他运行/排队任务。本地2600张大小/CRC32/SHA256/结构及完整像素解码已全部通过，最终报告已成功上传。
