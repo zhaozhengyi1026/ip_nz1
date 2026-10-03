@@ -564,8 +564,10 @@ loading and question generation, and are charged upfront for the pool.
 
 ![Post-reveal incremental visual cost and error recall under resource controls.](figures/exploratory_resource_cost_effect.png)
 
-The cost axis excludes shared holistic scoring and question generation; it
-is not full-pipeline cost, billing or an exact matched-compute comparison.
+The cost axis excludes shared holistic scoring, loading and question generation;
+it is not full-pipeline cost, billing or an exact matched-compute comparison.
+The fifteen displayed points are recall point estimates without plotted
+confidence intervals; paired intervals are reported in the text and artifacts.
 
 Answering-wrapper sensitivity covers identity/development isotonic maps,
 shared-unavailable fallback/common-available subsets, three mass thresholds,
