@@ -13,4 +13,10 @@ Actual checks:
 Explicit module availability checks confirm no torch/transformers installed and
 an isolated venv prefix; `pip check` reports no broken requirements.
 
+Later public checkout254c46b passes all11 named public gates via
+`verify_public_package.py --output Temp/public-check-254c46b.json` and270tests
+(267passed/3private-input skips,13.373s), using the same isolated interpreter.
+This receipt keeps individual diagnostics; simulated failed-gate output in the
+unit suite is an intentional fail-fast test, not an actual reconstruction failure.
+
 The interpreter was invoked by absolute venv path, rather than relying on an activated shell. README contains the corresponding Windows setup. Public testing, sampling and plotting do not require PyTorch/Transformers. Private inference replay still requires the separate frozen SuperPOD runtime, models, images and private receipts; none of these CPU checks reproduces model scores or establishes original prompt isolation, exact compute matching or semantic equivalence.
