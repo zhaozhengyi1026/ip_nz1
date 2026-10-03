@@ -7,6 +7,21 @@ import time
 from pathlib import Path
 
 
+def select_development_groups(rows, count=8):
+    if len(rows) != 400 or any(r['split'] != 'replacement_development' for r in rows):
+        raise ValueError('expected fixed development pool')
+    unique = {}
+    for row in rows:
+        group = row['prompt_group']
+        if group in unique and unique[group] != row['prompt']:
+            raise ValueError('prompt group conflict')
+        unique[group] = row['prompt']
+    selected = sorted(unique)[:count]
+    if count <= 0 or len(selected) != count:
+        raise ValueError('requested development groups unavailable')
+    return {group: unique[group] for group in selected}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, required=True)
@@ -22,15 +37,8 @@ def main():
     manifest = Path('research/artifacts/evalmuse_replacement_development_400_manifest.csv')
     with manifest.open(encoding='utf-8-sig',newline='') as handle:
         rows = list(csv.DictReader(handle))
-    if len(rows) != 400 or any(r['split'] != 'replacement_development' for r in rows):
-        raise ValueError('expected fixed development pool')
-    unique = {}
-    for row in rows:
-        group = row['prompt_group']
-        if group in unique and unique[group] != row['prompt']: raise ValueError('prompt group conflict')
-        unique[group] = row['prompt']
-    selected = sorted(unique)[:8]
-    if len(selected) != 8: raise ValueError('eight development groups required')
+    unique = select_development_groups(rows)
+    selected = list(unique)
     args.output.mkdir(parents=True,exist_ok=False)
     receipt = dict(model=freeze['model'],revision=freeze['revision'],prompt_groups=selected,
                    selection_rule='first eight sorted replacement development prompt groups',

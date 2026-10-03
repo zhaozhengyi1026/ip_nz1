@@ -79,3 +79,36 @@ class RecentSelectionTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('missing, duplicate', result.stderr)
         self.assertFalse(self.output.exists())
+
+    def test_descending_disagreement_not_input_order(self):
+        path = self.runs['qwen38']/'scores.jsonl'
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        for i, row in enumerate(rows):
+            probability = .5 + .49 * i / 2599
+            row.update(normalized_yes=probability,yes_probability=probability,
+                       no_probability=1-probability)
+        path.write_text(''.join(json.dumps(r)+'\n' for r in reversed(rows)),encoding='utf-8')
+        result = self.execute()
+        self.assertEqual(result.returncode,0,result.stderr)
+        receipt = json.loads(self.output.read_text())
+        for cell in receipt['selections']:
+            bounds = {'all':(0,2600),'seen':(0,2000),'heldout':(2000,2600)}[cell['pool']]
+            expected = [f'{i:05d}' for i in range(bounds[1]-1,bounds[0]-1,-1)][:cell['budget']]
+            self.assertEqual(cell['sample_ids'],expected)
+
+    def test_inference_source_mismatch_rejected(self):
+        path = self.runs['gemma4']/'receipt.json'
+        receipt = json.loads(path.read_text())
+        receipt['source_sha256'] = 'changed implementation'
+        path.write_text(json.dumps(receipt),encoding='utf-8')
+        result = self.execute()
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn('inference source/manifest mismatch',result.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_manifest_byte_tampering_rejected(self):
+        with self.manifest.open('a',encoding='utf-8') as handle: handle.write('\n')
+        result = self.execute()
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn('manifest hash mismatch',result.stderr)
+        self.assertFalse(self.output.exists())
