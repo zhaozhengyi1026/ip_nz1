@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 18:20–18:25 — 干净GitHub克隆揭示并修复旧manifest字节问题
+
+- GitHub浅克隆Temp/followup-clean-clone-20261003（D盘）初版88f7226运行221tests出现1error/3skips，准确拒绝manifest与sample freeze哈希不匹配；未将失败称为复现通过。
+- 独立审计clone/local确认manifest、sample freeze及原400 calibration receipt旧Git保存LF但运行原文件CRLF；features/application与全部selection implementation hashes匹配。扩展精确字节保存，暂存原manifest/sample freeze/calibration bytes，不修改内容/评分/选样或原回执；提交94cc6f8推送，干净clone ff-only更新。
+- 更新runbook实际637651评分完成但门禁失败、637713真实补充检查、原子/holistic恢复输入路径与cost分离；论文方法未来时态改已冻结，不改实验协议。
+- 新clone独立核验selection SHA=d6fe...与5input哈希、全部冻结implementation均通过。回归70522已exit 0：221tests，218通过/3private skips，13.323秒；原私有标签/图像未复制进public-test环境。该结果不证明private analyses或GPU重跑。
+
 ## 2026-10-03 18:16–18:19 — 发现并修复Git换行导致冻结哈希不一致
 
 - 以git show HEAD字节和工作树比较发现selection freeze、metrics、bootstrap及calibration application被text eol=lf规范化，而运行回执记录的是Windows CRLF原字节；calibrated features本身LF匹配。克隆后无法按原哈希核验，不将本机通过视为公开可复现通过。
