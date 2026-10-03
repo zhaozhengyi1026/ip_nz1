@@ -21,6 +21,25 @@ excluded from Git.
 
 ## Local verification
 
+CPU-only analysis dependencies are separate from model inference dependencies:
+`requirements-analysis.txt` records the observed Python3.12.3 analysis stack.
+It does not install PyTorch, Transformers or model weights. For Windows, run
+from the repository on D: and keep the environment and temporary files there:
+
+```powershell
+New-Item -ItemType Directory -Force Temp | Out-Null
+$env:TEMP = (Resolve-Path Temp).Path
+$env:TMP = $env:TEMP
+$env:MPLCONFIGDIR = Join-Path $env:TEMP mpl-cache
+python -m venv Temp/analysis-venv
+& Temp/analysis-venv/Scripts/python.exe -m pip install --no-cache-dir -r requirements-analysis.txt
+& Temp/analysis-venv/Scripts/python.exe -m unittest discover -s tests -v
+```
+
+If an inherited package mirror fails TLS, use the official PyPI index with
+`--index-url https://pypi.org/simple`; do not disable certificate verification.
+These CPU dependencies do not replace the pinned SuperPOD runtime for inference.
+
 ```bash
 mkdir -p Temp
 python -m unittest discover -s tests -v
