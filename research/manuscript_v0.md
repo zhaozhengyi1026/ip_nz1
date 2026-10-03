@@ -757,6 +757,12 @@ component intervals. Four published PNGs were again rebuilt byte-identically
 from aggregates. These checks do not reproduce GPU inference or certify semantic
 isolation; details are in `followup_reproducibility_audit_2026-10-03.md`.
 
+Later public checkout81cea68 passed255 tests with three private-input skips
+and independently rebuilt the entire lexical grouping and2600-image sample.
+Additional upstream CSV and candidate-inventory byte preservation was required:
+the earlier selection-input gates did not cover those upstream sampling inputs.
+These repairs restore frozen bytes rather than change membership or outcomes.
+
 ## 9. Conclusion
 
 In this frozen T2I audit, holistic judge agreement hides rather than resolves

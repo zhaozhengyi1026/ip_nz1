@@ -21,7 +21,7 @@ This is a coverage inventory, not certification that every manuscript number has
 
 ## Rendering and execution boundary
 
-Four published PNGs were freshly rebuilt byte-identically. This verifies deterministic artifact reconstruction, not every figure's visual meaning. Local224 tests pass; clean public checkout221 pass/3 private-data skips. A clean-source private-label verification was separately declared. None of these is independent GPU replay. Raw images/labels and some inference evidence remain private prerequisites; the public repository is not a self-contained redistributable dataset.
+Four published PNGs were freshly rebuilt byte-identically. This verifies deterministic artifact reconstruction, not every figure's visual meaning. Latest local258 tests pass; clean public checkout81cea68 has255 pass/3 private-data skips and full independent sample reconstruction passes. A clean-source private-label arithmetic verification was separately declared at an earlier revision. None of these is independent GPU replay. Raw images/labels and some inference evidence remain private prerequisites; the public repository is not a self-contained redistributable dataset.
 
 ## Artifact availability check
 

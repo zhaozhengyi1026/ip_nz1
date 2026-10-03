@@ -3198,3 +3198,8 @@
 - 新增2项公开输入哈希回归测试，覆盖sample freeze的5个上游manifest与inventory/protocol/output manifest；本地全套258项通过（20.227秒，D盘Temp）。
 - 公开checkout81cea68复测258项：255通过/3私有跳过（13.588秒）；完整独立词法分组/采样重建通过，无私有图片或标签复制。复现审计新增独立章节记录此失败及修复，不覆盖旧历史。
 - 最新11个文稿/核验脚本/测试/receipt/日志已rsync同步至SuperPOD，退出码0；本条后续修复记录和新attributes/tests尚未包含在该次同步中。
+# 2026-10-03 19:00 — 交付入口与公开核验说明
+
+- README新增不需要标签/图片/GPU的完整词法分组与采样重建命令，并注明scikit-learn依赖；明确上游metadata与inventory也必须保留原始字节，不得以重建receipt掩盖哈希不符。
+- 文稿复现章节、数字覆盖清单与完整交付审计补充81cea68公开checkout255通过/3跳过及完整sample重建的证据；保留旧revision历史测试数字，不假称旧gate曾检查全部上游输入。
+- 继续保留原始隔离/精确算力/语义等价与全文核验限制；README所述是公开采样重建，不是独立GPU实验。后续结果23片段核验、`git diff --check`通过。

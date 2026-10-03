@@ -76,6 +76,22 @@ contain frozen selections, label-free calibrated features, aggregate metrics,
 bootstrap intervals and cost/check receipts. Exact-byte preservation is intentional
 because receipts hash serialized artifacts, including their line endings.
 
+Public-only lexical grouping and sample reconstruction (requires scikit-learn,
+but no images, model weights, GPU or private labels):
+
+```bash
+python scripts/verify_fixed_pipeline_followup_sample.py
+```
+
+Clean GitHub checkout81cea68 passes this full reconstruction and255 public tests,
+with3 private-input tests explicitly skipped. Frozen upstream manifests and the
+candidate inventory intentionally preserve exact bytes too; do not normalize
+their line endings or regenerate them to silence hash mismatches. See
+`research/followup_reproducibility_audit_2026-10-03.md` for actual failures and
+repairs, and `research/numerical_artifact_coverage_2026-10-03.md` for the partial
+scope of manuscript numerical checking. Public reconstruction is not semantic
+isolation certification or GPU replay.
+
 With private follow-up labels restored, independent arithmetic verification is:
 
 ```bash
