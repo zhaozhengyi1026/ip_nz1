@@ -47,3 +47,12 @@ class CanaryOutputTests(unittest.TestCase):
         self.assertGreater(rows[0]['yes_no_mass'], 1.)
         rows[0]['yes_no_mass'] = 1.01
         with self.assertRaises(ValueError): checker.validate(receipt, rows)
+
+    def test_full_development_requires_explicit_size(self):
+        receipt, rows = self.fixture()
+        template = rows[0]
+        receipt['sample_ids'] = [str(i) for i in range(400)]
+        rows = [dict(template, sample_id=str(i)) for i in range(400)]
+        with self.assertRaises(ValueError): checker.validate(receipt, rows)
+        self.assertEqual(checker.validate(receipt, rows, 400)['complete_observations'], 400)
+        with self.assertRaises(ValueError): checker.validate(receipt, rows[:399], 400)

@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 23:01（本机Get-Date核实）— 400图验证及开发分析协议
+
+- 本次核实本机时钟23:01:01；前几条23:05/23:08条目标题为错误估算时间，保留历史记录并以本条时钟校正，不用估算时间证明工作先后。实际Slurm时间以sacct为准。
+- 639201 RUNNING；639202 PENDING，明确原因QOSMaxJobsPerUserLimit，不取消重提，不把排队当失败。
+- 验证器增加显式expected-count=400，默认4，拒绝399图/错误规模；9项相关测试通过，尚无完整400图验证结果。
+- 新增expanded_vlm_development_analysis_protocol_2026-10-03.md：完整coverage、固定5fold6910及identity/logistic/isotonic OOF RMSE选择，保留原target，新prompt单独声明，成本debug与生产配置分开。此时尚未读400图新评分对标签。
+
 ## 2026-10-03 23:08 — 两个最新VLM小样本验证并扩展开发集
 
 - 刷新savail后实际提交Qwen3.8 400图job639201、Gemma4 400图job639202，各1GPU/1小时上限、独立输出。暂无全量结果。

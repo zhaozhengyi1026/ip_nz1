@@ -5,10 +5,12 @@ import math
 from pathlib import Path
 
 
-def validate(receipt, rows):
+def validate(receipt, rows, expected_count=4):
     expected = receipt['sample_ids']
-    if len(expected) != 4 or len(set(expected)) != 4:
-        raise ValueError('expected four unique development IDs')
+    if expected_count not in (4, 400):
+        raise ValueError('unsupported development run size')
+    if len(expected) != expected_count or len(set(expected)) != expected_count:
+        raise ValueError('unexpected development ID count')
     if receipt.get('human_labels_read') is not False:
         raise ValueError('label access receipt invalid')
     actual = [r['sample_id'] for r in rows]
@@ -38,10 +40,11 @@ def validate(receipt, rows):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('run', type=Path)
+    parser.add_argument('--expected-count', type=int, choices=(4, 400), default=4)
     args = parser.parse_args()
     receipt = json.loads((args.run / 'receipt.json').read_text(encoding='utf-8'))
     rows = [json.loads(line) for line in (args.run / 'scores.jsonl').read_text(encoding='utf-8').splitlines()]
-    print(json.dumps(validate(receipt, rows), indent=2))
+    print(json.dumps(validate(receipt, rows, args.expected_count), indent=2))
 
 
 if __name__ == '__main__':
