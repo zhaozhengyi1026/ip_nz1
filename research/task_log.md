@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 22:49 — 修正canary开发manifest对应
+
+- 重提交成功，job639171；终态与实际评分待下一次核实。
+- 原canary误用旧3000manifest的开发图，却指向replacement_400图片目录；已根据历史成功batch确认正确输入为evalmuse_replacement_development_400_manifest.csv，split=replacement_development。
+- 修正后仍为正确开发池按sample_id排序前4张，不根据标签/成绩选择；与失败receipt的4个ID不同，旧作业没有任何评分，保留失败输出，不声称同4图重跑。
+- 增加模型加载前全部图片存在性与路径安全检查；7项相关CPU测试通过。新代码单独rsync，不覆盖旧输出目录；重提交使用新的Slurm job输出路径。
+
 ## 2026-10-03 22:47 — Canary数值与格式验证器
 
 - 随后的终态核实：639162 FAILED，2:48，首图data/evalmuse_replacement_400/images/HunyuanDiT/02068.png不存在，尚未完成任何图评分。load.json证明Gemma4已成功加载104.64秒、峰值显存51,611,948,032字节、6个Yes/No变体均单token。下一步修正manifest与实际图片目录对应并在加载前检查全体文件，不能把路径失败归为模型不兼容。

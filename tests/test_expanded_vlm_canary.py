@@ -15,9 +15,11 @@ class ExpandedCanarySafetyTests(unittest.TestCase):
     def test_revision_and_development_selection_are_explicit(self):
         source = (ROOT / 'scripts/run_expanded_vlm_canary.py').read_text(encoding='utf-8')
         self.assertIn('4d7ae4984b7db7de8f8457170b3f1a419ee76d52', source)
-        self.assertIn("r['experiment_pool'] == 'development'", source)
+        self.assertIn("r['split'] == 'replacement_development'", source)
         self.assertIn("key=lambda r: r['sample_id'])[:4]", source)
         self.assertIn('enable_thinking=False', source)
+        self.assertIn('evalmuse_replacement_development_400_manifest.csv', source)
+        self.assertLess(source.index('if not path.is_file()'), source.index('AutoProcessor.from_pretrained'))
         self.assertNotIn('trust_remote_code=True', source)
         self.assertNotIn('hidden_labels', source)
 

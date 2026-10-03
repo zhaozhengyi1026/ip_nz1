@@ -17,12 +17,22 @@ def main():
     from transformers import AutoProcessor, Gemma4ForConditionalGeneration
     model_id = 'google/gemma-4-26B-A4B-it'
     revision = '4d7ae4984b7db7de8f8457170b3f1a419ee76d52'
-    manifest = Path('research/artifacts/evalmuse_experiment_manifest_3000.csv')
+    manifest = Path('research/artifacts/evalmuse_replacement_development_400_manifest.csv')
     with manifest.open(encoding='utf-8-sig', newline='') as handle:
-        rows = sorted((r for r in csv.DictReader(handle) if r['experiment_pool'] == 'development'),
+        rows = sorted((r for r in csv.DictReader(handle) if r['split'] == 'replacement_development'),
                       key=lambda r: r['sample_id'])[:4]
     if len(rows) != 4:
         raise ValueError('four development images required')
+    image_root = Path('data/evalmuse_replacement_400/images')
+    paths = []
+    for row in rows:
+        relative = Path(row['img_path'].replace('\\', '/'))
+        if relative.is_absolute() or '..' in relative.parts:
+            raise ValueError('unsafe image path')
+        path = image_root / relative
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        paths.append(path)
     args.output.mkdir(parents=True, exist_ok=False)
     receipt = {'model': model_id, 'revision': revision, 'sample_ids': [r['sample_id'] for r in rows],
                'manifest_sha256': hashlib.sha256(manifest.read_bytes()).hexdigest(),
@@ -49,8 +59,7 @@ def main():
         'token_variants': variants, 'yes_ids': yes, 'no_ids': no,
         'peak_memory_bytes': torch.cuda.max_memory_allocated()}, indent=2), encoding='utf-8')
     with (args.output / 'scores.jsonl').open('x', encoding='utf-8') as output:
-        for row in rows:
-            path = Path('data/evalmuse_replacement_400/images') / row['img_path'].replace('\\', '/')
+        for row, path in zip(rows, paths):
             with Image.open(path) as opened:
                 image = opened.convert('RGB')
                 messages = [{'role': 'user', 'content': [{'type': 'image', 'image': image},
