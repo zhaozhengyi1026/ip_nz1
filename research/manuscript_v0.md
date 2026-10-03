@@ -312,7 +312,7 @@ No new development pool or calibration fit is introduced. Original model
 revisions, holistic and schema-v9 question templates, calibration mappings,
 audited target, combined weight 0.25, and atomic-failure handling are retained.
 All three pools, three budgets, five deterministic methods, and 100 random
-seeds are to be frozen before follow-up label export. Paired intervals use
+seeds were frozen before follow-up label export. Paired intervals use
 2,000 lexical-component bootstrap replicates, not independent images or raw
 prompt IDs. The primary overall 10% contrasts are combined minus discrepancy
 for recall and mass; discrepancy minus disagreement is a fixed secondary

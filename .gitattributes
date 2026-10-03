@@ -7,3 +7,4 @@
 *.csv text eol=lf
 # Frozen follow-up receipts hash exact serialized bytes, including line endings.
 research/artifacts/fixed_pipeline_followup_* -text
+research/artifacts/evalmuse_replacement_400_calibration_receipt.json -text
