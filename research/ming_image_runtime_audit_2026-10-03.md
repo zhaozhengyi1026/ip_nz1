@@ -31,3 +31,20 @@ build an isolated environment/container receipt. Validate profile/task arguments
 before committing GPU time. No Ming weights downloaded or generation submitted
 at this audit stage. Model API parameter count alone excludes possible auxiliary
 MLLM/storage costs; inspect the full snapshot file sizes before download.
+
+## Direct package and checkpoint observations (23:05)
+
+Official HF revision API with `blobs=true` reports16 weight files totaling
+52,867,635,344 bytes (approximately49.24GiB), including a seven-shard MLLM
+and connector weights. This is checkpoint storage, not an inference VRAM bound.
+The6B headline is therefore not a complete download-size estimate.
+PyPI NumPy1.23.1 metadata reports Python>=3.8 but no CPython3.12 wheels.
+That alone does not prove every source build impossible; it does rule out
+assuming a straightforward compatible binary installation on our Python3.12.
+
+Imported custom modules include modeling_bailing_moe_v2, qwen2_5_vit,
+configuration_bailingmm2, bailingmm_utils and inference_profile. A targeted
+import/dangerous-call search on three entry modules is not a complete safety
+review of these transitively imported files. Prefer a separate compatible
+Python3.10/3.11 environment after checking all pinned binary dependencies;
+do not force an unverified source build in the existing GPU environment.

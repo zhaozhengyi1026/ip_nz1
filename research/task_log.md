@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 23:05 — Ming完整权重体积及Python兼容性核实
+
+- 官方固定revision blobs API显示16个权重文件共52,867,635,344字节（约49.24GiB），包括7片MLLM；不能用6B标题估算全部下载/显存。
+- PyPI NumPy1.23.1仅声明Python≥3.8，但没有cp312 wheel；不把下限声明当当前Python3.12完整兼容证明，不直接在旧env源码编译。
+- 初步检查3个自定义入口的imports，定位更多Bailing MoE/ViT模块，未宣称完整安全审核；更新runtime audit，下一步单独兼容Python环境及完整依赖检查。
+- Qwen3.8 639189最近仍RUNNING，已写4图receipt，未出现评分，不重复启动。
+
 ## 2026-10-03 23:02 — 最新T2I Ming-Image官方接口初审
 
 - Qwen3.8作业639189确认RUNNING，尚在容器启动，未误报权重或评分完成。
