@@ -63,8 +63,8 @@ sample reconstruction, scoped manuscript-number checks and citation numbering.
 Full tests and figure rebuilds remain separate commands; passing these gates
 does not certify every manuscript number, semantic isolation or model inference.
 
-The additional follow-up method-count check is currently a separate command
-(not included in the unified twelve-gate runner):
+The thirteen-gate runner includes the follow-up method-count check, which can
+also be run on its own:
 
 ```powershell
 & Temp/analysis-venv/Scripts/python.exe scripts/check_followup_design_counts.py
