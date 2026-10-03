@@ -48,3 +48,23 @@ import/dangerous-call search on three entry modules is not a complete safety
 review of these transitively imported files. Prefer a separate compatible
 Python3.10/3.11 environment after checking all pinned binary dependencies;
 do not force an unverified source build in the existing GPU environment.
+
+## Dependency routing refinement (23:29)
+
+Pinned Bailing MoE and Qwen2.5 vision source both wrap Transformer Engine imports
+in `try/except (ImportError, OSError)`. The MoE entry comments say its TE import
+is unused; the vision source documents a native RMSNorm fallback. Thus TE
+compilation is not established as a mandatory inference prerequisite. Check the
+actual fallback implementation and import all modules before running; do not
+claim a fully compatible runtime solely from these comments.
+
+Official PyPI file metadata has CPython3.10 Linux wheels for NumPy1.23.1 and
+Torch2.4.0. Transformer-engine1.11.0 has no cp310-tagged Linux wheel in its
+top-level release listing; it may use platform-independent/meta packages, so
+this does not alone prove installation requires a full build.
+
+A separate Python3.10 environment with the pinned non-TE dependencies and eager
+attention is now the preferred first import canary. Omitting optional TE is a
+declared departure from the supplied full requirements, not a claim to reproduce
+the authors' entire validated training stack. Record native fallback usage and
+compare numerical outputs if an optimized backend is later introduced.

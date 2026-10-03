@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 23:29:12 — Ming可行环境路线收敛
+
+- Qwen639243最近1770/2600，RUNNING10:37，Gemma正常排队。
+- 固定source的Bailing MoE和Qwen2.5 ViT入口读到TE import均有ImportError/OSError fallback；MoE注释unused，vision声明native RMSNorm，不能再把TE编译当确定必需条件。
+- 官方PyPI核实NumPy1.23.1和Torch2.4存在cp310 Linux wheel；优先独立Python3.10/eager import canary，省略可选TE须注明偏离原完整requirements，仍待实际导入/生成检验。
+- 更新Ming runtime audit而非把尚未运行的候选标为兼容成功；后续等待提交空位时继续推进，不取消VLM实验。
+
 ## 2026-10-03 23:27 — 新VLM原目标评价入口
 
 - Qwen639243最近1367/2600，RUNNING8:32；Gemma正常排队。
