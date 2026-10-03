@@ -714,9 +714,10 @@ score is wrong, the atomic score is wrong, calibration differs, or the two
 represent different constructs. Its usefulness is empirical and threshold
 specific.
 
-The combined selector's failure is informative. Development assigned positive
+The absence of established incremental benefit is informative. Development assigned positive
 weight to disagreement, but disagreement is nearly uncorrelated with formal
-absolute error. Adding it dilutes the stronger discrepancy ranking. Other
+absolute error. The lower original combined recall is consistent with dilution
+of the discrepancy ranking, but does not demonstrate that causal mechanism. Other
 possible explanations include calibration plateaus, missing atomic values, and
 shared Qwen errors between holistic judge A and the atomic backend. The current
 experiment does not causally isolate these explanations, so they remain
@@ -729,6 +730,16 @@ against every strong component, not only random or disagreement. Third, report
 inference and prompt-construction cost alongside human-label efficiency.
 
 ## 7. Limitations
+
+The original development/test split is not prospectively near-prompt isolated:
+a later lexical audit found cross-split similar prompts, including one
+whitespace/case-equivalent case. Retrospective exclusion checks retain the
+observed ordering but do not remove historical exposure or validate a repaired
+formal test. The fixed-pipeline follow-up excludes lexical components touching
+previously used prompts, yet was designed after the original results and after
+the raw reference source had been audited. It therefore supplies bounded
+post-original-reveal evidence, not untouched-label confirmation. Lexical and
+image-hash screening also cannot certify complete semantic independence.
 
 The formal study uses one dataset, one human-score construct, two holistic models,
 and one atomic backend; the post-reveal supplement adds a second atomic backend.
