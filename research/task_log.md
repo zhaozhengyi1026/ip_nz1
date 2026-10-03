@@ -3233,3 +3233,9 @@
 - 初始默认BFSU镜像TLS失败，未关闭证书验证；使用官方PyPI安装成功，固定实际安装的11个传递依赖。下载/TEMP/TMP/绘图缓存均在D盘仓库Temp，无模型/GPU依赖下载。
 - 用新venv的绝对解释器路径，在公开checkout535ad6e运行268测试：265通过/3私有跳过（13.646秒）；独立完整sample重建通过；四张PNG重建与发布字节完全一致。原始GPU/私有标签计算不在此复现范围。
 - README补充Windows D盘venv安装及临时缓存设置，`cpu_only_reproduction_2026-10-03.md`记录失败/成功边界。依赖版本来自实际安装测试，不凭推荐版本猜测。
+# 2026-10-03 19:20 — 统一公开核验入口
+
+- 新增`verify_public_package.py`，使用当前解释器逐项运行11个命名的公开sample/局部数字/引用gate；记录每项stdout/stderr/returncode，首个失败停止，必须使用仓库Temp新receipt，不联网、不启动GPU、不读取私有人工标签。
+- 在新CPU-only venv实际运行11项全部通过，receipt位于`Temp/public-package-cpu-check-20261003.json`；公开文件可用性不是全文/语义/精确成本/模型复现证明，输出显式`project_goal_complete=false`。
+- 新增2项测试通过，验证固定命令覆盖、失败即停及诊断保存；README新增统一入口说明，全文测试/绘图重建仍独立，未扩大现有gate的覆盖范围。
+- 新CPU环境运行本地全套270项通过（19.816秒，私有前提在本机存在；不能称270项都是公开-only），`git diff --check`通过。故意重用已有receipt路径，CLI退出1且前后SHA不变，拒绝覆盖边界实际验证。

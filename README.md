@@ -40,6 +40,19 @@ If an inherited package mirror fails TLS, use the official PyPI index with
 `--index-url https://pypi.org/simple`; do not disable certificate verification.
 These CPU dependencies do not replace the pinned SuperPOD runtime for inference.
 
+Run the named public CPU gates together, keeping each result and diagnostic:
+
+```powershell
+& Temp/analysis-venv/Scripts/python.exe scripts/verify_public_package.py --output Temp/FRESH-public-checks.json
+```
+
+Use a new receipt filename. This command stops at the first failed gate and
+preserves its stdout/stderr; it does not download anything, submit GPU jobs,
+read private human labels or declare the project complete. It covers public
+sample reconstruction, scoped manuscript-number checks and citation numbering.
+Full tests and figure rebuilds remain separate commands; passing these gates
+does not certify every manuscript number, semantic isolation or model inference.
+
 ```bash
 mkdir -p Temp
 python -m unittest discover -s tests -v
