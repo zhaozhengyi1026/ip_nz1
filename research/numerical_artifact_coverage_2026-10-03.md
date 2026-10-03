@@ -21,6 +21,13 @@ This is a coverage inventory, not certification that every manuscript number has
 
 ## Rendering and execution boundary
 
+Method4.3 random-baseline wording now explicitly distinguishes uniform sampling
+within the atomic-available layer from the shared fixed missingness layer.
+`verify_frozen_failure_strata.py` verifies all945 original and945 follow-up
+saved selections: proportional failure counts and identical failure IDs across
+methods/random seeds in each of nine pool/budget configurations per study.
+This does not certify unrestricted whole-pool uniform inclusion probabilities.
+
 The E2 unselected-region residual endpoint is now explicitly reported in the
 manuscript and both principal result reports. `scripts/check_residual_error_reporting.py`
 checks presence of nine distinct four-decimal values from the frozen primary-budget

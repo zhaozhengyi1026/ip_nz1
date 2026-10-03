@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-CHECKS=('verify_fixed_pipeline_followup_sample.py','check_manuscript_primary_numbers.py',
+CHECKS=('verify_fixed_pipeline_followup_sample.py','verify_frozen_failure_strata.py','check_manuscript_primary_numbers.py',
         'check_manuscript_followup_numbers.py','check_manuscript_review_entropy_numbers.py',
         'check_manuscript_structure_numbers.py','check_manuscript_exclusion_numbers.py',
         'check_manuscript_resource_numbers.py','check_manuscript_wording_numbers.py',

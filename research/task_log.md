@@ -3244,3 +3244,9 @@
 - 公开checkout254c46b使用独立CPU-only venv实际执行统一11项gate全部通过，receipt位于该checkout的`Temp/public-check-254c46b.json`；随后270项测试267通过/3私有输入跳过（13.373秒）。未复制私有图片或标签；测试中的模拟失败输出是fail-fast回归测试，不是实际sample gate失败。
 - 6个最新CPU依赖/运行说明/统一入口/测试/日志文件使用rsync同步SuperPOD，退出码0，无GPU任务。当前条目在同步成功后产生，不在该次远端日志中。
 - 重新阅读plan§9确认负面结果是允许的研究结局，不能为了正收益继续调子集/alpha；但原隔离缺陷和精确成本局限仍不能假称修复。下一项安全工作为方法/来源描述剩余数字的证据核对，不新增模型实验。
+# 2026-10-03 19:27 — 随机基线缺失层政策的文稿修正
+
+- 方法4.3把random写成全池uniform selection，与冻结代码不精确一致。实际是可用层100个随机种子6910–7009，缺失层固定比例名额/seed6910/相同IDs；所有方法包括random共享缺失层。改写文稿，不修改选样/指标。
+- 新增独立只读验证脚本，分别检验原始和followup的945选样组×9pool/budget配置：缺失名额与round-half-up比例一致，失败IDs在所有方法和随机种子间完全相同；原始209缺失/followup258缺失。全1890组通过，不读取人工标签。
+- 首次检查假设原始freeze也为平面selections键而失败；按真实原始pools/budgets/deterministic/random嵌套结构做适配，再通过，未修改freeze本身。
+- 新增4项测试通过，并将此只读gate纳入统一公开入口，现为12项；实际CPU-only入口12项全部通过，全套274项测试通过（19.479秒，D盘Temp），原始primary58值检查和`git diff --check`通过。

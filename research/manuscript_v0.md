@@ -272,7 +272,10 @@ formal test applies these mappings without refitting.
 
 We compare:
 
-- **Random:** uniform selection over 100 frozen seeds (6910–7009).
+- **Random:** uniform sampling within the atomic-available stratum over
+  100 frozen seeds (6910–7009), with the same fixed proportional failure-stratum
+  allocation and selected failure rows as every other method; not unrestricted
+  uniform sampling from the entire pool.
 - **Disagreement:** descending \(d_i\).
 - **Complexity:** a frozen prompt/atomic-complexity rank.
 - **Atomic only:** descending atomic risk.
