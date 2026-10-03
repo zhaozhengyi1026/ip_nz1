@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 23:12 — 随机基线完整逐种子及聚合核对
+
+- 扩展verify_uniform_random_metrics检查selected atomic_failure flag数及每池/预算100种子均值、样本标准差；原/follow-up各5400 seed指标+108聚合值全部通过，共10800+216。
+- 一次patch误缩进导致IndentationError，修复后实际重跑两套均成功；未把失败执行计作验证通过。
+- 缺失计数明确为冻结features atomic_failure标记，不宣称所有其他探索性低质量问题定义等价。seed标准差仍不是总体CI。
+- Gemma4最近367/400，RUNNING7:50；下一步取终态结果并完成另一模型校准和对照。
+
 ## 2026-10-03 23:10 — 随机基线共同错误定义修正与端点复核
 
 - 对照原evaluate_audit_selection发现补充common错误定义过宽；原定义要求两judge各误差>.25、同方向且差≤.10，不只是mean目标错误及agreement。修正新补充脚本，不改历史端点。

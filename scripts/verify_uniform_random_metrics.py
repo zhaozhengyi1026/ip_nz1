@@ -34,8 +34,34 @@ def main():
             elif not math.isclose(float(row[actual]), value, rel_tol=1e-10, abs_tol=1e-12):
                 raise ValueError(f'{actual} mismatch')
             checked += 1
+        missing = sum(features[k]['atomic_failure'].strip().lower() == 'true' for k in group['sample_ids'])
+        if int(row['selected_missing_atomic_count']) != missing:
+            raise ValueError('atomic failure-flag count mismatch')
+        checked += 1
+    aggregate_path = args.metrics.with_name('aggregates.json')
+    aggregates = json.loads(aggregate_path.read_text(encoding='utf-8'))['aggregates']
+    if len(aggregates) != 9:
+        raise ValueError('aggregate grid mismatch')
+    aggregate_checks = 0
+    for cell in aggregates:
+        seed_rows = [row for (pool, fraction, seed), row in observed.items()
+                     if pool == cell['pool'] and fraction == cell['fraction']]
+        if len(seed_rows) != 100 or cell['seeds'] != 100:
+            raise ValueError('aggregate seed count mismatch')
+        for metric in (*mapping, 'selected_missing_atomic_count'):
+            values = [float(row[metric]) for row in seed_rows if row[metric] != '']
+            if not values:
+                if cell[metric] is not None: raise ValueError('undefined aggregate mismatch')
+                continue
+            mean = math.fsum(values) / len(values)
+            sd = math.sqrt(math.fsum((value-mean)**2 for value in values)/(len(values)-1))
+            for key, value in [('mean', mean), ('seed_standard_deviation', sd)]:
+                if not math.isclose(cell[metric][key], value, rel_tol=1e-10, abs_tol=1e-12):
+                    raise ValueError('aggregate arithmetic mismatch')
+                aggregate_checks += 1
     print(json.dumps({'verified_seed_metrics': checked, 'selection_groups': 900,
-                      'scope': 'five historical endpoints; missing-atomic counts and aggregates not certified'}))
+                      'verified_aggregate_values': aggregate_checks,
+                      'scope': 'five historical endpoints, atomic failure-flag counts, nine aggregates'}))
 
 
 if __name__ == '__main__':
