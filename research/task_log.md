@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 23:37:42 — 完整提取稳健性变体实际冻结
+
+- Gemma639244最近169/2600，RUNNING3:12；FLUX仍排队。
+- 读原claim/question接口确认旧措辞补充未改提取；新freeze_extraction_robustness_templates通过AST静态读取原3stage prompt，无Torch导入/标签读取/旧source编辑。
+- 实际冻结source_order/category_pass两变体，同时改变claim提取和repair组织方式，question转换保持同模板；新模型固定Qwen3.8 revision。SHA4f70fd2aa5ffe1b6b46e3c4e2f781221020c06fdcf8b30cb7a2e155e0f7fc328。
+- 该冻结是开发canary候选，不是全量生产或语义稳健性证明；下一步独立GPU提取入口及开发结构/人工语义gate，不据test成绩选有利变体。
+
 ## 2026-10-03 23:35:36 — Qwen测试概率质量诊断公开聚合
 
 - Gemma639244最近7/2600，RUNNING1:37（含初始化）；FLUX639269正常排队。
