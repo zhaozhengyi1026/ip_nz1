@@ -65,7 +65,36 @@ independently reproduce GPU inference or establish semantic equivalence. Product
 semantic concerns are documented in
 `research/question_generation_production_semantic_review_629825.md`.
 
-## SuperPOD
+## Completed fixed-pipeline follow-up
+
+The separate2600-image, post-original-reveal follow-up is reported in
+`research/followup_results_2026-10-03.md` and manuscript§5.13. At10% budget,
+combined/discrepancy recall is13.33/13.46%; their paired interval crosses zero,
+not establishing superiority or equivalence. Original near-prompt isolation
+limitations remain disclosed. Committed `fixed_pipeline_followup_*` artifacts
+contain frozen selections, label-free calibrated features, aggregate metrics,
+bootstrap intervals and cost/check receipts. Exact-byte preservation is intentional
+because receipts hash serialized artifacts, including their line endings.
+
+With private follow-up labels restored, independent arithmetic verification is:
+
+```bash
+python scripts/verify_followup_analysis.py \
+  --features research/artifacts/fixed_pipeline_followup_calibrated_features.csv \
+  --manifest research/artifacts/fixed_pipeline_followup_manifest.csv \
+  --labels Temp/followup-2600-hidden_labels.csv \
+  --freeze research/artifacts/fixed_pipeline_followup_selection_freeze.json \
+  --analysis-dir Temp/followup-analysis-20261003 \
+  --output Temp/FRESH-followup-verification.json
+```
+
+The analysis directory must contain the committed metrics/bootstrap artifacts
+restored as `metrics.csv`/`bootstrap.json`. This checks8505 metric rows and18
+same-seed lexical-component intervals, not GPU inference or semantic isolation.
+Use a fresh output receipt; labels/images are not redistributed. Full scoring
+and recovery prerequisites are documented in `research/followup_execution_runbook.md`.
+
+## SuperPOD execution
 
 The initial scheduled hardware check is:
 

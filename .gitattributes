@@ -5,3 +5,5 @@
 *.md text eol=lf
 *.json text eol=lf
 *.csv text eol=lf
+# Frozen follow-up receipts hash exact serialized bytes, including line endings.
+research/artifacts/fixed_pipeline_followup_* -text

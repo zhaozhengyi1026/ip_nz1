@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-03 18:16–18:19 — 发现并修复Git换行导致冻结哈希不一致
+
+- 以git show HEAD字节和工作树比较发现selection freeze、metrics、bootstrap及calibration application被text eol=lf规范化，而运行回执记录的是Windows CRLF原字节；calibrated features本身LF匹配。克隆后无法按原哈希核验，不将本机通过视为公开可复现通过。
+- .gitattributes为research/artifacts/fixed_pipeline_followup_*设定-text，重新暂存原字节产物，不修改选择ID或实验结果，也不重写原freeze哈希回执。git show index独立比较selection/metrics/bootstrap/application均已完全等于原工作树字节；新提交不改变标签揭示前选择集合，原e1cdf40时间线保留。
+- README新增真实followup结果和私有标签/analysis目录前提、独立核验命令及精确字节保存原因。完整新clone测试仍待下一步，当前只证明index字节保留，不冒称跨系统运行或GPU重现。
+
 ## 2026-10-03 18:14–18:15 — 成本与缺失核对，论文整合真实结果
 
 - 独立原记录重算Qwen/Gemma calls/input/generated tokens/timing、原子10296调用/timing及1324成功问题生成calls/timing，与production cost汇总匹配。保存production costs与separate check receipt；904.1498518676963整体秒、814.6590505996719原子秒、4109.933037708746成功生成秒为分层测量，不是完整walltime/billing/equal compute，失败生成时间缺失仍lower bound。
