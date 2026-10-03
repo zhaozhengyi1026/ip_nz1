@@ -46,6 +46,44 @@ separate sampling/exposure protocol, not renaming an existing pool.
 
 ## Operational gates
 
+## Updated model shortlist (22:33, official cards inspected)
+
+The user explicitly requested newer open models, including multiple VLM and
+T2I families. Older Qwen3-VL/Gemma3 remain historical controls, not the focus
+of the new-model stage. This shortlist is not a claim of runnable certification
+or exhaustive coverage of the newest releases. Pin exact revisions and verify
+download access, dependency versions, preprocessing and scoring before running.
+
+- VLM priority: [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B),
+  official August 2026 citation, native image/video input, Apache-2.0.
+  Disable thinking explicitly before testing direct Yes/No likelihoods.
+- VLM priority: instruction-tuned Gemma4, starting with the
+  [26B-A4B-it repository](https://huggingface.co/google/gemma-4-26B-A4B-it).
+  Official family card reports Apache-2.0 and vision support; choose the
+  instruction-tuned checkpoint, not the similarly named pretrained model.
+  MoE activated size does not equal total weight memory.
+- Unified exploratory candidate:
+  [SenseNova-U1.5-8B-MoT](https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT),
+  September 2026 technical report, Apache-2.0. HF lists roughly18B total
+  parameters despite the8B name. Its custom-code inference needs inspection;
+  understanding and generation must be evaluated as separate tasks.
+- T2I priority:
+  [Ming-Image-0.1-Design](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design),
+  recent September release candidate, MIT, roughly6B; design/text rendering
+  specialization requires a separate general-composition prompt stratum.
+- T2I cross-family control:
+  [FLUX.2-klein-4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B).
+  Inspect its exact license and inference recipe before acceptance; it is not
+  presented as a September release merely because the card was recently crawled.
+- Large-family reserve:
+  [Ling-3.0-flash-VL](https://huggingface.co/inclusionAI/Ling-3.0-flash-VL),
+  MIT,124B total/5.5B active. Official80GB-card recipe uses tensor parallel8;
+  defer this expensive candidate until smaller-model experiments justify it.
+
+No new-model job has been submitted at this shortlist stage. Fresh T2I outputs
+need independent human reference assessment before evaluator-error claims;
+agreement between these models alone is not ground truth.
+
 Follow the [official quick start](https://hkust-hpc-docs.readthedocs.io/latest/quick-start/index.html):
 heavy computation only through Slurm compute jobs; start small, inspect results
 and scale. Request one GPU by default and do not set manual memory requests.

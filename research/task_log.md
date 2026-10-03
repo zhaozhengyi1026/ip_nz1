@@ -1,5 +1,17 @@
 # 项目任务记录
 
+## 2026-10-03 22:36 — 最新模型真实revision与后端核实
+
+- 直接调用官方HF API核实4个候选的完整SHA、license和gated=false，新增expanded_model_revision_receipt_2026-10-03.md；不是只查搜索摘要。
+- revision固定config显示Qwen3.8使用Qwen3_5架构/生产者Transformers5.8dev，Gemma4使用Gemma4/5.5dev；不能直接塞进旧Qwen3-VL/Gemma3加载器。SenseNova需要先审查自定义代码。
+- SSH正常、队列空。一次远程python引号错误后改只读pip show，host环境查不到包；明确不能推断Pyxis容器内缺包，下一步检查实际compute-container并隔离新后端依赖，不升级历史冻结环境。未下载权重、未提交新GPU作业。
+
+## 2026-10-03 22:33 — 更新最新开放模型候选
+
+- 用户要求多个VLM/T2I并优先最新模型，已查官方HF仓库而非仅依赖榜单：Qwen3.8-27B、Gemma4 instruction-tuned、SenseNova-U1.5、Ming-Image-0.1-Design及FLUX.2-klein；更新扩大实验计划中的候选清单。
+- 原Qwen3-VL/Gemma3保留历史对照。记录thinking模式、预训练/指令版区别、MoE总权重与激活参数区别、统一模型自评不能替代人工真值等风险。
+- Ling3.0-flash-VL官方80GB卡配方为8卡，先列储备，不能把5.5B激活量误当单卡小模型。候选尚未锁定revision或通过推理测试；此节点未提交新GPU作业。
+
 ## 2026-10-03 22:23 — 用户授权扩大GPU研究与资源核实
 
 - 用户明确鼓励使用160小时GPU额度、多跑全面实验，更新此前不新增实验的决策；新增研究独立post-reveal记录，不覆盖负面结果或原协议缺陷。
