@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-03 23:25:27 — 随机补充结果独立交付
+
+- Qwen639243最近1109/2600，RUNNING7:12；Gemma仍排队。
+- 已将复核后的原/follow-up各9cell聚合JSON发布到research/artifacts，仅聚合无私有逐样本标签；新增uniform_random_supplement_results报告所有池10%平均及全预算附件，seed变动明确非总体CI。
+- 全池随机recall原9.7883%、follow-up9.9281%，与预算解析期望10%区分；不替换历史条件随机、不据此宣称combined优于discrepancy。记录v1共同错误定义问题与v2修正。
+
 ## 2026-10-03 23:24:31 — FLUX独立依赖batch与提交限额实测
 
 - 新增flux2_klein_canary.sbatch：单GPU1小时、job独立依赖target目录，no-deps仅安装Diffusers0.40.0/safetensors0.8.0，继承VLM环境其余依赖但不写env；先导入Flux2KleinPipeline/检查Hub版本再载权重。依赖可用性仍待真正compute运行验证。

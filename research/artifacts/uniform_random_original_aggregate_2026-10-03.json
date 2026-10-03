@@ -1,0 +1,272 @@
+{
+  "verification": {
+    "verified_selection_groups": 900,
+    "human_labels_read": false,
+    "freeze_sha256": "0edf1fea484d4b7053f4248ca536d098c186d48815b8245e79846563ad5ae420"
+  },
+  "status": "post_reveal_exploratory",
+  "variability": "between-seed; not population confidence intervals",
+  "aggregates": [
+    {
+      "pool": "all",
+      "fraction": 0.05,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.048742216687422166,
+        "seed_standard_deviation": 0.006848503097215829
+      },
+      "precision": {
+        "mean": 0.3010769230769231,
+        "seed_standard_deviation": 0.04230267682357162
+      },
+      "captured_error_mass": {
+        "mean": 0.049433361506271076,
+        "seed_standard_deviation": 0.003112872800200732
+      },
+      "common_error_recall": {
+        "mean": 0.048470363288718926,
+        "seed_standard_deviation": 0.008870476759609235
+      },
+      "unselected_mean_error": {
+        "mean": 0.19331019009407982,
+        "seed_standard_deviation": 0.0006330435009785618
+      },
+      "selected_missing_atomic_count": {
+        "mean": 10.11,
+        "seed_standard_deviation": 2.813728968303576
+      }
+    },
+    {
+      "pool": "all",
+      "fraction": 0.1,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.0978829389788294,
+        "seed_standard_deviation": 0.009464309475334132
+      },
+      "precision": {
+        "mean": 0.30230769230769233,
+        "seed_standard_deviation": 0.02923015580266657
+      },
+      "captured_error_mass": {
+        "mean": 0.09922282950223074,
+        "seed_standard_deviation": 0.0038668634835093032
+      },
+      "common_error_recall": {
+        "mean": 0.09837476099426386,
+        "seed_standard_deviation": 0.011887643137825097
+      },
+      "unselected_mean_error": {
+        "mean": 0.19336178497162762,
+        "seed_standard_deviation": 0.0008300650259595086
+      },
+      "selected_missing_atomic_count": {
+        "mean": 20.43,
+        "seed_standard_deviation": 4.367591852023102
+      }
+    },
+    {
+      "pool": "all",
+      "fraction": 0.2,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.1975840597758406,
+        "seed_standard_deviation": 0.01263837220707126
+      },
+      "precision": {
+        "mean": 0.3051153846153846,
+        "seed_standard_deviation": 0.019516563235150424
+      },
+      "captured_error_mass": {
+        "mean": 0.19909110528241727,
+        "seed_standard_deviation": 0.005012949470606471
+      },
+      "common_error_recall": {
+        "mean": 0.19806883365200764,
+        "seed_standard_deviation": 0.015038518064700227
+      },
+      "unselected_mean_error": {
+        "mean": 0.19341444907096175,
+        "seed_standard_deviation": 0.0012105956950569426
+      },
+      "selected_missing_atomic_count": {
+        "mean": 41.5,
+        "seed_standard_deviation": 5.638074031784151
+      }
+    },
+    {
+      "pool": "test_heldout_generator",
+      "fraction": 0.05,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.048860759493670886,
+        "seed_standard_deviation": 0.010425140410377752
+      },
+      "precision": {
+        "mean": 0.386,
+        "seed_standard_deviation": 0.08235860924198422
+      },
+      "captured_error_mass": {
+        "mean": 0.04958194145175745,
+        "seed_standard_deviation": 0.004993107123627419
+      },
+      "common_error_recall": {
+        "mean": 0.04785276073619632,
+        "seed_standard_deviation": 0.01517857882651065
+      },
+      "unselected_mean_error": {
+        "mean": 0.2270917641263927,
+        "seed_standard_deviation": 0.001193047096462605
+      },
+      "selected_missing_atomic_count": {
+        "mean": 2.28,
+        "seed_standard_deviation": 1.4569928904522091
+      }
+    },
+    {
+      "pool": "test_heldout_generator",
+      "fraction": 0.1,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.09751054852320676,
+        "seed_standard_deviation": 0.015774992106709813
+      },
+      "precision": {
+        "mean": 0.38516666666666666,
+        "seed_standard_deviation": 0.06231121882150377
+      },
+      "captured_error_mass": {
+        "mean": 0.09917718086145287,
+        "seed_standard_deviation": 0.0068157338895098235
+      },
+      "common_error_recall": {
+        "mean": 0.09809815950920245,
+        "seed_standard_deviation": 0.022342177999941502
+      },
+      "unselected_mean_error": {
+        "mean": 0.22719939955471746,
+        "seed_standard_deviation": 0.0017190180070063303
+      },
+      "selected_missing_atomic_count": {
+        "mean": 4.33,
+        "seed_standard_deviation": 1.7294537001637542
+      }
+    },
+    {
+      "pool": "test_heldout_generator",
+      "fraction": 0.2,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.19835443037974684,
+        "seed_standard_deviation": 0.022290700322972506
+      },
+      "precision": {
+        "mean": 0.39175,
+        "seed_standard_deviation": 0.0440241331378707
+      },
+      "captured_error_mass": {
+        "mean": 0.19947450640017708,
+        "seed_standard_deviation": 0.01018179757424092
+      },
+      "common_error_recall": {
+        "mean": 0.19993865030674846,
+        "seed_standard_deviation": 0.030744112167198995
+      },
+      "unselected_mean_error": {
+        "mean": 0.2271409771835712,
+        "seed_standard_deviation": 0.0028889816364230632
+      },
+      "selected_missing_atomic_count": {
+        "mean": 8.74,
+        "seed_standard_deviation": 2.4684678108764824
+      }
+    },
+    {
+      "pool": "test_seen_generators",
+      "fraction": 0.05,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.04871024734982332,
+        "seed_standard_deviation": 0.007745143088839333
+      },
+      "precision": {
+        "mean": 0.2757,
+        "seed_standard_deviation": 0.043837509882830625
+      },
+      "captured_error_mass": {
+        "mean": 0.04906303975305641,
+        "seed_standard_deviation": 0.003333372295374056
+      },
+      "common_error_recall": {
+        "mean": 0.04852777777777778,
+        "seed_standard_deviation": 0.009936942665119214
+      },
+      "unselected_mean_error": {
+        "mean": 0.18323642487697026,
+        "seed_standard_deviation": 0.0006423088466659968
+      },
+      "selected_missing_atomic_count": {
+        "mean": 8.02,
+        "seed_standard_deviation": 2.9058631082761632
+      }
+    },
+    {
+      "pool": "test_seen_generators",
+      "fraction": 0.1,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.09749116607773851,
+        "seed_standard_deviation": 0.010684786309707045
+      },
+      "precision": {
+        "mean": 0.2759,
+        "seed_standard_deviation": 0.030237945256470937
+      },
+      "captured_error_mass": {
+        "mean": 0.09864624286350974,
+        "seed_standard_deviation": 0.0048494432359491016
+      },
+      "common_error_recall": {
+        "mean": 0.09833333333333333,
+        "seed_standard_deviation": 0.014103283529377609
+      },
+      "unselected_mean_error": {
+        "mean": 0.18333122963740986,
+        "seed_standard_deviation": 0.0009863545633046495
+      },
+      "selected_missing_atomic_count": {
+        "mean": 16.36,
+        "seed_standard_deviation": 3.9658135064166555
+      }
+    },
+    {
+      "pool": "test_seen_generators",
+      "fraction": 0.2,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.19666077738515902,
+        "seed_standard_deviation": 0.014425067986163954
+      },
+      "precision": {
+        "mean": 0.278275,
+        "seed_standard_deviation": 0.020411471200421992
+      },
+      "captured_error_mass": {
+        "mean": 0.19826595341255338,
+        "seed_standard_deviation": 0.006176308166683587
+      },
+      "common_error_recall": {
+        "mean": 0.19619444444444445,
+        "seed_standard_deviation": 0.018705516297141768
+      },
+      "unselected_mean_error": {
+        "mean": 0.18345266591416134,
+        "seed_standard_deviation": 0.001413261920843131
+      },
+      "selected_missing_atomic_count": {
+        "mean": 33.36,
+        "seed_standard_deviation": 5.200077699497199
+      }
+    }
+  ]
+}

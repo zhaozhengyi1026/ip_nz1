@@ -1,0 +1,272 @@
+{
+  "verification": {
+    "verified_selection_groups": 900,
+    "human_labels_read": false,
+    "freeze_sha256": "102aea0bf79776b6d69ad0425a18ca875a14092f27307d386405ae3d2d1e7666"
+  },
+  "status": "post_reveal_exploratory",
+  "variability": "between-seed; not population confidence intervals",
+  "aggregates": [
+    {
+      "pool": "all",
+      "fraction": 0.05,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.04884967320261438,
+        "seed_standard_deviation": 0.005830126938040546
+      },
+      "precision": {
+        "mean": 0.2874615384615385,
+        "seed_standard_deviation": 0.034308054673853984
+      },
+      "captured_error_mass": {
+        "mean": 0.049764262362460655,
+        "seed_standard_deviation": 0.002592825403284887
+      },
+      "common_error_recall": {
+        "mean": 0.049158512720156554,
+        "seed_standard_deviation": 0.007433797822336622
+      },
+      "unselected_mean_error": {
+        "mean": 0.18466413220747088,
+        "seed_standard_deviation": 0.0005038769161150237
+      },
+      "selected_missing_atomic_count": {
+        "mean": 12.92,
+        "seed_standard_deviation": 3.138808884293724
+      }
+    },
+    {
+      "pool": "all",
+      "fraction": 0.1,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.09928104575163399,
+        "seed_standard_deviation": 0.009242058750198146
+      },
+      "precision": {
+        "mean": 0.2921153846153846,
+        "seed_standard_deviation": 0.02719298055346762
+      },
+      "captured_error_mass": {
+        "mean": 0.0999199565550162,
+        "seed_standard_deviation": 0.004191626936845726
+      },
+      "common_error_recall": {
+        "mean": 0.10076320939334638,
+        "seed_standard_deviation": 0.012802365505172032
+      },
+      "unselected_mean_error": {
+        "mean": 0.1846347395455576,
+        "seed_standard_deviation": 0.0008598345818162319
+      },
+      "selected_missing_atomic_count": {
+        "mean": 25.78,
+        "seed_standard_deviation": 4.554008113628027
+      }
+    },
+    {
+      "pool": "all",
+      "fraction": 0.2,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.19905882352941176,
+        "seed_standard_deviation": 0.011180340369931874
+      },
+      "precision": {
+        "mean": 0.29284615384615387,
+        "seed_standard_deviation": 0.016448000736534393
+      },
+      "captured_error_mass": {
+        "mean": 0.20012234006344287,
+        "seed_standard_deviation": 0.005462137701432415
+      },
+      "common_error_recall": {
+        "mean": 0.20078277886497065,
+        "seed_standard_deviation": 0.014564991168381544
+      },
+      "unselected_mean_error": {
+        "mean": 0.184590087345036,
+        "seed_standard_deviation": 0.0012605133583528168
+      },
+      "selected_missing_atomic_count": {
+        "mean": 51.86,
+        "seed_standard_deviation": 6.4495242953541645
+      }
+    },
+    {
+      "pool": "followup_heldout",
+      "fraction": 0.05,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.04945945945945946,
+        "seed_standard_deviation": 0.03215253688871569
+      },
+      "precision": {
+        "mean": 0.366,
+        "seed_standard_deviation": 0.2379287729764961
+      },
+      "captured_error_mass": {
+        "mean": 0.04917826116618416,
+        "seed_standard_deviation": 0.012088989628552147
+      },
+      "common_error_recall": {
+        "mean": 0.045789473684210526,
+        "seed_standard_deviation": 0.051096705135392245
+      },
+      "unselected_mean_error": {
+        "mean": 0.20957742006914823,
+        "seed_standard_deviation": 0.0026646206687513134
+      },
+      "selected_missing_atomic_count": {
+        "mean": 0.61,
+        "seed_standard_deviation": 0.7091750791795302
+      }
+    },
+    {
+      "pool": "followup_heldout",
+      "fraction": 0.1,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.0972972972972973,
+        "seed_standard_deviation": 0.03992156464194575
+      },
+      "precision": {
+        "mean": 0.36,
+        "seed_standard_deviation": 0.14770978917519928
+      },
+      "captured_error_mass": {
+        "mean": 0.0996738597904425,
+        "seed_standard_deviation": 0.017671865579354958
+      },
+      "common_error_recall": {
+        "mean": 0.08947368421052632,
+        "seed_standard_deviation": 0.060543071438922826
+      },
+      "unselected_mean_error": {
+        "mean": 0.2094721753481379,
+        "seed_standard_deviation": 0.004111581303754829
+      },
+      "selected_missing_atomic_count": {
+        "mean": 1.23,
+        "seed_standard_deviation": 0.9832434473555757
+      }
+    },
+    {
+      "pool": "followup_heldout",
+      "fraction": 0.2,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.2,
+        "seed_standard_deviation": 0.051538518337599586
+      },
+      "precision": {
+        "mean": 0.37,
+        "seed_standard_deviation": 0.09534625892455924
+      },
+      "captured_error_mass": {
+        "mean": 0.2012032604423898,
+        "seed_standard_deviation": 0.020282587997308872
+      },
+      "common_error_recall": {
+        "mean": 0.18842105263157893,
+        "seed_standard_deviation": 0.08200869469272389
+      },
+      "unselected_mean_error": {
+        "mean": 0.20908134688762295,
+        "seed_standard_deviation": 0.005308873467851989
+      },
+      "selected_missing_atomic_count": {
+        "mean": 2.38,
+        "seed_standard_deviation": 1.3910246205403753
+      }
+    },
+    {
+      "pool": "followup_seen",
+      "fraction": 0.05,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.048763736263736264,
+        "seed_standard_deviation": 0.006775937997687153
+      },
+      "precision": {
+        "mean": 0.28400000000000003,
+        "seed_standard_deviation": 0.03946306289852998
+      },
+      "captured_error_mass": {
+        "mean": 0.04957079131990299,
+        "seed_standard_deviation": 0.002719083301435213
+      },
+      "common_error_recall": {
+        "mean": 0.04896341463414634,
+        "seed_standard_deviation": 0.008724736816717904
+      },
+      "unselected_mean_error": {
+        "mean": 0.1837101636458599,
+        "seed_standard_deviation": 0.0005255764803010388
+      },
+      "selected_missing_atomic_count": {
+        "mean": 12.26,
+        "seed_standard_deviation": 3.286396817245909
+      }
+    },
+    {
+      "pool": "followup_seen",
+      "fraction": 0.1,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.09869505494505494,
+        "seed_standard_deviation": 0.00920602988227248
+      },
+      "precision": {
+        "mean": 0.2874,
+        "seed_standard_deviation": 0.026807959017177464
+      },
+      "captured_error_mass": {
+        "mean": 0.09975749455122895,
+        "seed_standard_deviation": 0.0038350716401874996
+      },
+      "common_error_recall": {
+        "mean": 0.09804878048780488,
+        "seed_standard_deviation": 0.012005867731430486
+      },
+      "unselected_mean_error": {
+        "mean": 0.18367667957242284,
+        "seed_standard_deviation": 0.0007824705238072007
+      },
+      "selected_missing_atomic_count": {
+        "mean": 24.01,
+        "seed_standard_deviation": 4.727941871833276
+      }
+    },
+    {
+      "pool": "followup_seen",
+      "fraction": 0.2,
+      "seeds": 100,
+      "recall": {
+        "mean": 0.20038461538461538,
+        "seed_standard_deviation": 0.012780728910312573
+      },
+      "precision": {
+        "mean": 0.29176,
+        "seed_standard_deviation": 0.018608741293415103
+      },
+      "captured_error_mass": {
+        "mean": 0.20046177383033595,
+        "seed_standard_deviation": 0.005935896983602104
+      },
+      "common_error_recall": {
+        "mean": 0.19853658536585367,
+        "seed_standard_deviation": 0.016829861385806236
+      },
+      "unselected_mean_error": {
+        "mean": 0.18352120833648963,
+        "seed_standard_deviation": 0.0013624901866298215
+      },
+      "selected_missing_atomic_count": {
+        "mean": 48.95,
+        "seed_standard_deviation": 5.670007927594978
+      }
+    }
+  ]
+}
