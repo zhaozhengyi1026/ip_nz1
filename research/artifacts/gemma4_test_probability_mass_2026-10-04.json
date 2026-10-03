@@ -1,0 +1,23 @@
+{
+  "model": "google/gemma-4-26B-A4B-it",
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "validation": {
+    "complete_observations": 2600,
+    "minimum_yes_no_mass": 0.9999747574329376,
+    "maximum_yes_no_mass": 1.000000075175194,
+    "numerical_and_format_checks_pass": true,
+    "semantic_accuracy_certified": false,
+    "scoring_mass_threshold_certified": false
+  },
+  "human_labels_read": false,
+  "diagnostic_thresholds_not_selection_rules": true,
+  "counts": {
+    "0.1": 0,
+    "0.5": 0,
+    "0.9": 0
+  },
+  "median_mass": 1.0000000000067744,
+  "scores_modified": false,
+  "rows_excluded": 0,
+  "scores_sha256": "5cba3872c91ac7a0ec69106f326731ef8f1ec7e4d76833b9e525d90cbb3c190c"
+}
