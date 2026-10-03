@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 23:47:03 — 近期模型实验进度与完整提取入口
+
+- 重新核实官方模型卡：Qwen3.8-27B、Gemma-4-26B-A4B-it、FLUX.2-klein-4B、Ming-Image-0.1-Design；这些作为独立扩展实验，历史模型和冻结结果不替换。
+- SSH 正常。Gemma 测试任务 639244 已运行 13:02，完成 1183/2600；FLUX 639269 排队，原因 QOSMaxJobsPerUserLimit。Qwen 的 2600 条结果此前已完成，不重复提交。
+- 新增 run_extraction_robustness_canary.py 和 extraction_robustness_canary.sbatch：固定开发集前 8 个 prompt group、两种完整提取变体、Qwen3.8 固定 revision，关闭思考模式；保留每阶段原始生成、token 数、耗时、加载耗时及失败记录，GPU 致命错误立即停止。
+- 新脚本 py_compile 通过；尚未运行 GPU、尚未做完整单元测试，不将实现视为有效性结果。当前两个作业占满提交额度，暂不重复尝试第三个提交。下一节点是 Gemma 完成后冻结新模型配对选样，再评估；FLUX 自动开始后检查依赖和生成结果。
+
 ## 2026-10-03 23:37:42 — 完整提取稳健性变体实际冻结
 
 - Gemma639244最近169/2600，RUNNING3:12；FLUX仍排队。
