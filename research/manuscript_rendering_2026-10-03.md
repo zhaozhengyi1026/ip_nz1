@@ -1,5 +1,16 @@
 # Offline manuscript preview
 
+## Remaining-page review — 22:13
+
+All21 pages of the first PDF were rendered locally. In addition to the five
+previously inspected pages, pages1/2/3/5/6/7/8/11/12/15/16/17/18/19/20/21
+were actually viewed. No obvious cropped text or figure was observed, but
+Introduction, exclusion sensitivity and Limitations headings appeared alone at
+page ends. The print CSS now applies `break-after: avoid` to headings. The
+existing PDF/hash below predates that CSS revision and requires regeneration;
+the revised pagination has not yet been verified. This visual review is not
+sentence-by-sentence numerical verification or a publication layout standard.
+
 ## PDF reading version — 2026-10-03 22:11
 
 Chrome CDP `Page.printToPDF` generated `Temp/manuscript-reading-20261003.pdf`

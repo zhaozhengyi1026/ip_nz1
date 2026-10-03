@@ -37,5 +37,6 @@ tbody { border-bottom: 1px solid #777; }
 }
 @media print {
   body { max-width: none; padding: 0; font-size: 11pt; }
+  h1, h2, h3 { break-after: avoid; }
   figure, table { break-inside: avoid; }
 }
