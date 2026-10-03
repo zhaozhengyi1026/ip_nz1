@@ -1,5 +1,18 @@
 # 项目任务记录
 
+## 2026-10-03 18:05–18:08 — 完整输出验收、原校准与945组选择冻结
+
+- 补充产物取回77890已exit 0。独立原/派生SHA及逐字段比对确认两个模型各2600 results/failures未改，派生checks由真实测量重构一致；首张repeat差异均0，batch最大差异Qwen1.9386448002478573e-08/Gemma0，仅首两张运行检查，不代表全样本重复性。
+- 原bundle validator针对固定revision/model/2600membership/331+32问题/最终问题SHA全部通过，valid=true、0错误；原FAILED回执保留，不覆盖。原子文件和问题沿用637651原产物。一次本地比对因默认GBK读取Gemma JSON失败，改显式UTF-8后完整比对通过，不改数据。
+- 已生成2600行raw-features及原development冻结映射calibrated-features，均Temp/followup-holistic-checks-637713下；production-cost-summary使用原评分产物计时，补充检查成本单独保留于check receipt，不混入或丢弃。
+- 真实分数冻结945组选择至research/artifacts/fixed_pipeline_followup_selection_freeze.json，未读取人工标签；独立ranker验证全部945组ID通过，原子缺失230行。提交该冻结后才允许标签export及效果分析；当前未揭示标签。
+
+## 2026-10-03 18:02–18:05 — 少量运行检查成功，取回派生产物
+
+- 原补充作业637713先确认Running，45秒后sacct实际COMPLETED 0:0、elapsed1:43（step1:49），写出两个整体派生副本及check-completion-receipt.json。不是原2600评分重跑；原637651FAILED证据保留。
+- rsync会话77890取回至Temp/followup-holistic-checks-637713，当前仍运行，有gemma/qwen文件输出；不能使用尚未传完的文件。回执声明原评分未改、human_labels_read=false，后续需要独立逐条比对和哈希验证，不仅信任声明。
+- 下一步派生副本谱系/原result完全相等检查，通过后重新运行原bundle validator，再生成raw与原development校准特征。原子评分及问题保持637651原产物；尚未读取标签或生成最终效果结论。
+
 ## 2026-10-03 17:56–18:02 — 补齐真实运行检查，不重跑原评分
 
 - 原产物取回会话72277已exit 0；三个评分及最终问题SHA均独立与原远端bundle回执匹配。保留原637651失败目录和评分不变，不删失败证据。
