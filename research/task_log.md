@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-03 23:27 — 新VLM原目标评价入口
+
+- Qwen639243最近1367/2600，RUNNING8:32；Gemma正常排队。
+- 新增evaluate_recent_vlm_test_selections.py，验证冻结原feature SHA/标签身份/9cell预算，调用原端点评价及prompt-group配对bootstrap(2000/6910)，比较原disagreement/discrepancy，主contrast仍固定all10% recall对disagreement。
+- 未执行真实结果评价（两份新scores未齐、selection尚未冻结）；新入口仍需合成端到端及独立bootstrap测试，不把代码实现当显著结果。
+
 ## 2026-10-03 23:25:27 — 随机补充结果独立交付
 
 - Qwen639243最近1109/2600，RUNNING7:12；Gemma仍排队。
