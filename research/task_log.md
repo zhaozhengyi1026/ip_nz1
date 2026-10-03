@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-03 23:30:40 — 完整CPU回归及开发结果总结
+
+- 实际完整unittest 297/297通过，27.400秒；日志中一条passed=false是fail-fast负例测试的预期输出，不是最后套件失败。不宣称无私有inputs的public clone同样297通过。
+- expanded stage源freeze再verify通过，运行中的推理源码未被后处理改动；worktree只有用户原PDF删除，未恢复/提交。
+- Qwen639243最近2065/2600，RUNNING12:10；Gemma排队。新增recent_vlm_development_results总结两模型400图独立校准、pair诊断验证边界及不公平timing配置，不把新模型开发MAE排名当优越性结论。
+
 ## 2026-10-03 23:29:12 — Ming可行环境路线收敛
 
 - Qwen639243最近1770/2600，RUNNING10:37，Gemma正常排队。
