@@ -1,0 +1,87 @@
+{
+  "model": "inclusionAI/Ming-Image-0.1-Design",
+  "revision": "208087ada1486931692c1896f38d4cd16ff3df82",
+  "files": {
+    "transformer/config.json": {
+      "url": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design/resolve/208087ada1486931692c1896f38d4cd16ff3df82/transformer/config.json",
+      "sha256": "9a64223dd9858f5a1120f4593534173b57741bb8ec4bac53f1636058c820abcd",
+      "bytes": 589,
+      "config": {
+        "_class_name": "DiffusionTransformer",
+        "_diffusers_version": "0.36.0",
+        "_name_or_path": "",
+        "all_f_patch_size": [
+          1
+        ],
+        "all_patch_size": [
+          2
+        ],
+        "axes_dims": [
+          32,
+          48,
+          48
+        ],
+        "axes_lens": [
+          20480,
+          512,
+          512
+        ],
+        "cap_feat_dim": 2560,
+        "dim": 3840,
+        "in_channels": 16,
+        "n_heads": 30,
+        "n_kv_heads": 30,
+        "n_layers": 30,
+        "n_refiner_layers": 2,
+        "norm_eps": 1e-05,
+        "qk_norm": true,
+        "rope_theta": 256.0,
+        "siglip_feat_dim": null,
+        "t_scale": 1000.0,
+        "alignment_padding_mode": "zero_masked",
+        "multi_frame_output": false
+      }
+    },
+    "vae/config.json": {
+      "url": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design/resolve/208087ada1486931692c1896f38d4cd16ff3df82/vae/config.json",
+      "sha256": "8db67ee46bb5810ed819d698a8acfc95936d157fe68b66c9ed16b2d5ea04413e",
+      "bytes": 411,
+      "config": {
+        "_class_name": "AutoencoderKLQwenImage",
+        "_diffusers_version": "0.36.0.dev0",
+        "attn_scales": [],
+        "base_dim": 96,
+        "dim_mult": [
+          1,
+          2,
+          4,
+          4
+        ],
+        "dropout": 0.0,
+        "input_channels": 4,
+        "latents_mean": null,
+        "latents_std": null,
+        "scaling_factor": 8.0064,
+        "shift_factor": 0.0,
+        "num_res_blocks": 2,
+        "temperal_downsample": [
+          false,
+          true,
+          true
+        ],
+        "z_dim": 16
+      }
+    }
+  },
+  "capability": {
+    "inference_profile": "generation_edit",
+    "task": "text-to-image",
+    "alignment_padding_mode": "zero_masked",
+    "multi_frame_output": false,
+    "vae_input_channels": 4,
+    "vae_sample_mode": "argmax"
+  },
+  "weights_downloaded": false,
+  "custom_model_code_executed": false,
+  "runtime_compatibility_certified": false
+}

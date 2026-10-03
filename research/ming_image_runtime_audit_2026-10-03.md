@@ -68,3 +68,23 @@ attention is now the preferred first import canary. Omitting optional TE is a
 declared departure from the supplied full requirements, not a claim to reproduce
 the authors' entire validated training stack. Record native fallback usage and
 compare numerical outputs if an optimized backend is later introduced.
+
+## Concrete preflight observations (23:55)
+
+SuperPOD exposes `/usr/bin/python3.10` (3.10.12), pip22.0.2 and the venv
+module. Environment creation and package installation have not yet been done.
+The pinned vision source implements the native RMSNorm fallback: normalization
+uses float32 variance, then casts the weighted result back to input dtype.
+Both eager and SDPA vision attention implementations exist, but the CLI notes
+that the Bailing LLM supports eager or flash attention, not SDPA. Use eager
+for the first complete-model import/generation check.
+
+Important: `--validate-only` first calls `resolve_model_directory`, whose Hub
+branch downloads an unrestricted snapshot. Thus it is not a lightweight remote
+metadata probe. The new project probe retrieves only two pinned config files
+(1000 bytes total), without executing custom code or downloading weights.
+Their declared capability supports single-frame text-to-image; the missing
+legacy root profile (404) is permitted when component capabilities are present.
+This is metadata compatibility, not a successful runtime or VRAM test.
+
+Receipt: `artifacts/ming_checkpoint_metadata_2026-10-03.json`.

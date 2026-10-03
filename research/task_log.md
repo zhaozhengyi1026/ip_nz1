@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-03 23:55:43 — Ming 轻量配置实测与 Python 路径
+
+- 本节点 SSH 正常，Gemma639244 RUNNING20:18、1928/2600，FLUX639269仍排队。上一节点完成结果检查器实现及验证，属于实质进展。
+- 集群只读核实 /usr/bin/python3.10=3.10.12、pip22.0.2、venv模块可用；尚未安装独立依赖或运行 Ming 模型。
+- 阅读官方固定 revision 视觉代码，确认 native RMSNorm 实际实现和 eager/SDPA vision 路径；完整 Bailing LLM 不支持 SDPA，首轮采用 eager。发现官方 validate-only 的远程模型参数仍会 snapshot_download 全权重，避免把它当小型预检。
+- 新增 probe_ming_checkpoint_metadata，实际只取固定 checkpoint 的 transformer/vae 两个 JSON 共1000 bytes，确认 zero_masked、单帧、4-channel VAE，可用于 text-to-image；没有运行自定义模型代码或下载权重。公开配置/哈希回执已生成。
+- 3项 CPU 测试通过，检查缺失/错误能力字段和 VAE 冲突；metadata 通过不代表 runtime/显存/图像质量通过。下一步仍需独立 Python3.10 环境与 import canary。
+
 ## 2026-10-03 23:52:28 — 完整提取输出检查与失败计数
 
 - SSH 核实 Gemma639244 RUNNING17:22、1628/2600，FLUX639269仍排队；上一节点为真实实现、测试和同步进展，并非只重述计划。
