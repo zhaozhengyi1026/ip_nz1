@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 23:14 — 两个最新VLM完整开发对照
+
+- Gemma4 639202 COMPLETED8:25，400条完整且通过数值/格式检查；取回D盘Temp，开发校准选isotonic。raw RMSE0.430563/MAE0.369904，五折OOF RMSE0.210319/MAE0.172618。
+- 独立SciPy/sklearn重算Gemma identity/isotonic/logistic六项指标全部通过，与Qwen均有独立验证，不宣称test泛化。
+- 新compare_expanded_vlm_development.py实际计算400图：raw对人工Spearman Qwen0.521345/Gemma0.531630，两model raw相关0.839508，二元答案一致83%，raw平均绝对差0.210488。输出仅聚合到Temp，不输出ID或标签；尚需该比较入口测试与独立rank复核。
+- 两套最新模型已完成开发评分，下一阶段固定新校准/选样协议再做测试池新模型评分，保持原audited target，不凭这400行选择有利test结论。
+
 ## 2026-10-03 23:12 — 随机基线完整逐种子及聚合核对
 
 - 扩展verify_uniform_random_metrics检查selected atomic_failure flag数及每池/预算100种子均值、样本标准差；原/follow-up各5400 seed指标+108聚合值全部通过，共10800+216。
