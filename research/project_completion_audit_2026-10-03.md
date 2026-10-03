@@ -1,0 +1,41 @@
+# Current full-scope delivery audit — 2026-10-03
+
+This audit retains the scope of `plan.md` and the persistent project objective. It does not reinterpret tests passing, a negative result, or a finished follow-up as proof that every original requirement is met. The full requirement matrix is `plan_delivery_matrix_2026-10-02.md`, refreshed below and on2026-10-03. Historical audits are not overwritten.
+
+## Authoritative current execution
+
+SuperPOD queue is empty at this audit. Question632265 is Completed0:0 (1:20:33); visual637651 is Failed1:0 (37:05) **after** all three2600-result artifacts were saved; recovery637713 is Completed0:0 (1:43). The failure was missing optional repeat/batch records required by the bundle gate, not interrupted visual scoring. New measured checks preserved all original results/timings; the original invalid receipt remains evidence. No job is still being waited on, and no duplicate whole-dataset scoring was submitted.
+
+## Delivered and verified work
+
+| Plan area | Inspected evidence | What it establishes |
+|---|---|---|
+| Problem/definitions (§§1,3) | formal protocol, fixed q=(s1+s2)/2,δ0.25/τ0.10, evaluator scripts | Fixed-budget error discovery, not a new T2I metric or unbiased ranking estimator |
+| Literature (§2) | dated direct-neighbor methods/related-work reports,22 cited references | Bounded methods comparison; not exhaustive novelty proof; submission-time refresh remains conditional on actual submission |
+| Data/reference audit (§4.1) | actual32717-row/20-generator audit; overall-label joins; exact-image and prompt-similarity audits | Existing multi-rater overall references, known provenance/redistribution/exposure limitations, no fabricated gold labels |
+| Development/test/holdout (§4.2) |400development/2600formal manifests,600Dreamina generator holdout; original freeze/reveal receipts | Counts, group-ID and generator separation verified; **not** complete near-prompt isolation |
+| Budget/review (§4.3) |5/10/20% pooled analyses,400development labels separately,64review summary | Offline aggregate-label budget, single-reviewer exploratory cases; not real-world labour savings or representative error taxonomy |
+| Frozen models/atomic signal (§5.1) | pinned Qwen/Gemma revisions, original templates, question membership/probability and bundle gates | Actual model inference and explicit missingness, not semantic perfection or clean zero-shot exposure |
+| Required acquisition (§5.2) | five deterministic methods,100random seeds, development candidate decision and exploratory oracle | Strong component comparisons; entropy candidate did not pass its gate; low score is not renamed uncertainty. Learned predictors remain optional |
+| Costs/ablations (§5.3,E3) | original cost tables; extra holistic resource/template controls, backend/maps/wrapper/wording supplements | Approximate measured resource controls and post-reveal robustness; not prereveal exact equal-compute superiority; full claim extraction robustness untested |
+| E1/E2/E4 and statistics (§6) | formal full/heldout/threshold metrics, paired bootstrap,93complexity/rater slices,64cases | Error events/recall/precision/mass/common error/residual error and bounded generator evidence; pointwise intervals, no arbitrary-generator claim |
+| Independent follow-up | sample/source/protocol/selection freezes,2600-image input gates, unchanged calibration,945ID verification,8505metrics/18paired intervals | Metadata-unused lexical-component follow-up; post-original-reveal, no new unseen-label benchmark, no original split repair |
+| Draft/package (§§8,9) | manuscriptv3, README/runbook, named features/aggregate/cost/check artifacts, script/test sources | Current research draft and reproducible arithmetic package, with private data prerequisites explicitly retained |
+
+The formal combined rule does not beat discrepancy alone. The independent follow-up's primary10% contrast is−0.1307pp recall [−2.5886,2.1714] and+0.1179pp mass fraction [−1.7997,2.0740]. This supports reporting a bounded negative result, not forcing more experiments until positive or interpreting crossing-zero intervals as equivalence.
+
+## Verification evidence and its limits
+
+Local224tests pass. Clean GitHub d8f53af public checkout221pass/3private skips; full freeze/independent945ID gates pass on committed artifacts. A separately declared private-label arithmetic verifier matches8505rows/127575metric values and18comparisons/378bootstrap values. Four published PNGs rebuild byte-identically.58original primary numeric values,23follow-up result/cost snippets and22citation IDs are checked. These checks do not cover every numerical statement in the manuscript, all figures' visual semantics, or independent GPU replay. See `followup_reproducibility_audit_2026-10-03.md` for commands and failures repaired.
+
+## Requirements not proved complete
+
+1. **Original exact/near prompt isolation (§4.2) is contradicted.** Ten similar cross-split pairs involve nine test groups; one is whitespace/case-equivalent. Original group-ID disjointness was insufficient. Retrospective exclusions and the fixed lexical follow-up improve evidence but do not rewrite original calibration exposure, restore prereveal isolation, or certify semantic separation. A new independently isolated study would be a materially different experimental scope; it must not be claimed already done.
+2. **Exact matched-compute confirmatory benefit is not established.** Required resource controls were conducted, but are approximate/post-reveal. Historical atomic generated-token counts and full failed-generation timings cannot be reconstructed honestly from existing saved output. Additional jobs cannot recover past unrecorded measurements. No exact-cost or billing-superiority claim is made.
+3. **Complete numerical/rendering audit is not yet proved.** Existing automated checks have explicit section-level scope. Remaining unautomated manuscript/report numeric statements and artifact availability need a coverage inventory, not an assertion that58+23checks cover the whole document.
+4. Perceptual image duplicates and full semantic claim extraction robustness remain unverified; exact byte/RGB equality audits and structural schema checks must not be expanded into these claims.
+5. Submission-specific formatting, target venue choice and submission-time search are conditional future work, not actions authorized by an ordinary research/draft task. No paper was submitted or venue selected on the user's behalf.
+
+## Next safe work
+
+Complete the numerical/artifact coverage inventory and preserve checked versus unchecked boundaries. Synchronize the final research documentation to the remote workspace and inspect receipts. Do not start a new dataset/model/annotation study merely to remove these limitations; if a genuinely new confirmatory study is needed, report the missing authority/resources and obtain user direction. The persistent goal remains active; this audit does not mark full original-scope completion.

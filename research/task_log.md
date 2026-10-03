@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 18:27 — 当前全scope交付审计与无遗留GPU确认
+
+- 实际SSH squeue为空；sacct确认632265 Completed0:0/1:20:33，637651 Failed1:0/37:05，637713 Completed0:0/1:43。原评分门禁失败与恢复成功分开保存，不把失败作业报为Completed。
+- 新增project_completion_audit_2026-10-03.md，按plan定义/查新/数据/预算/模型/方法/成本/E1–E4/统计/交付逐项映射证据，保留原近文本隔离“未达成”、成本记录不可恢复与确认性边界，以及全数字/render未完全验证。
+- delivery matrix更新当前221public pass/3private skips、224local pass、clean-source private8505行/18interval复核和四图/58+23片段限定范围。未将工程或负面结果作为原scope全完成证明。
+- 下一项安全工作是数字与artifact覆盖inventory及文档远端同步，无需新GPU；新的独立确认实验不得仅为消除限制自行扩展。目标保持active。
+
 ## 2026-10-03 — 最新回归与干净源码私有数值复核
 
 - 本地224/224tests通过（19.911s），干净GitHub d8f53af checkout运行224tests：221通过/3private skips（13.951s）。未在public tests中补入隐藏数据以掩盖跳过。

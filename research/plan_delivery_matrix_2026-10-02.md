@@ -40,7 +40,7 @@ the design/results separately, not as a repair of the original split.
 | E4 generator transfer |600heldout formal rows and corresponding supplement pools | No arbitrary-generator guarantee; external dataset optional |
 | §6.1 paired prompt bootstrap and threshold sensitivity |2000replicates seed6910; formal threshold grid; independent new162intervals | Unadjusted exploratory intervals labelled; crossing zero not equivalence |
 | §7 continue/stop gate and negative outcomes | Development decision, formal combined negative result, strong-component comparisons | No forced positive result; narrowing claims does not repair split |
-| §8 manuscript/reproducible package | manuscript_v0.md, README, tables/figures, clean clone4977162 |183public pass/3private skips; not GPU or private-input reproduction |
+| §8 manuscript/reproducible package | manuscriptv3, README/runbook; followup_reproducibility_audit_2026-10-03.md; clean checkoutd8f53af |221public pass/3private skips;224local pass; separate private8505-row/18-interval arithmetic check; not GPU reproduction |
 | §9 manifests/configs/features/cost/cases | Named artifact families above and formal/report figures | Delivered with explicit data/private-input prerequisites |
 
 ## Remaining work, not silently waived
@@ -53,8 +53,10 @@ the design/results separately, not as a repair of the original split.
    resource equivalence or dollar/billing superiority.
 3. Exact-image audit is complete and integrated; do not extend that evidence to
    perceptual image similarity or semantic prompt isolation.
-4. Finish final manuscript-number/figure consistency inspection, keeping public
-   tests distinct from independent private-input verification.
+4. Four published PNGs rebuild byte-identically;58original and23followup numerical
+   snippets pass checks. These do not cover all manuscript/report numbers or all
+   visual semantics. Complete a coverage inventory, keeping public tests distinct
+   from the separately verified private-input arithmetic.
 5. Venue conversion requires a target only if submission formatting is requested;
    no venue is invented. Current repository draft is not submission-ready.
 
