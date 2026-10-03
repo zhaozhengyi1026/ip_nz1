@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-03 22:23 — 用户授权扩大GPU研究与资源核实
+
+- 用户明确鼓励使用160小时GPU额度、多跑全面实验，更新此前不新增实验的决策；新增研究独立post-reveal记录，不覆盖负面结果或原协议缺陷。
+- SSH正常、squeue空；squota -A显示10月1–3用5.41/160 GPU-hour；savail原不带-p报参数错误，按实际工具要求savail -p normal成功并显示多节点空闲。
+- 缓存目录发现Qwen3-VL8B/Qwen2-VL7B/Gemma3-12B，原env可执行；共享scratch显示75GB/5TB，不误报为个人存储额度或缓存完全可用。未读取凭据。
+- 核对官方quick-start当前页面：batch compute、小规模先行、GPU自动内存，保持规则遵守。新增expanded_gpu_research_plan_2026-10-03.md：约20GPU-hour初阶段，完整提取稳健性、实测资源对照及可行独立家族后端；CPU随机补充并行。
+- 此时尚未提交新GPU作业，下一步冻结开发canary变体/源并跑小批量验证，不能把资源检查当成实验已运行。
+
 ## 2026-10-03 22:21 — 整池均匀随机补充选样冻结
 
 - 新增单独post-reveal协议与只读公开manifest的freeze_uniform_random_supplement.py，固定6910–7009种子、3预算、3池，整池sample(sorted IDs,B)，不分缺失层。
