@@ -1,5 +1,24 @@
 # Offline manuscript preview
 
+## PDF reading version — 2026-10-03 22:11
+
+Chrome CDP `Page.printToPDF` generated `Temp/manuscript-reading-20261003.pdf`
+from the fully loaded wider HTML: A4 portrait,0.6-inch margins, backgrounds
+enabled, no venue template or submission. The21-page PDF contains all four
+embedded images. A PyMuPDF audit found no text blocks extending beyond page
+boundaries and extracted the displayed primary values0.1544/0.1320 and follow-up
+13.33/13.46. An initial diagnostic incorrectly searched for0.1333 rather than
+the manuscript's percent display13.33; that false mismatch was corrected in
+the audit, not by changing manuscript results.
+
+Actual PDF raster inspection included pages4/9/10/13/14, covering formulas,
+the generator chart, primary table/budget chart and resource figure. No obvious
+clipping was observed in these pages; this is not all-page pagination or
+numerical certification. Evidence: `Temp/manuscript-pdf-review-20261003-checked/`.
+PDF SHA-256:
+`7f3defca4d87b7c38ab291d811d1d356b02d72cbce6e0a1be8838d9be6ccedfe`.
+The PDF remains ignored and must be regenerated after manuscript changes.
+
 Observed2026-10-03 22:01 with locally installed Pandoc3.10.1. This is a reading
 preview, not a venue-formatted submission or a completed visual-layout audit.
 

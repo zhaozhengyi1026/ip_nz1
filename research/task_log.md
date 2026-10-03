@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 22:11 — PDF阅读稿生成与页面核验
+
+- 在实际loaded Chrome中printToPDF生成21页A4阅读稿，0.6inch margins；Temp/manuscript-reading-20261003.pdf约984KB，4图保留。
+- PyMuPDF全页文本bbox检查无越出页面边界，关键数值0.1544/0.1320/13.33/13.46可提取。初始诊断误搜0.1333而非正文百分数13.33导致false，修正诊断后通过，未改正文结果；一次终端GBK输出异常不影响PDF，用UTF-8重新检查。
+- 实际查看PDF4/9/10/13/14页的公式、生成器图、主表/预算图、成本图，无这些页面明显截断。不是全部页视觉审核、投稿模板或全部数字证书；证据Temp/manuscript-pdf-review-20261003-checked，PDF SHA=7f3defca...6ccedfe。
+- 更新渲染说明并保留PDF ignored，未提交或对外投稿论文。下一步可继续检查余页与阅读交付。
+
 ## 2026-10-03 22:08 — 宽图阅读预览与实际回看
 
 - 新增manuscript_preview.css：60rem图区域/46rem正文，重建离线HTML；1400视口实际body1024px，1h1/31MathML/4已decode原图，未改论文内容或图像。
