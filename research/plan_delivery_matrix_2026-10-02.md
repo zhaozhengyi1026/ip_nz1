@@ -19,7 +19,7 @@ the design/results separately, not as a repair of the original split.
 | §3 development-only mappings, frozen target | development calibration protocol/receipt; test application receipt; reworded map verifiers | Formal mappings fixed before reveal; supplements post-reveal |
 | §4.1 actual data and independent overall references | evalmuse_audit.json:32717rows/20generators; raw overall-score joins and93 slices | Existing multi-rater overall labels, not labels created by this project |
 | §4.1 licensing and model training overlap | task log data-card/repository/model-card inspection; manuscript limitations | Image redistribution not established; model exposure unknown, no clean zero-shot claim |
-| §4.1 missingness and duplicate images | Generation/atomic failures retained; cross_split_image_duplicate_audit.json, actual400+2600images | Zero byte-identical and zero decoded-RGB-identical groups; perceptual duplication remains unverified |
+| §4.1 missingness and duplicate images | Generation/atomic failures retained; exact duplicate audit and cross_split_image_dhash_screen_2026-10-03.json, actual400+2600images | Zero byte/RGB duplicates; fixed dHash≤4 screening found2 related-composition candidates in1040000pairs. Agent inspection is not confirmed duplicate adjudication or broad visual independence |
 | §4.2 development300–500, formal2000–4000 | Replacement400; test2600,2000unique test groups | Counts verified |
 | §4.2 exact/near prompt isolation | cross_split_prompt_similarity_audit.json:10pairs/9testgroups/1equivalent pair | **Not achieved**; group-ID disjointness does not satisfy full requirement |
 | Separate fixed-pipeline follow-up, not original gap repair | protocol/sample/selection freezes; followup_results_2026-10-03.md;8505 metrics/18 bootstrap comparisons independently verified | Completed numerical follow-up;258 missing atomic scores retained, original calibration unchanged; no combined superiority established; lexical grouping is not semantic certification |
@@ -51,8 +51,9 @@ the design/results separately, not as a repair of the original split.
 2. Historical atomic generated-token counts and full failed-generation timing
    cannot be fabricated. Cost evidence supports approximate controls, not exact
    resource equivalence or dollar/billing superiority.
-3. Exact-image audit is complete and integrated; do not extend that evidence to
-   perceptual image similarity or semantic prompt isolation.
+3. Exact-image audit and one fixed dHash candidate screen are complete and integrated;
+   two related compositions are disclosed. Neither certifies absence of perceptual
+   overlap, crop/rotation matches or semantic prompt isolation.
 4. Four published PNGs rebuild byte-identically;58original and23followup numerical
    snippets pass checks. These do not cover all manuscript/report numbers or all
    visual semantics. Complete a coverage inventory, keeping public tests distinct
