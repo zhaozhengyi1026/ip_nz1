@@ -14,3 +14,4 @@ research/artifacts/evalmuse_experiment_manifest_3000.csv -text
 research/artifacts/evalmuse_replacement_development_400_manifest.csv -text
 research/artifacts/evalmuse_pilot_400_manifest.csv -text
 research/artifacts/evalmuse_smoke_manifest_10.csv -text
+research/artifacts/unused_prompt_candidate_inventory.json -text
