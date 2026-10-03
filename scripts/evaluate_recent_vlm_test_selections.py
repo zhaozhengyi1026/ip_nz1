@@ -7,6 +7,26 @@ from evaluate_audit_selection import evaluate, read_unique
 from bootstrap_audit_difference import bootstrap_differences
 
 
+def validate_selection_grid(selection, manifest):
+    expected = {(pool, fraction) for pool in ('all', 'test_seen_generators', 'test_heldout_generator')
+                for fraction in (.05, .10, .20)}
+    if selection.get('human_labels_read') is not False:
+        raise ValueError('invalid label-free receipt')
+    cells = selection['selections']
+    observed = [(c['pool'], c['fraction']) for c in cells]
+    if len(observed) != 9 or set(observed) != expected:
+        raise ValueError('selection grid mismatch')
+    for cell in cells:
+        members = {k for k,row in manifest.items() if cell['pool'] == 'all'
+                   or row['experiment_pool'] == cell['pool']}
+        selected = cell['sample_ids']
+        budget = int(len(members)*cell['fraction']+.5)
+        if len(selected) != len(set(selected)) or len(selected) != budget or cell['budget'] != budget:
+            raise ValueError('selection budget/duplicate mismatch')
+        if not set(selected) <= members:
+            raise ValueError('selection outside pool')
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--selections', type=Path, required=True)
@@ -23,6 +43,7 @@ def main():
         raise ValueError('original feature hash mismatch')
     features = read_unique(features_path)
     manifest = read_unique(root/'evalmuse_test_2600_manifest.csv')
+    validate_selection_grid(selection, manifest)
     labels = read_unique(root/'evalmuse_test_2600_hidden_labels.csv')
     if len(features) != 2600 or set(features) != set(manifest) or set(features) != set(labels):
         raise ValueError('original evaluation identity mismatch')
