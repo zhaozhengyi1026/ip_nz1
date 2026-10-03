@@ -5,6 +5,16 @@ experiment manifests, tests, and SuperPOD launch files for studying whether a
 small human review budget can defend text-to-image evaluation against evaluator
 errors and generator distribution shift.
 
+## Current research handoff
+
+Start with the [Chinese research handoff](research/research_handoff_2026-10-03.md)
+and [working manuscript](research/manuscript_v0.md). The original formal study
+and fixed-pipeline follow-up are analyzed; neither establishes an incremental
+combined-selector benefit over discrepancy alone. This is not equivalence,
+an exact matched-compute advantage, or completion of every original requirement.
+Unresolved requirements remain in the
+[full-scope audit](research/project_completion_audit_2026-10-03.md).
+
 ## Repository layout
 
 - `plan.md`: current research plan.
@@ -52,6 +62,16 @@ read private human labels or declare the project complete. It covers public
 sample reconstruction, scoped manuscript-number checks and citation numbering.
 Full tests and figure rebuilds remain separate commands; passing these gates
 does not certify every manuscript number, semantic isolation or model inference.
+
+The additional follow-up method-count check is currently a separate command
+(not included in the unified twelve-gate runner):
+
+```powershell
+& Temp/analysis-venv/Scripts/python.exe scripts/check_followup_design_counts.py
+```
+
+It checks three prose snippets and sampling-receipt count arithmetic, not raw
+sampling reconstruction or every number in the methods section.
 
 ```bash
 mkdir -p Temp
