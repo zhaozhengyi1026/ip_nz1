@@ -10,13 +10,22 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--model-family', choices=('gemma4', 'qwen38'), default='gemma4')
     args = parser.parse_args()
     import torch
     import transformers
     from PIL import Image
-    from transformers import AutoProcessor, Gemma4ForConditionalGeneration
-    model_id = 'google/gemma-4-26B-A4B-it'
-    revision = '4d7ae4984b7db7de8f8457170b3f1a419ee76d52'
+    from transformers import AutoProcessor, Gemma4ForConditionalGeneration, Qwen3_5ForConditionalGeneration
+    if args.model_family == 'gemma4':
+        model_id = 'google/gemma-4-26B-A4B-it'
+        revision = '4d7ae4984b7db7de8f8457170b3f1a419ee76d52'
+        model_class = Gemma4ForConditionalGeneration
+        backend = {'experts_implementation': 'eager'}
+    else:
+        model_id = 'Qwen/Qwen3.8-27B'
+        revision = '1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0'
+        model_class = Qwen3_5ForConditionalGeneration
+        backend = {}
     manifest = Path('research/artifacts/evalmuse_replacement_development_400_manifest.csv')
     with manifest.open(encoding='utf-8-sig', newline='') as handle:
         rows = sorted((r for r in csv.DictReader(handle) if r['split'] == 'replacement_development'),
@@ -45,9 +54,9 @@ def main():
     torch.manual_seed(6910)
     started = time.perf_counter()
     processor = AutoProcessor.from_pretrained(model_id, revision=revision)
-    model = Gemma4ForConditionalGeneration.from_pretrained(
+    model = model_class.from_pretrained(
         model_id, revision=revision, dtype=torch.bfloat16, device_map='cuda:0',
-        experts_implementation='eager').eval()
+        **backend).eval()
     torch.cuda.synchronize()
     load_seconds = time.perf_counter() - started
     variants = {s: processor.tokenizer.encode(s, add_special_tokens=False)

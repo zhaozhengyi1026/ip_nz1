@@ -38,3 +38,12 @@ class CanaryOutputTests(unittest.TestCase):
         receipt, rows = self.fixture()
         rows[0]['answer'] = '<think>Let me inspect'
         with self.assertRaises(ValueError): checker.validate(receipt, rows)
+
+    def test_float_roundoff_not_clipped(self):
+        receipt, rows = self.fixture()
+        rows[0].update(yes_probability=1., no_probability=3e-11,
+                       yes_no_mass=1.00000000003, normalized_yes=1/1.00000000003)
+        self.assertTrue(checker.validate(receipt, rows)['numerical_and_format_checks_pass'])
+        self.assertGreater(rows[0]['yes_no_mass'], 1.)
+        rows[0]['yes_no_mass'] = 1.01
+        with self.assertRaises(ValueError): checker.validate(receipt, rows)

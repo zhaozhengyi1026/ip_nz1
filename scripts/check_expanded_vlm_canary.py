@@ -17,7 +17,7 @@ def validate(receipt, rows):
     for row in rows:
         yes, no, mass, normalized = [row[k] for k in
             ('yes_probability', 'no_probability', 'yes_no_mass', 'normalized_yes')]
-        if not all(math.isfinite(v) and 0 <= v <= 1 for v in (yes, no, mass, normalized)):
+        if not all(math.isfinite(v) and 0 <= v <= 1 + 1e-6 for v in (yes, no, mass, normalized)):
             raise ValueError('invalid probability')
         if mass <= 0 or not math.isclose(mass, yes + no, rel_tol=1e-6, abs_tol=1e-8):
             raise ValueError('binary mass mismatch')
