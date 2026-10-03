@@ -1,0 +1,782 @@
+{
+  "analysis_status": "post_original_reveal_fixed_pipeline_followup",
+  "selection_freeze_sha256": "d6fe13149af223838a061a0e71a414133e32f1b31948cc9d9bd5c8280190dc0d",
+  "label_sha256": "e04bcb92627ad73ebe1d07ece06ca81f12c27bf3e325137897a6b6cc52af4fff",
+  "comparisons": [
+    {
+      "pool": "all",
+      "fraction": 0.05,
+      "method_a": "combined",
+      "method_b": "discrepancy",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 362,
+      "pool_size": 2600,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.07712418300653595,
+          "method_b": 0.07581699346405228,
+          "difference_a_minus_b": 0.0013071895424836694,
+          "ci95_low": -0.020250127129417744,
+          "ci95_high": 0.02236915782539352,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.45384615384615384,
+          "method_b": 0.4461538461538462,
+          "difference_a_minus_b": 0.007692307692307665,
+          "ci95_low": -0.07391877816575639,
+          "ci95_high": 0.09771858697705499,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.06388629543290145,
+          "method_b": 0.06005747350032462,
+          "difference_a_minus_b": 0.0038288219325768244,
+          "ci95_low": -0.011377396364862603,
+          "ci95_high": 0.019281457807764336,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 363,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "all",
+      "fraction": 0.05,
+      "method_a": "discrepancy",
+      "method_b": "disagreement",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 362,
+      "pool_size": 2600,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.07581699346405228,
+          "method_b": 0.05359477124183006,
+          "difference_a_minus_b": 0.02222222222222222,
+          "ci95_low": -0.010783868510488685,
+          "ci95_high": 0.05905386406028252,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.4461538461538462,
+          "method_b": 0.3153846153846154,
+          "difference_a_minus_b": 0.1307692307692308,
+          "ci95_low": 0.005253260363297641,
+          "ci95_high": 0.26513545543150807,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.06005747350032462,
+          "method_b": 0.05101647050657786,
+          "difference_a_minus_b": 0.009041002993746765,
+          "ci95_low": -0.014964011447570078,
+          "ci95_high": 0.03447689262193595,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 363,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "all",
+      "fraction": 0.1,
+      "method_a": "combined",
+      "method_b": "discrepancy",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 362,
+      "pool_size": 2600,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.13333333333333333,
+          "method_b": 0.134640522875817,
+          "difference_a_minus_b": -0.0013071895424836555,
+          "ci95_low": -0.025886088012311,
+          "ci95_high": 0.02171367288158784,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.3923076923076923,
+          "method_b": 0.39615384615384613,
+          "difference_a_minus_b": -0.0038461538461538325,
+          "ci95_low": -0.05990498198050427,
+          "ci95_high": 0.04845415725962072,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.11666117528039328,
+          "method_b": 0.1154817112644389,
+          "difference_a_minus_b": 0.0011794640159543818,
+          "ci95_low": -0.017996976152974065,
+          "ci95_high": 0.020740426322013755,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 363,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "all",
+      "fraction": 0.1,
+      "method_a": "discrepancy",
+      "method_b": "disagreement",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 362,
+      "pool_size": 2600,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.134640522875817,
+          "method_b": 0.10457516339869281,
+          "difference_a_minus_b": 0.030065359477124173,
+          "ci95_low": -0.010600667606790317,
+          "ci95_high": 0.07422800944216176,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.39615384615384613,
+          "method_b": 0.3076923076923077,
+          "difference_a_minus_b": 0.08846153846153842,
+          "ci95_low": 0.00856788817585288,
+          "ci95_high": 0.17589160619940442,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.1154817112644389,
+          "method_b": 0.10265118361942624,
+          "difference_a_minus_b": 0.012830527645012663,
+          "ci95_low": -0.018246713430719916,
+          "ci95_high": 0.04527027362290568,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 363,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "all",
+      "fraction": 0.2,
+      "method_a": "combined",
+      "method_b": "discrepancy",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 362,
+      "pool_size": 2600,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.23921568627450981,
+          "method_b": 0.22745098039215686,
+          "difference_a_minus_b": 0.011764705882352955,
+          "ci95_low": -0.006766835451202952,
+          "ci95_high": 0.02999303178734651,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.35192307692307695,
+          "method_b": 0.3346153846153846,
+          "difference_a_minus_b": 0.017307692307692357,
+          "ci95_low": -0.0058031758975955324,
+          "ci95_high": 0.042615677195887144,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.22249834345987596,
+          "method_b": 0.21459333789118787,
+          "difference_a_minus_b": 0.00790500556868809,
+          "ci95_low": -0.004999279490763879,
+          "ci95_high": 0.020564511513937105,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 363,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "all",
+      "fraction": 0.2,
+      "method_a": "discrepancy",
+      "method_b": "disagreement",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 362,
+      "pool_size": 2600,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.22745098039215686,
+          "method_b": 0.20915032679738563,
+          "difference_a_minus_b": 0.018300653594771232,
+          "ci95_low": -0.03305812453539726,
+          "ci95_high": 0.0753318023439974,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.3346153846153846,
+          "method_b": 0.3076923076923077,
+          "difference_a_minus_b": 0.026923076923076883,
+          "ci95_low": -0.025318589367341306,
+          "ci95_high": 0.0841190033588923,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.21459333789118787,
+          "method_b": 0.20359048983165925,
+          "difference_a_minus_b": 0.011002848059528614,
+          "ci95_low": -0.0278622840808064,
+          "ci95_high": 0.053270610541716286,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 363,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "followup_seen",
+      "fraction": 0.05,
+      "method_a": "combined",
+      "method_b": "discrepancy",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 362,
+      "pool_size": 2500,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.07417582417582418,
+          "method_b": 0.07417582417582418,
+          "difference_a_minus_b": 0.0,
+          "ci95_low": -0.02199753187070815,
+          "ci95_high": 0.021015108170927915,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.432,
+          "method_b": 0.432,
+          "difference_a_minus_b": 0.0,
+          "ci95_low": -0.08194259161523608,
+          "ci95_high": 0.09014074536500111,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.06190800489657089,
+          "method_b": 0.059585246540974836,
+          "difference_a_minus_b": 0.0023227583555960538,
+          "ci95_low": -0.013484098437931524,
+          "ci95_high": 0.01784727570491251,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 363,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "followup_seen",
+      "fraction": 0.05,
+      "method_a": "discrepancy",
+      "method_b": "disagreement",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 362,
+      "pool_size": 2500,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.07417582417582418,
+          "method_b": 0.04807692307692308,
+          "difference_a_minus_b": 0.026098901098901096,
+          "ci95_low": -0.008254811920628343,
+          "ci95_high": 0.06452294411631074,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.432,
+          "method_b": 0.28,
+          "difference_a_minus_b": 0.15199999999999997,
+          "ci95_low": 0.02196581251296922,
+          "ci95_high": 0.2887342527714079,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.059585246540974836,
+          "method_b": 0.04872478692814888,
+          "difference_a_minus_b": 0.010860459612825953,
+          "ci95_low": -0.013575007729816154,
+          "ci95_high": 0.03737230666748607,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 363,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "followup_seen",
+      "fraction": 0.1,
+      "method_a": "combined",
+      "method_b": "discrepancy",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 362,
+      "pool_size": 2500,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.12774725274725274,
+          "method_b": 0.1346153846153846,
+          "difference_a_minus_b": -0.0068681318681318715,
+          "ci95_low": -0.031202466848673935,
+          "ci95_high": 0.015991347354456033,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.372,
+          "method_b": 0.392,
+          "difference_a_minus_b": -0.020000000000000018,
+          "ci95_low": -0.0763855139954983,
+          "ci95_high": 0.03276469824307527,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.11451868876372244,
+          "method_b": 0.11578924214302358,
+          "difference_a_minus_b": -0.0012705533793011398,
+          "ci95_low": -0.020493654595096913,
+          "ci95_high": 0.01821618020912669,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 363,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "followup_seen",
+      "fraction": 0.1,
+      "method_a": "discrepancy",
+      "method_b": "disagreement",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 362,
+      "pool_size": 2500,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.1346153846153846,
+          "method_b": 0.09752747252747253,
+          "difference_a_minus_b": 0.03708791208791208,
+          "ci95_low": -0.005279527335659777,
+          "ci95_high": 0.08209347548360102,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.392,
+          "method_b": 0.284,
+          "difference_a_minus_b": 0.10800000000000004,
+          "ci95_low": 0.02587080872731943,
+          "ci95_high": 0.1978513356562134,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.11578924214302358,
+          "method_b": 0.09986390175770096,
+          "difference_a_minus_b": 0.015925340385322617,
+          "ci95_low": -0.015544431049612527,
+          "ci95_high": 0.04970107266452369,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 363,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "followup_seen",
+      "fraction": 0.2,
+      "method_a": "combined",
+      "method_b": "discrepancy",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 362,
+      "pool_size": 2500,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.23626373626373626,
+          "method_b": 0.2239010989010989,
+          "difference_a_minus_b": 0.012362637362637346,
+          "ci95_low": -0.0068872898261613125,
+          "ci95_high": 0.031663219605666384,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.344,
+          "method_b": 0.326,
+          "difference_a_minus_b": 0.01799999999999996,
+          "ci95_low": -0.006630999794470395,
+          "ci95_high": 0.04323973735168443,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.2219726010567283,
+          "method_b": 0.2151398711741104,
+          "difference_a_minus_b": 0.006832729882617905,
+          "ci95_low": -0.006156653215384501,
+          "ci95_high": 0.019742984865083576,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 363,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "followup_seen",
+      "fraction": 0.2,
+      "method_a": "discrepancy",
+      "method_b": "disagreement",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 362,
+      "pool_size": 2500,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.2239010989010989,
+          "method_b": 0.20467032967032966,
+          "difference_a_minus_b": 0.019230769230769246,
+          "ci95_low": -0.03490167740070638,
+          "ci95_high": 0.07762722400497298,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.326,
+          "method_b": 0.298,
+          "difference_a_minus_b": 0.028000000000000025,
+          "ci95_low": -0.02460825537961198,
+          "ci95_high": 0.08601283084527914,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.2151398711741104,
+          "method_b": 0.20318766239421257,
+          "difference_a_minus_b": 0.011952208779897833,
+          "ci95_low": -0.02692629073175139,
+          "ci95_high": 0.0558222937697596,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 363,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "followup_heldout",
+      "fraction": 0.05,
+      "method_a": "combined",
+      "method_b": "discrepancy",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 99,
+      "pool_size": 100,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.08108108108108109,
+          "method_b": 0.02702702702702703,
+          "difference_a_minus_b": 0.05405405405405406,
+          "ci95_low": -0.05131578947368421,
+          "ci95_high": 0.16666666666666666,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.6,
+          "method_b": 0.2,
+          "difference_a_minus_b": 0.39999999999999997,
+          "ci95_low": -0.2633333333333333,
+          "ci95_high": 1.0,
+          "valid_replicates": 1969,
+          "skipped_replicates": 31
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.07336238075521805,
+          "method_b": 0.030180175747246143,
+          "difference_a_minus_b": 0.0431822050079719,
+          "ci95_low": -0.0236797694053883,
+          "ci95_high": 0.11647992585332756,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 100,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "followup_heldout",
+      "fraction": 0.05,
+      "method_a": "discrepancy",
+      "method_b": "disagreement",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 99,
+      "pool_size": 100,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.02702702702702703,
+          "method_b": 0.08108108108108109,
+          "difference_a_minus_b": -0.05405405405405406,
+          "ci95_low": -0.16131211857018307,
+          "ci95_high": 0.049999999999999996,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.2,
+          "method_b": 0.6,
+          "difference_a_minus_b": -0.39999999999999997,
+          "ci95_low": -1.0,
+          "ci95_high": 0.25,
+          "valid_replicates": 1970,
+          "skipped_replicates": 30
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.030180175747246143,
+          "method_b": 0.06603233975961446,
+          "difference_a_minus_b": -0.03585216401236832,
+          "ci95_low": -0.10331306569554481,
+          "ci95_high": 0.025007034292932058,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 100,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "followup_heldout",
+      "fraction": 0.1,
+      "method_a": "combined",
+      "method_b": "discrepancy",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 99,
+      "pool_size": 100,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.13513513513513514,
+          "method_b": 0.08108108108108109,
+          "difference_a_minus_b": 0.05405405405405406,
+          "ci95_low": -0.05263157894736842,
+          "ci95_high": 0.16666666666666669,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.5,
+          "method_b": 0.3,
+          "difference_a_minus_b": 0.2,
+          "ci95_low": -0.08576923076923075,
+          "ci95_high": 0.5143131868131867,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.1204935107297734,
+          "method_b": 0.08734286538585632,
+          "difference_a_minus_b": 0.03315064534391708,
+          "ci95_low": -0.03226195937480397,
+          "ci95_high": 0.10317018379208538,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 100,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "followup_heldout",
+      "fraction": 0.1,
+      "method_a": "discrepancy",
+      "method_b": "disagreement",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 99,
+      "pool_size": 100,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.08108108108108109,
+          "method_b": 0.13513513513513514,
+          "difference_a_minus_b": -0.05405405405405406,
+          "ci95_low": -0.20596785225718195,
+          "ci95_high": 0.09999999999999999,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.3,
+          "method_b": 0.5,
+          "difference_a_minus_b": -0.2,
+          "ci95_low": -0.6143029029793736,
+          "ci95_high": 0.22505681818181786,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.08734286538585632,
+          "method_b": 0.12900651692639928,
+          "difference_a_minus_b": -0.041663651540542954,
+          "ci95_low": -0.14850119050235783,
+          "ci95_high": 0.06673937113840571,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 100,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "followup_heldout",
+      "fraction": 0.2,
+      "method_a": "combined",
+      "method_b": "discrepancy",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 99,
+      "pool_size": 100,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.21621621621621623,
+          "method_b": 0.24324324324324326,
+          "difference_a_minus_b": -0.02702702702702703,
+          "ci95_low": -0.09090909090909094,
+          "ci95_high": 0.0,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.4,
+          "method_b": 0.45,
+          "difference_a_minus_b": -0.04999999999999999,
+          "ci95_low": -0.15478301251850848,
+          "ci95_high": 0.028580827067669075,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.21708700645595644,
+          "method_b": 0.21649462468587694,
+          "difference_a_minus_b": 0.0005923817700795031,
+          "ci95_low": -0.045681026285597386,
+          "ci95_high": 0.04665887647238031,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 100,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    },
+    {
+      "pool": "followup_heldout",
+      "fraction": 0.2,
+      "method_a": "discrepancy",
+      "method_b": "disagreement",
+      "cluster_unit": "frozen_lexical_component",
+      "cluster_count": 99,
+      "pool_size": 100,
+      "error_threshold": 0.25,
+      "replicates": 2000,
+      "seed": 6910,
+      "metrics": {
+        "error_recall": {
+          "method_a": 0.24324324324324326,
+          "method_b": 0.2972972972972973,
+          "difference_a_minus_b": -0.05405405405405406,
+          "ci95_low": -0.2333823529411765,
+          "ci95_high": 0.13513513513513514,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "precision": {
+          "method_a": 0.45,
+          "method_b": 0.55,
+          "difference_a_minus_b": -0.10000000000000003,
+          "ci95_low": -0.36112938596491234,
+          "ci95_high": 0.1769507575757574,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        },
+        "captured_error_mass_fraction": {
+          "method_a": 0.21649462468587694,
+          "method_b": 0.24677979175041892,
+          "difference_a_minus_b": -0.030285167064541985,
+          "ci95_low": -0.15803591341751233,
+          "ci95_high": 0.10303179269679025,
+          "valid_replicates": 2000,
+          "skipped_replicates": 0
+        }
+      },
+      "unique_prompt_groups": 100,
+      "grouping_scope": "declared lexical rule, not semantic certification"
+    }
+  ],
+  "limitations": "Post-original-reveal follow-up; pointwise intervals, not semantic isolation certification."
+}

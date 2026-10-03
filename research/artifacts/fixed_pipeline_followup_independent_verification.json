@@ -1,0 +1,18 @@
+{
+  "valid": true,
+  "metric_rows": 8505,
+  "metric_values_checked": 127575,
+  "bootstrap_comparisons": 18,
+  "bootstrap_values_checked": 378,
+  "selection_freeze_sha256": "d6fe13149af223838a061a0e71a414133e32f1b31948cc9d9bd5c8280190dc0d",
+  "inputs": {
+    "Temp\\followup-holistic-checks-637713\\calibrated-features.csv": "e83dcedd302c86778b7543f3a3a9aa5b20f2670c12aeaa1583b5eb68c3614ea7",
+    "research\\artifacts\\fixed_pipeline_followup_manifest.csv": "3fab3c793130e9ccc07bb0b73e5d92b613902d2b144a15c45be2e86c0dad90f0",
+    "Temp\\followup-2600-hidden_labels.csv": "e04bcb92627ad73ebe1d07ece06ca81f12c27bf3e325137897a6b6cc52af4fff",
+    "research\\artifacts\\fixed_pipeline_followup_selection_freeze.json": "d6fe13149af223838a061a0e71a414133e32f1b31948cc9d9bd5c8280190dc0d",
+    "Temp\\followup-analysis-20261003\\metrics.csv": "db5fc90ac2e8aa0f3fd73c898a3ac1aa2ca8405be6eaa5bc2b8a2ce00192405b",
+    "Temp\\followup-analysis-20261003\\bootstrap.json": "69b509e5f194c81d81d61add97eb06651383695651f0061a4539829953aaea1e"
+  },
+  "implementation_sha256": "781755aa2da46da7ca4635bcd4e343c50aa69241f505d4bf8a0bae82f425916b",
+  "scope": "Independent arithmetic, membership and same-seed lexical-component bootstrap; not model reproduction or semantic certification."
+}

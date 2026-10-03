@@ -1,11 +1,24 @@
 # 项目任务记录
 
+## 2026-10-03 18:10–18:14 — 分析完成并独立复算，初步结果报告落盘
+
+- 原分析会话94227已exit 0，生成8505 metrics与18 paired component bootstrap（2000/seed6910）。新增独立verify_followup_analysis，不调用原evaluate/paired数值函数，复算所有行的计数、质量及相同seed的组件抽样区间；127575 metric值与378 bootstrap值全部通过。
+- 固定all10%主结果：765 errors，combined捕获102（13.3333%）、discrepancy103（13.4641%），召回差−0.1307pp CI[−2.5886,2.1714]；质量比例差+0.1179pp CI[−1.7997,2.0740]。不支持组合优于差异；跨0不是等效证明。secondary discrepancy−disagreement召回+3.0065pp CI[−1.0601,7.4228]，质量+1.2831pp CI[−1.8247,4.5270]，同样不作稳定优势结论。
+- 新增research/followup_results_2026-10-03.md，披露执行恢复、258缺失、seen/100张Dreamina描述边界及pointwise/multiplicity限制。保存aggregate metrics/bootstrap/independent receipt、label-free calibrated features与application至research/artifacts的fixed_pipeline_followup前缀，未公开原标签。
+- 剩余实际工作：成本及生成器/缺失切片核验、验证报告表述数字、论文与交付状态整合及全项目完成审计；不因一次数值验证将项目标为完成。
+
+## 2026-10-03 18:08–18:10 — 缺失审计完成，冻结后揭示标签并启动分析
+
+- 原子258条缺失逐项join审计：230来自32组question generation failures；另28来自01711/01852/01613/00973四组，每组7张，问题生产records分别2/1/1/1 claims但0 questions，原子明确no_valid_frozen_questions。保留所有样本及原缺失策略，不追加问题或改变已冻结选择。
+- 选择冻结e1cdf40已推送后才运行reveal_followup_labels，完整freeze/source重算及独立945组rank门禁通过，首次此follow-up标签导出2600条。selection SHA=d6fe13149af223838a061a0e71a414133e32f1b31948cc9d9bd5c8280190dc0d；label output SHA=e04bcb92627ad73ebe1d07ece06ca81f12c27bf3e325137897a6b6cc52af4fff。人工标签与回执均在Temp，git check-ignore确认，不公开原标签。
+- 启动预定evaluate_followup_selections，会话94227，输出新目录Temp/followup-analysis-20261003，目标8505 metric rows与18 paired component-bootstrap comparisons（每项2000次）。目前运行中、尚未获得结果；不修改冻结选择、阈值或协议以追求正结果。
+
 ## 2026-10-03 18:05–18:08 — 完整输出验收、原校准与945组选择冻结
 
 - 补充产物取回77890已exit 0。独立原/派生SHA及逐字段比对确认两个模型各2600 results/failures未改，派生checks由真实测量重构一致；首张repeat差异均0，batch最大差异Qwen1.9386448002478573e-08/Gemma0，仅首两张运行检查，不代表全样本重复性。
 - 原bundle validator针对固定revision/model/2600membership/331+32问题/最终问题SHA全部通过，valid=true、0错误；原FAILED回执保留，不覆盖。原子文件和问题沿用637651原产物。一次本地比对因默认GBK读取Gemma JSON失败，改显式UTF-8后完整比对通过，不改数据。
 - 已生成2600行raw-features及原development冻结映射calibrated-features，均Temp/followup-holistic-checks-637713下；production-cost-summary使用原评分产物计时，补充检查成本单独保留于check receipt，不混入或丢弃。
-- 真实分数冻结945组选择至research/artifacts/fixed_pipeline_followup_selection_freeze.json，未读取人工标签；独立ranker验证全部945组ID通过，原子缺失230行。提交该冻结后才允许标签export及效果分析；当前未揭示标签。
+- 真实分数冻结945组选择至research/artifacts/fixed_pipeline_followup_selection_freeze.json，未读取人工标签；独立ranker验证全部945组ID通过，校准application实际记录原子缺失258行（不是仅32组生成失败影响的230张，额外缺失原因待逐项审计）。冻结提交e1cdf40已推送，发生在标签export前；当前未揭示标签。
 
 ## 2026-10-03 18:02–18:05 — 少量运行检查成功，取回派生产物
 
