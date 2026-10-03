@@ -1,5 +1,19 @@
 # Offline manuscript preview
 
+## Heading fix validated — 22:15
+
+Regenerated the HTML and PDF with the revised print CSS. The new PDF remains
+21 pages with four images; extracted full-document text is identical to the
+previous PDF after whitespace normalization. No final text block on any page
+exactly matches a source heading. Pages1/2/15/16/17/18 were actually inspected:
+the three formerly isolated headings now start with following text on the
+next page. This check does not detect every possible typography issue.
+
+Current reading PDF SHA-256:
+`8e89bce24b83ffb78239116d5a272e7a722f01b3d90c551c9b0a86f76c070ca2`.
+Previous PDF preserved as `Temp/manuscript-reading-before-heading-fix.pdf`.
+Comparison and screenshots: `Temp/pdf-heading-fix-review-20261003/`.
+
 ## Remaining-page review — 22:13
 
 All21 pages of the first PDF were rendered locally. In addition to the five
