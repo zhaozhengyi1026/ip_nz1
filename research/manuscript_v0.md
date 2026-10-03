@@ -491,7 +491,14 @@ precisely why high-risk items still require human inspection. With one reviewer
 and no adjudication, the taxonomy and reference-score judgments remain
 exploratory.
 
+![Exploratory single-reviewer judgments within the four frozen review strata.](figures/failure_review_by_stratum.png)
+
+The strata have unequal sizes (20/20/4/20); bars describe within-stratum
+judgments, not population prevalence. Visible-failure and unreasonable-reference
+judgments may overlap and must not be added as disjoint categories.
+
 ### 5.7 Post-reveal compute and backend supplements
+
 
 After the formal label reveal, we ran two additional holistic passes with a
 fixed alternative full-description template, and Gemma atomic scoring on the
@@ -554,6 +561,11 @@ Full-pool incremental visual inference costs are 980.44 s for the four
 holistic calls and 877.85 s for original atomic, a ratio of 1.117. This is
 not exact matched compute; costs exclude shared original holistic scoring,
 loading and question generation, and are charged upfront for the pool.
+
+![Post-reveal incremental visual cost and error recall under resource controls.](figures/exploratory_resource_cost_effect.png)
+
+The cost axis excludes shared holistic scoring and question generation; it
+is not full-pipeline cost, billing or an exact matched-compute comparison.
 
 Answering-wrapper sensitivity covers identity/development isotonic maps,
 shared-unavailable fallback/common-available subsets, three mass thresholds,
