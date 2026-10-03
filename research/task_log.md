@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 18:26–18:29 — 论文followup数字检查与四图重建核验
+
+- 新增check_manuscript_followup_numbers，以提交的metrics/bootstrap/costs检查§5.13的23个明确主结果/对比/成本片段。首轮checker因未匹配论文中的“errors”词报格式错误，修正匹配（未改结果数字）后全部通过；范围不覆盖全文所有数字。
+- 新增3个public回归测试：真实段落通过、召回数字改动拒绝、区间改动拒绝。原58主表/成本值及22引用检查仍通过；论文draft v3日期更新、摘要新增后续未支持组合优势的边界，不混成原正式结果。
+- verify_published_figure_rebuilds在D盘Temp/final-figure-audit-20261003重建四张公开PNG，全4张与published SHA/字节一致；保留原图，未替换。证明aggregate绘图一致，不是原分数/全语义或独立GPU重现。
+- 当前仍需全scope交付审计、最新public/private回归与复现证据组织，不将23snippet+58值或四图核验夸成全项目完成。
+
 ## 2026-10-03 18:20–18:25 — 干净GitHub克隆揭示并修复旧manifest字节问题
 
 - GitHub浅克隆Temp/followup-clean-clone-20261003（D盘）初版88f7226运行221tests出现1error/3skips，准确拒绝manifest与sample freeze哈希不匹配；未将失败称为复现通过。

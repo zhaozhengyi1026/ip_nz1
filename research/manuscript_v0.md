@@ -2,7 +2,7 @@
 
 Zhengyi Zhao
 
-Draft v2 — 2026-10-02
+Draft v3 — 2026-10-03
 
 > This draft is grounded in the frozen formal-test artifacts. The 64-case
 > failure review is included only as a post-reveal exploratory analysis.
@@ -38,6 +38,8 @@ label-isolated audit pipeline, immutable selection receipts, and aggregate
 reproducibility artifacts. A later text audit identifies a cross-split
 near-duplicate prompt gap; retrospective exclusions preserve the observed
 method ordering but do not repair prospective prompt isolation.
+An additional metadata-unused fixed-pipeline follow-up likewise does not
+establish combined superiority; it remains post-original-reveal evidence.
 
 ## 1. Introduction
 
