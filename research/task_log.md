@@ -1,5 +1,17 @@
 # 项目任务记录
 
+## 2026-10-03 22:45 — Canary输入安全检查与运行核实
+
+- 639162已从PENDING转RUNNING，dgx-21，最近sacct显示1:01且容器导入完成；暂未出现模型receipt/评分，不能声称权重下载完成。
+- 新增3项CPU静态测试均通过：源码编译、固定revision与开发集选样/禁远程代码/禁隐藏标签、输出不覆盖及单GPU限时。没有修改正在运行的canary源码。
+- 这些静态测试不是数值正确性或模型兼容性证明；概率质量、思考模式是否真正关闭、输出完整性仍需GPU实际输出验证。
+
+## 2026-10-03 22:43 — 新模型GPU canary已提交
+
+- 639140已COMPLETED，主作业1:05；真实容器为Python3.12.3、Torch2.8nv25.8、Transformers5.17.0、Hub1.33.0、Accelerate1.15.0，diffusers缺失。Qwen3_5/Gemma4/AutoModelForMultimodalLM类均存在，H800 CUDA张量测试返回8。
+- 新建独立Gemma4 canary脚本及batch，不修改旧模型脚本；固定官方指令版revision，按公开开发manifest sample_id排序前4图，无人工标签读取，记录源/manifest SHA、版本、加载耗时、token映射、回答、二元概率质量与显存。
+- 实际提交639162，单H800/1小时上限；这是首次新模型小样本任务，包含权重获取与推理，尚无评分结果。思考模式显式关闭但实际输出兼容性仍需检查，不提前承诺适配成功。
+
 ## 2026-10-03 22:39 — 实际提交新模型运行环境检查
 
 - 新增独立expanded_runtime_probe.py/.sbatch，不执行远程代码、不下载权重、不修改历史环境，检查实际容器包版本、Qwen3_5/Gemma4加载类及CUDA张量运算。
