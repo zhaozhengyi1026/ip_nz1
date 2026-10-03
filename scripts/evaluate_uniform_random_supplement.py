@@ -38,7 +38,13 @@ def main():
         members = {k for k, row in manifest.items() if pool == 'all' or row['experiment_pool'] == pool}
         chosen = set(selection['sample_ids'])
         significant = {k for k in members if errors[k] > .25}
-        common = {k for k in significant if float(features[k]['disagreement']) <= .10}
+        common = set()
+        for k in members:
+            s1 = float(features[k]['judge_1_score'])
+            s2 = float(features[k]['judge_2_score'])
+            target = float(labels[k]['human_score_01'])
+            if abs(s1-s2) <= .10 and abs(s1-target) > .25 and abs(s2-target) > .25 and (s1-target)*(s2-target) > 0:
+                common.add(k)
         mass = sum(errors[k] for k in members)
         recall = len(chosen & significant) / len(significant) if significant else None
         item = {k: selection[k] for k in ('pool', 'fraction', 'budget', 'seed')}
