@@ -21,6 +21,14 @@ This is a coverage inventory, not certification that every manuscript number has
 
 ## Rendering and execution boundary
 
+At21:43, `check_followup_design_counts.py` additionally checked three method
+prose snippets covering eligible images/groups/components and seen/heldout
+sample counts against the frozen sampling receipt, plus selected-total and
+reserved-pair arithmetic. Four focused tests passed. This is saved-receipt
+consistency, not another raw sampling reconstruction or complete method audit.
+The error definition now explicitly distinguishes the prespecified magnitude
+threshold from statistical significance.
+
 Method4.3 random-baseline wording now explicitly distinguishes uniform sampling
 within the atomic-available layer from the shared fixed missingness layer.
 `verify_frozen_failure_strata.py` verifies all945 original and945 follow-up

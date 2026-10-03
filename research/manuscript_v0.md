@@ -189,6 +189,9 @@ and sensitivity thresholds 0.125 and 0.20. Holistic disagreement is
 \(d_i=|s_{1i}-s_{2i}|\). The primary agreement region is \(d_i\le 0.10\), with
 sensitivity values 0.05 and 0.20.
 
+Here, "significant error" denotes exceeding a prespecified error-magnitude
+threshold, not statistical significance or rejection of a hypothesis test.
+
 A common error is an item in the agreement region for which both holistic
 judges individually differ from \(y_i\) by more than \(\delta\) and their
 errors have the same sign. This definition is intentionally stricter than an
