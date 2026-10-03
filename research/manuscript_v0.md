@@ -26,7 +26,7 @@ errors fall in the holistic-agreement region; 65.1% of significant errors meet
 a stricter same-direction common-error definition. At a 10% review budget,
 disagreement-only selection recalls 11.0% of significant errors, while a
 holistic--atomic discrepancy signal recalls 15.4%. A development-selected
-combined rule recalls 13.2% and does not outperform discrepancy alone. The same
+combined rule recalls 13.2%, without establishing an improvement over discrepancy alone. The same
 point-estimate ordering appears on a 600-image held-out generator, although the
 paired-bootstrap intervals for the primary recall contrasts include zero.
 Atomic scoring uses approximately twice as many visual calls as the
@@ -795,15 +795,20 @@ These repairs restore frozen bytes rather than change membership or outcomes.
 
 ## 9. Conclusion
 
-In this frozen T2I audit, holistic judge agreement hides rather than resolves
-many large evaluator errors. Holistic--atomic discrepancy is a useful but
-costly ranking signal for large errors, while the preregistered combined rule
-does not improve on discrepancy alone. Limited human review should therefore be
-allocated using acquisition signals validated for error discovery, not by
-treating consensus as evidence of safety. Equally, proposed audit methods
-should be judged against their strongest component and their full inference
-cost. The resulting contribution is a bounded empirical diagnosis and a
-reproducible negative result, not a universal solution to evaluator drift.
+In this frozen T2I audit, holistic judge agreement does not certify low
+human-relative error. Holistic--atomic discrepancy has a higher observed
+error-recall point estimate than disagreement at the primary review budget,
+but neither the original study nor the fixed-pipeline follow-up establishes
+an incremental benefit from the development-selected combined rule over
+discrepancy alone. Intervals spanning zero do not establish equivalence or
+absence of an effect. The follow-up is post-original-reveal evidence, not a
+repair of the original prospective near-prompt isolation gap. Atomic extraction
+adds inference cost, and incomplete historical cost records prevent an exact
+matched-compute superiority claim. Audit selectors should be evaluated against
+their strongest component and their full cost rather than justified by
+consensus alone. The contribution is a bounded empirical diagnosis and a
+reproducible negative result, not a universal solution to evaluator drift or
+a demonstrated cost-effective replacement for human review.
 
 ## Acknowledgements
 
