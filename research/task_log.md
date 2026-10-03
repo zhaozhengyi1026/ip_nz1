@@ -2,6 +2,7 @@
 
 ## 2026-10-03 22:47 — Canary数值与格式验证器
 
+- 随后的终态核实：639162 FAILED，2:48，首图data/evalmuse_replacement_400/images/HunyuanDiT/02068.png不存在，尚未完成任何图评分。load.json证明Gemma4已成功加载104.64秒、峰值显存51,611,948,032字节、6个Yes/No变体均单token。下一步修正manifest与实际图片目录对应并在加载前检查全体文件，不能把路径失败归为模型不兼容。
 - 639162确认运行，输出固定4个开发ID及model/source/manifest receipt；尚未得到完整scores，不把receipt当作成功推理。
 - 新增check_expanded_vlm_canary.py：验证4图齐全且无重复、标签访问标记、有限合法概率、yes+no质量与归一化算术、严格Yes/No回答、正耗时；报告最低/最高二元质量，不私自设定达标阈值。
 - 4项CPU单元测试通过，覆盖缺失/重复、NaN/算术不一致、思考文本拒绝。验证器明确不证明语义正确性，也不代替人工真值或正式评分适配。
