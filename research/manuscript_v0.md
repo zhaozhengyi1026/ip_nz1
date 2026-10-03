@@ -524,7 +524,7 @@ three generator pools and three budgets (108 pairs, 2000 bootstrap replicates
 each). At 10% budget on the full pool, verification-minus-original recall
 differences are +0.12pp for identity and +0.25pp for isotonic, with intervals
 [-1.38,1.75]/[-1.64,2.13]. On the 2391 common-available images they are
-+0.40pp for both maps, with intervals [-1.42,2.15]/[-1.45,2.36]. Neither
++0.41pp for both maps, with intervals [-1.42,2.15]/[-1.45,2.36]. Neither
 improvement nor equivalence is established. Both wrappers leave the same
 209 question-generation failures unavailable. This changes answer wording
 only and does not establish question-generation-template robustness.
