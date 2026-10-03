@@ -1,5 +1,13 @@
 # Follow-up reproducibility audit — 2026-10-03
 
+## Later full-sample reconstruction audit at81cea68
+
+Clean GitHub checkout258 tests:255 passed/3 private-input skips (13.588s); local258 passed (20.227s). No private labels/images were added to the public checkout. The full independent lexical grouping/sample reconstruction now passes, including362eligible components,363groups,4643images and2500seen+100heldout selections. This is stronger input/sampling evidence, not GPU replay.
+
+The first full upstream reconstruction atf3c2382 failed even though its public tests passed. Five byte-hashed upstream CSVs and the candidate inventory JSON had undergone Git line-ending conversion. Attributes alone did not restage old unchanged index content; explicit renormalization under-text preservation restored the original frozen bytes in690a2e7/edf4900. Frozen hashes, source metadata, selected IDs and model results were not changed. Two new public regression tests check every upstream manifest and inventory/protocol/output-manifest hash. Earlier successful five selection-input checks did not cover these upstream sampling sources; that historical verification must not be misrepresented as having done so.
+
+Latest partial prose and independent question-string checks are inventoried in `numerical_artifact_coverage_2026-10-03.md`.258tests do not certify every manuscript number or semantic claim.
+
 Audited GitHub source revision d8f53af in clean checkout `Temp/followup-clean-clone-20261003`. All temporary/cache locations were on D:. This is not a project-completion certificate or a GPU reproduction.
 
 ## Failures detected and repaired
