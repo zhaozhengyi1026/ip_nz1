@@ -8,3 +8,9 @@
 # Frozen follow-up receipts hash exact serialized bytes, including line endings.
 research/artifacts/fixed_pipeline_followup_* -text
 research/artifacts/evalmuse_replacement_400_calibration_receipt.json -text
+# Upstream metadata inputs are also exact-byte-hashed by the sample freeze.
+research/artifacts/evalmuse_full_manifest.csv -text
+research/artifacts/evalmuse_experiment_manifest_3000.csv -text
+research/artifacts/evalmuse_replacement_development_400_manifest.csv -text
+research/artifacts/evalmuse_pilot_400_manifest.csv -text
+research/artifacts/evalmuse_smoke_manifest_10.csv -text
