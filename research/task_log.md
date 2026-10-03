@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 23:02 — 最新T2I Ming-Image官方接口初审
+
+- Qwen3.8作业639189确认RUNNING，尚在容器启动，未误报权重或评分完成。
+- 核实Ming官方固定checkpoint README及GitHub commit3515cd7，完整读取requirements与infer.py；支持revision/validate-only，单80GiB/1024或2048/12steps/CFG1。
+- 发现自定义Bailing加载器及Torch2.4/Transformers4.57/NumPy1.23.1依赖，与当前VLM环境不同；不直接pip覆盖旧环境。新增ming_image_runtime_audit_2026-10-03.md记录源、运行风险和独立环境路线。
+- 新T2I测试不启用VLM prompt rewriting，以免混淆生成器能力；输出仍需独立人工评估，不用模型自评充当真值。目前尚未提交Ming任务。
+
 ## 2026-10-03 23:00 — Gemma4输出验证与Qwen3.8 canary
 
 - Qwen3.8新作业实际提交639189，评分/终态尚待核实。
