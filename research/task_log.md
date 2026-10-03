@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-03 22:39 — 实际提交新模型运行环境检查
+
+- 新增独立expanded_runtime_probe.py/.sbatch，不执行远程代码、不下载权重、不修改历史环境，检查实际容器包版本、Qwen3_5/Gemma4加载类及CUDA张量运算。
+- CPU作业639103在Python运行前以0:53失败，scontrol显示RaisedSignal:53、无输出文件；不能算模型失败。改用已有成功记录的normal分区，1GPU、10分钟上限。
+- 实际提交639140，最近squeue/sacct确认RUNNING，dgx-21，Pyxis正在导入pytorch25.08镜像。此时仅环境检查，尚非新模型评分实验；后续须取回真实检查结果再安装隔离依赖。
+
 ## 2026-10-03 22:36 — 最新模型真实revision与后端核实
 
 - 直接调用官方HF API核实4个候选的完整SHA、license和gated=false，新增expanded_model_revision_receipt_2026-10-03.md；不是只查搜索摘要。

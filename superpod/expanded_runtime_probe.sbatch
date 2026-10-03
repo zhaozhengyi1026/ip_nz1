@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=expanded-runtime
+#SBATCH --account=mscbdtspod2026
+#SBATCH --partition=normal
+#SBATCH --ntasks=1
+#SBATCH --gpus-per-node=1
+#SBATCH --time=00:10:00
+#SBATCH --output=artifacts/slurm-%x-%j.out
+#SBATCH --error=artifacts/slurm-%x-%j.err
+set -euo pipefail
+base_dir=/scratch/mscbdtspod2026/zzhaodn
+work_dir="$base_dir/ip_nz1"
+cd "$work_dir"
+srun --container-image='nvcr.io#nvidia/pytorch:25.08-py3' \
+  --container-mounts="$base_dir:$base_dir" \
+  bash -lc "source '$base_dir/envs/pytorch2508/bin/activate'; python '$work_dir/superpod/expanded_runtime_probe.py'"
