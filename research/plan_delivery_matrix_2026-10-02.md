@@ -29,6 +29,7 @@ the design/results separately, not as a repair of the original split.
 | §5.1 two families and fixed revisions | Qwen/Gemma holistic artifacts and runtime protocols; terminal jobs625023/625024 | Verified inference; no new VLM training |
 | §5.1 cached prompt-only atom/questions | Frozen claims/questions, membership and probability verifiers | Explicit missing/unknown handling; no label-based question selection |
 | §5.2 required acquisition methods | Formal five deterministic methods plus100random seeds | Verified original frozen comparisons |
+| §5.2 whole-pool uniform Random and development-reference percentiles | plan literal rules versus select_for_audit.py and failure-stratum verifier | Implementation differs: random varies only available rows with fixed proportional missingness IDs; combined ranks within evaluated available stratum. Disclosed, not silently equivalent to the plan wording; unrestricted random supplement remains to be done |
 | §5.2 reliable uncertainty when obtainable | Development-only entropy gate artifact; primary CI[-2.60,10.41]pp | Fixed candidate gate failed; no low-score-as-confidence substitution; not proof all candidates fail |
 | §5.2 learned predictor | Explicitly optional; none introduced | Optional omitted; same-capacity learned ablation not asserted |
 | §5.2 oracle | Exploratory oracle ceiling JSON and implementation | Post-reveal nondeployable bound, not original prereveal baseline |

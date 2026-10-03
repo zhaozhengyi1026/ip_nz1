@@ -32,6 +32,25 @@ Later clean public checkout81cea68 passes255 tests/3 private-input skips (13.588
 
 ## Requirements not proved complete
 
+### Additional plan/protocol differences found in the22:18 review
+
+`plan.md`§5.2 requests whole-pool uniform random sampling and describes
+development-set percentile weights. The frozen implementation instead fixes
+proportional atomic-failure selection across all methods/seeds and computes
+average-tie percentiles within each evaluated pool's atomic-available stratum.
+These implemented rules are explicitly described in manuscript§4.3 and are not
+changed after reveal. The requirement matrix's earlier generic "random verified"
+entry must not be interpreted as proof of unrestricted whole-pool uniform
+sampling. Preserving the stronger original scope requires distinguishing these
+rules, not silently treating them as equivalent.
+
+A whole-pool uniform-random descriptive supplement can use existing features
+and labels without new model inference. It would be post-reveal supplementary
+evidence, not a replacement prereveal baseline. A development-reference-rank
+intervention would likewise be exploratory and must not overwrite the original
+combined rule or be tuned to its results. Neither can retroactively certify
+original protocol compliance.
+
 1. **Original exact/near prompt isolation (§4.2) is contradicted.** Ten similar cross-split pairs involve nine test groups; one is whitespace/case-equivalent. Original group-ID disjointness was insufficient. Retrospective exclusions and the fixed lexical follow-up improve evidence but do not rewrite original calibration exposure, restore prereveal isolation, or certify semantic separation. A new independently isolated study would be a materially different experimental scope; it must not be claimed already done.
 2. **Exact matched-compute confirmatory benefit is not established.** Required resource controls were conducted, but are approximate/post-reveal. Historical atomic generated-token counts and full failed-generation timings cannot be reconstructed honestly from existing saved output. Additional jobs cannot recover past unrecorded measurements. No exact-cost or billing-superiority claim is made.
 3. **Complete numerical/rendering audit is not yet proved.** A section-level coverage inventory exists; its initial35 specifically listed CSV/JSON artifacts were all present, and a subsequent public question-string recount receipt was added. Expanded automated checks remain limited to their named claims; remaining method/provenance/report numerical statements are not certified by their counts. Existence is not content verification or coverage of every unnamed artifact.
