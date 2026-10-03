@@ -236,6 +236,15 @@ dataset metadata, but they do not establish redistribution rights for every
 upstream generated image. We therefore release manifests, hashes, scripts, and
 aggregate results, not raw images.
 
+An additional post-reveal label-free image screen decoded all3000 original
+development/test images and compared1,040,000 cross-split pairs using a fixed
+64-bit horizontal dHash distance≤4. Two candidate pairs show related Kolors
+blackboard/landscape compositions with visibly different text and geometry.
+Agent-only inspection does not establish same-source duplicates; this screen
+also cannot exclude crop/rotation or semantic similarities. Neither these
+candidates nor the earlier zero exact-byte/RGB duplicates certify visual
+independence. The frozen split was not changed.
+
 ### 4.2 Judges and atomic scoring
 
 Holistic judge A is Qwen3-VL-8B-Instruct and judge B is Gemma-3-12B-IT. Both

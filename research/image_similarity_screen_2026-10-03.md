@@ -1,0 +1,11 @@
+# Cross-split image similarity candidate screen
+
+Post-reveal, label-free diagnostic of the original400 development and2600 test images. No selection, calibration, labels or split were changed. All3000 images were decoded;1,040,000 cross-split pairs were compared using EXIF-transposed grayscale LANCZOS9×8 horizontal64-bit dHash, candidate threshold Hamming distance≤4. This rule was fixed in the screening script before image traversal; it is not a model, label-driven threshold search or semantic similarity guarantee.
+
+Receipt: `artifacts/cross_split_image_dhash_screen_2026-10-03.json`, including source manifest hashes, image-payload/hash inventory digest, implementation SHA and both candidate IDs. Reproduce with `python scripts/screen_cross_split_image_similarity.py --output Temp/FRESH-image-screen.json`; actual private local images are required, no GPU. Prior receipts are not overwritten.
+
+Two candidates share development image`ad4cb21f00c369c2b7da` (Kolors/03290, requested blackboard word “Bliss”): test`11cea70c8524e8e31671` (Kolors/03475, “Sociable”) and`f378a341dcbb9a77eb9c` (Kolors/03422, “Magnificent”). Both distances are4. The agent viewed the three original PNGs, without reading their human scores. All show a landscape with a foreground blackboard on a wooden surface, a tree at left and mountains behind. Text, board/support geometry, cloud patterns and terrain differ visibly. These are related compositions, not established identical-source edits or confirmed duplicate images. No independent human adjudication was performed.
+
+This result complements the earlier zero exact-byte/decoded-RGB duplicate finding; it does not contradict it. It does show why exact equality is insufficient to assert broad visual independence. dHash may miss crop/rotation/colour/semantic similarities and may collide on unrelated images (unit tests explicitly demonstrate uniform black/white collisions). Absence of further candidates under this one rule is not proof of no perceptual overlap. Candidate pairs were not deleted or used to tune the experiment. Original prompt-isolation limitations remain.
+
+Three unit tests cover opposite gradients, uniform-image collisions and inclusive Hamming threshold. Full local265 tests passed (22.063s). This screen does not add a new confirmatory study or repair original exposure.

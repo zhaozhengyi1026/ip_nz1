@@ -1,0 +1,31 @@
+{
+  "analysis_status": "post_reveal_label_free_perceptual_candidate_screen",
+  "human_labels_read": false,
+  "split_modified": false,
+  "image_counts": {
+    "development": 400,
+    "test": 2600
+  },
+  "cross_split_pairs_examined": 1040000,
+  "method": "EXIF-transpose; grayscale; LANCZOS9x8;64horizontal left>right comparisons in row order",
+  "hamming_threshold": 4,
+  "candidate_pairs": [
+    {
+      "development": "ad4cb21f00c369c2b7da",
+      "test": "11cea70c8524e8e31671",
+      "hamming_distance": 4
+    },
+    {
+      "development": "ad4cb21f00c369c2b7da",
+      "test": "f378a341dcbb9a77eb9c",
+      "hamming_distance": 4
+    }
+  ],
+  "source_sha256": {
+    "evalmuse_replacement_development_400_manifest.csv": "353c41324790684b3656f18b4508787d5621c0d97664a347eac3e3fa1e00c26d",
+    "evalmuse_test_2600_manifest.csv": "450e7a4c27bf344237c9332ed27692f5932023e4a86f76b1f76c9690f62952be"
+  },
+  "image_payload_and_hash_inventory_sha256": "d743ae631f2c7418f229df2d46af5063ef70c743962d3565c84c3bddddb4da86",
+  "implementation_sha256": "2957f91019899130047312482c15d072c1133f13505d30b1541472b5151948ad",
+  "limitation": "Candidate screening only: collisions/false positives and missed perceptual matches are possible; no crop/rotation/semantic certification; no original isolation repair."
+}
