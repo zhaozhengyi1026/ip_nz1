@@ -1,0 +1,8 @@
+{
+  "verified_cells": 9,
+  "independent_numeric_checks": 288,
+  "bootstrap_replicates": 2000,
+  "seed": 6910,
+  "implementation": "NumPy grouped sums; no project metric/bootstrap imports",
+  "passed": true
+}

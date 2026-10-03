@@ -51,3 +51,11 @@ dependency-resolution job639599 were submitted. Neither is established as a
 successful completed model experiment at this reporting point. Independently
 cross-check the new test endpoint/bootstrap outputs before manuscript adoption;
 complete extraction semantic review and Ming import/generation gates next.
+
+Independent endpoint/bootstrap reproduction completed at00:07:17: all nine
+cells passed288 numeric comparisons, including the three endpoint contrasts'
+observed differences and both95% bounds against two controls. The verifier uses
+NumPy grouped sums and the fixed random resampling sequence, without importing
+the project's endpoint or bootstrap implementations. Receipt:
+`artifacts/recent_vlm_independent_verification_2026-10-04.json`.
+This verifies arithmetic, not immunity from the post-reveal design limitations.

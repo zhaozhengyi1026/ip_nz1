@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-04 00:07:17 — 新模型端点与bootstrap独立复现
+
+- 新增 verify_recent_vlm_endpoints.py，独立读原features/labels/选样/控制组，用NumPy重新计算完整端点和prompt-group加权bootstrap，不导入项目原metric/bootstrap函数。
+- 实际9cell共288项数值检查通过，包括两控制组下3项差值及各95%上下界，固定2000reps/seed6910。已生成公开验证回执；全池10%主结论仍为没有建立提升，不把验证算术当新模型优越性。
+- SSH核实提取639596 RUNNING4:50，source_order前两组00011/00012结构生成成功，耗时122.235/49.101秒；不是全16次完成，也不是语义正确认证。Ming639599正常排队。
+- 原始推理日志显示Qwen使用无causal_conv1d/flash-linear-attention的参考实现，可能较慢；当前运行不升级环境、不修改已执行源，后续优化须独立canary和数值对比。
+
 ## 2026-10-04 00:04:03 — 新模型主比较初步结果与生成数量错误
 
 - 评估进程27821正常完成，9cell聚合结果保留并公开；新pair全池10%捕获97/803错误，recall12.0797%，旧D10.9589%，差+1.1208pp，prompt-group paired bootstrap95%CI[-1.9281,+4.1983]pp。不认定显著提升、不认定等价，仍需独立端点/bootstrap复核再进正文。
