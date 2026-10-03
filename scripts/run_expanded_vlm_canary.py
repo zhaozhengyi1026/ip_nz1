@@ -46,7 +46,8 @@ def main():
     started = time.perf_counter()
     processor = AutoProcessor.from_pretrained(model_id, revision=revision)
     model = Gemma4ForConditionalGeneration.from_pretrained(
-        model_id, revision=revision, dtype=torch.bfloat16, device_map='cuda:0').eval()
+        model_id, revision=revision, dtype=torch.bfloat16, device_map='cuda:0',
+        experts_implementation='eager').eval()
     torch.cuda.synchronize()
     load_seconds = time.perf_counter() - started
     variants = {s: processor.tokenizer.encode(s, add_special_tokens=False)

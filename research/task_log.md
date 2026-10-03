@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 22:54 — Gemma4 MoE内核诊断与后端切换
+
+- 修正后实际提交job639181，独立新输出目录，旧639171失败结果保留。
+- 完整错误日志最早断言为GroupMMCommon.cuh的动态维度16byte对齐失败；尾部cache_utils异步CUDA报错不能定位原始算子。并非观察到embedding token越界。
+- 核对官方https://huggingface.co/docs/transformers/experts_interface，支持experts_implementation=eager参考实现。仅新canary加载器显式设eager并在batch启用CUDA_LAUNCH_BLOCKING=1，未升级Torch或改权重/4图选样；结果待实测验证，不能提前称已修好。
+- 一次远程grep正则引号被PowerShell/ssh剥离，发生只读命令错误；未改文件，后续依据实际日志和官方文档而非该失败检查做决策。
+
 ## 2026-10-03 22:51 — 随机基线冻结独立复核
 
 - 同次终态核实：639171 FAILED，1:36，已通过4张图文件预检并写receipt，但推理触发CUDA device-side assert；尾部堆栈是异步报错不能据此认定根因。下一步读取完整trace并核实处理器token/model范围，必要时CUDA_LAUNCH_BLOCKING诊断，不盲目原样重启。

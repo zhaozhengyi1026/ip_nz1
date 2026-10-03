@@ -15,6 +15,7 @@ srun --container-image='nvcr.io#nvidia/pytorch:25.08-py3' \
  --container-mounts="$base_dir:$base_dir" bash -s <<'RUN'
 set -euo pipefail
 export HF_HOME=/scratch/mscbdtspod2026/zzhaodn/huggingface
+export CUDA_LAUNCH_BLOCKING=1
 source /scratch/mscbdtspod2026/zzhaodn/envs/pytorch2508/bin/activate
 cd /scratch/mscbdtspod2026/zzhaodn/ip_nz1
 python scripts/run_expanded_vlm_canary.py --output "$EXPANDED_CANARY_OUTPUT"
