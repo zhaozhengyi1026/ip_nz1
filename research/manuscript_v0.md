@@ -320,10 +320,13 @@ prompt IDs. The primary overall 10% contrasts are combined minus discrepancy
 for recall and mass; discrepancy minus disagreement is a fixed secondary
 contrast. Original threshold sensitivity remains unchanged.
 
-Prompt-only generation has completed: 331 groups have valid question sets and
+Prompt-only generation has completed: 331 groups have successful schema records and
 32 fail strict claim repair. The single original-policy retry recovers none.
 There are 1,468 claims, 1,436 valid claims, and 1,436 questions; failed groups
 affect 230 sampled images (218 seen and 12 held-out), which remain in the pool.
+Four of the successful records contain no valid questions, affecting another
+28 images; total atomic unavailability is258 images, not only the230 images
+from generation failures. All follow the frozen missingness policy.
 Structural compliance is not semantic completeness: an agent-only diagnostic
 inspection of the three lowest-source-coverage successes finds possible text
 omission, unsupported person presence, subjective beauty, and omitted spatial

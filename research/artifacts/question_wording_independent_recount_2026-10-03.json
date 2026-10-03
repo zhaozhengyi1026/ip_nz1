@@ -1,0 +1,17 @@
+{
+  "valid": true,
+  "source_successful_groups": 1851,
+  "successful_groups": 1850,
+  "inherited_failed_groups": 149,
+  "new_failed_groups": 1,
+  "questions": 8129,
+  "identical_question_texts": 4662,
+  "identical_percent": 57.350227580268175,
+  "human_labels_read": false,
+  "semantic_equivalence_verified": false,
+  "source_sha256": "88dcdb8c6df19417970a671c671def43a9aa4a86d3439aceb75530412b4ce64a",
+  "artifact_sha256": "f02de9270a147e1e84145f04dc47065bba4e7758479dd069609173143dcb5b09",
+  "implementation_sha256": "b82404fd9469c0e6d90c6bb69050a0478c7357d69242290bc6b15879a2b1fb81",
+  "command": "python scripts/recount_question_wording.py --source research/artifacts/qwen3vl-atomic-claim-questions-test-final.json --artifact Temp/question-generation-production-629825/test/reworded-questions.json",
+  "scope": "Exact string equality and keyed membership/order/unchanged-claim checks; not semantic equivalence or GPU replay. Reworded source is a private local prerequisite."
+}
