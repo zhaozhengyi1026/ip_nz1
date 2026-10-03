@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 18:14–18:15 — 成本与缺失核对，论文整合真实结果
+
+- 独立原记录重算Qwen/Gemma calls/input/generated tokens/timing、原子10296调用/timing及1324成功问题生成calls/timing，与production cost汇总匹配。保存production costs与separate check receipt；904.1498518676963整体秒、814.6590505996719原子秒、4109.933037708746成功生成秒为分层测量，不是完整walltime/billing/equal compute，失败生成时间缺失仍lower bound。
+- 缺失切片实际available2342/errors660/MAE0.1817433472；missing258/errors105/MAE0.2107159429。seen2254/246对应627/101 errors；heldout88/12对应33/4。描述性结果，不因缺失删除样本或改冻结规则。
+- 更新manuscript§4.5状态、新增§5.13真实主结果/区间、pool边界、258缺失、成本、原失败与真实检查恢复谱系；更新followup结果报告和delivery matrix。原近文本隔离未达成仍保留，不把followup说成原实验修复。
+- 原论文主表/成本58值检查通过，22引用全部引用且无未知项，diff --check通过；这些检查未覆盖新增段落全部数字，最终全论文/图及可复现包审计仍待完成。
+
 ## 2026-10-03 18:10–18:14 — 分析完成并独立复算，初步结果报告落盘
 
 - 原分析会话94227已exit 0，生成8505 metrics与18 paired component bootstrap（2000/seed6910）。新增独立verify_followup_analysis，不调用原evaluate/paired数值函数，复算所有行的计数、质量及相同seed的组件抽样区间；127575 metric值与378 bootstrap值全部通过。

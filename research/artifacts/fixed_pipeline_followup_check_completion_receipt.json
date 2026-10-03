@@ -1,0 +1,203 @@
+{
+  "human_labels_read": false,
+  "scoring_results_changed": false,
+  "limitation": "Post-production first-sample repeat and first-two-sample batch checks; not full-dataset repeatability.",
+  "source_sha256": "6cf3e9c29f15b8385328c6991be325b1450c50eb1802a0c9643a55d6d200d50e",
+  "production_runtime_sha256": "e8ec1421e98672da42aa48523dd89a1a7e599edad15b37767f5488eb643468d4",
+  "checks": {
+    "qwen_holistic": {
+      "original_sha256": "c1bb21ef911c6212287366600c6dc71dfb04628b7e9dd15c9d52c881eb5fb7f6",
+      "derived_sha256": "8cf7106e987535222d657577c295d975c3b0002cfea38b25e5531e4f80444063",
+      "load_seconds": 17.105941094923764,
+      "repeat": {
+        "sample_id": "6fd3393de313b955d356",
+        "img_path": "Midjourney_v6.1/03323.png",
+        "prompt_group": "03323",
+        "generator": "Midjourney_v6.1",
+        "image_size": [
+          1024,
+          1024
+        ],
+        "input_token_count": 1086,
+        "generated_token_ids": [
+          2753,
+          151645
+        ],
+        "generated_text": "No",
+        "yes_log_mass": -16.25,
+        "no_log_mass": -1.1920928244535389e-07,
+        "yes_no_total_probability_mass": 1.0,
+        "normalized_yes_probability": 8.764247638737288e-08,
+        "top_next_tokens": [
+          {
+            "token_id": 2753,
+            "token": "No",
+            "probability": 0.9999998807907247
+          },
+          {
+            "token_id": 9454,
+            "token": "Yes",
+            "probability": 8.764248219443636e-08
+          },
+          {
+            "token_id": 334,
+            "token": "**",
+            "probability": 5.905303998944039e-10
+          },
+          {
+            "token_id": 8996,
+            "token": "NO",
+            "probability": 1.026187963170189e-10
+          },
+          {
+            "token_id": 785,
+            "token": "The",
+            "probability": 4.277787868968998e-11
+          },
+          {
+            "token_id": 2308,
+            "token": " No",
+            "probability": 2.5946094982764667e-11
+          },
+          {
+            "token_id": 2152,
+            "token": "no",
+            "probability": 9.545034922840628e-12
+          },
+          {
+            "token_id": 4049,
+            "token": "False",
+            "probability": 3.97896253583724e-12
+          },
+          {
+            "token_id": 3862,
+            "token": "There",
+            "probability": 2.7346982915918745e-12
+          },
+          {
+            "token_id": 2623,
+            "token": "Not",
+            "probability": 2.413362771833214e-12
+          }
+        ],
+        "inference_seconds": 0.6039214840857312
+      },
+      "batch": {
+        "batch_size": 2,
+        "padded_input_token_count": 1086,
+        "elapsed_seconds": 0.1505680379923433,
+        "scores": [
+          {
+            "sample_id": "6fd3393de313b955d356",
+            "normalized_yes_probability": 6.825602838489431e-08
+          },
+          {
+            "sample_id": "9bb159144791e6ecee88",
+            "normalized_yes_probability": 4.139937814784389e-08
+          }
+        ]
+      },
+      "scored_images": 3
+    },
+    "gemma_holistic": {
+      "original_sha256": "888e969af7954abb07acb5a19d7a6fe4e699b775bb4117dc278157f2cde16daa",
+      "derived_sha256": "58ceeb864f72e445ffc18d6cf82068ee2c22a4fc6e0b59bdc19205a83fb1ca06",
+      "load_seconds": 21.83010258199647,
+      "repeat": {
+        "sample_id": "6fd3393de313b955d356",
+        "img_path": "Midjourney_v6.1/03323.png",
+        "prompt_group": "03323",
+        "generator": "Midjourney_v6.1",
+        "image_size": [
+          1024,
+          1024
+        ],
+        "input_token_count": 317,
+        "generated_token_ids": [
+          3771,
+          236761,
+          108,
+          8291,
+          236789,
+          236751,
+          3217,
+          236787
+        ],
+        "generated_text": "No.\n\nHere's why:",
+        "yes_log_mass": -15.000027656555176,
+        "no_log_mass": -2.7894584491150454e-05,
+        "yes_no_total_probability_mass": 0.9999724626541138,
+        "normalized_yes_probability": 3.0590220490012143e-07,
+        "top_next_tokens": [
+          {
+            "token_id": 3771,
+            "token": "No",
+            "probability": 0.9999721058045592
+          },
+          {
+            "token_id": 1018,
+            "token": "**",
+            "probability": 2.144481521867235e-05
+          },
+          {
+            "token_id": 8291,
+            "token": "Here",
+            "probability": 6.144042427930034e-06
+          },
+          {
+            "token_id": 10784,
+            "token": "Yes",
+            "probability": 3.058938604144094e-07
+          },
+          {
+            "token_id": 22515,
+            "token": "Based",
+            "probability": 5.602636142538441e-09
+          },
+          {
+            "token_id": 818,
+            "token": "The",
+            "probability": 5.602636142538441e-09
+          },
+          {
+            "token_id": 255999,
+            "token": "<start_of_image>",
+            "probability": 5.602636142538441e-09
+          },
+          {
+            "token_id": 6481,
+            "token": "Let",
+            "probability": 2.335526217902382e-09
+          },
+          {
+            "token_id": 2301,
+            "token": " No",
+            "probability": 2.335526217902382e-09
+          },
+          {
+            "token_id": 432,
+            "token": "\ufffd",
+            "probability": 2.335526217902382e-09
+          }
+        ],
+        "inference_seconds": 0.29713969805743545
+      },
+      "batch": {
+        "batch_size": 2,
+        "padded_input_token_count": 318,
+        "elapsed_seconds": 0.10845880291890353,
+        "scores": [
+          {
+            "sample_id": "6fd3393de313b955d356",
+            "normalized_yes_probability": 3.0590220490012143e-07
+          },
+          {
+            "sample_id": "9bb159144791e6ecee88",
+            "normalized_yes_probability": 7.734421103577915e-08
+          }
+        ]
+      },
+      "scored_images": 3
+    }
+  }
+}

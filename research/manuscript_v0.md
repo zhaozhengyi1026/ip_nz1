@@ -329,8 +329,10 @@ requirements. These are adverse diagnostic cases, not a representative human
 review or an estimated population failure rate. Frozen questions are not edited
 in response.
 
-As of 2026-10-03, full image transfer and visual scoring are pending; no
-follow-up selection or error-discovery outcome is reported here. The small
+All images subsequently passed full local and remote validation and pixel
+decoding. Original model scoring completed, and945 selection groups were frozen
+and independently reconstructed before follow-up label export (commit e1cdf40).
+Results are reported separately in§5.13. The small
 held-out pool is descriptive, and the follow-up cannot establish exact
 matched-compute superiority, arbitrary-generator generalization, or equivalence
 from intervals crossing zero. Protocol, membership, and question-generation
@@ -609,6 +611,53 @@ These exploratory exclusions do not erase possible calibration influence, prove
 the remaining prompts semantically unrelated, or retroactively repair the original
 near-duplicate isolation requirement. A prospectively isolated study remains
 necessary for that stronger claim.
+
+### 5.13 Fixed-pipeline metadata-unused follow-up
+
+The separate2600-image follow-up contains765 large errors at the original
+threshold>0.25. With a260-image budget, disagreement captures80 errors
+(10.46% recall), complexity56 (7.32%), atomic-only101 (13.20%), discrepancy103
+(13.46%), and combined102 (13.33%). Random recall averages10.12% across the100
+frozen seeds. Common-error recall is1.76% for disagreement,15.85% for discrepancy,
+and12.33% for combined, among511 common-error events.
+
+The predeclared combined−discrepancy recall difference is−0.13pp with a95%
+lexical-component bootstrap interval[−2.59,2.17]; captured error-mass fraction
+difference is+0.12pp[−1.80,2.07]. These do not establish combined superiority or
+equivalence. The secondary discrepancy−disagreement recall difference is+3.01pp
+[−1.06,7.42] and mass-fraction difference+1.28pp[−1.82,4.53]. Secondary precision
+differs by+8.85pp[0.86,17.59], but does not override uncertainty in the primary
+recall/mass endpoints. Intervals are pointwise, without multiplicity correction.
+
+The seen-generator pool has728 errors; at10% budget discrepancy/combined/
+disagreement capture98/93/71. Dreamina has37 errors among100 images; its10-image
+audit captures3/5/5 respectively. This small held-out pool is descriptive and
+does not establish arbitrary-generator transfer. Atomic unavailability affects
+258 images:230 from32 failed prompt groups and28 from four groups with no valid
+frozen questions. These remain in the original proportional failure stratum.
+
+Production costs are5200 holistic calls/904.15 measured inference seconds and
+10296 additional atomic calls/814.66 seconds. Successful prompt-only generation
+records add4109.93 seconds, a lower bound excluding failed-record timings.
+Model loading, image preparation, validation, and scheduling are not included
+in these sums; token counts across tokenizers do not certify equal compute.
+No exact-cost superiority is asserted. Missing atomic rows contain105 of765
+errors, underscoring why failure coverage cannot be silently discarded.
+
+The original scoring job stopped after scoring because optional holistic
+repeat/batch checks were absent but required by the output validator. A separate
+short job measured first-sample repeats and first-two-sample batch checks using
+the frozen scoring functions. New derivative artifacts retained all original
+scores/timings; original failed-job evidence was preserved. Repeats differed
+by0 and maximum batch differences were below2e−8; these small checks do not
+establish full-dataset repeatability. The unchanged output validator then passed.
+Check costs remain separate from production costs.
+
+All8505 metric rows and18 paired component-bootstrap comparisons were
+independently recomputed. Results and lineage are detailed in
+`followup_results_2026-10-03.md`. This post-original-reveal study uses a declared
+lexical isolation rule, not semantic certification, and does not repair the
+original split or support a clean never-seen-label claim.
 
 ## 6. Discussion
 

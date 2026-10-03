@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "summary_type": "label_free_measured_inference_costs",
+  "human_labels_read": false,
+  "sample_rows": 2600,
+  "inputs_sha256": {
+    "qwen_holistic": "c1bb21ef911c6212287366600c6dc71dfb04628b7e9dd15c9d52c881eb5fb7f6",
+    "gemma_holistic": "888e969af7954abb07acb5a19d7a6fe4e699b775bb4117dc278157f2cde16daa",
+    "atomic_scoring": "9006d0082458dbdd5681b1f6bad0c42b11df00c91872e0304b4c83bb349cb20b",
+    "question_generation": "2e252c5ef3a6b3b8195ad517bc84c0d1e69ec3d95879eb71d96b5d4be20f566a"
+  },
+  "qwen_holistic": {
+    "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "result_rows": 2600,
+    "failure_records": 0,
+    "completed_visual_calls": 2600,
+    "attempted_visual_calls": 2600,
+    "input_tokens": 2295860,
+    "generated_tokens": 5203,
+    "measured_inference_seconds": 206.1131699415855,
+    "mean_inference_seconds_per_result": 0.07927429613137904,
+    "load_seconds": 15.428975373972207,
+    "load_peak_memory_bytes": 17534319616,
+    "inference_peak_memory_bytes": 17942815744
+  },
+  "gemma_holistic": {
+    "model_id": "google/gemma-3-12b-it",
+    "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+    "result_rows": 2600,
+    "failure_records": 0,
+    "completed_visual_calls": 2600,
+    "attempted_visual_calls": 2600,
+    "input_tokens": 823535,
+    "generated_tokens": 20680,
+    "measured_inference_seconds": 698.0366819261108,
+    "mean_inference_seconds_per_result": 0.26847564689465797,
+    "load_seconds": 21.42887298692949,
+    "load_peak_memory_bytes": 24375197696,
+    "inference_peak_memory_bytes": 24617189888
+  },
+  "atomic_scoring": {
+    "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "result_rows": 2600,
+    "runtime_failure_records": 0,
+    "atomic_unavailable_rows": 258,
+    "completed_visual_calls": 10296,
+    "input_tokens": 8791338,
+    "nonempty_generated_answers": 10296,
+    "measured_inference_seconds": 814.6590505996719,
+    "mean_inference_seconds_per_question": 0.07912383941333255,
+    "mean_questions_per_sample": 3.96,
+    "load_seconds": 10.214537790045142,
+    "inference_peak_memory_bytes": 17937753600
+  },
+  "question_generation": {
+    "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "prompt_groups": 363,
+    "successful_prompt_groups": 331,
+    "failed_prompt_groups": 32,
+    "measured_successful_generation_calls": 1324,
+    "input_tokens_successful_records": 1043713,
+    "generated_tokens_successful_records": 241596,
+    "measured_inference_seconds_successful_records": 4109.933037708746,
+    "timing_is_lower_bound": true,
+    "timing_lower_bound_reason": "failed prompt-group records do not preserve per-call timing",
+    "load_seconds": 11.015177028020844,
+    "inference_peak_memory_bytes": 18001487872
+  },
+  "selection_signal_cost_layers": {
+    "two_holistic_baseline": {
+      "completed_visual_calls": 5200,
+      "measured_inference_seconds": 904.1498518676963
+    },
+    "atomic_increment_excluding_prompt_only_generation": {
+      "completed_visual_calls": 10296,
+      "measured_inference_seconds": 814.6590505996719,
+      "visual_call_ratio_to_two_holistic_baseline": 1.98,
+      "inference_time_ratio_to_two_holistic_baseline": 0.9010221579053916
+    }
+  },
+  "implementation_sha256": "3430f18e3666f2de5f60bc0256aad96ed2cea3c7d12a9178104fc3915ddc71ba"
+}

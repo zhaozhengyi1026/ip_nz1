@@ -1,6 +1,6 @@
 # Fixed-pipeline follow-up: verified results
 
-Status: primary numerical results verified 2026-10-03. Cost/missingness slices and manuscript integration remain to be completed. This is a post-original-reveal, metadata-unused follow-up, not a new never-seen-label test and not a repair or replacement of the original split.
+Status: primary numerical results, production cost totals and missingness slices verified 2026-10-03; integrated into manuscript§5.13. Final consistency and reproducibility audit remain pending. This is a post-original-reveal, metadata-unused follow-up, not a new never-seen-label test and not a repair or replacement of the original split.
 
 ## Lineage and execution
 
@@ -42,6 +42,10 @@ The seen pool has728 errors among2500 images. At10% budget, discrepancy captures
 The Dreamina pool has37 errors among100 images; its10-image audit captures3/5/5 errors for discrepancy/combined/disagreement, respectively. These small counts are descriptive, not evidence of cross-generator superiority or equivalence.
 
 ## Verification scope
+
+Production cost totals were independently recomputed from original result records: two holistic judges require5200 calls/904.1498518676963 measured inference seconds; atomic scoring adds10296 calls/814.6590505996719 seconds. Successful prompt generation comprises1324 measured calls/4109.933037708746 seconds, a lower bound because failed-group timing is absent. These are not total job walltime, billing, or exact matched compute; loading, preprocessing, checks and scheduling are additional. Check-completion receipts retain separate model loading and measured repeat/batch costs; original production timings were not replaced.
+
+Descriptive missingness slices:2342 available atomic rows contain660 errors (mean absolute error0.1817433472);258 unavailable rows contain105 errors (mean0.2107159429). Seen available/missing rows are2254/246 with627/101 errors; held-out available/missing are88/12 with33/4 errors. These post-reveal slices do not change acquisition or establish a causal missingness effect.
 
 Independent arithmetic verification checked8505 metric rows (127575 values) and18 paired bootstrap comparisons (378 values), including same-seed component draws, intervals, pool membership and frozen selection IDs. It does not reproduce model inference or certify semantic isolation. Original near-prompt isolation limitations remain disclosed.
 
