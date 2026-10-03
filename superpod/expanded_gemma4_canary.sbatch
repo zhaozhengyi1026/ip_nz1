@@ -18,5 +18,5 @@ export HF_HOME=/scratch/mscbdtspod2026/zzhaodn/huggingface
 export CUDA_LAUNCH_BLOCKING=1
 source /scratch/mscbdtspod2026/zzhaodn/envs/pytorch2508/bin/activate
 cd /scratch/mscbdtspod2026/zzhaodn/ip_nz1
-python scripts/run_expanded_vlm_canary.py --output "$EXPANDED_CANARY_OUTPUT"
+python scripts/run_expanded_vlm_canary.py --sample-count "${EXPANDED_SAMPLE_COUNT:-4}" --output "$EXPANDED_CANARY_OUTPUT"
 RUN

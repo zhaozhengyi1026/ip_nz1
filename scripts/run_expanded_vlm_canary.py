@@ -11,6 +11,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--model-family', choices=('gemma4', 'qwen38'), default='gemma4')
+    parser.add_argument('--sample-count', type=int, choices=(4, 400), default=4)
     args = parser.parse_args()
     import torch
     import transformers
@@ -29,9 +30,9 @@ def main():
     manifest = Path('research/artifacts/evalmuse_replacement_development_400_manifest.csv')
     with manifest.open(encoding='utf-8-sig', newline='') as handle:
         rows = sorted((r for r in csv.DictReader(handle) if r['split'] == 'replacement_development'),
-                      key=lambda r: r['sample_id'])[:4]
-    if len(rows) != 4:
-        raise ValueError('four development images required')
+                      key=lambda r: r['sample_id'])[:args.sample_count]
+    if len(rows) != args.sample_count:
+        raise ValueError('requested development images missing')
     image_root = Path('data/evalmuse_replacement_400/images')
     paths = []
     for row in rows:
@@ -48,7 +49,7 @@ def main():
                'source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                'torch': torch.__version__, 'transformers': transformers.__version__,
                'gpu': torch.cuda.get_device_name(0), 'human_labels_read': False,
-               'selection_rule': 'first four sorted development sample IDs'}
+               'selection_rule': f'first {args.sample_count} sorted replacement development sample IDs'}
     (args.output / 'receipt.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
     print(json.dumps(receipt), flush=True)
     torch.manual_seed(6910)
