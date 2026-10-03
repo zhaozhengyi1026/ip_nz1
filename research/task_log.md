@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-03 09:36–09:40 — 实际中断定位、下载重试修复与三项传输恢复
+
+- 跨夜权威检查：原下载PID2340缺失，1150/2600PNG、最终download report无；旧stderr为http.client.IncompleteRead（417840 bytes read/40450 more expected）。两路旧会话94568/59240均真实终态exit1，SSH Connection reset by peer/rsync10或255，不是观测超时；因此可恢复原清单，不凭旧日志称运行中。
+- 定位request_bytes未捕获IncompleteRead（现有OSError/URLError不能涵盖该异常）。新增仅此网络异常至原有限重试，仍完整验证Range响应长度/CRC，不接受partial bytes，不改变固定数据revision/manifest或模型13源freeze。两项回归覆盖部分响应后恢复成功及重试耗尽保留cause；相关4/4，全套217/217通过（20.947s），diff --check通过。
+- 在D盘隐藏后台按相同manifest/images/report启动下载PID3680；日志Temp/followup-download-resume-20261003-093807.out.log及.err.log。实际09:40:19已打印1150条reused_verified（大小/归档CRC校验后复用），随后下载新图片，本机1175/2600PNG存在，stderr空。未清空/重下完整archive或占C盘。
+- SSH实际成功、squeue无活跃GPU、远端PNG存在数277。两路按原互不重叠687/166文件清单恢复，新会话44274/87228；--partial/keepalive、不delete，输出跳过既有目录并从LCM-SDXL/01296_1、SDXL/01961_1等中断点续传。当前不新增重复清单，不重试CPU、不读取followup labels或提前启动视觉GPU。
+- 用户已表示不关闭Codex并继续；此前两次对话中断不视为暂停/取消任何后台作业。当前实际三项传输已恢复，后续依赖仍是完整图片/报告/远端CRC/SHA/像素解码验收。目标active，未称项目或传输完成。
+
 ## 2026-10-02 23:13–23:15 — 核实正常图片传输等待
 
 - verified wait：实际下载PID2340存活，23:13:36为1108/2600PNG；45秒等待后23:15:10为1122/2600，最终download report仍无。原上传94568/59240均继续输出LCM-SDXL/SDXL新文件、尚未终态；stderr空。无已就绪计算步骤可推进，不重启、不重复提交，保留原进程继续下载和上传；目标active，待完整输入验收。

@@ -12,6 +12,7 @@ import argparse
 import binascii
 import csv
 import hashlib
+import http.client
 import json
 import os
 import struct
@@ -50,7 +51,7 @@ def request_bytes(url: str, byte_range: tuple[int, int] | None = None, retries: 
                             f"expected={expected}, received={len(payload)}, url={url}"
                         )
                 return payload
-        except (OSError, RuntimeError, urllib.error.URLError) as error:
+        except (OSError, RuntimeError, urllib.error.URLError, http.client.IncompleteRead) as error:
             last_error = error
             if attempt + 1 < retries:
                 time.sleep(2**attempt)
