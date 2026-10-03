@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-03 23:03 — 新VLM开发分析入口实现
+
+- 639201最近运行2:14、scores163行；639202仍QOSMaxJobsPerUserLimit排队，确认不是两个GPU同时运行。
+- 新增analyze_expanded_vlm_development.py，先400输出验证及manifest/hash身份对齐，再读取开发标签，复用原isotonic/logistic五折hash(seed6910)实现，并加入identity候选按OOF RMSE/MAE选校准；保存模型参数及输入/源SHA，不读测试标签。
+- 源码编译通过，尚未在真实完整400输出上运行，也未完成该新入口单元测试；不能把实现当作校准成功。协议中的rank association/model agreement仍待补充。
+
 ## 2026-10-03 23:01（本机Get-Date核实）— 400图验证及开发分析协议
 
 - 本次核实本机时钟23:01:01；前几条23:05/23:08条目标题为错误估算时间，保留历史记录并以本条时钟校正，不用估算时间证明工作先后。实际Slurm时间以sacct为准。
