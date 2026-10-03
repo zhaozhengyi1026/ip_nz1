@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-03 23:23 — 第二T2I家族FLUX.2-klein运行入口
+
+- 官方卡及API核实4B为Apache2.0、gated=false、revision e7b7dc27f91deacad38e78976d1f2b499d76a294；支持Flux2KleinPipeline、1024/4steps/CFG1。不混用9B非商业许可。
+- 新增固定seed6910、数量/颜色/空间关系单prompt生成canary，拒绝覆盖、记录source/version/load/infer/memory，不用prompt rewriting、不声称有人工标签。
+- 官方PyPI当前Diffusers0.40.0需要Hub≥1.23/safetensors≥.8；现env无Diffusers。下一步仅为T2I建立独立依赖目录、校验import后Slurm，不覆盖原env。此节点尚未提交FLUX任务。
+
 ## 2026-10-03 23:21:29 — 新测试选样端到端验证
 
 - Qwen639243最近207/2600，RUNNING2:32；Gemma639244仍正常排队，非中断。
