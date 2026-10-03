@@ -3149,3 +3149,9 @@
 - Held-out 600-row 10% 结果：discrepancy Recall/Precision/Mass `0.1603 / 0.6333 / 0.1415`，combined `0.1350 / 0.5333 / 0.1247`；combined-discrepancy Recall 差 `-0.0253`、CI `[-0.0672, 0.0139]`。迁移切片同样不支持 combined 优于 discrepancy。
 - 成本：两路 holistic 共 `5,200` visual calls、`921.11 s` 实测推理；atomic scoring `10,462` calls、`877.85 s`，调用数为 baseline `2.012x`；prompt-only generation 成功记录下界 `7,404` calls、`26,485.41 s`，且 149 个失败 prompt timing 未完整保存。未在揭示前冻结独立 matched-cost 额外 holistic baseline，因此不作 matched-cost superiority 声明。
 - 新增 aggregate-only 正式报告 `research/formal_test_results_v1.md`，如实将贡献边界收窄为：量化 shared-error 审核盲区，并支持谨慎界定的 discrepancy 信号；不声称 combined 普遍或显著优越。下一步运行最终一致性测试、提交 aggregate receipts/results，并开展预注册范围内的结果表格与失败案例整理；任何新增分析必须显式标为 exploratory。
+# 2026-10-03 18:33 — 取消等待后的交付核验
+
+- 按用户最新指令取消五分钟等待，主动推进交付核验；下载、推理及分析已结束，不提交重复 GPU 作业。
+- 新增 `research/numerical_artifact_coverage_2026-10-03.md`，逐节记录数字核验范围、来源与未覆盖边界；机械检查明确列出的35个 CSV/JSON，均存在。存在性不等同于内容正确或全部历史产物覆盖。
+- 修正论文5.7仍声称资源/措辞补充实验尚未完成的过时文字，指向已完成的5.8/5.11；保留精确等算力与完整抽取鲁棒性未证实的限制。
+- 重跑原始主结果58值与后续结果23片段检查，均通过；`git diff --check`通过。未声称所有论文数字已核验。

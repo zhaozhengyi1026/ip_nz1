@@ -493,8 +493,10 @@ were independently verified. Three mass thresholds, two calibration rules,
 two eligibility scopes, three pools and three budgets yield 108 paired
 sensitivity comparisons. Complete aggregates, intervals and limitations are
 recorded in `research/exploratory_compute_robustness_results_v1.md`.
-Closer-resource holistic controls, cost–effect curves and atomic wording
-robustness are not yet completed and are not credited as finished results here.
+Subsequent closer-resource holistic controls and cost–effect curves are
+reported in Section5.8; claim-to-question wording sensitivity is reported in
+Section5.11. These post-reveal supplements do not establish exact matched-compute
+superiority or robustness of the complete claim-extraction pipeline.
 
 ### 5.8 Closer-resource and answering-wrapper sensitivity
 
