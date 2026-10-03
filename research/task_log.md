@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-03 23:35:36 — Qwen测试概率质量诊断公开聚合
+
+- Gemma639244最近7/2600，RUNNING1:37（含初始化）；FLUX639269正常排队。
+- 新增aggregate-only summarize_recent_vlm_probability_mass及strict-threshold测试，通过；真实Qwen2600中mass<.1为2、<.5为4、<.9为14，中位0.9999832；未改score/未排除行、未读标签。
+- 生成research/artifacts/qwen38_test_probability_mass_2026-10-03.json带scores SHA及验证边界，不泄露逐样本ID，不把诊断阈值改为选样排除规则。
+
 ## 2026-10-03 23:33:54 — Qwen2600完成与FLUX实际入队
 
 - Qwen639243 COMPLETED14:56，2600完整输出rsync取回D盘Temp，数值/严格二元格式验证通过；质量最低0.0524526，明确不是全量评分可靠性保证。下一步统计低质量并报告，不静默删图或重调已冻结评分。

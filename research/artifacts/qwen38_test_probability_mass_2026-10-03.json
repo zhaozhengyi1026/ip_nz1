@@ -1,0 +1,23 @@
+{
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "validation": {
+    "complete_observations": 2600,
+    "minimum_yes_no_mass": 0.05245262337848544,
+    "maximum_yes_no_mass": 0.9999999161809683,
+    "numerical_and_format_checks_pass": true,
+    "semantic_accuracy_certified": false,
+    "scoring_mass_threshold_certified": false
+  },
+  "human_labels_read": false,
+  "diagnostic_thresholds_not_selection_rules": true,
+  "counts": {
+    "0.1": 2,
+    "0.5": 4,
+    "0.9": 14
+  },
+  "median_mass": 0.9999832194298506,
+  "scores_modified": false,
+  "rows_excluded": 0,
+  "scores_sha256": "ce36fbcd60b72a7f9dbdd16c6741e6b822a108716f0a5429048bb41dde880e86"
+}
