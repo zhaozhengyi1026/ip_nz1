@@ -216,6 +216,21 @@ Primary outcomes are Error Recall@B and Captured Error Mass@B:
 
 Precision@B and mean residual error among unselected rows are secondary.
 
+For a pool of \(N\) images and \(|S_B|=B\), these are
+
+\[
+\text{Precision@B}=\frac{\sum_{i\in S_B}E_i}{B},\qquad
+\text{Residual@B}=\frac{\sum_{i\notin S_B}e_i}{N-B}.
+\]
+
+Recall counts threshold-exceeding error events, whereas mass includes all
+absolute score differences, including those below the error threshold. These
+are acquisition endpoints: selecting an image does not change its original
+automatic score or establish successful human correction. Residual error
+describes only unselected images, not an unbiased estimate of whole-pool
+quality or recovery of a generator ranking. Empty denominators yield undefined
+metrics in the implementation rather than zero performance.
+
 ## 4. Experimental design
 
 ### 4.1 Data and split
