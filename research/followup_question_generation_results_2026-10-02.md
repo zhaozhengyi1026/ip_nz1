@@ -1,5 +1,22 @@
 # Follow-up question generation: completed, before image scoring
 
+## Later clarification — 2026-10-03 21:51
+
+The report below preserves the pre-scoring observation date. All image scoring
+and follow-up analysis have since completed; its closing dependency note is
+historical, not a current instruction to download or launch another job.
+
+An independent PowerShell recount of `questions-final.json` and join to the
+frozen follow-up manifest reproduces331 successful schema records,32 failed
+groups,1468 claims,1436 visually-verifiable claims and1436 questions. Success
+does not imply nonempty questions: groups01711/01852/01613/00973 each have zero
+questions and together affect28 images. Combined with230 generation-failure
+images (218 seen/12 held-out), total atomic unavailability is258, matching the
+frozen calibration application. No sample, question or score was changed.
+Source SHA-256 remains
+`2e252c5ef3a6b3b8195ad517bc84c0d1e69ec3d95879eb71d96b5d4be20f566a`.
+This recount verifies structure and membership counts, not semantic correctness.
+
 Observed and locally verified 2026-10-02, approximately22:50 China time. This report contains no follow-up human-label results.
 
 Job632265 completed with Slurm `COMPLETED 0:0`, elapsed01:20:33 (srun step01:20:40). The original fixed Qwen revision and schema9 source-grounded claims/questions pipeline processed all363 prompt groups. Base331 successes/32 failures; the unique original-policy retry processed precisely the32 failures and recovered0. Final331 successes/32 unavailable groups. No second retry, prompt changes, or sample deletion.
