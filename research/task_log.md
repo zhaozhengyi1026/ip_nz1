@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-03 23:17 — 新VLM2600测试阶段冻结并提交
+
+- 实际保存expanded_vlm_stage_freeze_2026-10-03.json，固定两开发校准参数、revision、开发分析SHA及测试加载器/batch/协议/manifest SHA；本机verify通过，freeze SHA dedb32ed6466a262d55ac70e63e4d543181ee024aff83c83b18703f53f4572f0。
+- 单独rsync六文件确保远端输入字节对应新冻结版本；batch在容器运行前verify，再做2600完整文件预检/推理，不读标签。此前manifest字节差异明确以新冻结同步解决，未改旧结果。
+- 实际提交Qwen3.8 job639243及Gemma4 job639244，各1GPU/2小时上限，独立输出目录。Gemma本次不启同步debug，不把开发debug耗时当生产成本。
+- 新测试评分尚未完成，后续验证2600完整输出、应用冻结校准、冻结选样后再评价，历史目标/协议不变。
+
 ## 2026-10-03 23:16 — 新模型测试阶段规则与输入入口
 
 - 新增expanded_vlm_test_protocol：完整原2600测试池，不挑子集；原audited target不变，新pair calibrated disagreement为独立信号，固定预算/排序/阈值，主探索contrast=10% recall对原disagreement，其他secondary。
