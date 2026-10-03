@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-03 23:24:31 — FLUX独立依赖batch与提交限额实测
+
+- 新增flux2_klein_canary.sbatch：单GPU1小时、job独立依赖target目录，no-deps仅安装Diffusers0.40.0/safetensors0.8.0，继承VLM环境其余依赖但不写env；先导入Flux2KleinPipeline/检查Hub版本再载权重。依赖可用性仍待真正compute运行验证。
+- rsync脚本成功；实际sbatch拒绝QOSMaxSubmitJobPerUserLimit，未产生FLUX jobID。现有639243 RUNNING6:16、639244 PENDING(QOSMaxJobsPerUserLimit)，保留两项实验，不取消绕过限额。
+- 下一步现有作业终态后提交FLUX；此节点不是外部阻塞项目，仍可进行独立CPU/环境审计工作，不能宣称FLUX已开始。
+
 ## 2026-10-03 23:23 — 第二T2I家族FLUX.2-klein运行入口
 
 - 官方卡及API核实4B为Apache2.0、gated=false、revision e7b7dc27f91deacad38e78976d1f2b499d76a294；支持Flux2KleinPipeline、1024/4steps/CFG1。不混用9B非商业许可。
