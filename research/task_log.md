@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-03 23:08:36 — 开发分析端到端安全测试
+
+- Gemma4 639202最近RUNNING4:14，151/400条；未因观察超时重启。
+- 新增synthetic-only端到端测试，临时目录固定D盘项目Temp；验证完整400行可分析/候选集、输出拒绝覆盖、manifest hash错误与remote内容差异拒绝；另补标签ID差异拒绝用例。
+- 前3项实际通过，随后补充标签用例再统一运行；不把合成输入测试当作真实Gemma全量成功。
+
 ## 2026-10-03 23:07:03 — Qwen开发校准独立重算通过
 
 - 新增verify_expanded_development_calibration.py，不import项目拟合器；使用SciPy L-BFGS-B约束非负斜率的soft-label logistic及sklearn isotonic、独立hash五折重算。
