@@ -2,6 +2,7 @@
 
 ## 2026-10-03 22:51 — 随机基线冻结独立复核
 
+- 同次终态核实：639171 FAILED，1:36，已通过4张图文件预检并写receipt，但推理触发CUDA device-side assert；尾部堆栈是异步报错不能据此认定根因。下一步读取完整trace并核实处理器token/model范围，必要时CUDA_LAUNCH_BLOCKING诊断，不盲目原样重启。
 - 新增不调用原freeze函数的check_uniform_random_freeze.py，先验证manifest/实现SHA、2600唯一成员、完整预算/种子/池网格，再逐项重新生成sample；未读标签。
 - 原研究及follow-up各900项全部通过，1800冻结选择可进入后续私有标签评估；两份freeze SHA与22:21记录一致。CPU并行工作不修改正在运行的GPU脚本。
 
