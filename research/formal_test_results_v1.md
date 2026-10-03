@@ -52,6 +52,11 @@ the primary overall Recall difference was 0.0224 with 95% CI
 
 ## E1 agreement and shared-error mechanism
 
+The100-seed random baseline varies only selection within the atomic-available
+stratum. Its failure-stratum allocation and selected IDs are fixed and shared
+across methods; the reported seed mean/variation is conditional on that choice,
+not unrestricted uniform sampling or a confidence interval for the whole pool.
+
 At the primary overall10% budget, mean absolute error among **unselected**
 images is0.1930 for the100-seed random mean,0.1917 disagreement,0.1947
 complexity,0.1944 atomic only,0.1876 discrepancy and0.1894 combined. Values

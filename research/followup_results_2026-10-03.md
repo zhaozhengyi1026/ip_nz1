@@ -24,7 +24,7 @@ At the fixed error threshold >0.25, the pool contains765 error events. The audit
 | Discrepancy |103|13.4641%|39.6154%|11.5482%|15.8513%|
 | Combined (original alpha0.25) |102|13.3333%|39.2308%|11.6661%|12.3288%|
 
-Random selection's mean recall across the100 frozen seeds is10.1190%; between-seed variability is not a bootstrap confidence interval.
+Random selection's mean recall across the100 frozen seeds is10.1190%; between-seed variability is not a bootstrap confidence interval. Randomness varies the atomic-available stratum only; failure-stratum allocation and selected IDs are fixed and shared with every method. Thus this mean/variation is conditional on those missingness selections, not unrestricted whole-pool uniform sampling.
 
 Predeclared paired lexical-component bootstrap,2000 replicates, seed6910; differences below are percentage points, not relative percent:
 

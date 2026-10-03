@@ -277,7 +277,9 @@ We compare:
   allocation and selected failure rows as every other method; not unrestricted
   uniform sampling from the entire pool.
 - **Disagreement:** descending \(d_i\).
-- **Complexity:** a frozen prompt/atomic-complexity rank.
+- **Complexity:** descending number of frozen atomic questions among
+  atomic-available rows, with sample-ID tie breaking. This is a question-count
+  proxy, not linguistic complexity or independently validated task difficulty.
 - **Atomic only:** descending atomic risk.
 - **Discrepancy:** descending \(c_i\).
 - **Combined:** a fixed weighted average of percentile-ranked disagreement and
@@ -301,7 +303,9 @@ We use 2,000 paired percentile-bootstrap replicates with seed 6910 and resample
 prompt groups. The preregistered primary inferential comparison is combined
 minus discrepancy for overall Recall@10% and Mass@10%. Combined minus
 disagreement is the conceptual comparison. Random-seed variability is reported
-separately from sampling uncertainty.
+separately from sampling uncertainty. The100-seed variation is conditional on
+the shared fixed failure-stratum allocation and IDs; it does not vary that
+layer or represent unrestricted whole-pool uniform sampling uncertainty.
 
 ### 4.5 Separate fixed-pipeline metadata-unused follow-up
 
