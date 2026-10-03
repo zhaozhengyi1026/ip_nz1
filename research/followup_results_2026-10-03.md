@@ -37,6 +37,13 @@ The primary comparison does not establish combined superiority. Intervals crossi
 
 ## Generator-pool boundary
 
+The primary all-pool10% budget leaves mean absolute error among unselected
+images of0.1841 (disagreement),0.1814 (discrepancy),0.1812 (combined), directly
+from the committed `unselected_mean_error` values. This continuous descriptive
+endpoint depends on error mass and can rank methods differently from thresholded
+event recall. It is not whole-pool error after replacing reviewed scores or a
+new significance/superiority claim; primary paired contrasts above remain unchanged.
+
 The seen pool has728 errors among2500 images. At10% budget, discrepancy captures98 errors (13.4615% recall), combined93 (12.7747%), and disagreement71 (9.7527%).
 
 The Dreamina pool has37 errors among100 images; its10-image audit captures3/5/5 errors for discrepancy/combined/disagreement, respectively. These small counts are descriptive, not evidence of cross-generator superiority or equivalence.

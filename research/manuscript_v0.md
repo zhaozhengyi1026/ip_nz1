@@ -386,6 +386,13 @@ At the overall 10% budget, discrepancy has the strongest point estimates:
 
 ![Frozen acquisition results across review budgets.](figures/formal_budget_curves.png)
 
+At this same10% budget, mean absolute error among unselected images is
+0.1930 for random (100-seed mean),0.1917 for disagreement,0.1947 for complexity,
+0.1944 for atomic only,0.1876 for discrepancy and0.1894 for combined.
+These descriptive residuals concern only the unreviewed rows; they are not
+the whole-pool error after replacing reviewed scores, an unbiased population
+estimate or a generator-ranking guarantee.
+
 Combined minus discrepancy Recall is -0.0224 with 95% CI [-0.0454, 0.0013],
 and its mass difference is -0.0082 [-0.0240, 0.0084]. These intervals cross
 zero and are inconclusive rather than evidence of equivalence. The precision
@@ -665,6 +672,13 @@ independently recomputed. Results and lineage are detailed in
 `followup_results_2026-10-03.md`. This post-original-reveal study uses a declared
 lexical isolation rule, not semantic certification, and does not repair the
 original split or support a clean never-seen-label claim.
+
+For the separate follow-up's primary10% pool, the unselected-image mean
+absolute errors are0.1841 for disagreement,0.1814 for discrepancy and0.1812
+for combined. Their point ordering need not match significant-error recall:
+this continuous residual depends on captured error mass, not only event counts.
+These residuals are descriptive, with no newly computed interval or superiority
+claim; they do not replace the predeclared primary contrasts in Section5.13.
 
 ## 6. Discussion
 

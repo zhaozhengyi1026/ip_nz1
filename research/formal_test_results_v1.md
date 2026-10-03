@@ -52,6 +52,13 @@ the primary overall Recall difference was 0.0224 with 95% CI
 
 ## E1 agreement and shared-error mechanism
 
+At the primary overall10% budget, mean absolute error among **unselected**
+images is0.1930 for the100-seed random mean,0.1917 disagreement,0.1947
+complexity,0.1944 atomic only,0.1876 discrepancy and0.1894 combined. Values
+are from the frozen threshold-sensitivity table's `unselected_mean_error`.
+These descriptive values do not measure whole-pool error after score correction,
+unbiased population accuracy or ranking validity, and no new interval is claimed.
+
 Holistic disagreement was only weakly related to absolute audit error in the
 overall pool (Pearson 0.0323; Spearman 0.0377). At the preregistered agreement
 threshold of 0.10:

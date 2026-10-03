@@ -21,6 +21,13 @@ This is a coverage inventory, not certification that every manuscript number has
 
 ## Rendering and execution boundary
 
+The E2 unselected-region residual endpoint is now explicitly reported in the
+manuscript and both principal result reports. `scripts/check_residual_error_reporting.py`
+checks presence of nine distinct four-decimal values from the frozen primary-budget
+tables and independently checks the three follow-up residuals using
+(total mass−captured mass)/(pool size−budget). This is not a complete prose/method
+association parser, interval recomputation or an analysis of whole-pool corrected scores.
+
 Four published PNGs were freshly rebuilt byte-identically. This verifies deterministic artifact reconstruction, not every figure's visual meaning. Latest local258 tests pass; clean public checkout81cea68 has255 pass/3 private-data skips and full independent sample reconstruction passes. A clean-source private-label arithmetic verification was separately declared at an earlier revision. None of these is independent GPU replay. Raw images/labels and some inference evidence remain private prerequisites; the public repository is not a self-contained redistributable dataset.
 
 ## Artifact availability check
