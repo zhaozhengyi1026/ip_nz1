@@ -29,3 +29,24 @@ from Edge and Chrome were blank, including with a virtual-time delay; this is
 not evidence of correctly rendered equations. Further browser diagnostics are
 required before declaring the formula-page layout verified. Browser profiles
 and screenshots remain beneath project Temp.
+
+## Browser-state and visual inspection — 22:06
+
+A local Chrome CDP session opened the file without a fragment, waited for
+`document.readyState=complete`, fonts and all image decodes, then scrolled to
+specific headings before capture. Actual state: one h1,31 MathML elements,
+four decoded images, body width676px in a1400px viewport, document height24519px.
+Five nonblank screenshots (top, problem formulation, primary results, case
+review and resource control) were captured and visually inspected. Equations,
+table rows and captions are readable; no observed horizontal overflow in these
+views. The narrow default body scales the three-panel resource figure down,
+so improving preview width remains useful. No claim about all sections,
+mobile rendering, print pagination or every figure label follows from these
+five views. The prior blank CLI captures do not establish a content defect;
+their exact cause was not isolated.
+
+Local evidence: `Temp/manuscript-cdp-review-20261003/receipt.json` and five PNGs;
+diagnostic script `Temp/check_manuscript_preview.mjs` uses Node22 built-in fetch
+and WebSocket, no new package. The owned headless browser was closed afterward.
+Preview SHA-256 at inspection:
+`5087560704a560d3d04396d64d9f202802cc79adf8fb10f881b052004bd4c92d`.
