@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-03 23:07:03 — Qwen开发校准独立重算通过
+
+- 新增verify_expanded_development_calibration.py，不import项目拟合器；使用SciPy L-BFGS-B约束非负斜率的soft-label logistic及sklearn isotonic、独立hash五折重算。
+- 真实Qwen400输出的identity/isotonic/logistic各RMSE/MAE共6项均在1e-5绝对容差内一致；logistic实际差约2e-11，确认开发MAE0.178514/RMSE0.215518可复算。仍非测试集泛化或新旧模型优势结论。
+- Gemma4 639202最近RUNNING2:43，60/400输出；没有重启或改运行中的源。
+
 ## 2026-10-03 23:05:33 — Qwen3.8完整开发结果与首次校准
 
 - 639201 COMPLETED，3:27，400条输出；639202已自动RUNNING。rsync取回完整Qwen结果，400图数值/格式验证通过，二元质量最低0.6793996，不能只引用4图近1质量外推全量。
