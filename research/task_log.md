@@ -1,5 +1,23 @@
 # 项目任务记录
 
+## 2026-10-04 20:57–21:03 — 按用户要求整理全部本地文件并建立创建规则
+
+- 用户新要求为本地整理与规则制定，本轮优先处理，不新开GPU实验。已有fresh成本四组643701经权威sacct确认COMPLETED 0:0（2:33），stdout四组均成功；尚未回收并独立核canary，不能据此扩64或称fresh成本闭环。整理前完整453项CPU测试通过24.168秒，保留此节点。
+- 检查根目录、目录层次、gitignore与代码/测试引用后，将3个根目录旧PPT工具移至scripts/legacy/slides并添加用途注释/README，没有执行修改PPT或manifest的脚本。原素材、提案文件及用户PDF删除保持不变。
+- 只移动明确的文件，不递归搬目录：42份Git bundle从Temp/.tools集中至Temp/archives/git-bundles；1份原人工审查CSV移至data/human_reviews/incoming。先preview，检查所有源/目标在D盘项目内、目标不存在、源不是link，随后Move-Item并逐个SHA复核，43/43原字节相同、删除0。映射/哈希见Temp/admin/organization-20261004-moves.json，预览另存。私有CSV/映射仍被gitignore排除。
+- 全工作区metadata盘点31519文件、11450605503逻辑bytes（10.664GiB），0扫描错误、链接不跟随、文件内容不读取。完整逐路径分类清单与各目录/类别大小见Temp/admin/organization-20261004-2110/files.csv和summary.json；由于包含私有文件名，不加入Git。虚拟环境、rsync路径、外部源码、data、冻结输入输出、浏览器profile和fresh48页面都保持原路径以免破坏依赖。
+- 新AGENTS.md与docs/local_file_rules.md规定D盘Temp/runs按日期/task/run ID创建，admin/cache/envs/archives分别归类，禁止C盘缓存、根目录堆放、未经授权删除和覆盖冻结结果。docs/local_workspace_index.md提供研究/数据/盲审/环境/备份入口及全文件清单位置；README加导航。
+- 增加只读root布局检查与metadata盘点工具，前者通过；2项新组织测试在D盘Temp/runs下通过，git diff --check通过。后续完整测试与提交结果另记。没有声称节省磁盘空间，也没有把历史保留目录当可删除缓存。
+- 整理后完整455项CPU测试通过（23.257秒，TEMP/TMP为Temp/runs/20261004/organization-verification，MPL缓存Temp/cache/matplotlib）；再次确认43个move_verified/0删除、私有CSV/备份/逐文件清单均gitignored。研究工作未标完成，接下来恢复成本canary回收/核验；本地文件整理请求已完成。
+
+## 2026-10-04 20:54 — 同成本全结果独立复核与fresh生成成本小实验
+
+- 前一目标轮实际同成本选样/效果闭环及公开冻结清单是实质进展。本轮从worktree检查开始，保留用户PDF删除，不开子agent。
+- 独立verify_matched_resource_results不导入生产获取/分配/选样/评价/bootstrap模块：核SHA绑定的元数据、2600身份/顺序、SciPy expit两calibrator及5200原始/校准信号、fsum的12通道prefix、所有54cells×5端点、4contrast×3metrics×2000直接prompt-group重采样，以及可用/不可用/未获取/回退分层。全部22052项通过，报告matched_resource_independent_check_2026-10-04.json；不假称本机重复检查全logits，它们此前已集群核验。
+- 6项独立verifier合成测试通过；追加fresh计时runner3项选样测试后完整447项通过23.335秒（D盘TEMP/TMP/MPL）；之后追加fresh计时checker6项测试通过，全suite453项正在跑。CI仍为未多重调整的探索性区间，不扩大正面结论。
+- 核旧成本artifact：成功1851组生成26485.407秒约7.36h，149失败组无逐call成本，是历史成功-only下界，不与当前实测视觉时间拼成伪完整cost匹配。新fresh_generation_timing协议先冻结4/64开发组范围，复用旧source/template/seed0/1536tokencap，进程内计时回调保存JSON解析失败前的每次真实attempt，模型与依赖不改、标签/像素不读、旧question不覆盖。
+- rsync上传并核远端runner2064c41b.../protocolc4d0252c...后，刷新队列/normal资源唯一提交四组643701；20:53核RUNNING2:06，1组成功/7stage traces。GPU运行是新问题生成成本canary，不是新quality结论、不与旧question score混搭。仅完整canary门禁后可扩64，不外推2600真实fresh成本或标总目标完成。
+
 ## 2026-10-04 20:41 — 同成本效果首次闭环与积极探索性信号
 
 - 冻结选样另发布matched_resource_selection_freeze_2026-10-04.json，原字节直接复制、含完整provenance，不要求公开复核依赖本机Temp路径。阶段结果及源码已推送af46973；发布freeze与追加分层后的全suite另行复测。

@@ -1,3 +1,4 @@
+"""Historical slide repair utility; not part of the research pipeline."""
 import json
 import re
 p=r'D:\HKUST\ip_nz1\human_on_demand_defense\editable_runs\20260918-115323-slide_01\pages\page_005\manifest.json'

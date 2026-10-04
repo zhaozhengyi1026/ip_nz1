@@ -1,3 +1,4 @@
+"""Historical proposal-deck utility; not part of the research pipeline."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from pptx import Presentation

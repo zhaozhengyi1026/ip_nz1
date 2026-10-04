@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "numeric_identity_checks": 22052,
+  "cost_configurations": 6,
+  "performance_cells": 54,
+  "bootstrap_replicates": 2000,
+  "cluster_unit": "prompt_group",
+  "human_labels_read": true,
+  "full_logits_rechecked_here": false,
+  "full_logits_previously_verified_on_superpod": true,
+  "source_sha256": "658aafaa56d2f757c50385431b021bbdd26d90e307382022fa61039780acbb30",
+  "selection_sha256": "2c24e8dce5f4c51ddc4aad177c10ff827d884c45ab01151e31dc4b739e0ae7b0",
+  "evaluation_sha256": "515900e589788cf150fe6445786ccb39fdd601935660d9282ee7b6c0e0fd16af",
+  "acquisition_validation_sha256": "4870b4317214f62f939759fbcb9573f5fce145366a4f7a02bbef8933b8b5284e",
+  "fresh_question_generation_cost_measured": false
+}

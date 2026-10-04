@@ -17,6 +17,13 @@ Unresolved requirements remain in the
 
 ## Repository layout
 
+Local navigation and file-creation rules:
+[文件导航](docs/local_workspace_index.md) ·
+[本地文件规则](docs/local_file_rules.md) ·
+[agent工作规则](AGENTS.md).
+All new local temporary files, caches and environments belong under this
+repository's `Temp/` on D:, never the C: system temporary directory.
+
 - `plan.md`: current research plan.
 - `research/`: literature analysis, inference protocol, task log, and generated
   non-secret experiment manifests.

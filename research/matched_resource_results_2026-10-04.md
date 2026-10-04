@@ -8,6 +8,8 @@
 
 完整logits在SuperPOD独立校验643676完成，未将大体积NPZ下载本机。评分复现核验：逐项概率最大差7.896e-8、图均值最大差5.955e-8，额外整体评估器分数完全一致，输入token数均一致。选样643688完成1:23，不读人工标签；随后本机独立重构270份ID列表，再评价全部54cells。主比较的2000次配对prompt-group bootstrap另用历史纯Python实现核对21个值，绝对容差1e-12全部通过。
 
+进一步独立检查不导入producer/allocator/selector/evaluator/bootstrap实现，使用fsum成本prefix、SciPy expit校准与直接重采样group rows核全部54cells/2000replicate端点与区间、12通道prefix和可用/不可用/未获取分层，共22052项核对通过。报告为`artifacts/matched_resource_independent_check_2026-10-04.json`；完整logits SHA门禁此前在集群执行，不在本机假称重复执行。
+
 ## 固定主比较
 
 热获取共同上限791.9745秒，人工审查260张（10%），全池803个错误：
