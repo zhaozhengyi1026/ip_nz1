@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-04 13:32:55 — FLUX完整panel验证与成本聚合
+
+- VPN恢复后核实Ming642350 RUNNING52秒，正在Fetching36 files，尚未加载/生成；不因下载等待重启，不称作生成成功。
+- 新增 summarize_fresh_t2i_costs，实际对全24图重新固定grid/文字/模型/图hash/PNG头尺寸检查通过，0失败；公开aggregate-only验证及输入hash回执，无图片或人工标签。
+- 实测加载14.437秒，24次attempt合计19.348秒、均值.806、中位.820、范围.617–1.328秒，peak18,625,993,728 bytes。attempt包含保存/hash，与初次smoke纯生成时间边界不同；不据此推算计费GPU时间或模型质量。
+- 已更新新模型报告，明确panel尚无视觉评分、Ming仍未证明完整运行。后续继续Ming生成及独立盲评数据包。
+
 ## 2026-10-04 13:31 — VPN恢复、FLUX补传完成与Ming真实生成入队
 
 - 用户明确“已修复”，SSH实测恢复，原队列空。Ming642335权威COMPLETED9秒，自定义model/processor/diffusion导入成功，import4.787秒、native vision RMSNorm=true、CUDA可用，未加载权重。

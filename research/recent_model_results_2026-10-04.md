@@ -59,3 +59,22 @@ NumPy grouped sums and the fixed random resampling sequence, without importing
 the project's endpoint or bootstrap implementations. Receipt:
 `artifacts/recent_vlm_independent_verification_2026-10-04.json`.
 This verifies arithmetic, not immunity from the post-reveal design limitations.
+
+## Fresh fixed FLUX panel (13:32)
+
+Job642326 completed the separately frozen twelve-prompt, two-seed panel.
+All24 outputs passed full-grid membership, literal-prompt identity, image SHA256,
+PNG signature and1024-square IHDR checks after rsync recovery. This checks file
+integrity, not full PNG decoding or prompt compliance; panel images have not
+been visually rated at this point.
+
+Model loading took14.437 seconds. All24 recorded attempts totaled19.348 seconds,
+mean0.806, median0.820, range0.617–1.328; peak allocated memory18,625,993,728 bytes.
+Unlike the initial smoke canary's generation-only timing, panel attempt timing
+includes PNG saving and hashing. It excludes queue time, downloads outside the
+load call and container startup. Do not infer charged GPU-hours from these sums.
+Receipt: `artifacts/flux2_fresh_panel_costs_2026-10-04.json`.
+
+Ming custom imports passed in job642335; its first real generation job642350
+is downloading the pinned checkpoint. Independent environment/import success
+does not establish complete model loading or generation success.

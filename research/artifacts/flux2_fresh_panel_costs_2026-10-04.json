@@ -1,0 +1,25 @@
+{
+  "model": "black-forest-labs/FLUX.2-klein-4B",
+  "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+  "validation": {
+    "completed_attempts": 24,
+    "successful_images": 24,
+    "failed_attempts": 0,
+    "visual_quality_certified": false,
+    "png_check": "SHA256, signature and IHDR dimensions; not full decoder validation"
+  },
+  "panel_sha256": "6e82362c4da281091f07e498c0e5035e4734931222084df858f0cdb2b3ff0349",
+  "scores_sha256": "985b9251ade737deb874cfebba775e21056e8e85c707928dbee87e9cb5937f67",
+  "receipt_sha256": "56efd3e10802f4adef599b9080b58c73a309b28d6b6a6885532468111eb79678",
+  "load_seconds": 14.437392440158874,
+  "attempt_seconds_sum": 19.34812557254918,
+  "attempt_seconds_mean": 0.8061718988562158,
+  "attempt_seconds_median": 0.8203071194002405,
+  "attempt_seconds_min": 0.6168673140928149,
+  "attempt_seconds_max": 1.32755117979832,
+  "peak_memory_bytes": 18625993728,
+  "timing_boundary": "attempt includes generation, PNG saving and image hashing; excludes queue and model load",
+  "total_recorded_seconds": 33.78551801270805,
+  "charged_gpu_hours_inferred": false,
+  "model_quality_certified": false
+}
