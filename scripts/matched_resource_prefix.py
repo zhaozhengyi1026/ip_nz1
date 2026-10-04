@@ -15,16 +15,20 @@ def allocate(blocks,cap,load_seconds=0.):
         if block['status'] not in ('success','failure','unavailable_frozen_questions'):raise ValueError('incomplete block not allocatable')
     if load_seconds>cap:
         return dict(visited_ids=[],acquired_ids=[],spent_seconds=0.,unused_seconds=cap,
-                    load_affordable=False,load_charged_seconds=0.,next_block_cost=None)
-    spent=load_seconds;visited=[];acquired=[];next_cost=None
+                    load_affordable=False,load_charged_seconds=0.,next_block_cost=None,
+                    floating_rounding_adjustment_seconds=0.)
+    spent=load_seconds;visited=[];acquired=[];next_cost=None;rounding=0.
     for block in blocks:
         cost=block['acquisition_seconds']
-        if spent+cost>cap:
+        candidate=spent+cost
+        if candidate>cap and not math.isclose(candidate,cap,rel_tol=1e-12,abs_tol=1e-12):
             next_cost=cost;break
-        spent+=cost;visited.append(block['sample_id'])
+        if candidate>cap:rounding+=candidate-cap
+        spent=min(candidate,cap);visited.append(block['sample_id'])
         if block['status']=='success':acquired.append(block['sample_id'])
     return dict(visited_ids=visited,acquired_ids=acquired,spent_seconds=spent,unused_seconds=cap-spent,
-                load_affordable=True,load_charged_seconds=load_seconds,next_block_cost=next_cost)
+                load_affordable=True,load_charged_seconds=load_seconds,next_block_cost=next_cost,
+                floating_rounding_adjustment_seconds=rounding)
 
 
 def common_caps(atomic_blocks,judge_blocks,atomic_load,judge_load):

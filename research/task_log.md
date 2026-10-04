@@ -1,5 +1,14 @@
 # 项目任务记录
 
+## 2026-10-04 16:01 — 同成本选样冻结入口与可复用配对bootstrap
+
+- 补强后完整427项CPU测试通过（32.562秒，TEMP/TMP/MPL均D盘），git diff --check通过。没有将合成bootstrap测试标签当作项目人工数据或真实performance结果。
+- 前一目标轮四图概率/计时独立门禁与2600全池唯一提交，属实质进展。继续核642959在15:56 RUNNING6:56/434atomic blocks；16:00:43 RUNNING10:35/712blocks，仍正常推进，不重提交、不改已运行producer7906ee2c...。只有完整运行结束并回收/核验后才能开展真实performance评价。
+- 准备freeze_matched_resource_selections：仅接受full validated run，核checker source及全文件含NPZ SHA、原base features4aff...、400开发calibration7b718...、recent calibrator freeze dedb32...；不读test labels/不拟合新模型。完整expected No反向概率、完整问题均值、旧audited_score目标不变；6成本配置×3池×3人工预算=54cells，每cell固定5selector=270 ID lists，所有未获取/失败/无题用D fallback。
+- 8项新selector测试通过（.003秒），含未获取机器分数变化不能影响排名、失败不形成partial mean、固定alpha、ID tie和原target不重算。成本prefix补浮点边界：只接受1e-12级求和舍入，并显式记录rounding adjustment，避免cold load换求和顺序无意义丢最后一图；11项prefix测试通过（.001秒）。没有用标签挑成本帽或阈值。
+- 新可复用numpy prompt-group bootstrap保持历史Python random6910 draws，合成80-replicate比较原实现全部3metrics点估计/CI/valid/skipped至12位通过；增加等值但越界分数拒绝，先前5项测试通过，补强后的全suite正在跑。该数学效率改进不是实际Recall优势证据；未运行新的test-label评价。
+- readiness文档明确下一门禁为完整实测、rerun drift、实际freeze、独立选样重构、原target端点/paired CI和全secondary grid；fresh问题生成成本及数据隔离局限仍未闭环，不标E3或总目标完成。
+
 ## 2026-10-04 15:51 — 同成本四图闭环与2600全池实测启动
 
 - 前一目标轮全池输入freeze与availability分解，属实质进展。恢复检查队列空、normal资源可用，本地D剩余268GB；未开子agent、未占C盘缓存。实现新的双阶段完整image-block计时runner：历史atomic10462 calls vs额外Qwen3.8整体2600calls，固定全池SHA/hash顺序/native模板/greedy BF16，完整失败/缺失保留，不改历史primary artifacts。

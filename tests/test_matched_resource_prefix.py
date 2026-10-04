@@ -26,6 +26,10 @@ class PrefixTest(unittest.TestCase):
         result=allocate([block('a',1)],1,2)
         self.assertFalse(result['load_affordable']);self.assertEqual(result['spent_seconds'],0)
     def test_exact_cap(self):self.assertEqual(allocate([block('a',1)],1)['unused_seconds'],0)
+    def test_float_rounding_does_not_drop_final_block(self):
+        result=allocate([block('a',.1),block('b',.2)],.3)
+        self.assertEqual(result['acquired_ids'],['a','b']);self.assertEqual(result['unused_seconds'],0)
+        self.assertGreater(result['floating_rounding_adjustment_seconds'],0)
     def test_symmetric_caps(self):
         a=[block('a',2),block('b',2)];j=[block('a',1),block('b',1)]
         caps=common_caps(a,j,1,2)
