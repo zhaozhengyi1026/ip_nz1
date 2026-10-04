@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-04 13:15:16 — 提取语义gate未通过与FLUX固定panel入口
+
+- SSH最初核实 Ming642321 RUNNING57秒，未显示安装错误。逐组读16份提取claims/questions发现：00011把含糊年份数字当文字，00012尾部4被一变体解释为可见文字、另一变体遗漏；00019精确年份标visual、00072年份却invalid；00086“great”标visual。结构16/16不代表语义接受。
+- 新增 extraction_semantic_canary_review_2026-10-04.md，记录具体来源及正负观察；两个变体均暂不扩大到全量生产，待开发集歧义/非视觉策略独立改版，不修改原输出或历史冻结源。助手检查非独立人工盲审。
+- 实现固定FLUX panel入口：12prompt×2seed全24图，核验固定panel SHA、保留每图/失败/time/memory/hash，不改写prompt；复用已实测独立Diffusers目录，不安装进原环境。py_compile通过，rsync会话31153成功。
+- 远端检查/bash -n/提交命令的原SSH进程会话7342仍无输出，已轮询同一handle，尚无成功提交jobID；不据观察超时判任务失败、不重复sbatch。后续先恢复观察该handle再确认队列，若SSH明确失败才按用户规则请求VPN恢复。
+
 ## 2026-10-04 13:11:47 — 提取完成、Ming依赖解析成功与安装入队
 
 - 本机时间跨过上午；重新查询Slurm而非沿用凌晨状态：639596 COMPLETED17:14，639599 COMPLETED18秒，当前原队列为空。两任务输出经rsync取回，传输会话67422/20515均正常结束。
