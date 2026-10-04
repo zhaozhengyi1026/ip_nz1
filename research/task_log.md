@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-04 23:51 — 固定GenAI24图GPU接口canary提交644152
+
+- 上轮a558dbf有实质图像获取进展且已推送。新增run_genai_canary.py与genai_canary.sbatch，复用历史生成/整体/原子评分代码，冻结revision、原template、1536生成上限、8整体token、repeat/batch诊断及问题失败保留。公开24行manifest与runtime freeze SHA18aeca83…；图片不加入Git。
+- wrapper先核代码/manifest/获取receipt及24image SHA，输出目录唯一且拒绝覆盖。阶段进程返回码/时间保留，失败不自动重启；额外judge未跑、旧生成器逐次失败时间未补，不把接口试跑当完整端到端成本或确认实验。
+- 两条rsync均完成退出0：11明确源/输入文件与24图（14,564,983字节图片）。刷新savail后sbatch提交644152；23:51 squeue权威RUNNING、normal/dgx-09、1GPU、上限1小时，日志仅容器导入。未宣称完成或成功。
+- 1项命令连线测试通过，git diff --check通过。执行报告/current_status更新；没有读取任何新人工评分值。下一步查sacct终态、四阶段产物、错误/不可用与二元概率记录后判断能否扩大开发，持续保留日志。
+
 ## 2026-10-04 23:45 — GenAI固定24图获取并核验
 
 - 上轮c0766e5已推送且有实质输入准备进展。本轮核工作树后以官方固定revision测试HTTP服务，支持Range。新增fetch_genai_canary_images.py，读ZIP中央目录和固定24成员，HTTP206/Content-Range/ETag强校验，不下载完整3.49GB、不提取保留图片。

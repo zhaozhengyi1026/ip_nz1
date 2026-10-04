@@ -1,0 +1,25 @@
+sample_id,prompt_group,prompt,generator,img_path,experiment_pool,canary
+7ba5a36f47194ec9a2cb,00835,"Three colorful lanterns hang from the branches of the tree, each one swaying gently in the wind.",DALLE_3,DALLE_3/00835.jpeg,development,1
+ff1373032f3ed8c80239,00835,"Three colorful lanterns hang from the branches of the tree, each one swaying gently in the wind.",SDXL_Turbo,SDXL_Turbo/00835.jpeg,development,1
+64040a41e101a31c115e,00835,"Three colorful lanterns hang from the branches of the tree, each one swaying gently in the wind.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00835.jpeg,development,1
+4d8f51c9de67f9444953,00835,"Three colorful lanterns hang from the branches of the tree, each one swaying gently in the wind.",Midjourney_6,Midjourney_6/00835.jpeg,development,1
+f494b5177976c5d51df6,00835,"Three colorful lanterns hang from the branches of the tree, each one swaying gently in the wind.",SDXL_2_1,SDXL_2_1/00835.jpeg,development,1
+26d400ff8ce795e06c79,00835,"Three colorful lanterns hang from the branches of the tree, each one swaying gently in the wind.",SDXL_Base,SDXL_Base/00835.jpeg,development,1
+d15fc700183dcb39c014,01034,A cotton canvas bag is lying on a wooden kitchen counter.,DALLE_3,DALLE_3/01034.jpeg,development,1
+45bbd78c68acb10bed64,01034,A cotton canvas bag is lying on a wooden kitchen counter.,SDXL_Turbo,SDXL_Turbo/01034.jpeg,development,1
+acab19414ff27e14430a,01034,A cotton canvas bag is lying on a wooden kitchen counter.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01034.jpeg,development,1
+4ae6b70d2c897783dc8b,01034,A cotton canvas bag is lying on a wooden kitchen counter.,Midjourney_6,Midjourney_6/01034.jpeg,development,1
+b855040124af5f8f2694,01034,A cotton canvas bag is lying on a wooden kitchen counter.,SDXL_2_1,SDXL_2_1/01034.jpeg,development,1
+d575b4e2c404433602fc,01034,A cotton canvas bag is lying on a wooden kitchen counter.,SDXL_Base,SDXL_Base/01034.jpeg,development,1
+06e0629b56222b835f67,01038,"A stone pathway leading through a lush garden, lined with bronze sculptures and marble benches.",DALLE_3,DALLE_3/01038.jpeg,development,1
+20e6fa6776e15737dc25,01038,"A stone pathway leading through a lush garden, lined with bronze sculptures and marble benches.",SDXL_Turbo,SDXL_Turbo/01038.jpeg,development,1
+dee4474e1ecacdaba82f,01038,"A stone pathway leading through a lush garden, lined with bronze sculptures and marble benches.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01038.jpeg,development,1
+76adf6e31e0fdec8b7c5,01038,"A stone pathway leading through a lush garden, lined with bronze sculptures and marble benches.",Midjourney_6,Midjourney_6/01038.jpeg,development,1
+07d5cc4a6a02833917e1,01038,"A stone pathway leading through a lush garden, lined with bronze sculptures and marble benches.",SDXL_2_1,SDXL_2_1/01038.jpeg,development,1
+5c57a33de06169b1d707,01038,"A stone pathway leading through a lush garden, lined with bronze sculptures and marble benches.",SDXL_Base,SDXL_Base/01038.jpeg,development,1
+b670c878e8ddd432c535,01539,"A studio with two girls in suits, the girl without a tie looks busier than the one with a tie.",DALLE_3,DALLE_3/01539.jpeg,development,1
+730e9af3141995b306cc,01539,"A studio with two girls in suits, the girl without a tie looks busier than the one with a tie.",SDXL_Turbo,SDXL_Turbo/01539.jpeg,development,1
+50956e4462c47969e934,01539,"A studio with two girls in suits, the girl without a tie looks busier than the one with a tie.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01539.jpeg,development,1
+1254747ac357cb61d55e,01539,"A studio with two girls in suits, the girl without a tie looks busier than the one with a tie.",Midjourney_6,Midjourney_6/01539.jpeg,development,1
+da4de3e980c59cf86066,01539,"A studio with two girls in suits, the girl without a tie looks busier than the one with a tie.",SDXL_2_1,SDXL_2_1/01539.jpeg,development,1
+2aaeb1a19e65f2f08763,01539,"A studio with two girls in suits, the girl without a tie looks busier than the one with a tie.",SDXL_Base,SDXL_Base/01539.jpeg,development,1

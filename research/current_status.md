@@ -39,6 +39,8 @@ P2最新进展：[1600组候选prompt获取与筛查](genai_prompt_screen_2026-1
 
 23:45更新：[24张首轮图像已获取](genai_canary_image_acquisition_2026-10-04.md)，落盘hash独立复核通过，无内部精确重复。HTTP Range只传约10MB，未提取保留图片。仍需旧图重复/权利边界审查与调用参数冻结；尚未进行GPU评分。
 
+23:51更新：[首轮接口作业644152](genai_canary_execution_2026-10-04.md)已提交并核实RUNNING（dgx-09，1GPU，1小时上限）。运行参数/source freeze、24图同步完成；正在容器导入，尚无GPU通过结果。extra judge与完整失败生成计时不在此接口canary中，不冒称已完成完整成本研究。
+
 ## 证据入口
 
 - [全面审计](project_comprehensive_review_2026-10-04.md)
