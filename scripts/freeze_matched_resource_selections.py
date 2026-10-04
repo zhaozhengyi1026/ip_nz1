@@ -88,7 +88,13 @@ def build(cohort,features,blocks,calls,loads,models):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--run',type=Path,required=True)
     parser.add_argument('--validation',type=Path,required=True);parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--drift',type=Path,required=True)
     args=parser.parse_args()
+    drift=json.loads(args.drift.read_text(encoding='utf-8'))
+    if (drift.get('drift_computation_complete') is not True or
+        drift.get('human_labels_read') is not False or
+        drift.get('acquisition_validation_sha256')!=digest(args.validation)):
+        raise ValueError('matching label-blind drift report required')
     root=Path('research/artifacts')
     path=root/'matched_resource_test_cohort_2026-10-04.json'
     if digest(path)!='f19321bb50975f56d93869becd68523bdc5b3694f1bf1fae9bb3323b58358bc4':raise ValueError('cohort SHA mismatch')
@@ -121,6 +127,7 @@ def main():
     result['provenance_sha256']={str(p):digest(p) for p in (path,feature_path,calibration_path,recent_path,args.validation,
         Path(__file__),Path('scripts/matched_resource_prefix.py'),Path('scripts/calibrate_automatic_features.py'))}
     result['acquisition_validation_sha256']=digest(args.validation)
+    result['reviewed_drift_sha256']=digest(args.drift)
     with args.output.open('x',encoding='utf-8') as handle:json.dump(result,handle,indent=2)
     print(json.dumps(dict(cost_configurations=len(result['allocations']),selection_cells=len(result['selections']),human_labels_read=False)))
 

@@ -1,5 +1,21 @@
 # 项目任务记录
 
+## 2026-10-04 20:41 — 同成本效果首次闭环与积极探索性信号
+
+- 643688 COMPLETED 0:0，1:23；rsync回收4.33MB frozen selections到D盘Temp。独立重构54cells×5方法全部270份ID列表通过后才读取原2600人工标签，旧target/阈值/calibrator/alpha不变。
+- 全54cells端点、4组固定contrast、2000 prompt-group配对bootstrap及acquired/fallback分层已生成matched_resource_performance_2026-10-04.json。主hot/1全池human10%逐项组合115/803=14.3213%，整体组合85/803=10.5853%；差+3.7360pp，95%CI[+.7068,+6.9273]。相对原分歧88/803的次要比较+3.3624pp，[+.6385,+5.8975]；不替换原主结果、不称确认性结论。
+- 主比较另用历史独立纯Python bootstrap实现逐项核3metrics×7字段=21值，1e-12全部通过。全suite438项通过23.214秒；随后追加实际结果的acquired/fallback层输出并成功重跑，主端点/CI保持不变，未声称追加后的fullsuite已重跑。
+- 热同帽791.9745秒逐项有效获取1566图/整体2600；逐项fallback1034图，其中选82找到31错误，可用层选178找到84。低成本区间多数包含0，全部结果保留，未挑成本设置/未调alpha。
+- 新结果报告matched_resource_results_2026-10-04.md说明后揭示探索性、原隔离/语义缺陷、cached成本非全GPU账单、非实时硬预算及oracle纠错代理限制。原E3成本缺口部分闭环，但完整fresh问题生成成本/独立确认尚未完成，目标不标完成。
+
+## 2026-10-04 20:30–20:40 — 全池计时完成、独立核验与同成本选样启动
+
+- 恢复工作后确认642959已COMPLETED 0:0，用时54:58；643676完整独立校验COMPLETED 0:0，用时2:25。全10462 atomic与2600 extra调用成功，209不可用图保留；15个binary mass<.9调用保留，不事后删除或调整阈值。
+- rsync回收6个元数据文件约9MB及完整validator报告；全logits留SuperPOD，避免无必要的大文件传输。报告保存matched_acquisition_full_check_2026-10-04.json；full scope的smoke_expansion_gate_passed=false不表示full校验失败。
+- 真实rerun drift不读人工标签：10462问题概率最大差7.896e-8，2391图atomic均值最大差5.955e-8；额外评估器2600分数完全一致，两路输入token数变化均0。输出matched_acquisition_drift_2026-10-04.json；这是数值复现证据，不是评估器准确率证据。
+- selector新增匹配validator的label-blind drift报告门禁与SHA出处；上传selector、prefix、旧calibration/base features和drift报告。刷新队列及normal可用资源后唯一提交643688，远端核验全NPZ SHA再冻结54cells/270 ID lists，尚未读取新的test-label端点。CPU分析因normal QoS最小GPU要求使用1GPU容器作业，资源占用不冒充额外推理成本。
+- 本地完整433项测试通过（25.044秒，TEMP/TMP/MPL均D盘）；合成fail-fast测试打印false是预期测试，不是实际数据校验失败。用户PDF删除仍保留，不stage或恢复。当前仍需真实selection回收、独立重构、固定原target端点/paired CI；fresh问题生成成本、数据隔离局限和fresh48人工标签仍未闭环。
+
 ## 2026-10-04 16:01 — 同成本选样冻结入口与可复用配对bootstrap
 
 - 补强后完整427项CPU测试通过（32.562秒，TEMP/TMP/MPL均D盘），git diff --check通过。没有将合成bootstrap测试标签当作项目人工数据或真实performance结果。
