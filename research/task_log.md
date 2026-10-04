@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-04 13:18:00 — Ming环境成功、FLUX运行与重复作业纠正
+
+- 上一SSH handle7342挂起，独立只读查询暂未发现FLUX提交；停止本地handle后再次检查并提交642326。但本地停止并未保证远端shell终止，后续权威队列发现额外642327排队，同一FLUX panel，属于本次重复提交风险的真实发生。确认job信息后取消尚未运行的642327，保留运行中的642326，不重启或取消正常实验。
+- Ming642321 COMPLETED2:24，50项锁定依赖安装成功、pip check无冲突，Python3.10.12/Torch2.4.0+cu121/Transformers4.57.1/Diffusers0.36.0实际导入，H800 CUDA可用；尚未导入自定义Ming模型或下载权重。原VLM环境未改变。
+- FLUX642326核实RUNNING51秒，暂未有生成行。新建check_fresh_t2i_panel，验证完整24grid/固定prompt/模型身份/图片SHA与PNG签名、IHDR尺寸，明确非完整decoder或质量证书；py_compile通过，尚无真实panel检查结果及单元测试。
+- Ming官方源码已clone到D盘Temp，并独立checkout固定3515cd7b1e3049fc517eed7d35020251cd06519a；未执行源码。后续可完成transitive import审查、独立导入及生成canary。临时文件均在项目D盘目录。
+
 ## 2026-10-04 13:15:16 — 提取语义gate未通过与FLUX固定panel入口
 
 - SSH最初核实 Ming642321 RUNNING57秒，未显示安装错误。逐组读16份提取claims/questions发现：00011把含糊年份数字当文字，00012尾部4被一变体解释为可见文字、另一变体遗漏；00019精确年份标visual、00072年份却invalid；00086“great”标visual。结构16/16不代表语义接受。
