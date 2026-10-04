@@ -57,5 +57,16 @@ class FreshPanelOutputTests(unittest.TestCase):
         self.rows[0]['attempt_seconds'] = float('nan')
         with self.assertRaises(ValueError): validate(self.panel,self.receipt,self.rows,self.run)
 
+    def test_ming_identity_requires_explicit_channel(self):
+        self.receipt.update(self.panel['models']['ming'])
+        result = validate(self.panel,self.receipt,self.rows,self.run,model_key='ming')
+        self.assertEqual(result['successful_images'],24)
+        with self.assertRaises(ValueError): validate(self.panel,self.receipt,self.rows,self.run)
+
+    def test_ming_revision_mismatch_rejected(self):
+        self.receipt.update(self.panel['models']['ming'])
+        self.receipt['revision'] = 'not the frozen checkpoint'
+        with self.assertRaises(ValueError): validate(self.panel,self.receipt,self.rows,self.run,model_key='ming')
+
 
 if __name__ == '__main__': unittest.main()

@@ -14,6 +14,7 @@ except ModuleNotFoundError:
 def main():
     parser = argparse.ArgumentParser()
     for name in ('panel','run','output'): parser.add_argument('--'+name,type=Path,required=True)
+    parser.add_argument('--model-key',choices=('flux2','ming'),default='flux2')
     args = parser.parse_args()
     if args.output.exists(): raise FileExistsError(args.output)
     digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
@@ -22,7 +23,7 @@ def main():
     receipt = json.loads(receipt_path.read_text(encoding='utf-8'))
     if receipt['panel_sha256']!=digest(args.panel): raise ValueError('panel mismatch')
     rows = [json.loads(line) for line in scores_path.read_text(encoding='utf-8').splitlines()]
-    validation = validate(panel,receipt,rows,args.run)
+    validation = validate(panel,receipt,rows,args.run,args.model_key)
     load = json.loads((args.run/'load.json').read_text(encoding='utf-8'))['load_seconds']
     if not math.isfinite(load) or load<=0: raise ValueError('invalid load timing')
     values = [row['attempt_seconds'] for row in rows]
@@ -33,7 +34,8 @@ def main():
         peak_memory_bytes=max(row['peak_memory_bytes'] for row in rows),
         timing_boundary='attempt includes generation, PNG saving and image hashing; excludes queue and model load',
         total_recorded_seconds=load+math.fsum(values),
-        charged_gpu_hours_inferred=False,model_quality_certified=False)
+        charged_gpu_hours_inferred=False,model_quality_certified=False,
+        process_local_sdpa_compatibility=receipt.get('process_local_sdpa_compatibility',False))
     with args.output.open('x',encoding='utf-8') as handle: json.dump(report,handle,indent=2)
     print(json.dumps(report,indent=2))
 

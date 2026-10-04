@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-04 13:41:38 — Ming全24完成与盲评资产入口
+
+- 同一任务642357从RUNNING12/24推进到权威COMPLETED1:58、results24行；未重提交。启动全目录rsync取回D盘Temp，具体传输handle按工具回执继续观察，尚未本地全量完整性检查。
+- 成本汇总显式model-key支持Ming并记录受限SDPA适配标志；新增Ming来源必须显式指定、revision mismatch拒绝两项测试，相关12项全部通过（.295秒）。历史FLUX聚合回执不重写。
+- 新增build_fresh_t2i_blind_assets：两模型完整24grid先各自验证，失败不能静默排除；固定48顺序与随机编号，共享review/images.csv及图片不含模型名/seed，PRIVATE_identity_map在review外单独保存。py_compile通过，尚未端到端运行/测试，不宣称盲评材料已交付。
+- CSV资产仍需易懂审查页面、逐条机器可读rubric与独立VLM评分；不让用户直接从原文件名猜模型，当前不要求启动新盲评。项目继续推进。
+
 ## 2026-10-04 13:39:13 — Ming生成成功与24图固定panel提交
 
 - 权威sacct642353 COMPLETED43秒；GPU float32/bfloat16×causal/noncausal四例均与原SDPA零容差匹配，compatibility记录441次受限适配调用。四例通过不代表所有attention形状/版本普适认证，适配仍拒绝GQA=true。
