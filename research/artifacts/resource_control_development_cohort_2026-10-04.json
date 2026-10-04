@@ -1,0 +1,2529 @@
+{
+  "status": "post_reveal_exploratory_incremental_inference_timing_cohort",
+  "selection_rule": "first 64 sorted replacement development sample IDs; no score/label selection",
+  "human_labels_read": false,
+  "semantic_question_correctness_certified": false,
+  "cached_question_generation_cost_measured": false,
+  "matched_gpu_cost_experiment_complete": false,
+  "manifest_sha256": "353c41324790684b3656f18b4508787d5621c0d97664a347eac3e3fa1e00c26d",
+  "questions_sha256": "7273b2fc16d7d9b5e3b19c24512c22219f33949af1cbd1b4eae66f31334ba72e",
+  "source_sha256": "bc6e6fe1c1f7f9fef227696de7b0b73ebcb690b082a2b22fa1fb37bb268d65e3",
+  "samples": [
+    {
+      "sample_id": "0020c25f9ed73eda93a9",
+      "prompt_group": "02914",
+      "prompt": "Pigeon eats bread, Wide shot",
+      "generator": "SD_v2.1",
+      "img_path": "SD_v2.1/02914.png",
+      "image_sha256": "41ffc365183bec1c8c0cce9de2aa5d5ead0d22e8fb6774c3d69a81651c966c82",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a pigeon present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the pigeon eat bread?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the camera in a wide shot?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "019e2e9e4958edf6d18b",
+      "prompt_group": "00452",
+      "prompt": "a fantasy style painting of shining colorful pills held in a worn golden glove. Blue sky with cumulus clouds in the background. Original artwork for a white spell in magic the gathering. Award winning, very detailed, dramatic lighting, white and gold color palette",
+      "generator": "Kandinsky3",
+      "img_path": "Kandinsky3/00452.png",
+      "image_sha256": "1048a2c8d933ae324a0a8fc3ce8cfeccf3f30fc0abfe668fdb5969e77f5b2ea7",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a fantasy style painting present?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Are colorful pills present and shining?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is a glove present and it is worn and golden?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is a blue sky with cumulus clouds present in the background?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c07",
+          "question": "Is the image very detailed?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c08",
+          "question": "Does the image have dramatic lighting?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a07",
+          "claim_id": "c09",
+          "question": "Is the color palette white and gold?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "01ca8b8fbe55ad0801dc",
+      "prompt_group": "01760",
+      "prompt": "the letter a made of colorful flowers.",
+      "generator": "PixArt-alpha",
+      "img_path": "PixArt-alpha/01760.png",
+      "image_sha256": "3da7d88bacbf7e1185303088046cf377ed195e6850942530f850ee7168346a99",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is the letter a present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the letter a made of flowers?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the letter a colorful?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "023852e7973f697a8d83",
+      "prompt_group": "00235",
+      "prompt": "Movie Poster for The Rickshaw Milkman Returns (2010)",
+      "generator": "Kandinsky3",
+      "img_path": "Kandinsky3/00235_1.png",
+      "image_sha256": "df1e62bc9956e8d5cbcab25f8e84daca25fc8f3a95b3701c97dc8bf36e1395c8",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a movie poster present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the title 'The Rickshaw Milkman Returns' present?",
+          "answer": "Yes",
+          "type": "text"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the text '(2010)' present?",
+          "answer": "Yes",
+          "type": "text"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is visible text present?",
+          "answer": "Yes",
+          "type": "text"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "02ae1cc3e8db98d2929d",
+      "prompt_group": "01845",
+      "prompt": "two beautiful identical twin boys fighting karate on an hill wearing their kimono, digital illustration, glowing colors, realistic",
+      "generator": "SD_v2.1",
+      "img_path": "SD_v2.1/01845_1.png",
+      "image_sha256": "fcf595e22e2c56324b990e9d28a399a7ee7e6a1b4e2f88a156cfefd440bcc2de",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Are two identical twin boys present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Are the twin boys fighting karate?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Are the twin boys on a hill?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Are the twin boys wearing a kimono?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the image a digital illustration?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Does the image have glowing colors?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a07",
+          "claim_id": "c07",
+          "question": "Is the image realistic?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "02c620ca4dc42c470dd2",
+      "prompt_group": "02416",
+      "prompt": "A salesperson in a Classroom, Cyberpunk style, during a rainy night",
+      "generator": "HunyuanDiT",
+      "img_path": "HunyuanDiT/02416.png",
+      "image_sha256": "d32a12818dee3a36a14f4baca0a20dd06cb9deadcb3f317d9065358224550b11",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a salesperson present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the salesperson in a classroom?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the image in Cyberpunk style?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Does the scene take place during a rainy night?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "02df9b428e8564b32d90",
+      "prompt_group": "00552",
+      "prompt": "a monolith made of meat in a desolate, charred desert",
+      "generator": "SDXL-Turbo",
+      "img_path": "SDXL-Turbo/00552.png",
+      "image_sha256": "089bb8730465a22427a46478632a02664a479c23e1fb8264f0131b8923e18577",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is there a monolith?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the monolith made of meat?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the monolith in a desert?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the desert desolate?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the desert charred?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "034af7e320dff6e36b08",
+      "prompt_group": "03285",
+      "prompt": "a blackboard with text 'Balance' on it ,Portrait orientation",
+      "generator": "HunyuanDiT",
+      "img_path": "HunyuanDiT/03285.png",
+      "image_sha256": "6bfe5d764382b6d8b65c3986a2b31ca5b6358a1eec6ab07fb2ba0c4c56f88882",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a blackboard present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the blackboard have text on it?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the text on the blackboard 'Balance'?",
+          "answer": "Yes",
+          "type": "text"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the image in portrait orientation?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "03bfdb5cd6fa066f66f8",
+      "prompt_group": "01110",
+      "prompt": "fierce werewolf crawling up a staircase looking at camera, horror art, creepy, sinister, art station, 4k",
+      "generator": "SDXL",
+      "img_path": "SDXL/01110_1.png",
+      "image_sha256": "40e2701eee25cf9c0c1b83005dfe34715bf1bcc0013c58c2f5cf6cbdfb54a1b4",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a werewolf present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the werewolf crawling up a staircase?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the werewolf looking at the camera?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the image in a horror art style?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the image creepy?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Is the image sinister?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a07",
+          "claim_id": "c08",
+          "question": "Is the image 4k resolution?",
+          "answer": "Yes",
+          "type": "other"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "06601422389675c0ba83",
+      "prompt_group": "03752",
+      "prompt": "hotel porter carries luggage, Dutch angle shot",
+      "generator": "SSD1B",
+      "img_path": "SSD1B/03752.png",
+      "image_sha256": "0b612e8857f372bc5117abf0b4d7f485955c9a653e80c940919ad4804b0163a5",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is there a hotel porter present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the hotel porter carry luggage?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the camera tilted?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "073426851c44e6f40b55",
+      "prompt_group": "01102",
+      "prompt": "famous examples of wire art",
+      "generator": "Playground_v2.5",
+      "img_path": "Playground_v2.5/01102.png",
+      "image_sha256": "42f1c036741c2788c736c54cb77e61eb5a5f69f06a73aa45be8b4d9b9328784f",
+      "atomic_available": false,
+      "questions": [],
+      "atomic_failure": {
+        "prompt_group": "01102",
+        "prompt": "famous examples of wire art",
+        "error": "StageValidationError('claim_repair validation failed: claim count outside [1, 20]: 0')",
+        "stage": "claim_repair",
+        "validation_cause": "ValueError('claim count outside [1, 20]: 0')",
+        "raw_generation": "{\"claims\":[]}"
+      }
+    },
+    {
+      "sample_id": "077540881e195d14f524",
+      "prompt_group": "02400",
+      "prompt": "A refrigerator is partially obstructing a ring, and the refrigerator is larger than the ring",
+      "generator": "Midjourney_v6.1",
+      "img_path": "Midjourney_v6.1/02400.png",
+      "image_sha256": "993e29c2f5f4b99b5aa4ea10c0cfd411088130d4374ba503006b057a556f72d4",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a refrigerator present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a ring present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the refrigerator partially obstructing the ring?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the refrigerator larger than the ring?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "085ab25744d51c136f8e",
+      "prompt_group": "00788",
+      "prompt": "anime-truck-wrap-side-shot",
+      "generator": "PixArt-Sigma",
+      "img_path": "PixArt-Sigma/00788.png",
+      "image_sha256": "1428b34ca7fb3e4aee070b9e1b298aa3e379c77feaccb721cdd471b7e6ef80f4",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is the image in an anime style?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a truck present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Does the truck have a wrap?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the shot a side view of the truck?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "0876874a3a0d603ab5ae",
+      "prompt_group": "01571",
+      "prompt": "race cars, style of red line anime movie, centered",
+      "generator": "LCM-SSD1B",
+      "img_path": "LCM-SSD1B/01571.png",
+      "image_sha256": "cdb232f0c9b94c83e1dfaeeda343b767e32ff161d6cb55586201a8901593eb91",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Are race cars present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the style that of a Red Line anime movie?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the composition centered?",
+          "answer": "Yes",
+          "type": "other"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "08aa2b3e938896e6216b",
+      "prompt_group": "03069",
+      "prompt": "The Oven is partially obstructing the Phoenix, and the Oven is larger than the Phoenix.",
+      "generator": "SSD1B",
+      "img_path": "SSD1B/03069.png",
+      "image_sha256": "692bc0124d6a629b46c62529c1b920f485cc2b54de37e3fe8b29e20c6f3eaf5b",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is an Oven present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a Phoenix present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the Oven partially obstructing the Phoenix?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the Oven larger than the Phoenix?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "08f4b31ec888079571b1",
+      "prompt_group": "01237",
+      "prompt": "holy cow that's outta this world",
+      "generator": "IF",
+      "img_path": "IF/01237.png",
+      "image_sha256": "4e81a26432ed4eec5edee996f8f2649a24662877515a1f04fb61c8d7b8367adb",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c02",
+          "question": "Is the phrase \"that's outta this world\" present?",
+          "answer": "Yes",
+          "type": "text"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c03",
+          "question": "Is the text \"that's outta this world\" present?",
+          "answer": "Yes",
+          "type": "text"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c04",
+          "question": "Is visible text present?",
+          "answer": "Yes",
+          "type": "text"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "0a8bed5724584619eab3",
+      "prompt_group": "03218",
+      "prompt": "a blackboard with text ' \"' on it ,Portrait orientation",
+      "generator": "HunyuanDiT",
+      "img_path": "HunyuanDiT/03218.png",
+      "image_sha256": "231e979e0bff040f8c01689a93400e5bf461afd2ff5fcdf87887c7958d6b8b10",
+      "atomic_available": false,
+      "questions": [],
+      "atomic_failure": {
+        "prompt_group": "03218",
+        "prompt": "a blackboard with text ' \"' on it ,Portrait orientation",
+        "error": "StageValidationError('claim_repair validation failed: claim 2 source_text is not an exact prompt substring: \\'with text \\\\\\' \" \\\\\\' on it\\'')",
+        "stage": "claim_repair",
+        "validation_cause": "ValueError('claim 2 source_text is not an exact prompt substring: \\'with text \\\\\\' \" \\\\\\' on it\\'')",
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"a blackboard\",\"claim\":\"A blackboard is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"with text ' \\\" ' on it\",\"claim\":\"The blackboard has text on it.\",\"answer\":\"Yes\",\"type\":\"attribute\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"text ' \\\" '\",\"claim\":\"The text on the blackboard is ' \\\" '.\",\"answer\":\"Yes\",\"type\":\"text\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"Portrait orientation\",\"claim\":\"The image is in portrait orientation.\",\"answer\":\"Yes\",\"type\":\"style\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+      }
+    },
+    {
+      "sample_id": "0ac251dbf45a9fab0507",
+      "prompt_group": "00916",
+      "prompt": "charcoal concept sketch matte painting urban decay stoplight streetlight silhouette figure",
+      "generator": "LCM-SDXL",
+      "img_path": "LCM-SDXL/00916.png",
+      "image_sha256": "3b47101c0565e9bbd18810c1b966f6c55cda9a10bbee9bcff091a63e4dea3ba3",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is there a charcoal concept sketch?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is there a matte painting?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is urban decay depicted?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is there a stoplight?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is there a streetlight?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Is there a silhouette figure?",
+          "answer": "Yes",
+          "type": "object"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "0c6a9481d8b53875087b",
+      "prompt_group": "02503",
+      "prompt": "A typist on a cliff, Chinese style, during a misty autumn morning",
+      "generator": "HunyuanDiT",
+      "img_path": "HunyuanDiT/02503.png",
+      "image_sha256": "860035e4eba84e921afcce85246c0090e7908aa9e8e34f5cc9c313dd56237055",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a typist present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the typist on a cliff?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the image in Chinese style?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Does the scene take place during a misty autumn morning?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "0d980405e1ff194c213e",
+      "prompt_group": "03882",
+      "prompt": "salesman calls customer, Close-up",
+      "generator": "Kolors",
+      "img_path": "Kolors/03882.png",
+      "image_sha256": "5badf57c75c7755a02b1748f4039d9e75fdd2de4dab025dd8336fc8d903f3bce",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a salesman present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a customer present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Does the salesman call the customer?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the image a close-up?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "0f1a30066dac3efff136",
+      "prompt_group": "03369",
+      "prompt": "a blackboard with text 'Glorious' on it ,Times New Roman font",
+      "generator": "SDXL",
+      "img_path": "SDXL/03369.png",
+      "image_sha256": "fe89f9addd104e714d207a7d96dcf22169a1ba0ccdfec4d1315993ee38cba99d",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a blackboard present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is visible text present?",
+          "answer": "Yes",
+          "type": "text"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the exact text content 'Glorious'?",
+          "answer": "Yes",
+          "type": "text"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the text in Times New Roman font?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "0f6b567cc78617b12811",
+      "prompt_group": "01499",
+      "prompt": "photo of a small modern bathroom, isometric perspective, bird's eye view, high quality",
+      "generator": "SDXL",
+      "img_path": "SDXL/01499_1.png",
+      "image_sha256": "412a1fba25fdc22b77576bedb412e8e04010e7b98aaff040aa2e7c69ad9fa657",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a bathroom present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the image rendered in isometric perspective?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the camera positioned above the scene, looking down?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the image of high quality?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "102a65f0f2fbcd274bec",
+      "prompt_group": "02867",
+      "prompt": "Nail polish is parallel to the sports car, and the nail polish is smaller than the sports car",
+      "generator": "Playground_v2.5",
+      "img_path": "Playground_v2.5/02867.png",
+      "image_sha256": "3a31869cddad184899488f270be2f0b1bdf9fb16653f00adbc009a585c0f7279",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a nail polish present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a sports car present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the nail polish parallel to the sports car?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the nail polish smaller than the sports car?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "10904cbd61c790d81ce3",
+      "prompt_group": "02441",
+      "prompt": "A signed CD is between a soldier and the signed CD is larger than the soldier",
+      "generator": "LCM-SDXL",
+      "img_path": "LCM-SDXL/02441.png",
+      "image_sha256": "b0067de3fbe89c99ae95b3aa8d5ad35a811226faa4bccb52c942a97ef09d6535",
+      "atomic_available": false,
+      "questions": [],
+      "atomic_failure": {
+        "prompt_group": "02441",
+        "prompt": "A signed CD is between a soldier and the signed CD is larger than the soldier",
+        "error": "StageValidationError(\"claim_repair validation failed: claim 2 source_text is not an exact prompt substring: 'the signed CD is between a soldier'\")",
+        "stage": "claim_repair",
+        "validation_cause": "ValueError(\"claim 2 source_text is not an exact prompt substring: 'the signed CD is between a soldier'\")",
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A signed CD\",\"claim\":\"A signed CD is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"the signed CD is between a soldier\",\"claim\":\"The signed CD is between a soldier.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"the signed CD is larger than the soldier\",\"claim\":\"The signed CD is larger than the soldier.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"a soldier\",\"claim\":\"A soldier is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+      }
+    },
+    {
+      "sample_id": "12cc2dfa231b41a6f329",
+      "prompt_group": "01713",
+      "prompt": "tattoo of crazy clowns illustration",
+      "generator": "LCM-SDXL",
+      "img_path": "LCM-SDXL/01713.png",
+      "image_sha256": "df2670104575ff9b632bb516c3020a40ff7e372dd8d7de91ad2f44173956f926",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is there a tattoo?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Are there clowns?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the tattoo an illustration?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "132b94c197e59e6674ba",
+      "prompt_group": "03023",
+      "prompt": "Some Sweatpants and 2 Salmon",
+      "generator": "SD_v2.1",
+      "img_path": "SD_v2.1/03023.png",
+      "image_sha256": "eb510d8272a80f94d07e99af6754b54a52a56f60f84a6854c4ed4929a9a76c87",
+      "atomic_available": false,
+      "questions": [],
+      "atomic_failure": {
+        "prompt_group": "03023",
+        "prompt": "Some Sweatpants and 2 Salmon",
+        "error": "StageValidationError(\"claim_repair validation failed: explicit plurality 'Some' requires a separate count claim\")",
+        "stage": "claim_repair",
+        "validation_cause": "ValueError(\"explicit plurality 'Some' requires a separate count claim\")",
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"Some Sweatpants\",\"claim\":\"Sweatpants are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"2 Salmon\",\"claim\":\"Salmon are present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"2 Salmon\",\"claim\":\"There are two salmon.\",\"answer\":\"Yes\",\"type\":\"count\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+      }
+    },
+    {
+      "sample_id": "136e0cdc18b00e6a6a1b",
+      "prompt_group": "01936",
+      "prompt": "word program interface - 6",
+      "generator": "LCM-PixArt",
+      "img_path": "LCM-PixArt/01936.png",
+      "image_sha256": "0b3b3884b1c3af6f795b8414f85b0f49bc7af1775d8c8b511ad60282c351ffff",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a word program interface present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Are six elements present?",
+          "answer": "Yes",
+          "type": "count"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "141e94d833c5bdd436de",
+      "prompt_group": "00458",
+      "prompt": "a film still from scent of a woman ( 1 9 9 2 )",
+      "generator": "IF",
+      "img_path": "IF/00458_1.png",
+      "image_sha256": "a9f7e5240dea7c2c3dec463f544391d34fcc68b6989d8286da07d3838ff97d0e",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a film still present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the film still from the movie 'Scent of a Woman'?",
+          "answer": "Yes",
+          "type": "other"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Was the movie 'Scent of a Woman' released in 1992?",
+          "answer": "Yes",
+          "type": "other"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "141eabe0cc10509024d3",
+      "prompt_group": "03723",
+      "prompt": "electrician repairs wiring, Extreme close-up",
+      "generator": "PixArt-alpha",
+      "img_path": "PixArt-alpha/03723.png",
+      "image_sha256": "cba3a1b2d6eb8356eeb3acbedec333f8ba312f04da16a512af35ed3870fca186",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is an electrician present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the electrician repair wiring?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the image an extreme close-up?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "14d5ce3e0f5ef6b0b3b7",
+      "prompt_group": "01464",
+      "prompt": "on a date with a shrimp",
+      "generator": "Kandinsky3",
+      "img_path": "Kandinsky3/01464.png",
+      "image_sha256": "355501aaef841624be69bdba57af7ee40b8a994c8bda04435231b0cc1c03130f",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a shrimp present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a date occurring?",
+          "answer": "Yes",
+          "type": "activity"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "15f9f4e7875185c778ca",
+      "prompt_group": "02845",
+      "prompt": "Maroon amphibian frog and Slate Gray soft anemone",
+      "generator": "SD3",
+      "img_path": "SD3/02845.png",
+      "image_sha256": "dffde0c82d8ffe0ec0f7a95cf17575891f6a75be23f378ccf67789bdc9433a8c",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a frog present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the frog maroon?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the frog amphibian?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is an anemone present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the anemone slate gray?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Is the anemone soft?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "16069f7b2f16c7fe680b",
+      "prompt_group": "00858",
+      "prompt": "blue and green hamburger made from lab grown meat photo",
+      "generator": "SDXL-Turbo",
+      "img_path": "SDXL-Turbo/00858.png",
+      "image_sha256": "49d02bc0214efb424435a6928fab4278321c6d510828c99dfeaecb18dce19529",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a hamburger present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the hamburger blue?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the hamburger green?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c05",
+          "question": "Is the image a photo?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "16b3f0a7c011c0966695",
+      "prompt_group": "01010",
+      "prompt": "demonic goat vector illustration, low poly",
+      "generator": "SD_v2.1",
+      "img_path": "SD_v2.1/01010.png",
+      "image_sha256": "fa17947954dc97361fa1bc2c2ed6db0a1e7269453accba1bec221788fa09f82d",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a goat present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the goat demonic?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the illustration a vector illustration?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the illustration low poly?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "16c4a93dcf7cb4ae918d",
+      "prompt_group": "03581",
+      "prompt": "an artist is right of an Earthworm and the artist is taller than the Earthworm",
+      "generator": "Midjourney_v6.1",
+      "img_path": "Midjourney_v6.1/03581.png",
+      "image_sha256": "78037ddef2bb454a33b4da0a42adeebe6c648096170491306ba7215657da9bbf",
+      "atomic_available": false,
+      "questions": [],
+      "atomic_failure": {
+        "prompt_group": "03581",
+        "prompt": "an artist is right of an Earthworm and the artist is taller than the Earthworm",
+        "error": "StageValidationError(\"claim_repair validation failed: claim 3 source_text is not an exact prompt substring: 'the artist is right of an Earthworm'\")",
+        "stage": "claim_repair",
+        "validation_cause": "ValueError(\"claim 3 source_text is not an exact prompt substring: 'the artist is right of an Earthworm'\")",
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"an artist\",\"claim\":\"An artist is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"an Earthworm\",\"claim\":\"An Earthworm is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"the artist is right of an Earthworm\",\"claim\":\"The artist is to the right of the Earthworm.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the artist is taller than the Earthworm\",\"claim\":\"The artist is taller than the Earthworm.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+      }
+    },
+    {
+      "sample_id": "16ca167abfea46f8aa48",
+      "prompt_group": "02754",
+      "prompt": "Fuchsia velvet sofa and bronze metallic limousine",
+      "generator": "SD_v2.1",
+      "img_path": "SD_v2.1/02754.png",
+      "image_sha256": "acc9e77e7cb2cc6b92b4e05d10f9d7f361198ce80ae84e1da9820258945f9031",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a sofa present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the sofa fuchsia?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the sofa velvet?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is a limousine present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the limousine bronze?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Is the limousine metallic?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "16f8803f11b94ecb8b95",
+      "prompt_group": "03613",
+      "prompt": "boxer punches bag, Extreme close-up",
+      "generator": "SD3",
+      "img_path": "SD3/03613.png",
+      "image_sha256": "6c4d0f5ce33470f7dcb8a7be61cef7761bd1b71de3c5a8481fbb3a3faf3c4915",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a boxer present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a bag present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is a boxer punching a bag?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the image an extreme close-up?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "1733ee43172f21efbba7",
+      "prompt_group": "02418",
+      "prompt": "A salmon at Oriental Pearl Tower, 2D style, sunny day, afternoon",
+      "generator": "PixArt-alpha",
+      "img_path": "PixArt-alpha/02418.png",
+      "image_sha256": "edf0422b66da2a3a7dec151e492d57f8f0e6b15403917a29ebf2dd714b409ad3",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a salmon present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the salmon at the Oriental Pearl Tower?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the image in 2D style?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the day sunny?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the time afternoon?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "181943fb14979ec03265",
+      "prompt_group": "03403",
+      "prompt": "a blackboard with text 'Jubilant' on it ,Portrait orientation",
+      "generator": "Midjourney_v6.1",
+      "img_path": "Midjourney_v6.1/03403.png",
+      "image_sha256": "57a66919fabb3de661eaf1a5a6a8acb597cdb38612e0d8f4f647d49b7a6848c3",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a blackboard present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the text 'Jubilant' present on the blackboard?",
+          "answer": "Yes",
+          "type": "text"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Does the image have portrait orientation?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the exact text 'Jubilant' present?",
+          "answer": "Yes",
+          "type": "text"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is visible text present?",
+          "answer": "Yes",
+          "type": "text"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "186ac4ab59f9b9e10fdf",
+      "prompt_group": "01330",
+      "prompt": "labyrinth corridor in the style of beautiful digital art",
+      "generator": "SDXL-Lightning",
+      "img_path": "SDXL-Lightning/01330.png",
+      "image_sha256": "d18440d364bc5fbc7a4600e8fa90dbea10b282381a3adee9fae4e2a651dd4775",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a labyrinth corridor present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the image in the style of digital art?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the image beautiful?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "195a957975ce4f2c5ea8",
+      "prompt_group": "02606",
+      "prompt": "An orange shelled turtle and a yellow metal truck",
+      "generator": "Playground_v2.5",
+      "img_path": "Playground_v2.5/02606.png",
+      "image_sha256": "a6865ac4d665505a289d9ea746a00d57fd7712a08fe6a4c85766611af79bfd4b",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a turtle present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the turtle have an orange shell?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is a truck present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the truck yellow?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the truck made of metal?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "19a7034129602e2a09e0",
+      "prompt_group": "00392",
+      "prompt": "a cartoonish image of a person with wings flying joyfully through the sky. bright blue background.",
+      "generator": "SDXL-Lightning",
+      "img_path": "SDXL-Lightning/00392.png",
+      "image_sha256": "ede8ed22afd9acd0bb39d4739acd40039563cfd4859d946a568d00321f48fce4",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a person present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the person have wings?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the person flying?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the person flying joyfully?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the person flying through the sky?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Is the background bright blue?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a07",
+          "claim_id": "c07",
+          "question": "Is the image cartoonish?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "1a0eb3562f8a6c93da82",
+      "prompt_group": "02655",
+      "prompt": "Bronze scaly water monster and Blue luminescent anemone",
+      "generator": "SD3",
+      "img_path": "SD3/02655.png",
+      "image_sha256": "8d39e0f8b1753d6dfd47c360eb43c45616e2e672183c2c45e425a755ff5963bf",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a water monster present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the water monster bronze?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the water monster scaly?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is an anemone present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the anemone blue?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Is the anemone luminescent?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "1bbb783d1fe09a5679ce",
+      "prompt_group": "02664",
+      "prompt": "Butcher cuts meat, Dutch angle shot",
+      "generator": "Playground_v2.5",
+      "img_path": "Playground_v2.5/02664.png",
+      "image_sha256": "926c92a19f571fb8e2b4b5cfe6bc096a3b6fe6005366226a52383eb9dd467d0c",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a butcher present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the butcher cutting meat?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the camera tilted?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "1c27be62ef2b12dfefc7",
+      "prompt_group": "01229",
+      "prompt": "highly detailed painting of powerful futuristic streamline train speeding. romanticism. extreme speed with headlight shining brightly into the fog. dramatic lighting. motion streaks.. vanishing point.",
+      "generator": "IF",
+      "img_path": "IF/01229.png",
+      "image_sha256": "74a2db761b88e7921ec73820568e01187f7aed0e0bd7b4b8d4fceb4d91769f83",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is the image a painting?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a train present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the train futuristic?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the train streamlined?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the train speeding?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Does the image have a romanticism style?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a07",
+          "claim_id": "c07",
+          "question": "Is the train's headlight shining brightly?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a08",
+          "claim_id": "c08",
+          "question": "Is the headlight shining into the fog?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a09",
+          "claim_id": "c09",
+          "question": "Does the image have dramatic lighting?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a10",
+          "claim_id": "c10",
+          "question": "Are motion streaks present?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a11",
+          "claim_id": "c11",
+          "question": "Is a vanishing point present?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "1cf13bc00c098b655ad0",
+      "prompt_group": "02726",
+      "prompt": "Eagle watches prey, Aerial shot",
+      "generator": "Kolors",
+      "img_path": "Kolors/02726.png",
+      "image_sha256": "551f4decece9446f0528f0c7f3d268f84a60c41d43a9fd3680a8e7ac1f352f2a",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is an eagle present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the eagle watching prey?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the camera positioned above the scene?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "1d0877570ab96f704a34",
+      "prompt_group": "03120",
+      "prompt": "The masseuse is left of the Turtle and the masseuse is taller than the Turtle.",
+      "generator": "SD_v1.2",
+      "img_path": "SD_v1.2/03120.png",
+      "image_sha256": "a2c8199eb06056ead91827f9e1e277924619521886eeca329c177a12b40e4ab6",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a masseuse present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a Turtle present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the masseuse to the left of the Turtle?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the masseuse taller than the Turtle?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "1df1615561380e0fc467",
+      "prompt_group": "02793",
+      "prompt": "Lavender plastic Television and Lime Green metal ATV",
+      "generator": "PixArt-alpha",
+      "img_path": "PixArt-alpha/02793.png",
+      "image_sha256": "89e191cc51e42658f3b15f9866b4e3b577ea3f7ed44fe2ca0f1d75aab67a78e2",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a television present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the television lavender?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the television made of plastic?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is an ATV present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the ATV lime green?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Is the ATV made of metal?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "1e93d361f16e3fd5b826",
+      "prompt_group": "02727",
+      "prompt": "Earrings are at the bottom of a Speaker, and the Earrings are smaller than the Speaker.",
+      "generator": "Kandinsky3",
+      "img_path": "Kandinsky3/02727.png",
+      "image_sha256": "f5c5a6f4a262e8a418484d7986c9f77316e5b604ed0206799fe81b7c6b9334ea",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a speaker present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Are the earrings at the bottom of the speaker?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Are the earrings smaller than the speaker?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "1ef322b997206f0cc50d",
+      "prompt_group": "01664",
+      "prompt": "spaghetti made out of paperclips, food photography",
+      "generator": "SDXL-Lightning",
+      "img_path": "SDXL-Lightning/01664.png",
+      "image_sha256": "81056b9ea18d767f235ddd20fb1b4d31e6ea7cd37893c6410e7a013ad032ba3f",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a spaghetti present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the spaghetti made out of paperclips?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the image food photography?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "1f162ff1d71da8577869",
+      "prompt_group": "02332",
+      "prompt": "A mobile phone is next to a nurse, and the mobile phone is smaller than the nurse.",
+      "generator": "SD_v1.2",
+      "img_path": "SD_v1.2/02332.png",
+      "image_sha256": "b406d6db72b092dcf93bac86cf6ccd7d29750b9c6d85824b7fe5a064d1898072",
+      "atomic_available": false,
+      "questions": [],
+      "atomic_failure": {
+        "prompt_group": "02332",
+        "prompt": "A mobile phone is next to a nurse, and the mobile phone is smaller than the nurse.",
+        "error": "StageValidationError(\"claim_repair validation failed: claim 3 source_text is not an exact prompt substring: 'the mobile phone is next to a nurse'\")",
+        "stage": "claim_repair",
+        "validation_cause": "ValueError(\"claim 3 source_text is not an exact prompt substring: 'the mobile phone is next to a nurse'\")",
+        "raw_generation": "{\"claims\":[{\"id\":\"c01\",\"source_text\":\"A mobile phone\",\"claim\":\"A mobile phone is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c02\",\"source_text\":\"a nurse\",\"claim\":\"A nurse is present.\",\"answer\":\"Yes\",\"type\":\"object\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c03\",\"source_text\":\"the mobile phone is next to a nurse\",\"claim\":\"The mobile phone is next to the nurse.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"},{\"id\":\"c04\",\"source_text\":\"the mobile phone is smaller than the nurse\",\"claim\":\"The mobile phone is smaller than the nurse.\",\"answer\":\"Yes\",\"type\":\"relation\",\"visually_verifiable\":true,\"invalid_reason\":\"\"}]}"
+      }
+    },
+    {
+      "sample_id": "2046c475d91cdf1f5d2f",
+      "prompt_group": "00700",
+      "prompt": "abstract contemporary oil painting with grey and pink color palette, negative space, pen lines, creative, positive energy, masterpiece, beautiful shapes, unique",
+      "generator": "SD_v2.1",
+      "img_path": "SD_v2.1/00700_1.png",
+      "image_sha256": "bad7d07ca00ea3d6b6dfa749a9f7d4f733f5c4e05fc6d749e28cd0558452c5dc",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is there an abstract contemporary oil painting?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the color palette grey?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the color palette pink?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is negative space present?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Are pen lines present?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c09",
+          "question": "Are beautiful shapes present?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "20c19790b67eda13fe45",
+      "prompt_group": "01212",
+      "prompt": "hands down the best hand",
+      "generator": "Playground_v2.5",
+      "img_path": "Playground_v2.5/01212.png",
+      "image_sha256": "b428f949a46600150d6cba9530241d1630c6b479839ce824fead81cde10c1bae",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c02",
+          "question": "Is visible text present?",
+          "answer": "Yes",
+          "type": "text"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "21b30453a9c8d8dfd397",
+      "prompt_group": "03194",
+      "prompt": "Violet sturdy tractor and Cyan sleek scooter",
+      "generator": "Midjourney_v6.1",
+      "img_path": "Midjourney_v6.1/03194.png",
+      "image_sha256": "826d9968c940ec9159f4f9a96ef8678c509db5de11eb546e358f83f3f202b271",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a tractor present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a scooter present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the tractor violet?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the tractor sturdy?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the scooter cyan?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Is the scooter sleek?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "21dc8a0d20aa91bf0012",
+      "prompt_group": "01195",
+      "prompt": "green painted wood panels wall texture",
+      "generator": "PixArt-Sigma",
+      "img_path": "PixArt-Sigma/01195_1.png",
+      "image_sha256": "7cd39b51f204570c5a9b7cc213b90dd2b7e8f6b597a124b0b5cc4dc6792c7867",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a wall present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the wall have a texture?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Are the wall made of wood panels?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Are the wood panels painted green?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "21de678a2a31270f8ecc",
+      "prompt_group": "01674",
+      "prompt": "stare deeply into the abyss and the abyss peers back",
+      "generator": "PixArt-alpha",
+      "img_path": "PixArt-alpha/01674.png",
+      "image_sha256": "06c1b6943adc9ab4ada8413945ea86783b72ca8617b6bc2078f417079d45a5ab",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a subject present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the subject staring?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the subject staring deeply?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the subject staring into the abyss?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Is the abyss present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Is the abyss peering?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a07",
+          "claim_id": "c07",
+          "question": "Is the abyss peering back?",
+          "answer": "Yes",
+          "type": "activity"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "23ed7cc87fa744653f90",
+      "prompt_group": "01473",
+      "prompt": "orthographic perspective",
+      "generator": "PixArt-alpha",
+      "img_path": "PixArt-alpha/01473.png",
+      "image_sha256": "8386e2cf5a946f2ca605e3808b80cad218ab5244c91f53fedc007c207cf4f643",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a perspective present?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "24b23e854eb08f334727",
+      "prompt_group": "03730",
+      "prompt": "fashion designer is alongside a tailor, and the fashion designer is taller than the tailor",
+      "generator": "SSD1B",
+      "img_path": "SSD1B/03730.png",
+      "image_sha256": "0ebdd744412395c943003be071664af792a84e4bcbab5cfc17ff2b78487f0bdd",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a fashion designer present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a tailor present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the fashion designer alongside the tailor?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the fashion designer taller than the tailor?",
+          "answer": "Yes",
+          "type": "relation"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "25593f2e93faa73bd3c7",
+      "prompt_group": "00691",
+      "prompt": "a whiteboard sketch of apocalypse now, marker pen, black on white",
+      "generator": "SD_v1.5",
+      "img_path": "SD_v1.5/00691.png",
+      "image_sha256": "e61354c6c3823305f071896199fe3f5461f8bcc115c5e5e25993744132f53000",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a whiteboard sketch present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the subject of the sketch 'apocalypse now'?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is a marker pen present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the sketch black on white?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "263bf0406c89eff89d92",
+      "prompt_group": "00363",
+      "prompt": "a bonsai tree with sushi as leaves",
+      "generator": "SDXL",
+      "img_path": "SDXL/00363_1.png",
+      "image_sha256": "6f15517b26a38f6b25045f94ab9c171ac33c5a4692e6b7755220455d0244b51f",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a bonsai tree present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the bonsai tree have sushi as its leaves?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "26654867dbb8fd914a6e",
+      "prompt_group": "01900",
+      "prompt": "we don't make the donkey, because the straw is expensive",
+      "generator": "PixArt-Sigma",
+      "img_path": "PixArt-Sigma/01900_1.png",
+      "image_sha256": "41a87cf7cf83b290ac1d64d6e209e0fb8b1225c6f54dce04762925d7270df2ae",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a donkey present?",
+          "answer": "No",
+          "type": "object"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "26d1149a1aa7c3a91962",
+      "prompt_group": "00485",
+      "prompt": "a gold filled classroom",
+      "generator": "LCM-SDXL",
+      "img_path": "LCM-SDXL/00485_1.png",
+      "image_sha256": "f2c336a881c7d2e513cf1348b26c41f2046754e7a30c516e15d869116b6e34a2",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a classroom present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the classroom filled with gold?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "272be54aa75aca1038b9",
+      "prompt_group": "03754",
+      "prompt": "hotel porter carries luggage, Overhead shot",
+      "generator": "Kolors",
+      "img_path": "Kolors/03754.png",
+      "image_sha256": "0bf11da416d5c3c4840d15bb49e03564df98cdfd8baed2dc5d99fcfdc81a2c2d",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a hotel porter present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Does the hotel porter carry luggage?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the camera positioned overhead?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "279b65f47128932f7add",
+      "prompt_group": "02577",
+      "prompt": "An antique European furniture in a kitchen, oil painting style, on a rainy afternoon in autumn",
+      "generator": "SD3",
+      "img_path": "SD3/02577.png",
+      "image_sha256": "e0cf1bf4c8a56a662440a1afa3c0cf849bbcfdeb8fab1cdcbcd197d344a3088f",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a piece of furniture present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is the furniture in a kitchen?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the image in oil painting style?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the scene set on a rainy afternoon in autumn?",
+          "answer": "Yes",
+          "type": "attribute"
+        }
+      ],
+      "atomic_failure": null
+    },
+    {
+      "sample_id": "2881ecd36526339e665f",
+      "prompt_group": "01666",
+      "prompt": "speeding through the tunnel, night, headlights, long exposure, night time photography",
+      "generator": "SD_v2.1",
+      "img_path": "SD_v2.1/01666_1.png",
+      "image_sha256": "9f49d62c3d432061675dc4b24c554729b199cffd262625ed116a20acd022d88f",
+      "atomic_available": true,
+      "questions": [
+        {
+          "id": "a01",
+          "claim_id": "c01",
+          "question": "Is a vehicle present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a02",
+          "claim_id": "c02",
+          "question": "Is a vehicle speeding?",
+          "answer": "Yes",
+          "type": "activity"
+        },
+        {
+          "id": "a03",
+          "claim_id": "c03",
+          "question": "Is the vehicle moving through a tunnel?",
+          "answer": "Yes",
+          "type": "relation"
+        },
+        {
+          "id": "a04",
+          "claim_id": "c04",
+          "question": "Is the scene at night?",
+          "answer": "Yes",
+          "type": "attribute"
+        },
+        {
+          "id": "a05",
+          "claim_id": "c05",
+          "question": "Are headlights present?",
+          "answer": "Yes",
+          "type": "object"
+        },
+        {
+          "id": "a06",
+          "claim_id": "c06",
+          "question": "Was the image created using long exposure?",
+          "answer": "Yes",
+          "type": "style"
+        },
+        {
+          "id": "a07",
+          "claim_id": "c07",
+          "question": "Is the image night time photography?",
+          "answer": "Yes",
+          "type": "style"
+        }
+      ],
+      "atomic_failure": null
+    }
+  ],
+  "images": 64,
+  "prompt_groups": 64,
+  "atomic_unavailable_images": 6,
+  "planned_atomic_calls": 244
+}

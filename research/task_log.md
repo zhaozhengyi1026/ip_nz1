@@ -1,5 +1,14 @@
 # 项目任务记录
 
+## 2026-10-04 14:46:22 — 固定64图资源对照样本与三阶段计时管线
+
+- 前一目标轮为SenseNova源冻结与probe提交，实质进展。本轮642377权威RUNNING32:20于dgx-09，进入semantic_policy_v1且已到00086；642467仍因QOSMaxJobsPerUserLimit排队。两提交槽已占用，不额外提交第三任务，也不取消现有实验。
+- 从label-free开发400 manifest固定sample ID排序前64图，64独立prompt groups；逐图SHA及历史schema-v9 claims/questions重新校验。6图atomic不可用完整保留，58可用图共244atomic calls，不只挑成功图。冻结cohort SHA9cdab71778e39f4b916b74f239528ba3dd0d6d258c979dce3cce7f874b728263，未读human scores。
+- 准备新三阶段计时runner：历史Qwen3-VL8B/原atomic模板244调用，加Qwen3.8 holistic64调用和Gemma4 holistic64调用；使用同64图、各自native processor，区分loading/preprocessing/inference+decode/总attempt/tokens/peak及失败。atomic缺题是明确unavailable记录，不伪造零耗时推理失败。各phase模型释放后才加载下一模型。
+- 先固定前4图canary，通过后才full64。maxnew atomic4/holistic8、固定revision/greedy/Gemma eager；所有方案均报告。cached question-generation成本本轮不测，不能置零或补回历史缺失，也不能把相同图数当同GPU时间。协议明确当前仅incremental inference timing，不claim matched-cost Recall提升。
+- 7项资源cohort/plan测试通过（.032秒），覆盖固定顺序、imageSHA、失败保留、wrong split/path拒绝、legacy template与expected No、两新judge覆盖原atomic失败图。初次独立测试因CLI脚本非package导入路径失败，修正测试harness按实际CLI路径加载后通过；未修改已冻结cohort生成代码或把修正当语义质量提升。
+- runner py_compile/diff check通过；source/cohort/protocol三SHA锁定并rsync到远端成功，远端SHA和batch语法通过。尚未提交/运行resource canary，无计时结果；等待提交槽释放时仍可准备完整性校验与后续模型接口。
+
 ## 2026-10-04 14:35:17 — SenseNova固定源码子集与无权重容器预检排队
 
 - 前一目标轮为完整提取比较入口、第三模型初步审计及351项测试。本轮642377仍RUNNING（14:34为20:17），未重提交；其32attempt尚未完成。
