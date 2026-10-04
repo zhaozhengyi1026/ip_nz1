@@ -1,0 +1,23 @@
+{
+  "observations": 336,
+  "low_binary_mass_below_09": 0,
+  "non_binary_answers": 0,
+  "human_labels_read": false,
+  "semantic_accuracy_certified": false,
+  "unfavorable_rows_retained": true,
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "rubric_sha256": "b199b6b9681b9e46f9961ee710be29570cab8dbd09808353d97032bbabd6d3db",
+  "scores_sha256": "f7fe9ab3697065cb98ef51b302c76d3d5a8ee72c4bd598c710eedb7a48e89520",
+  "receipt_sha256": "002259c2625331bc6d5b4183436c92a8ef188aab520df71470cd57564e8631a1",
+  "source_sha256": "5b13288709cb91d5603c49a1f565c33aab57aa2bbde50ed0898910c4172ca6cf",
+  "load_seconds": 38.91683002398349,
+  "inference_seconds_sum": 100.77485706261359,
+  "inference_seconds_mean": 0.29992516982920714,
+  "input_tokens": 363744,
+  "output_tokens": 672,
+  "peak_memory_bytes": 55715036672,
+  "timing_boundary": "generate plus first-token probability and answer decode; excludes image/chat preprocessing",
+  "charged_gpu_hours_estimated": false,
+  "human_quality_comparison_ready": false
+}

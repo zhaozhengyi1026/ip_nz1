@@ -46,6 +46,12 @@ def main():
     args = parser.parse_args()
     rubric_path = Path('research/artifacts/fresh_t2i_rubric_2026-10-04.json')
     receipt = json.loads((args.run / 'receipt.json').read_text(encoding='utf-8'))
+    revisions = {'Qwen/Qwen3.8-27B': '1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0',
+                 'google/gemma-4-26B-A4B-it': '4d7ae4984b7db7de8f8457170b3f1a419ee76d52'}
+    if receipt.get('model') not in revisions or receipt.get('revision') != revisions[receipt['model']]:
+        raise ValueError('fixed judge identity mismatch')
+    if receipt.get('expected_observations') != 336:
+        raise ValueError('expected fixed scope mismatch')
     if receipt['human_labels_read'] is not False or receipt['rubric_sha256'] != hashlib.sha256(rubric_path.read_bytes()).hexdigest():
         raise ValueError('rubric or label boundary mismatch')
     rows = [json.loads(line) for line in (args.run / 'scores.jsonl').read_text(encoding='utf-8').splitlines()]
