@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-04 23:32 — GenAI1600 prompt投影与跨来源筛查完成
+
+- 上轮859f469为实质进展并已推送；本轮从真实官方loader/仓库清单固定GenAI-Bench-1600 revision e51e8a8070fadfbfe1f160436bf14e7664e87247。GitHub匿名API限流，git ls-remote取得loader commit6ecb74f；未读取token。区分parquet与ZIP来源revision。
+- 新增project_genai_prompts.py：响应包含评分字节，但仅解码索引/字段名/prompt，词法跳过评分值，不保存原始JSON、不输出评分。真实投影1600组，留Temp/runs/20261004/genai-projection-2340/prompts.json，输入响应及投影SHA记入genai_prompt_screen报告。准确披露字节接触与评分值解析的区别。
+- 新增screen_genai_prompt_overlap.py，以运行前固定char_wb3–5联合TF-IDF/cosine≥.8及空白大小写等价规则，对完整EvalMuse2991组筛查：0相同对、0近似候选。公开genai_prompt_overlap_screen_2026-10-04.json。词法无候选不等于语义独立、图像无重合或模型训练无暴露。
+- 3项投影针对性测试通过；实际CPU筛查会话70679已退出0，不是后台任务。更新current_status。下一步候选内部prompt簇与冻结开发/保留划分，仍不读取保留评分或提交确认GPU。
+
 ## 2026-10-04 23:30 — 独立验证数据资格首轮审查
 
 - 核查工作树仅保留用户PDF删除；上轮d749836已推送。基于真实CSV合并组ID：完整2991组/32717行，原清单2400组、replacement400组、followup363组，并集2891组，未进上述并集100组/1169行。全源evalmuse_audit已经读取汇总人工分数，因此未用组不能宣称未见标签。
