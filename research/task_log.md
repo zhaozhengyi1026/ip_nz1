@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-04 13:33 — Ming真实生成发现SDPA接口不兼容
+
+- 最新SSH队列为空，Ming642350生成路径已报错：Diffusers attention_dispatch._native_attention调用torch.nn.functional.scaled_dot_product_attention，Torch2.4不接受enable_gqa关键字，TypeError。日志已出现单GPU20层MLLM device plan；不能沿用上一“正在下载”状态判断。
+- 依赖安装/pip check/自定义导入都通过，但未覆盖实际SDPA调用兼容性；首轮Ming生成未成功。保留原环境、任务与日志，不掩盖作者pin组合的实际运行问题。
+- 下一步需读取具体调用参数和官方Torch/Diffusers接口，独立兼容修复及最小attention数值验证后才能重试；不任意全局升级、不中途覆盖旧env或历史脚本。
+
 ## 2026-10-04 13:32:55 — FLUX完整panel验证与成本聚合
 
 - VPN恢复后核实Ming642350 RUNNING52秒，正在Fetching36 files，尚未加载/生成；不因下载等待重启，不称作生成成功。
