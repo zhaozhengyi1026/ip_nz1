@@ -1,0 +1,17 @@
+{
+  "status": "development_reference_projection_shape_audit_not_normalized_labels",
+  "selected_groups": 322,
+  "reserve_records_skipped": 1278,
+  "reserve_rating_values_decoded": false,
+  "development_rating_values_decoded": true,
+  "raw_response_saved": false,
+  "response_contains_rating_bytes": true,
+  "rating_field_types": {
+    "list": 1932
+  },
+  "source_url": "https://huggingface.co/datasets/BaiqiL/GenAI-Bench-1600/resolve/e51e8a8070fadfbfe1f160436bf14e7664e87247/genai_image.json",
+  "raw_response_sha256": "a7e15e46786b64f5d3518d3450b2b5a86438f2b946e8d093dcaf0d5c5c094b1e",
+  "private_projection_sha256": "295ca281de9830537e032034d277e93222911a3424351a255b5b2d42ed184b05",
+  "membership_freeze_sha256": "54f5a0ed00f191665012a7a6e00f59eb357f4e9ec877dcb762cd036ccaa75851",
+  "source_sha256": "478ea5fa4c6ee7f195c3dd0043cf1166ce9ddc9406b2cd782cb6a2d8206df422"
+}

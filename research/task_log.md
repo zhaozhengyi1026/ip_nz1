@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-05 00:16 — 开发整体参考隔离解析与原目标衔接
+
+- 上轮df3837c有实质科学边界澄清且已推送。本轮核原实现apply_frozen_calibration：Q=(校准j1+j2)/2，而非原始probability均值；校准receipt实际SHA7b7184df…确认不变。先制定genai_development_reference_boundary（固定322prompt/六模型、(mean−1)/4、原Q不重拟合），后解析具体开发评分。
+- 新增project_genai_development_references.py：只JSON解码开发记录、1278保留对象词法跳过；源raw SHA与前次一致，不保存完整响应。1932评分字段为list。私有records保存在data/human_reviews/genai_development_20261005，git check-ignore确认；公开projection receipt无逐图分数。
+- 新增normalize_genai_development_references.py，对固定manifest SHA、全部开发身份/六模型/原prompt/每图三有限1–5评分强校验，真实1932行/322组/5796值，0缺失非法；归一化CSV保持私有，公开normalization receipt。投影2测试通过，Spy确认保留对象从不进入JSON解码，缺失开发组拒绝。
+- 用既有raw-feature和frozen-calibration脚本在唯一Temp/runs/20261005/genai-dev-reference-0015输出24图特征，不拟合新Q。PowerShell按sample_id关联固定开发参考描述：11个>.25错误、MAE .2022712324；6atomic不可用仍在24图内。仅4簇，不当总体/收益/功效结论，也不据此选下一批样本。
+- 新增reference audit及更新current_status；没有GPU提交、人工追加或保留评分读取。下一步图像覆盖与固定成本试验。私有原始记录/标签不stage，用户PDF删除仍不stage；git diff --check核格式。
+
 ## 2026-10-05 — 四开发prompt条件审查与语义门禁校准
 
 - 上轮0b5101a有实质运行完成/真实校验/风险发现进展且已推送；本轮工作树核验仍只保留用户PDF删除。重新完整阅读既有16组两策略语义review、8组canary review及同模型自审拒绝记录，确认再加提示/同模型硬门禁缺乏收益依据。

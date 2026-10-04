@@ -1,0 +1,23 @@
+{
+  "status": "fixed_development_reference_normalization",
+  "rows": 1932,
+  "prompt_groups": 322,
+  "rating_values": 5796,
+  "mapping": "(mean of three 1-5 ratings - 1) / 4",
+  "reserve_labels_decoded": false,
+  "models": [
+    "DALLE_3",
+    "SDXL_Turbo",
+    "DeepFloyd_I_XL_v1",
+    "Midjourney_6",
+    "SDXL_2_1",
+    "SDXL_Base"
+  ],
+  "invalid_or_missing_rows": 0,
+  "input_sha256": {
+    "records.json": "295ca281de9830537e032034d277e93222911a3424351a255b5b2d42ed184b05",
+    "manifest.csv": "390cbc8ef7af2cbb5224baf0124f018f3ca271a1f6a3eeaa01625869b557a2dd"
+  },
+  "private_labels_sha256": "0ba7d32f4877f91f86d546a063421a5abd70c5db7202bbdba4a9bb231aace701",
+  "source_sha256": "03db490429ed81f9b7d757fee5fa904186aa420026b3a8ebb6d3e02deb9706bf"
+}
