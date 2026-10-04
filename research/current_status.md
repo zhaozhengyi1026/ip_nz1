@@ -35,6 +35,8 @@ P2最新进展：[1600组候选prompt获取与筛查](genai_prompt_screen_2026-1
 
 [候选成员冻结](genai_membership_freeze_2026-10-04.md)已完成：20条近似边、1581簇，开发322prompt/317簇、保留1278prompt/1264簇，无已识别跨集边。下一步冻结开发评分与成本规则，然后只获取开发图像及开发评分；完整确认协议和保留标签揭示仍未启动。
 
+开发输入清单已生成：1932唯一图文对、322prompt；首轮4prompt×6生成器=24个输入，无保留集行。[开发准备协议](genai_development_pilot_protocol_2026-10-04.md)仍有图像许可/实际成员/hash及模型参数门禁，不等于图像已获取。2026-10-04 23:39 SuperPOD登录正常、队列空且normal有空闲GPU；尚未提交新作业。
+
 ## 证据入口
 
 - [全面审计](project_comprehensive_review_2026-10-04.md)

@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-04 23:39 — 开发输入清单与SuperPOD资源核查
+
+- 上轮a08bdb2为实质进展且已推送。本轮读取真实成员freeze和prompt投影，新增build_genai_development_manifest.py，校验投影SHA、开发/保留完整不交叉、路径安全、明确拒绝覆盖。
+- 开发manifest位于Temp/runs/20261004/genai-dev-inputs-2338/manifest.csv；1932唯一ID、322prompt、六固定官方生成器、0保留行。首轮按冻结组件顺序选最小prompt ID：01034/00835/01038/01539，24个图文对，不按成功结果换样本。公开genai_development_input_plan_2026-10-04.json记录真实输入hash和未获取图像标志。
+- 新增genai_development_pilot_protocol，区分成员/输入准备与完整确认协议。暂定首轮1GPU小时、开发可行性累计4GPU小时；需补图像许可/hash、旧图重复、实际模型revision和模板门禁才提交，保留评分不解析。整体评分映射开发前声明(mean-1)/4，但尚未拟合或评分。
+- SSH登录成功hostname=slogin-01，squeue为空，savail normal有空闲GPU；squota10月窗口9.38/160GPU小时。没有提交新作业，不将空闲资源当实验成立理由。官方ZIP README仅推荐parquet，未单独说明图像许可；未把其他仓库Apache标记视为所有图像再分发授权。
+- PowerShell对实际生成CSV核1932行/1932唯一ID/322prompt/24canary/0保留行。只作真实输入检查，无全套重复测试；git diff --check通过。下一步图像获取与调用参数冻结，仍无需用户新增人工任务。
+
 ## 2026-10-04 23:35 — GenAI内部prompt簇与成员冻结
 
 - 上轮beae9f5已推送且为实质进展；工作树核验只保留用户PDF删除。本轮未读取评分值或使用GPU。

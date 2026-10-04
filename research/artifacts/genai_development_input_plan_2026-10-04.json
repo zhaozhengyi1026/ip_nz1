@@ -1,0 +1,26 @@
+{
+  "status": "development_metadata_only_not_acquired_images",
+  "models": [
+    "DALLE_3",
+    "SDXL_Turbo",
+    "DeepFloyd_I_XL_v1",
+    "Midjourney_6",
+    "SDXL_2_1",
+    "SDXL_Base"
+  ],
+  "development_prompts": 322,
+  "planned_images": 1932,
+  "canary_prompts": [
+    "01034",
+    "00835",
+    "01038",
+    "01539"
+  ],
+  "canary_images": 24,
+  "reserve_images_in_manifest": 0,
+  "human_rating_values_read": false,
+  "image_existence_checked": false,
+  "freeze_sha256": "54f5a0ed00f191665012a7a6e00f59eb357f4e9ec877dcb762cd036ccaa75851",
+  "manifest_sha256": "390cbc8ef7af2cbb5224baf0124f018f3ca271a1f6a3eeaa01625869b557a2dd",
+  "source_sha256": "0dfd1171644d85e9ad2126c403639fda9a52818ebc5e0e9bd661b07157ebe431"
+}
