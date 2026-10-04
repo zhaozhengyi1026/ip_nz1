@@ -1,0 +1,79 @@
+{
+  "native_format_checks": [
+    {
+      "grid": [
+        16,
+        16
+      ],
+      "image_context_tokens": 64,
+      "input_tokens": 96,
+      "query_sha256": "d36d9030f78a41cfce4be5f61127aa809c4712f239680c0ae472b17591922a3a"
+    },
+    {
+      "grid": [
+        32,
+        32
+      ],
+      "image_context_tokens": 256,
+      "input_tokens": 288,
+      "query_sha256": "10a7f618b9a4218b3e213c8aa7181bac96f86ad11a62a380813d0856eda45523"
+    }
+  ],
+  "binary_candidates": {
+    "Yes": {
+      "encodings": {
+        " Yes": [
+          7414
+        ],
+        " yes": [
+          9834
+        ],
+        "Yes": [
+          9454
+        ],
+        "yes": [
+          9693
+        ]
+      },
+      "token_ids": [
+        7414,
+        9454,
+        9693,
+        9834
+      ]
+    },
+    "No": {
+      "encodings": {
+        " No": [
+          2308
+        ],
+        " no": [
+          902
+        ],
+        "No": [
+          2753
+        ],
+        "no": [
+          2152
+        ]
+      },
+      "token_ids": [
+        902,
+        2152,
+        2308,
+        2753
+      ]
+    }
+  },
+  "tokenizer_class": "Qwen2Tokenizer",
+  "weights_downloaded": false,
+  "model_instantiated": false,
+  "understanding_generation_verified": false,
+  "tokenizer_files_sha256": {
+    "added_tokens.json": "d0ff3acec259fabfafc1ffa67638aeaf58203e5e604648fb44f072e4efe040c4",
+    "merges.txt": "455e0caaa06abffc663e9282dfe71dde07fd1991eaf24146bf08793c4dba4497",
+    "special_tokens_map.json": "529306ff26be5cf190b4d96781e63c7dccd03ef0a39f87c0f1289d2d5a67a02f",
+    "tokenizer_config.json": "7433b95cec590c7d687259e81bca1bc4630ff39773dbf7f30f7df27a99748077",
+    "vocab.json": "87a257b04b17642a0688c98cd1df89c398bda4fee532d6f88b38a659ecb4ac8d"
+  }
+}

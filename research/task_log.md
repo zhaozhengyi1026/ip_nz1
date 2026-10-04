@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-04 15:21 — SenseNova真实分词器门禁闭环
+
+- 修订后的唯一作业642562完成0:0（1:07；step1:12）；rsync成功回收probe/receipt/diagnostics及失败642561的receipt。实际runner SHA6af90b46c60ac5ce4d8f4ad6d51e37172b2aeaa34b0c4f529369c909bac2bda0、helper16c48e09f69042364f3422b9f5b5ce598b0c6121e3b5a5c4dbf7eaf1884a32f2与本地一致。
+- Qwen2Tokenizer实际encode确认IMG_CONTEXT151669/img151670/end151671/im_end151645。native16×16及32×32grid分别64/256图像tokens，完整输入96/288tokens；Yes四候选7414/9454/9693/9834、No902/2152/2308/2753均单token且互斥。固定五文件SHA完整记录，tokenizer_config SHA与前审计一致。公开聚合证据sensenova_native_format_check_2026-10-04.json不含凭据。
+- 首次失败的遗漏下载清单已定位并保留，不把修正版格式成功当加权VLM理解成功；仍weights_downloaded=false/model_instantiated=false/understanding_generation_verified=false，下一步有权重四图canary与独立概率/输出校验。无需用户介入，旧环境未改动。
+- 成本full64报告与tokenizer预检代码已commit/push3e9a0e4；本节点在该commit之后产生。项目主要缺口仍是同成本错误发现效果对照及fresh48人工标签，而不是更多成功兼容测试。
+
 ## 2026-10-04 15:16 — 64图成本完整回收与真实tokenizer预检
 
 - 15:17核642561实际FAILED1:0（1:13），失败于IMG_CONTEXT真实encode校验，未跳过/改token ID。官方固定revision siblings确认没有tokenizer.json，而是added_tokens.json/merges.txt/special_tokens_map.json/tokenizer_config.json/vocab.json；初稿allowlist漏后三种词表文件，是本项目下载清单错误，不归咎模型质量。修正为官方五文件清单并强制缺文件拒绝、增加实际encode诊断与五文件SHA，准备重新提交；保留失败receipt和Slurm stderr，尚无修正版成功证据。根gitignore *token*误屏蔽tokenizer源代码，显式stage这两份已检查无凭据的源码，不放宽全局凭据忽略。
