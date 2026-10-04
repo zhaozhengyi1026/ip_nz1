@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-04 15:39 — 同成本全池输入冻结与native非思考来源核实
+
+- 前一目标轮完成真实加权canary和独立logits复核，属实质进展。当前worktree只有用户PDF删除，保留不stage；未凭原成功作业进一步扩大SenseNova。查固定tokenizer_config实际chat_template发现enable_thinking=false时明确追加空closed-think后缀；native neo1_0 chat自建conversation不转发该flag，不能直接把generate参数当非思考支持。尝试固定Gitcommit官方understanding/inference.py网页返回404，该URL不作为证据；新增单独variant B协议，要求nativequery与真实tokenizer模板严格等价后再跑，未执行B。
+- 新增freeze_matched_resource_cohort，完整2600/2000prompt groups、seen2000/held600，按SHA256(6910|sample_id)固定获取顺序，逐图SHA及历史schema9/1851records+149failures/normalized问题metadata核验；不读human labels、不替换历史question或primary结果。
+- 首次freeze在最后209不可用断言失败，未写半成品：实际149生成失败groups只覆盖195图，另14成功records为zero visually-verifiable questions。新增明确两类availability原因并8项排序/重复/空ID/零问题/失败区分测试通过（.001秒），修正版209=195+14全保留，共10462atomic calls。
+- freeze成功SHAf19321bb50975f56d93869becd68523bdc5b3694f1bf1fae9bb3323b58358bc4、sourcecc0aaac5...；独立不导入producer的stdin复核完整2600manifest字段/集合/顺序/图像SHA及question availability/call总数通过。git diff --check通过。文件是后续实测输入，matched_resource_performance_completed=false，fresh question generation未测；还未提交全池计时作业，不能标同成本科学对照完成。
+
 ## 2026-10-04 15:34 — SenseNova真实推理成功但二元评分门禁失败
 
 - 642602权威COMPLETED0:0（1:47；step1:53）。rsync回收成功，4图完整输出及全部first-token logits已本地保存；无missing/unexpected/mismatched权重，H800加载12.782秒、4图inference2.057秒/attempt2.537秒。失败642596的download/receipt也回收成功，不删除工程失败史。
