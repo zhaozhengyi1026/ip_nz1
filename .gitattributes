@@ -24,4 +24,5 @@ research/artifacts/genai_prompt_split_freeze_2026-10-04.json -text
 research/artifacts/genai_canary_image_acquisition_2026-10-04.json -text
 research/artifacts/genai_canary_runtime_freeze_2026-10-04.json -text
 research/artifacts/genai_canary_runtime_freeze_v2_2026-10-04.json -text
+research/artifacts/genai_canary_runtime_freeze_v3_2026-10-04.json -text
 research/artifacts/genai_canary_manifest_2026-10-04.csv -text

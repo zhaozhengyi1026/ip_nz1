@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-05 00:01 — 生成部分失败处理修复与评分接续644247
+
+- 上轮1bd4bb6为实质定位修复/提交进展且已推送。本轮权威sacct核644184 FAILED1:0/2:22（step2:27）。生成输出3records/1failure：01539 claim含显式否定被严格拒绝。阶段wall84.398875秒/exit2；原生成器文档源码确实用exit2报告存在failures，不是模型或VPN故障。
+- rsync回收实际runtime/questions/stages到Temp/runs/20261004/genai-canary-644184，保留失败。修复wrapper仅对生成阶段exit2且完整模型/组/prompt对应有效时继续，不接受不完整产物或任意其他非零状态。测试新增部分失败保留和缺失组拒绝，4项通过。
+- 新v3freeze SHA9190c4d2…固定原问题hash、来源644184及3/1状态。接续采用同一原问题逐字节复制、新输出/复用凭证，仅补整体Qwen/Gemma和原子评分；不重跑生成、不改validator、不给失败组换prompt，6对应图保留atomic unavailable。
+- Linux source/commands/复用问题SHA/完整身份预检查通过，刷新savail后手动提交644247；00:01squeue权威RUNNING、normal/dgx-09，单GPU1小时上限。未取得整体评分终态；原644152/644184资源费用不能忽略。执行说明/current_status持续更新，目标active。
+
 ## 2026-10-04 23:54 — canary首次失败定位与跨平台修复644184
 
 - 上轮86e344c有实质GPU提交进展且已推送。权威sacct核644152 FAILED1:0、55秒，step59秒；错误发生在输入/命令冻结检查，没有运行目录或模型评分。并非VPN断线或观察超时。

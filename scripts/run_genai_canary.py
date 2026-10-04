@@ -10,12 +10,13 @@ from pathlib import Path
 
 SOURCES = ('scripts/run_genai_canary.py','scripts/run_holistic_smoke.py','scripts/run_atomic_smoke.py',
            'scripts/generate_atomic_claim_questions.py','scripts/generate_atomic_questions.py',
-           'scripts/atomic_claims.py','scripts/exploratory_prompt_templates.py','superpod/genai_canary.sbatch')
+           'scripts/atomic_claims.py','scripts/exploratory_prompt_templates.py','scripts/validate_inference_bundle.py','superpod/genai_canary.sbatch')
 QWEN = ('--model','Qwen/Qwen3-VL-8B-Instruct','--revision','0c351dd01ed87e9c1b53cbc748cba10e6187ff3b')
 GEMMA = ('--model','google/gemma-3-12b-it','--revision','96b6f1eccf38110c56df3a15bffe176da04bfd80')
 MANIFEST = Path('research/artifacts/genai_canary_manifest_2026-10-04.csv')
 IMAGES = Path('data/genai_canary_20261004/images')
-FREEZE = Path('research/artifacts/genai_canary_runtime_freeze_v2_2026-10-04.json')
+FREEZE = Path('research/artifacts/genai_canary_runtime_freeze_v3_2026-10-04.json')
+REUSED_QUESTIONS = Path('artifacts/genai-canary-644184/questions.json')
 ACQUISITION = Path('research/artifacts/genai_canary_image_acquisition_2026-10-04.json')
 
 
@@ -35,10 +36,23 @@ def commands():
          '--allow-question-generation-failures','--question-template','original','--output','qwen-atomic.json',*QWEN]]
 
 
+def validate_question_membership(path):
+    from validate_inference_bundle import _question_groups
+    with MANIFEST.open(encoding='utf-8',newline='') as handle:
+        groups={r['prompt_group']:r for r in csv.DictReader(handle)}
+    artifact=json.loads(path.read_text(encoding='utf-8'))
+    errors=[]
+    records,failures=_question_groups(artifact,groups,errors)
+    if errors or artifact.get('revision')!=QWEN[-1] or artifact.get('model_id')!=QWEN[1]:
+        raise ValueError('question lineage/membership invalid: '+repr(errors))
+    return dict(successful_groups=len(records),failed_groups=len(failures))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--prepare',type=Path,help='fixed development manifest; no GPU imports')
     parser.add_argument('--output',type=Path)
+    parser.add_argument('--reuse-questions',type=Path,help='prepare-time local copy of fixed previous question output')
     args = parser.parse_args()
     acquisition = json.loads(ACQUISITION.read_text(encoding='utf-8'))
     if args.prepare:
@@ -63,6 +77,9 @@ def main():
                     acquisition_sha256=sha(ACQUISITION),commands=commands(),
                     extra_judge_not_run_in_this_interface_canary=True,
                     full_failed_generation_cost_logging_certified=False)
+        if args.reuse_questions:
+            freeze['reused_questions']=dict(path=REUSED_QUESTIONS.as_posix(),sha256=sha(args.reuse_questions),
+                                           previous_job=644184,**validate_question_membership(args.reuse_questions))
         with FREEZE.open('x',encoding='utf-8',newline='\n') as handle: json.dump(freeze,handle,indent=2)
         print(json.dumps({'prepared_images':len(rows),'freeze_sha256':sha(FREEZE)}))
         return
@@ -79,7 +96,15 @@ def main():
     args.output.mkdir(parents=True,exist_ok=False)
     (args.output/'runtime.json').write_text(json.dumps(dict(freeze_sha256=sha(FREEZE),
         image_hashes_checked=24,human_rating_values_read=False,python=sys.version),indent=2),encoding='utf-8')
-    for command in commands():
+    stages=commands()
+    if 'reused_questions' in freeze:
+        reused=freeze['reused_questions']
+        if sha(REUSED_QUESTIONS)!=reused['sha256']: raise ValueError('reused questions changed')
+        validate_question_membership(REUSED_QUESTIONS)
+        with (args.output/'questions.json').open('xb') as handle: handle.write(REUSED_QUESTIONS.read_bytes())
+        with (args.output/'question_reuse.json').open('x',encoding='utf-8') as handle: json.dump(reused,handle,indent=2)
+        stages=stages[1:]
+    for command in stages:
         actual=[]
         for value in command:
             actual.append(str(args.output/value) if value.endswith('.json') and '/' not in value else value)
@@ -88,7 +113,9 @@ def main():
         with (args.output/'stages.jsonl').open('a',encoding='utf-8') as handle:
             handle.write(json.dumps(dict(script=command[0],wall_seconds=time.perf_counter()-started,
                                          returncode=result.returncode))+'\n')
-        if result.returncode: raise RuntimeError('stage failed; evidence retained, no automatic restart')
+        if result.returncode==2 and command[0]=='scripts/generate_atomic_claim_questions.py':
+            validate_question_membership(args.output/'questions.json')
+        elif result.returncode: raise RuntimeError('stage failed; evidence retained, no automatic restart')
 
 
 if __name__=='__main__': main()
