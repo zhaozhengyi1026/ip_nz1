@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "image loaded; selected answer black",
+    "reviewer reused; navigation restores answers; re-review persists after refresh",
+    "language toggle beside reset; English requirements; English CSV and formula-safe note",
+    "backup/reset/restore retains editable answer",
+    "wrong-dataset backup rejected without mutation; keyboard answer selection",
+    "mobile has no horizontal overflow; question-only screenshots captured",
+    "blocked browser storage warns; emergency backup works"
+  ],
+  "page_errors": [],
+  "human_labels_created": false,
+  "images_visually_reviewed": false
+}
