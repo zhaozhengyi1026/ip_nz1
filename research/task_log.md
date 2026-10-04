@@ -1,5 +1,14 @@
 # 项目任务记录
 
+## 2026-10-04 14:15:27 — 语义修订开发实验提交与人工数据入口校验
+
+- 前一目标轮实质完成双语新盲评及Gemma回收。本轮转回主研究未解决的semantic gate，不等新人工答案。
+- 保留旧source-order模板对照，新增semantic_policy_v1：歧义数字不得自动转文字/数量；制造年份、精确年龄、奖项与主观地位保留为invalid；真正可见文字、数量、关系动作、既定视觉风格不一概排除；source span应支撑完整命题。固定同一JSON schema，不原地修补旧结果。
+- 开发400 manifest固定排序前16prompt groups：旧8用于诊断、新8未用于写policy，2variants共32attempt。新组仍是开发泛化检查，不称正式独立test；全部成功/失败/invalid数必须报告，不能把全部标invalid当成功。冻结artifact SHA235e7d3406b13f285b02769044df5899e3067412b46a29bcc94cb42302356c6e及协议/source锁。
+- canary runner新增独立--freeze并维持旧8默认；历史generate_atomic_claim_questions.py和旧输出均未修改。13项相关测试、py_compile、diff check通过。刷新normal资源/空队列后rsync成功，远端三SHA和bash语法通过，唯一提交642377（1GPU/90分钟）。14:15权威RUNNING1:24于dgx-09，无完成结果，预计半小时到一小时仅据旧canary估算。
+- 新增check_fresh_t2i_annotations，只在用户提供CSV后使用：dataset/rubric、完整grid、单reviewer、英文枚举、UTC时间检查；unanswered独立、uncertain不当no、不完整图不输出满意度，完整图[Y/K,(Y+U)/K]明确非CI。拒绝browser_test_only/storage_blocked_test，未读取实际新人工答案或机器评分；5项合成测试全部通过。
+- 新增私人CSV/默认backup/private map的gitignore预防项及数据接收说明。公开记录只含流程与实验状态，后续人工报告保持Temp私有。等待GPU期间仍可推进明确资源对照和新模型可行性审计，项目目标未完成。
+
 ## 2026-10-04 14:09:04 — 两VLM评分闭环与48图双语盲评页面实现
 
 - 前一目标轮为实质进展：Qwen结果校验、成本聚合和素材身份边界检查。本轮Gemma642366权威COMPLETED（5:05，0:0），rsync完整取回D盘Temp，336条独立grid/概率算术/模型revision/rubric检查通过；两VLM合计672条，均0低binary mass<.9/0非YesNo，但未认证语义准确性、未读人工标签。

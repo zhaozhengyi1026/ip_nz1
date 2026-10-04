@@ -29,6 +29,19 @@ class ExtractionReceiptTests(unittest.TestCase):
     def test_rejects_missing_attempt(self):
         with self.assertRaises(ValueError): validate(self.receipt,self.rows[:-1],self.generations,self.freeze)
 
+    def test_frozen_sixteen_group_scope(self):
+        self.freeze['development_group_count']=16
+        self.receipt['prompt_groups']+=list('ijklmnop')
+        extra=[]
+        for variant in self.freeze['variants']:
+            for group in 'ijklmnop':
+                row=copy.deepcopy(self.rows[0]);row.update(variant=variant,prompt_group=group)
+                extra.append(row)
+                generation=copy.deepcopy(self.generations[0]);generation.update(variant=variant,prompt_group=group)
+                self.generations.append(generation)
+        self.rows+=extra
+        self.assertEqual(validate(self.receipt,self.rows,self.generations,self.freeze)['completed_attempts'],32)
+
     def test_rejects_missing_success_trace(self):
         with self.assertRaises(ValueError): validate(self.receipt,self.rows,self.generations[:-1],self.freeze)
 

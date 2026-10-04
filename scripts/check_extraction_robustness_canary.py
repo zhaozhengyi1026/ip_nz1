@@ -16,8 +16,9 @@ def validate(receipt, rows, generations, freeze):
     if (receipt['model'],receipt['revision']) != (freeze['model'],freeze['revision']):
         raise ValueError('model identity mismatch')
     groups = receipt['prompt_groups']
-    if len(groups) != 8 or len(set(groups)) != 8:
-        raise ValueError('expected eight unique groups')
+    expected_count = freeze.get('development_group_count',8)
+    if expected_count not in (8,16) or len(groups) != expected_count or len(set(groups)) != expected_count:
+        raise ValueError('expected frozen bounded unique groups')
     expected = {(variant,group) for variant in freeze['variants'] for group in groups}
     observed = [(r['variant'],r['prompt_group']) for r in rows]
     if len(observed) != len(expected) or set(observed) != expected:

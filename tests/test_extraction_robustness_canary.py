@@ -14,6 +14,11 @@ class ExtractionDevelopmentSelectionTests(unittest.TestCase):
         self.assertEqual(list(result), [f'g{i:02d}' for i in range(8)])
         self.assertEqual(result, select_development_groups(list(reversed(rows))))
 
+    def test_expanded_development_scope_has_distinct_next_eight(self):
+        selected=select_development_groups(self.rows(),16)
+        self.assertEqual(list(selected),[f'g{i:02d}' for i in range(16)])
+        self.assertEqual(list(selected)[:8],list(select_development_groups(self.rows())))
+
     def test_rejects_test_pool(self):
         rows = self.rows()
         rows[0]['split'] = 'test'

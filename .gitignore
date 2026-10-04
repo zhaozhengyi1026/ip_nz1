@@ -31,6 +31,9 @@ slurm-*.err
 research/artifacts/*hidden_labels*.csv
 research/artifacts/*hidden_labels*.html
 *failure_review_annotations*.csv
+*fresh_t2i_annotations*.csv
+*fresh-t2i-48-20261004-backup*.json
+**/PRIVATE_identity_map.csv
 
 # Large intermediate slide reconstruction workspace
 human_on_demand_defense/

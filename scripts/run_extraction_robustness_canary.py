@@ -25,12 +25,13 @@ def select_development_groups(rows, count=8):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--freeze', type=Path, default=Path('research/artifacts/extraction_robustness_templates_2026-10-03.json'))
     args = parser.parse_args()
     import torch
     import transformers
     from transformers import AutoProcessor, Qwen3_5ForConditionalGeneration
     import generate_atomic_claim_questions as stage
-    freeze_path = Path('research/artifacts/extraction_robustness_templates_2026-10-03.json')
+    freeze_path = args.freeze
     freeze = json.loads(freeze_path.read_text(encoding='utf-8'))
     historical_source = Path('scripts/generate_atomic_claim_questions.py')
     if hashlib.sha256(historical_source.read_bytes()).hexdigest() != freeze['historical_source_sha256']:
@@ -38,11 +39,13 @@ def main():
     manifest = Path('research/artifacts/evalmuse_replacement_development_400_manifest.csv')
     with manifest.open(encoding='utf-8-sig',newline='') as handle:
         rows = list(csv.DictReader(handle))
-    unique = select_development_groups(rows)
+    group_count = freeze.get('development_group_count',8)
+    if group_count not in (8,16): raise ValueError('unsupported bounded development scope')
+    unique = select_development_groups(rows,group_count)
     selected = list(unique)
     args.output.mkdir(parents=True,exist_ok=False)
     receipt = dict(model=freeze['model'],revision=freeze['revision'],prompt_groups=selected,
-                   selection_rule='first eight sorted replacement development prompt groups',
+                   selection_rule=f'first {group_count} sorted replacement development prompt groups',
                    human_labels_read=False, image_inputs_read=False,
                    manifest_sha256=hashlib.sha256(manifest.read_bytes()).hexdigest(),
                    template_freeze_sha256=hashlib.sha256(freeze_path.read_bytes()).hexdigest(),
