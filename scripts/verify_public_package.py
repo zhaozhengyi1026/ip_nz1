@@ -12,7 +12,7 @@ CHECKS=('verify_fixed_pipeline_followup_sample.py','verify_frozen_failure_strata
         'check_manuscript_structure_numbers.py','check_manuscript_exclusion_numbers.py',
         'check_manuscript_resource_numbers.py','check_manuscript_wording_numbers.py',
         'check_manuscript_backend_numbers.py','check_residual_error_reporting.py',
-        'check_manuscript_citations.py','check_followup_design_counts.py')
+    'check_manuscript_citations.py','check_followup_design_counts.py','check_manuscript_matched_resource_numbers.py')
 
 
 def run_checks(root,interpreter,env,runner=subprocess.run):
@@ -39,7 +39,9 @@ def main():
         raise ValueError('use a new receipt path under this checkout Temp')
     target.parent.mkdir(parents=True,exist_ok=True)
     env=os.environ.copy()
-    env.update(TEMP=str(ROOT/'Temp'),TMP=str(ROOT/'Temp'),MPLCONFIGDIR=str(ROOT/'Temp'/'public-check-mpl-cache'))
+    temporary=target.parent/'work'
+    temporary.mkdir(parents=True,exist_ok=True)
+    env.update(TEMP=str(temporary),TMP=str(temporary),MPLCONFIGDIR=str(ROOT/'Temp'/'cache'/'public-check-matplotlib'))
     receipt=run_checks(ROOT,sys.executable,env)
     with target.open('x',encoding='utf-8') as handle:
         json.dump(receipt,handle,indent=2)

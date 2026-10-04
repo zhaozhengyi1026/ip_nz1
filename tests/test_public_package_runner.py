@@ -17,8 +17,8 @@ class PublicRunnerTest(unittest.TestCase):
             return SimpleNamespace(returncode=0,stdout='ok',stderr='')
         result=CHECKER.run_checks(ROOT,'python',{},runner)
         self.assertTrue(result['scoped_checks_passed'])
-        self.assertEqual(len(calls),13)
-        self.assertEqual(calls[-1][-1],str(ROOT/'scripts/check_followup_design_counts.py'))
+        self.assertEqual(len(calls),14)
+        self.assertEqual(calls[-1][-1],str(ROOT/'scripts/check_manuscript_matched_resource_numbers.py'))
         self.assertFalse(result['project_goal_complete'])
         self.assertFalse(result['all_manuscript_numbers_verified'])
 

@@ -15,6 +15,12 @@ an exact matched-compute advantage, or completion of every original requirement.
 Unresolved requirements remain in the
 [full-scope audit](research/project_completion_audit_2026-10-03.md).
 
+A separately frozen post-reveal
+[cached-resource comparison](research/matched_resource_results_2026-10-04.md)
+now has an independently checked positive primary contrast against an extra
+holistic judge. It does not replace the original results or establish full
+production-cost superiority; fresh question-generation cost remains separate.
+
 ## Repository layout
 
 Local navigation and file-creation rules:
@@ -60,7 +66,7 @@ These CPU dependencies do not replace the pinned SuperPOD runtime for inference.
 Run the named public CPU gates together, keeping each result and diagnostic:
 
 ```powershell
-& Temp/analysis-venv/Scripts/python.exe scripts/verify_public_package.py --output Temp/FRESH-public-checks.json
+& Temp/analysis-venv/Scripts/python.exe scripts/verify_public_package.py --output Temp/runs/20261004/public-checks-run01/receipt.json
 ```
 
 Use a new receipt filename. This command stops at the first failed gate and
@@ -70,7 +76,7 @@ sample reconstruction, scoped manuscript-number checks and citation numbering.
 Full tests and figure rebuilds remain separate commands; passing these gates
 does not certify every manuscript number, semantic isolation or model inference.
 
-The thirteen-gate runner includes the follow-up method-count check, which can
+The fourteen-gate runner includes the follow-up method-count check, which can
 also be run on its own:
 
 ```powershell
@@ -79,6 +85,11 @@ also be run on its own:
 
 It checks three prose snippets and sampling-receipt count arithmetic, not raw
 sampling reconstruction or every number in the methods section.
+
+The new fourteenth gate checks fourteen selected numerical snippets in
+manuscript Section5.14 against public matched-resource artifacts. The separate
+independent cost/endpoint checker and GPU logits validation remain distinct;
+this prose gate does not certify full production-cost matching.
 
 ```bash
 mkdir -p Temp

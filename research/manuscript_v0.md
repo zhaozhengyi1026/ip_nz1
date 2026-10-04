@@ -2,7 +2,7 @@
 
 Zhengyi Zhao
 
-Draft v3 — 2026-10-03
+Draft v4 — 2026-10-04
 
 > This draft is grounded in the frozen formal-test artifacts. The 64-case
 > failure review is included only as a post-reveal exploratory analysis.
@@ -747,6 +747,54 @@ for combined. Their point ordering need not match significant-error recall:
 this continuous residual depends on captured error mass, not only event counts.
 These residuals are descriptive, with no newly computed interval or superiority
 claim; they do not replace the predeclared primary contrasts in Section5.13.
+
+### 5.14 Post-reveal cached-resource acquisition comparison
+
+A separately frozen post-reveal follow-up asks whether atomic acquisition is
+more useful than one additional Qwen3.8-27B holistic judge under a common
+measured acquisition-component cap. It keeps the original audited score,
+0.25 error threshold, development calibrators and fixed combination weight
+0.25. Image order is frozen by SHA256 of seed6910 and sample ID; acquisition
+and selection do not read human labels. All 2600 images are rerun, with
+10462 atomic and 2600 extra holistic calls, no runtime failures, and all209
+atomic-unavailable images retained. Historical/new extra-judge scores are
+identical; atomic probability differences are below8e-8. Full first-token
+logits are independently checked, and15 low-binary-mass calls are retained.
+
+Two cached boundaries are distinguished: hot complete-image attempts and
+load-plus-attempts. Each uses25/50/100% of the smaller full-channel cost.
+Measured complete-prefix allocation stops at the first unaffordable image,
+without skipping ahead; unavailable or unacquired scores fall back to original
+disagreement. This differs from the original missing-stratum allocation and
+does not replace the prereveal primary study. Native resolution differences
+remain. The allocation is retrospective, not a tested live hard-budget
+controller; diagnostic logits writing, container overhead, shared base scoring
+and fresh question generation are outside these boundaries, not free costs.
+
+For the fixed primary exploratory comparison (hot100%, all images,10% human
+budget), the common cap is791.97 seconds. Atomic-combined finds115 of803
+errors (14.32%) versus85 (10.59%) for extra-holistic-combined: +3.74 percentage
+points (95% CI [0.71,6.93]). The secondary comparison against original
+disagreement, which finds88 errors (10.96%), is +3.36 percentage points
+(95% CI [0.64,5.90]). Atomic acquisition supplies1566 usable images versus2600
+for the extra judge;1034 atomic-fallback images remain eligible for review.
+The selected178 usable images contain84 errors and82 fallback images contain31.
+
+All54 cost/pool/human-budget cells, five selectors, four fixed contrasts and
+usable/unavailable/unacquired strata are published, not only the favorable
+setting. Lower caps and other budgets frequently have intervals crossing zero.
+Intervals are marginal paired prompt-group bootstrap intervals (2000 draws,
+seed6910), not multiplicity-adjusted simultaneous guarantees. Independent
+cost-prefix, signal, endpoint and interval reconstruction passes22052 checks.
+
+![All fixed cached-cost contrasts, including intervals that cross zero.](figures/matched_cached_resource_contrasts_2026-10-04.png)
+
+The circled point is the fixed exploratory primary; all54 cells are shown.
+This is evidence of possible cached-acquisition value in the existing pool,
+not an independent confirmation, a full-production cost advantage, or a
+repair of historical prompt isolation and decomposition semantics. The
+original combined-versus-discrepancy conclusion remains unchanged. Detailed
+lineage and cost limitations are in `matched_resource_results_2026-10-04.md`.
 
 ## 6. Discussion
 

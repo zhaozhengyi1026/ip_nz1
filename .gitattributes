@@ -15,3 +15,8 @@ research/artifacts/evalmuse_replacement_development_400_manifest.csv -text
 research/artifacts/evalmuse_pilot_400_manifest.csv -text
 research/artifacts/evalmuse_smoke_manifest_10.csv -text
 research/artifacts/unused_prompt_candidate_inventory.json -text
+# These receipts freeze exact Windows/Linux serialized bytes, not just JSON values.
+research/artifacts/matched_*.json -text
+research/artifacts/expanded_vlm_stage_freeze_2026-10-03.json -text
+research/artifacts/fresh_generation_timing_*_2026-10-04.json -text
+research/figures/matched_cached_resource_contrasts_2026-10-04.provenance.json -text

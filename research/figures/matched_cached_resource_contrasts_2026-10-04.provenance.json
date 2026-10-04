@@ -1,0 +1,13 @@
+{
+  "point_count": 54,
+  "primary_point": [
+    "hot",
+    1.0,
+    "all",
+    0.1
+  ],
+  "input_sha256": "515900e589788cf150fe6445786ccb39fdd601935660d9282ee7b6c0e0fd16af",
+  "independent_check_sha256": "2fdd759cf0f643e9ef999a1c3927290789974ba820188f4394075871f13547b1",
+  "implementation_sha256": "871b16a431e8ebe727595af71bc9ead79a2376ae48de99543259b9801bd64966",
+  "scope": "all cached-cost primary-method contrasts; pointwise unadjusted intervals, not full production costs"
+}

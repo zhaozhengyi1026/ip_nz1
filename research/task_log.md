@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-04 21:14 — fresh成本canary通过、64组启动与论文v4
+
+- 前一目标轮本地归类/规则及455测试是实质进展。按AGENTS新规则回收643701至Temp/runs/20261004/fresh-generation-643701；四组16次stage traces独立完整检查通过，总group attempt66.4947秒、inference66.4001秒、load17.6113秒，0失败/0缺失，未读标签/像素，不声称语义正确或full-test成本。
+- 冻结runner2064c41b.../protocolc4d0252c...保持未改，canary门禁上传后刷新normal/队列，唯一提交64组643719；21:14核RUNNING8:40/37groups，完整作业尚未结束，不重提交或修改运行源码。
+- 论文v4新增5.14独立post-reveal cached-resource章节，不覆盖原主结论；新增覆盖全部54cells/两成本边界/三池/三人工预算的差值与CI图，实际查看无遗漏/重叠；相互独立render-a/render-b的PNG/SVG/provenance全部byte-identical，发布research/figures/matched_cached_resource_contrasts_2026-10-04.*。
+- 新正文数字checker初次因假设validator有phases字典而KeyError；核真实summaries数组后修正，14项prose检查及3项改动拒绝测试通过。新增figure grid3项测试通过；统一public入口增至14gate全部通过，完整461项测试通过23.980秒，全部临时/图缓存D盘新目录，git diff --check通过。
+- 查出Git text/eol normalization使5个当前冻结JSON在旧HEAD的字节与真实实验/receipt SHA不符：matched cohort/performance/independent check/drift和expanded calibration freeze。逐个比JSON值与旧HEAD完全相等；只新增具体-text规则并显式重新入index保存原实验字节，不改工作区文件、数值、源锁或旧凭证，不批量重写其他artifact。后续必须用干净public checkout核SHA/图重建，不能仅本机绿色就宣称跨平台复现。
+
 ## 2026-10-04 20:57–21:03 — 按用户要求整理全部本地文件并建立创建规则
 
 - 用户新要求为本地整理与规则制定，本轮优先处理，不新开GPU实验。已有fresh成本四组643701经权威sacct确认COMPLETED 0:0（2:33），stdout四组均成功；尚未回收并独立核canary，不能据此扩64或称fresh成本闭环。整理前完整453项CPU测试通过24.168秒，保留此节点。
