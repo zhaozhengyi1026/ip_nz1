@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-04 23:35 — GenAI内部prompt簇与成员冻结
+
+- 上轮beae9f5已推送且为实质进展；工作树核验只保留用户PDF删除。本轮未读取评分值或使用GPU。
+- 新增freeze_genai_prompt_split.py，候选内部char_wb3–5cosine≥.8及空白大小写等价连通簇；SHA256 seed6910组件排序，前ceil20%簇开发。真实1600prompt得到20边/1581簇，开发317簇322prompt，保留1264簇1278prompt。公开genai_prompt_split_freeze_2026-10-04.json，精确字节Git规则保护冻结记录。
+- 2项针对性测试通过（簇完整/顺序不变、重复ID拒绝）；PowerShell直接核真实产物：总1600ID、0跨集重复、0跨集近似边。查看前4个近似对，含灯塔、吊床以及人物服装变体；不是逐对语义认证，不改变阈值以获得更好规模。
+- 新增genai_membership_freeze说明并更新current_status。仅冻结成员，不假称完整确认协议、图像无重复、训练无暴露或功效充分。下一步开发阶段评分/计时协议与图像资格，保留标签仍不揭示。
+
 ## 2026-10-04 23:32 — GenAI1600 prompt投影与跨来源筛查完成
 
 - 上轮859f469为实质进展并已推送；本轮从真实官方loader/仓库清单固定GenAI-Bench-1600 revision e51e8a8070fadfbfe1f160436bf14e7664e87247。GitHub匿名API限流，git ls-remote取得loader commit6ecb74f；未读取token。区分parquet与ZIP来源revision。
