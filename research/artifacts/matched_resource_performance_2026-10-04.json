@@ -3,7 +3,7 @@
   "original_target_unchanged": true,
   "selection_sha256": "2c24e8dce5f4c51ddc4aad177c10ff827d884c45ab01151e31dc4b739e0ae7b0",
   "labels_sha256": "92bbdc21a67e17e4df3da7d8ad556004b8dea8dbf1133a2ecebaba932e2b6205",
-  "source_sha256": "997e66bb8b309da35055a9b30a0924f93851b9d547a914285bca8916ea037737",
+  "source_sha256": "82161eea4c066820f56fc01aa854215cb670f7d802d6b9b3df1a7fb53d0f718a",
   "independently_reconstructed_id_lists": 270,
   "primary": {
     "cluster_unit": "prompt_group",
@@ -310,6 +310,20 @@
             "captured_error_events": 8,
             "error_recall": 0.06779661016949153
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 5,
+            "error_events": 63,
+            "captured_error_events": 2,
+            "error_recall": 0.031746031746031744
+          },
+          "unacquired_usable": {
+            "images": 2003,
+            "selected": 115,
+            "error_events": 622,
+            "captured_error_events": 45,
+            "error_recall": 0.07234726688102894
+          },
           "fallback": {
             "images": 2212,
             "selected": 120,
@@ -325,6 +339,20 @@
             "error_events": 190,
             "captured_error_events": 5,
             "error_recall": 0.02631578947368421
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1954,
+            "selected": 112,
+            "error_events": 613,
+            "captured_error_events": 45,
+            "error_recall": 0.0734094616639478
           },
           "fallback": {
             "images": 1954,
@@ -602,6 +630,20 @@
             "captured_error_events": 27,
             "error_recall": 0.2288135593220339
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 16,
+            "error_events": 63,
+            "captured_error_events": 6,
+            "error_recall": 0.09523809523809523
+          },
+          "unacquired_usable": {
+            "images": 2003,
+            "selected": 197,
+            "error_events": 622,
+            "captured_error_events": 63,
+            "error_recall": 0.10128617363344052
+          },
           "fallback": {
             "images": 2212,
             "selected": 213,
@@ -617,6 +659,20 @@
             "error_events": 190,
             "captured_error_events": 26,
             "error_recall": 0.1368421052631579
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1954,
+            "selected": 188,
+            "error_events": 613,
+            "captured_error_events": 63,
+            "error_recall": 0.10277324632952692
           },
           "fallback": {
             "images": 1954,
@@ -894,6 +950,20 @@
             "captured_error_events": 44,
             "error_recall": 0.3728813559322034
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 28,
+            "error_events": 63,
+            "captured_error_events": 8,
+            "error_recall": 0.12698412698412698
+          },
+          "unacquired_usable": {
+            "images": 2003,
+            "selected": 388,
+            "error_events": 622,
+            "captured_error_events": 113,
+            "error_recall": 0.18167202572347266
+          },
           "fallback": {
             "images": 2212,
             "selected": 416,
@@ -909,6 +979,20 @@
             "error_events": 190,
             "captured_error_events": 54,
             "error_recall": 0.28421052631578947
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1954,
+            "selected": 358,
+            "error_events": 613,
+            "captured_error_events": 110,
+            "error_recall": 0.17944535073409462
           },
           "fallback": {
             "images": 1954,
@@ -1186,6 +1270,20 @@
             "captured_error_events": 1,
             "error_recall": 0.029411764705882353
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 2,
+            "error_events": 11,
+            "captured_error_events": 1,
+            "error_recall": 0.09090909090909091
+          },
+          "unacquired_usable": {
+            "images": 461,
+            "selected": 27,
+            "error_events": 192,
+            "captured_error_events": 13,
+            "error_recall": 0.06770833333333333
+          },
           "fallback": {
             "images": 507,
             "selected": 29,
@@ -1201,6 +1299,20 @@
             "error_events": 54,
             "captured_error_events": 2,
             "error_recall": 0.037037037037037035
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 454,
+            "selected": 26,
+            "error_events": 183,
+            "captured_error_events": 12,
+            "error_recall": 0.06557377049180328
           },
           "fallback": {
             "images": 454,
@@ -1478,6 +1590,20 @@
             "captured_error_events": 7,
             "error_recall": 0.20588235294117646
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 4,
+            "error_events": 11,
+            "captured_error_events": 2,
+            "error_recall": 0.18181818181818182
+          },
+          "unacquired_usable": {
+            "images": 461,
+            "selected": 45,
+            "error_events": 192,
+            "captured_error_events": 18,
+            "error_recall": 0.09375
+          },
           "fallback": {
             "images": 507,
             "selected": 49,
@@ -1493,6 +1619,20 @@
             "error_events": 54,
             "captured_error_events": 8,
             "error_recall": 0.14814814814814814
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 454,
+            "selected": 41,
+            "error_events": 183,
+            "captured_error_events": 17,
+            "error_recall": 0.09289617486338798
           },
           "fallback": {
             "images": 454,
@@ -1770,6 +1910,20 @@
             "captured_error_events": 11,
             "error_recall": 0.3235294117647059
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 7,
+            "error_events": 11,
+            "captured_error_events": 2,
+            "error_recall": 0.18181818181818182
+          },
+          "unacquired_usable": {
+            "images": 461,
+            "selected": 87,
+            "error_events": 192,
+            "captured_error_events": 27,
+            "error_recall": 0.140625
+          },
           "fallback": {
             "images": 507,
             "selected": 94,
@@ -1785,6 +1939,20 @@
             "error_events": 54,
             "captured_error_events": 17,
             "error_recall": 0.3148148148148148
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 454,
+            "selected": 82,
+            "error_events": 183,
+            "captured_error_events": 26,
+            "error_recall": 0.14207650273224043
           },
           "fallback": {
             "images": 454,
@@ -2062,6 +2230,20 @@
             "captured_error_events": 7,
             "error_recall": 0.08333333333333333
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 3,
+            "error_events": 52,
+            "captured_error_events": 1,
+            "error_recall": 0.019230769230769232
+          },
+          "unacquired_usable": {
+            "images": 1542,
+            "selected": 88,
+            "error_events": 430,
+            "captured_error_events": 32,
+            "error_recall": 0.07441860465116279
+          },
           "fallback": {
             "images": 1705,
             "selected": 91,
@@ -2077,6 +2259,20 @@
             "error_events": 136,
             "captured_error_events": 2,
             "error_recall": 0.014705882352941176
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1500,
+            "selected": 87,
+            "error_events": 430,
+            "captured_error_events": 34,
+            "error_recall": 0.07906976744186046
           },
           "fallback": {
             "images": 1500,
@@ -2354,6 +2550,20 @@
             "captured_error_events": 20,
             "error_recall": 0.23809523809523808
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 12,
+            "error_events": 52,
+            "captured_error_events": 4,
+            "error_recall": 0.07692307692307693
+          },
+          "unacquired_usable": {
+            "images": 1542,
+            "selected": 152,
+            "error_events": 430,
+            "captured_error_events": 46,
+            "error_recall": 0.10697674418604651
+          },
           "fallback": {
             "images": 1705,
             "selected": 164,
@@ -2369,6 +2579,20 @@
             "error_events": 136,
             "captured_error_events": 16,
             "error_recall": 0.11764705882352941
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1500,
+            "selected": 147,
+            "error_events": 430,
+            "captured_error_events": 46,
+            "error_recall": 0.10697674418604651
           },
           "fallback": {
             "images": 1500,
@@ -2646,6 +2870,20 @@
             "captured_error_events": 31,
             "error_recall": 0.36904761904761907
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 21,
+            "error_events": 52,
+            "captured_error_events": 6,
+            "error_recall": 0.11538461538461539
+          },
+          "unacquired_usable": {
+            "images": 1542,
+            "selected": 308,
+            "error_events": 430,
+            "captured_error_events": 88,
+            "error_recall": 0.20465116279069767
+          },
           "fallback": {
             "images": 1705,
             "selected": 329,
@@ -2661,6 +2899,20 @@
             "error_events": 136,
             "captured_error_events": 37,
             "error_recall": 0.27205882352941174
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1500,
+            "selected": 269,
+            "error_events": 430,
+            "captured_error_events": 83,
+            "error_recall": 0.1930232558139535
           },
           "fallback": {
             "images": 1500,
@@ -2938,6 +3190,20 @@
             "captured_error_events": 14,
             "error_recall": 0.060085836909871244
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 5,
+            "error_events": 63,
+            "captured_error_events": 2,
+            "error_recall": 0.031746031746031744
+          },
+          "unacquired_usable": {
+            "images": 1615,
+            "selected": 94,
+            "error_events": 507,
+            "captured_error_events": 38,
+            "error_recall": 0.07495069033530571
+          },
           "fallback": {
             "images": 1824,
             "selected": 99,
@@ -2953,6 +3219,20 @@
             "error_events": 395,
             "captured_error_events": 9,
             "error_recall": 0.02278481012658228
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1307,
+            "selected": 90,
+            "error_events": 408,
+            "captured_error_events": 35,
+            "error_recall": 0.0857843137254902
           },
           "fallback": {
             "images": 1307,
@@ -3230,6 +3510,20 @@
             "captured_error_events": 44,
             "error_recall": 0.1888412017167382
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 16,
+            "error_events": 63,
+            "captured_error_events": 6,
+            "error_recall": 0.09523809523809523
+          },
+          "unacquired_usable": {
+            "images": 1615,
+            "selected": 154,
+            "error_events": 507,
+            "captured_error_events": 51,
+            "error_recall": 0.10059171597633136
+          },
           "fallback": {
             "images": 1824,
             "selected": 170,
@@ -3245,6 +3539,20 @@
             "error_events": 395,
             "captured_error_events": 40,
             "error_recall": 0.10126582278481013
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1307,
+            "selected": 129,
+            "error_events": 408,
+            "captured_error_events": 44,
+            "error_recall": 0.10784313725490197
           },
           "fallback": {
             "images": 1307,
@@ -3522,6 +3830,20 @@
             "captured_error_events": 77,
             "error_recall": 0.33047210300429186
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 28,
+            "error_events": 63,
+            "captured_error_events": 8,
+            "error_recall": 0.12698412698412698
+          },
+          "unacquired_usable": {
+            "images": 1615,
+            "selected": 304,
+            "error_events": 507,
+            "captured_error_events": 87,
+            "error_recall": 0.17159763313609466
+          },
           "fallback": {
             "images": 1824,
             "selected": 332,
@@ -3537,6 +3859,20 @@
             "error_events": 395,
             "captured_error_events": 99,
             "error_recall": 0.25063291139240507
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1307,
+            "selected": 235,
+            "error_events": 408,
+            "captured_error_events": 70,
+            "error_recall": 0.1715686274509804
           },
           "fallback": {
             "images": 1307,
@@ -3814,6 +4150,20 @@
             "captured_error_events": 5,
             "error_recall": 0.07462686567164178
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 2,
+            "error_events": 11,
+            "captured_error_events": 1,
+            "error_recall": 0.09090909090909091
+          },
+          "unacquired_usable": {
+            "images": 374,
+            "selected": 21,
+            "error_events": 159,
+            "captured_error_events": 10,
+            "error_recall": 0.06289308176100629
+          },
           "fallback": {
             "images": 420,
             "selected": 23,
@@ -3829,6 +4179,20 @@
             "error_events": 113,
             "captured_error_events": 4,
             "error_recall": 0.035398230088495575
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 305,
+            "selected": 18,
+            "error_events": 124,
+            "captured_error_events": 6,
+            "error_recall": 0.04838709677419355
           },
           "fallback": {
             "images": 305,
@@ -4106,6 +4470,20 @@
             "captured_error_events": 12,
             "error_recall": 0.1791044776119403
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 4,
+            "error_events": 11,
+            "captured_error_events": 2,
+            "error_recall": 0.18181818181818182
+          },
+          "unacquired_usable": {
+            "images": 374,
+            "selected": 34,
+            "error_events": 159,
+            "captured_error_events": 14,
+            "error_recall": 0.0880503144654088
+          },
           "fallback": {
             "images": 420,
             "selected": 38,
@@ -4121,6 +4499,20 @@
             "error_events": 113,
             "captured_error_events": 11,
             "error_recall": 0.09734513274336283
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 305,
+            "selected": 26,
+            "error_events": 124,
+            "captured_error_events": 10,
+            "error_recall": 0.08064516129032258
           },
           "fallback": {
             "images": 305,
@@ -4398,6 +4790,20 @@
             "captured_error_events": 22,
             "error_recall": 0.3283582089552239
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 7,
+            "error_events": 11,
+            "captured_error_events": 2,
+            "error_recall": 0.18181818181818182
+          },
+          "unacquired_usable": {
+            "images": 374,
+            "selected": 69,
+            "error_events": 159,
+            "captured_error_events": 20,
+            "error_recall": 0.12578616352201258
+          },
           "fallback": {
             "images": 420,
             "selected": 76,
@@ -4413,6 +4819,20 @@
             "error_events": 113,
             "captured_error_events": 26,
             "error_recall": 0.23008849557522124
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 305,
+            "selected": 50,
+            "error_events": 124,
+            "captured_error_events": 14,
+            "error_recall": 0.11290322580645161
           },
           "fallback": {
             "images": 305,
@@ -4690,6 +5110,20 @@
             "captured_error_events": 9,
             "error_recall": 0.05421686746987952
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 3,
+            "error_events": 52,
+            "captured_error_events": 1,
+            "error_recall": 0.019230769230769232
+          },
+          "unacquired_usable": {
+            "images": 1241,
+            "selected": 73,
+            "error_events": 348,
+            "captured_error_events": 28,
+            "error_recall": 0.08045977011494253
+          },
           "fallback": {
             "images": 1404,
             "selected": 76,
@@ -4705,6 +5139,20 @@
             "error_events": 282,
             "captured_error_events": 5,
             "error_recall": 0.01773049645390071
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1002,
+            "selected": 70,
+            "error_events": 284,
+            "captured_error_events": 28,
+            "error_recall": 0.09859154929577464
           },
           "fallback": {
             "images": 1002,
@@ -4982,6 +5430,20 @@
             "captured_error_events": 32,
             "error_recall": 0.1927710843373494
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 12,
+            "error_events": 52,
+            "captured_error_events": 4,
+            "error_recall": 0.07692307692307693
+          },
+          "unacquired_usable": {
+            "images": 1241,
+            "selected": 119,
+            "error_events": 348,
+            "captured_error_events": 37,
+            "error_recall": 0.10632183908045977
+          },
           "fallback": {
             "images": 1404,
             "selected": 131,
@@ -4997,6 +5459,20 @@
             "error_events": 282,
             "captured_error_events": 27,
             "error_recall": 0.09574468085106383
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1002,
+            "selected": 104,
+            "error_events": 284,
+            "captured_error_events": 35,
+            "error_recall": 0.12323943661971831
           },
           "fallback": {
             "images": 1002,
@@ -5274,6 +5750,20 @@
             "captured_error_events": 56,
             "error_recall": 0.3373493975903614
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 19,
+            "error_events": 52,
+            "captured_error_events": 5,
+            "error_recall": 0.09615384615384616
+          },
+          "unacquired_usable": {
+            "images": 1241,
+            "selected": 234,
+            "error_events": 348,
+            "captured_error_events": 67,
+            "error_recall": 0.1925287356321839
+          },
           "fallback": {
             "images": 1404,
             "selected": 253,
@@ -5289,6 +5779,20 @@
             "error_events": 282,
             "captured_error_events": 72,
             "error_recall": 0.2553191489361702
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1002,
+            "selected": 188,
+            "error_events": 284,
+            "captured_error_events": 56,
+            "error_recall": 0.19718309859154928
           },
           "fallback": {
             "images": 1002,
@@ -5566,6 +6070,20 @@
             "captured_error_events": 34,
             "error_recall": 0.07264957264957266
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 6,
+            "error_events": 63,
+            "captured_error_events": 2,
+            "error_recall": 0.031746031746031744
+          },
+          "unacquired_usable": {
+            "images": 825,
+            "selected": 46,
+            "error_events": 272,
+            "captured_error_events": 20,
+            "error_recall": 0.07352941176470588
+          },
           "fallback": {
             "images": 1034,
             "selected": 52,
@@ -5581,6 +6099,20 @@
             "error_events": 803,
             "captured_error_events": 41,
             "error_recall": 0.05105853051058531
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -5858,6 +6390,20 @@
             "captured_error_events": 84,
             "error_recall": 0.1794871794871795
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 14,
+            "error_events": 63,
+            "captured_error_events": 5,
+            "error_recall": 0.07936507936507936
+          },
+          "unacquired_usable": {
+            "images": 825,
+            "selected": 68,
+            "error_events": 272,
+            "captured_error_events": 26,
+            "error_recall": 0.09558823529411764
+          },
           "fallback": {
             "images": 1034,
             "selected": 82,
@@ -5873,6 +6419,20 @@
             "error_events": 803,
             "captured_error_events": 85,
             "error_recall": 0.10585305105853052
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -6150,6 +6710,20 @@
             "captured_error_events": 141,
             "error_recall": 0.30128205128205127
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 24,
+            "error_events": 63,
+            "captured_error_events": 6,
+            "error_recall": 0.09523809523809523
+          },
+          "unacquired_usable": {
+            "images": 825,
+            "selected": 136,
+            "error_events": 272,
+            "captured_error_events": 37,
+            "error_recall": 0.13602941176470587
+          },
           "fallback": {
             "images": 1034,
             "selected": 160,
@@ -6165,6 +6739,20 @@
             "error_events": 803,
             "captured_error_events": 173,
             "error_recall": 0.21544209215442092
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -6442,6 +7030,20 @@
             "captured_error_events": 12,
             "error_recall": 0.09302325581395349
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 2,
+            "error_events": 11,
+            "captured_error_events": 1,
+            "error_recall": 0.09090909090909091
+          },
+          "unacquired_usable": {
+            "images": 197,
+            "selected": 10,
+            "error_events": 97,
+            "captured_error_events": 5,
+            "error_recall": 0.05154639175257732
+          },
           "fallback": {
             "images": 243,
             "selected": 12,
@@ -6457,6 +7059,20 @@
             "error_events": 237,
             "captured_error_events": 7,
             "error_recall": 0.029535864978902954
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -6734,6 +7350,20 @@
             "captured_error_events": 22,
             "error_recall": 0.17054263565891473
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 4,
+            "error_events": 11,
+            "captured_error_events": 2,
+            "error_recall": 0.18181818181818182
+          },
+          "unacquired_usable": {
+            "images": 197,
+            "selected": 16,
+            "error_events": 97,
+            "captured_error_events": 7,
+            "error_recall": 0.07216494845360824
+          },
           "fallback": {
             "images": 243,
             "selected": 20,
@@ -6749,6 +7379,20 @@
             "error_events": 237,
             "captured_error_events": 22,
             "error_recall": 0.09282700421940929
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -7026,6 +7670,20 @@
             "captured_error_events": 38,
             "error_recall": 0.29457364341085274
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 7,
+            "error_events": 11,
+            "captured_error_events": 2,
+            "error_recall": 0.18181818181818182
+          },
+          "unacquired_usable": {
+            "images": 197,
+            "selected": 33,
+            "error_events": 97,
+            "captured_error_events": 11,
+            "error_recall": 0.1134020618556701
+          },
           "fallback": {
             "images": 243,
             "selected": 40,
@@ -7041,6 +7699,20 @@
             "error_events": 237,
             "captured_error_events": 46,
             "error_recall": 0.1940928270042194
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -7318,6 +7990,20 @@
             "captured_error_events": 23,
             "error_recall": 0.06784660766961652
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 3,
+            "error_events": 52,
+            "captured_error_events": 1,
+            "error_recall": 0.019230769230769232
+          },
+          "unacquired_usable": {
+            "images": 628,
+            "selected": 36,
+            "error_events": 175,
+            "captured_error_events": 15,
+            "error_recall": 0.08571428571428572
+          },
           "fallback": {
             "images": 791,
             "selected": 39,
@@ -7333,6 +8019,20 @@
             "error_events": 566,
             "captured_error_events": 34,
             "error_recall": 0.06007067137809187
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -7610,6 +8310,20 @@
             "captured_error_events": 62,
             "error_recall": 0.18289085545722714
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 10,
+            "error_events": 52,
+            "captured_error_events": 3,
+            "error_recall": 0.057692307692307696
+          },
+          "unacquired_usable": {
+            "images": 628,
+            "selected": 51,
+            "error_events": 175,
+            "captured_error_events": 18,
+            "error_recall": 0.10285714285714286
+          },
           "fallback": {
             "images": 791,
             "selected": 61,
@@ -7625,6 +8339,20 @@
             "error_events": 566,
             "captured_error_events": 60,
             "error_recall": 0.10600706713780919
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -7902,6 +8630,20 @@
             "captured_error_events": 102,
             "error_recall": 0.3008849557522124
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 18,
+            "error_events": 52,
+            "captured_error_events": 4,
+            "error_recall": 0.07692307692307693
+          },
+          "unacquired_usable": {
+            "images": 628,
+            "selected": 104,
+            "error_events": 175,
+            "captured_error_events": 26,
+            "error_recall": 0.14857142857142858
+          },
           "fallback": {
             "images": 791,
             "selected": 122,
@@ -7917,6 +8659,20 @@
             "error_events": 566,
             "captured_error_events": 127,
             "error_recall": 0.22438162544169613
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -8194,6 +8950,20 @@
             "captured_error_events": 8,
             "error_recall": 0.06956521739130435
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 5,
+            "error_events": 63,
+            "captured_error_events": 2,
+            "error_recall": 0.031746031746031744
+          },
+          "unacquired_usable": {
+            "images": 2013,
+            "selected": 115,
+            "error_events": 625,
+            "captured_error_events": 45,
+            "error_recall": 0.072
+          },
           "fallback": {
             "images": 2222,
             "selected": 120,
@@ -8209,6 +8979,20 @@
             "error_events": 166,
             "captured_error_events": 4,
             "error_recall": 0.024096385542168676
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 2042,
+            "selected": 117,
+            "error_events": 637,
+            "captured_error_events": 46,
+            "error_recall": 0.07221350078492936
           },
           "fallback": {
             "images": 2042,
@@ -8486,6 +9270,20 @@
             "captured_error_events": 27,
             "error_recall": 0.23478260869565218
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 16,
+            "error_events": 63,
+            "captured_error_events": 6,
+            "error_recall": 0.09523809523809523
+          },
+          "unacquired_usable": {
+            "images": 2013,
+            "selected": 198,
+            "error_events": 625,
+            "captured_error_events": 64,
+            "error_recall": 0.1024
+          },
           "fallback": {
             "images": 2222,
             "selected": 214,
@@ -8501,6 +9299,20 @@
             "error_events": 166,
             "captured_error_events": 23,
             "error_recall": 0.13855421686746988
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 2042,
+            "selected": 200,
+            "error_events": 637,
+            "captured_error_events": 65,
+            "error_recall": 0.10204081632653061
           },
           "fallback": {
             "images": 2042,
@@ -8778,6 +9590,20 @@
             "captured_error_events": 43,
             "error_recall": 0.3739130434782609
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 28,
+            "error_events": 63,
+            "captured_error_events": 8,
+            "error_recall": 0.12698412698412698
+          },
+          "unacquired_usable": {
+            "images": 2013,
+            "selected": 391,
+            "error_events": 625,
+            "captured_error_events": 114,
+            "error_recall": 0.1824
+          },
           "fallback": {
             "images": 2222,
             "selected": 419,
@@ -8793,6 +9619,20 @@
             "error_events": 166,
             "captured_error_events": 50,
             "error_recall": 0.30120481927710846
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 2042,
+            "selected": 376,
+            "error_events": 637,
+            "captured_error_events": 115,
+            "error_recall": 0.18053375196232338
           },
           "fallback": {
             "images": 2042,
@@ -9070,6 +9910,20 @@
             "captured_error_events": 1,
             "error_recall": 0.029411764705882353
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 2,
+            "error_events": 11,
+            "captured_error_events": 1,
+            "error_recall": 0.09090909090909091
+          },
+          "unacquired_usable": {
+            "images": 463,
+            "selected": 27,
+            "error_events": 192,
+            "captured_error_events": 13,
+            "error_recall": 0.06770833333333333
+          },
           "fallback": {
             "images": 509,
             "selected": 29,
@@ -9085,6 +9939,20 @@
             "error_events": 48,
             "captured_error_events": 2,
             "error_recall": 0.041666666666666664
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 466,
+            "selected": 27,
+            "error_events": 189,
+            "captured_error_events": 12,
+            "error_recall": 0.06349206349206349
           },
           "fallback": {
             "images": 466,
@@ -9362,6 +10230,20 @@
             "captured_error_events": 7,
             "error_recall": 0.20588235294117646
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 4,
+            "error_events": 11,
+            "captured_error_events": 2,
+            "error_recall": 0.18181818181818182
+          },
+          "unacquired_usable": {
+            "images": 463,
+            "selected": 45,
+            "error_events": 192,
+            "captured_error_events": 17,
+            "error_recall": 0.08854166666666667
+          },
           "fallback": {
             "images": 509,
             "selected": 49,
@@ -9377,6 +10259,20 @@
             "error_events": 48,
             "captured_error_events": 7,
             "error_recall": 0.14583333333333334
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 466,
+            "selected": 44,
+            "error_events": 189,
+            "captured_error_events": 17,
+            "error_recall": 0.08994708994708994
           },
           "fallback": {
             "images": 466,
@@ -9654,6 +10550,20 @@
             "captured_error_events": 11,
             "error_recall": 0.3235294117647059
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 7,
+            "error_events": 11,
+            "captured_error_events": 2,
+            "error_recall": 0.18181818181818182
+          },
+          "unacquired_usable": {
+            "images": 463,
+            "selected": 88,
+            "error_events": 192,
+            "captured_error_events": 27,
+            "error_recall": 0.140625
+          },
           "fallback": {
             "images": 509,
             "selected": 95,
@@ -9669,6 +10579,20 @@
             "error_events": 48,
             "captured_error_events": 16,
             "error_recall": 0.3333333333333333
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 466,
+            "selected": 86,
+            "error_events": 189,
+            "captured_error_events": 27,
+            "error_recall": 0.14285714285714285
           },
           "fallback": {
             "images": 466,
@@ -9946,6 +10870,20 @@
             "captured_error_events": 7,
             "error_recall": 0.08641975308641975
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 3,
+            "error_events": 52,
+            "captured_error_events": 1,
+            "error_recall": 0.019230769230769232
+          },
+          "unacquired_usable": {
+            "images": 1550,
+            "selected": 88,
+            "error_events": 433,
+            "captured_error_events": 31,
+            "error_recall": 0.07159353348729793
+          },
           "fallback": {
             "images": 1713,
             "selected": 91,
@@ -9961,6 +10899,20 @@
             "error_events": 118,
             "captured_error_events": 2,
             "error_recall": 0.01694915254237288
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1576,
+            "selected": 89,
+            "error_events": 448,
+            "captured_error_events": 34,
+            "error_recall": 0.07589285714285714
           },
           "fallback": {
             "images": 1576,
@@ -10238,6 +11190,20 @@
             "captured_error_events": 20,
             "error_recall": 0.24691358024691357
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 12,
+            "error_events": 52,
+            "captured_error_events": 4,
+            "error_recall": 0.07692307692307693
+          },
+          "unacquired_usable": {
+            "images": 1550,
+            "selected": 153,
+            "error_events": 433,
+            "captured_error_events": 47,
+            "error_recall": 0.10854503464203233
+          },
           "fallback": {
             "images": 1713,
             "selected": 165,
@@ -10253,6 +11219,20 @@
             "error_events": 118,
             "captured_error_events": 15,
             "error_recall": 0.1271186440677966
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1576,
+            "selected": 156,
+            "error_events": 448,
+            "captured_error_events": 48,
+            "error_recall": 0.10714285714285714
           },
           "fallback": {
             "images": 1576,
@@ -10530,6 +11510,20 @@
             "captured_error_events": 30,
             "error_recall": 0.37037037037037035
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 21,
+            "error_events": 52,
+            "captured_error_events": 6,
+            "error_recall": 0.11538461538461539
+          },
+          "unacquired_usable": {
+            "images": 1550,
+            "selected": 311,
+            "error_events": 433,
+            "captured_error_events": 89,
+            "error_recall": 0.20554272517321015
+          },
           "fallback": {
             "images": 1713,
             "selected": 332,
@@ -10545,6 +11539,20 @@
             "error_events": 118,
             "captured_error_events": 33,
             "error_recall": 0.2796610169491525
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1576,
+            "selected": 284,
+            "error_events": 448,
+            "captured_error_events": 87,
+            "error_recall": 0.19419642857142858
           },
           "fallback": {
             "images": 1576,
@@ -10822,6 +11830,20 @@
             "captured_error_events": 14,
             "error_recall": 0.059574468085106386
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 5,
+            "error_events": 63,
+            "captured_error_events": 2,
+            "error_recall": 0.031746031746031744
+          },
+          "unacquired_usable": {
+            "images": 1606,
+            "selected": 93,
+            "error_events": 505,
+            "captured_error_events": 38,
+            "error_recall": 0.07524752475247524
+          },
           "fallback": {
             "images": 1815,
             "selected": 98,
@@ -10837,6 +11859,20 @@
             "error_events": 376,
             "captured_error_events": 8,
             "error_recall": 0.02127659574468085
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1361,
+            "selected": 93,
+            "error_events": 427,
+            "captured_error_events": 36,
+            "error_recall": 0.08430913348946135
           },
           "fallback": {
             "images": 1361,
@@ -11114,6 +12150,20 @@
             "captured_error_events": 44,
             "error_recall": 0.18723404255319148
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 16,
+            "error_events": 63,
+            "captured_error_events": 6,
+            "error_recall": 0.09523809523809523
+          },
+          "unacquired_usable": {
+            "images": 1606,
+            "selected": 153,
+            "error_events": 505,
+            "captured_error_events": 51,
+            "error_recall": 0.100990099009901
+          },
           "fallback": {
             "images": 1815,
             "selected": 169,
@@ -11129,6 +12179,20 @@
             "error_events": 376,
             "captured_error_events": 41,
             "error_recall": 0.10904255319148937
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1361,
+            "selected": 132,
+            "error_events": 427,
+            "captured_error_events": 45,
+            "error_recall": 0.1053864168618267
           },
           "fallback": {
             "images": 1361,
@@ -11406,6 +12470,20 @@
             "captured_error_events": 78,
             "error_recall": 0.33191489361702126
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 28,
+            "error_events": 63,
+            "captured_error_events": 8,
+            "error_recall": 0.12698412698412698
+          },
+          "unacquired_usable": {
+            "images": 1606,
+            "selected": 301,
+            "error_events": 505,
+            "captured_error_events": 86,
+            "error_recall": 0.1702970297029703
+          },
           "fallback": {
             "images": 1815,
             "selected": 329,
@@ -11421,6 +12499,20 @@
             "error_events": 376,
             "captured_error_events": 94,
             "error_recall": 0.25
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1361,
+            "selected": 250,
+            "error_events": 427,
+            "captured_error_events": 74,
+            "error_recall": 0.17330210772833723
           },
           "fallback": {
             "images": 1361,
@@ -11698,6 +12790,20 @@
             "captured_error_events": 5,
             "error_recall": 0.07462686567164178
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 2,
+            "error_events": 11,
+            "captured_error_events": 1,
+            "error_recall": 0.09090909090909091
+          },
+          "unacquired_usable": {
+            "images": 374,
+            "selected": 21,
+            "error_events": 159,
+            "captured_error_events": 10,
+            "error_recall": 0.06289308176100629
+          },
           "fallback": {
             "images": 420,
             "selected": 23,
@@ -11713,6 +12819,20 @@
             "error_events": 107,
             "captured_error_events": 3,
             "error_recall": 0.028037383177570093
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 314,
+            "selected": 19,
+            "error_events": 130,
+            "captured_error_events": 7,
+            "error_recall": 0.05384615384615385
           },
           "fallback": {
             "images": 314,
@@ -11990,6 +13110,20 @@
             "captured_error_events": 12,
             "error_recall": 0.1791044776119403
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 4,
+            "error_events": 11,
+            "captured_error_events": 2,
+            "error_recall": 0.18181818181818182
+          },
+          "unacquired_usable": {
+            "images": 374,
+            "selected": 34,
+            "error_events": 159,
+            "captured_error_events": 14,
+            "error_recall": 0.0880503144654088
+          },
           "fallback": {
             "images": 420,
             "selected": 38,
@@ -12005,6 +13139,20 @@
             "error_events": 107,
             "captured_error_events": 10,
             "error_recall": 0.09345794392523364
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 314,
+            "selected": 26,
+            "error_events": 130,
+            "captured_error_events": 10,
+            "error_recall": 0.07692307692307693
           },
           "fallback": {
             "images": 314,
@@ -12282,6 +13430,20 @@
             "captured_error_events": 22,
             "error_recall": 0.3283582089552239
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 7,
+            "error_events": 11,
+            "captured_error_events": 2,
+            "error_recall": 0.18181818181818182
+          },
+          "unacquired_usable": {
+            "images": 374,
+            "selected": 69,
+            "error_events": 159,
+            "captured_error_events": 20,
+            "error_recall": 0.12578616352201258
+          },
           "fallback": {
             "images": 420,
             "selected": 76,
@@ -12297,6 +13459,20 @@
             "error_events": 107,
             "captured_error_events": 25,
             "error_recall": 0.2336448598130841
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 314,
+            "selected": 52,
+            "error_events": 130,
+            "captured_error_events": 15,
+            "error_recall": 0.11538461538461539
           },
           "fallback": {
             "images": 314,
@@ -12574,6 +13750,20 @@
             "captured_error_events": 9,
             "error_recall": 0.05357142857142857
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 3,
+            "error_events": 52,
+            "captured_error_events": 1,
+            "error_recall": 0.019230769230769232
+          },
+          "unacquired_usable": {
+            "images": 1232,
+            "selected": 72,
+            "error_events": 346,
+            "captured_error_events": 28,
+            "error_recall": 0.08092485549132948
+          },
           "fallback": {
             "images": 1395,
             "selected": 75,
@@ -12589,6 +13779,20 @@
             "error_events": 269,
             "captured_error_events": 5,
             "error_recall": 0.01858736059479554
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1047,
+            "selected": 73,
+            "error_events": 297,
+            "captured_error_events": 29,
+            "error_recall": 0.09764309764309764
           },
           "fallback": {
             "images": 1047,
@@ -12866,6 +14070,20 @@
             "captured_error_events": 32,
             "error_recall": 0.19047619047619047
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 12,
+            "error_events": 52,
+            "captured_error_events": 4,
+            "error_recall": 0.07692307692307693
+          },
+          "unacquired_usable": {
+            "images": 1232,
+            "selected": 117,
+            "error_events": 346,
+            "captured_error_events": 37,
+            "error_recall": 0.1069364161849711
+          },
           "fallback": {
             "images": 1395,
             "selected": 129,
@@ -12881,6 +14099,20 @@
             "error_events": 269,
             "captured_error_events": 27,
             "error_recall": 0.10037174721189591
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1047,
+            "selected": 109,
+            "error_events": 297,
+            "captured_error_events": 37,
+            "error_recall": 0.12457912457912458
           },
           "fallback": {
             "images": 1047,
@@ -13158,6 +14390,20 @@
             "captured_error_events": 57,
             "error_recall": 0.3392857142857143
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 19,
+            "error_events": 52,
+            "captured_error_events": 5,
+            "error_recall": 0.09615384615384616
+          },
+          "unacquired_usable": {
+            "images": 1232,
+            "selected": 231,
+            "error_events": 346,
+            "captured_error_events": 66,
+            "error_recall": 0.1907514450867052
+          },
           "fallback": {
             "images": 1395,
             "selected": 250,
@@ -13173,6 +14419,20 @@
             "error_events": 269,
             "captured_error_events": 69,
             "error_recall": 0.25650557620817843
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 1047,
+            "selected": 196,
+            "error_events": 297,
+            "captured_error_events": 59,
+            "error_recall": 0.19865319865319866
           },
           "fallback": {
             "images": 1047,
@@ -13450,6 +14710,20 @@
             "captured_error_events": 35,
             "error_recall": 0.07231404958677685
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 6,
+            "error_events": 63,
+            "captured_error_events": 2,
+            "error_recall": 0.031746031746031744
+          },
+          "unacquired_usable": {
+            "images": 782,
+            "selected": 44,
+            "error_events": 256,
+            "captured_error_events": 20,
+            "error_recall": 0.078125
+          },
           "fallback": {
             "images": 991,
             "selected": 50,
@@ -13465,6 +14739,20 @@
             "error_events": 803,
             "captured_error_events": 41,
             "error_recall": 0.05105853051058531
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -13742,6 +15030,20 @@
             "captured_error_events": 85,
             "error_recall": 0.1756198347107438
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 14,
+            "error_events": 63,
+            "captured_error_events": 5,
+            "error_recall": 0.07936507936507936
+          },
+          "unacquired_usable": {
+            "images": 782,
+            "selected": 65,
+            "error_events": 256,
+            "captured_error_events": 25,
+            "error_recall": 0.09765625
+          },
           "fallback": {
             "images": 991,
             "selected": 79,
@@ -13757,6 +15059,20 @@
             "error_events": 803,
             "captured_error_events": 85,
             "error_recall": 0.10585305105853052
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -14034,6 +15350,20 @@
             "captured_error_events": 145,
             "error_recall": 0.29958677685950413
           },
+          "unavailable": {
+            "images": 209,
+            "selected": 24,
+            "error_events": 63,
+            "captured_error_events": 6,
+            "error_recall": 0.09523809523809523
+          },
+          "unacquired_usable": {
+            "images": 782,
+            "selected": 132,
+            "error_events": 256,
+            "captured_error_events": 37,
+            "error_recall": 0.14453125
+          },
           "fallback": {
             "images": 991,
             "selected": 156,
@@ -14049,6 +15379,20 @@
             "error_events": 803,
             "captured_error_events": 173,
             "error_recall": 0.21544209215442092
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -14326,6 +15670,20 @@
             "captured_error_events": 13,
             "error_recall": 0.09420289855072464
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 2,
+            "error_events": 11,
+            "captured_error_events": 1,
+            "error_recall": 0.09090909090909091
+          },
+          "unacquired_usable": {
+            "images": 182,
+            "selected": 8,
+            "error_events": 88,
+            "captured_error_events": 5,
+            "error_recall": 0.056818181818181816
+          },
           "fallback": {
             "images": 228,
             "selected": 10,
@@ -14341,6 +15699,20 @@
             "error_events": 237,
             "captured_error_events": 7,
             "error_recall": 0.029535864978902954
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -14618,6 +15990,20 @@
             "captured_error_events": 23,
             "error_recall": 0.16666666666666666
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 4,
+            "error_events": 11,
+            "captured_error_events": 2,
+            "error_recall": 0.18181818181818182
+          },
+          "unacquired_usable": {
+            "images": 182,
+            "selected": 14,
+            "error_events": 88,
+            "captured_error_events": 7,
+            "error_recall": 0.07954545454545454
+          },
           "fallback": {
             "images": 228,
             "selected": 18,
@@ -14633,6 +16019,20 @@
             "error_events": 237,
             "captured_error_events": 22,
             "error_recall": 0.09282700421940929
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -14910,6 +16310,20 @@
             "captured_error_events": 41,
             "error_recall": 0.2971014492753623
           },
+          "unavailable": {
+            "images": 46,
+            "selected": 7,
+            "error_events": 11,
+            "captured_error_events": 2,
+            "error_recall": 0.18181818181818182
+          },
+          "unacquired_usable": {
+            "images": 182,
+            "selected": 28,
+            "error_events": 88,
+            "captured_error_events": 11,
+            "error_recall": 0.125
+          },
           "fallback": {
             "images": 228,
             "selected": 35,
@@ -14925,6 +16339,20 @@
             "error_events": 237,
             "captured_error_events": 46,
             "error_recall": 0.1940928270042194
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -15202,6 +16630,20 @@
             "captured_error_events": 24,
             "error_recall": 0.06936416184971098
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 3,
+            "error_events": 52,
+            "captured_error_events": 1,
+            "error_recall": 0.019230769230769232
+          },
+          "unacquired_usable": {
+            "images": 600,
+            "selected": 34,
+            "error_events": 168,
+            "captured_error_events": 15,
+            "error_recall": 0.08928571428571429
+          },
           "fallback": {
             "images": 763,
             "selected": 37,
@@ -15217,6 +16659,20 @@
             "error_events": 566,
             "captured_error_events": 34,
             "error_recall": 0.06007067137809187
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -15494,6 +16950,20 @@
             "captured_error_events": 62,
             "error_recall": 0.1791907514450867
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 10,
+            "error_events": 52,
+            "captured_error_events": 3,
+            "error_recall": 0.057692307692307696
+          },
+          "unacquired_usable": {
+            "images": 600,
+            "selected": 51,
+            "error_events": 168,
+            "captured_error_events": 18,
+            "error_recall": 0.10714285714285714
+          },
           "fallback": {
             "images": 763,
             "selected": 61,
@@ -15509,6 +16979,20 @@
             "error_events": 566,
             "captured_error_events": 60,
             "error_recall": 0.10600706713780919
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,
@@ -15786,6 +17270,20 @@
             "captured_error_events": 102,
             "error_recall": 0.2947976878612717
           },
+          "unavailable": {
+            "images": 163,
+            "selected": 17,
+            "error_events": 52,
+            "captured_error_events": 4,
+            "error_recall": 0.07692307692307693
+          },
+          "unacquired_usable": {
+            "images": 600,
+            "selected": 103,
+            "error_events": 168,
+            "captured_error_events": 26,
+            "error_recall": 0.15476190476190477
+          },
           "fallback": {
             "images": 763,
             "selected": 120,
@@ -15801,6 +17299,20 @@
             "error_events": 566,
             "captured_error_events": 127,
             "error_recall": 0.22438162544169613
+          },
+          "unavailable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
+          },
+          "unacquired_usable": {
+            "images": 0,
+            "selected": 0,
+            "error_events": 0,
+            "captured_error_events": 0,
+            "error_recall": null
           },
           "fallback": {
             "images": 0,

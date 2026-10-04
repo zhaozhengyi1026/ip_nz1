@@ -87,7 +87,12 @@ def main():
             fallback=set(allocation['fallback_ids'][phase])
             chosen=set(cell['methods'][method])
             strata[phase]={}
-            for name,members in [('acquired_usable',set(pf)&acquired-fallback),('fallback',set(pf)&fallback)]:
+            field='atomic_calibrated' if phase=='atomic' else 'extra_judge_calibrated'
+            unavailable={k for k in pf if freeze['signals'][k][field] is None}
+            for name,members in [('acquired_usable',set(pf)&acquired-fallback),
+                                 ('unavailable',unavailable),
+                                 ('unacquired_usable',set(pf)-acquired-unavailable),
+                                 ('fallback',set(pf)&fallback)]:
                 error_ids={k for k in members if abs(float(pf[k]['audited_score'])-float(pl[k]['human_score_01']))>.25}
                 strata[phase][name]=dict(images=len(members),selected=len(members&chosen),error_events=len(error_ids),
                     captured_error_events=len(error_ids&chosen),error_recall=len(error_ids&chosen)/len(error_ids) if error_ids else None)

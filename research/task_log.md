@@ -2,6 +2,9 @@
 
 ## 2026-10-04 20:41 — 同成本效果首次闭环与积极探索性信号
 
+- 冻结选样另发布matched_resource_selection_freeze_2026-10-04.json，原字节直接复制、含完整provenance，不要求公开复核依赖本机Temp路径。阶段结果及源码已推送af46973；发布freeze与追加分层后的全suite另行复测。
+- 追加acquired/fallback后fullsuite再次438项通过23.429秒；随后分层进一步区分unavailable与unacquired_usable，重新成功生成全54cells，主结果不变；此后完整suite未再次重跑，5项独立排名门禁测试另行通过。待继续独立核成本prefix、全端点及fresh-generation边界。
+
 - 643688 COMPLETED 0:0，1:23；rsync回收4.33MB frozen selections到D盘Temp。独立重构54cells×5方法全部270份ID列表通过后才读取原2600人工标签，旧target/阈值/calibrator/alpha不变。
 - 全54cells端点、4组固定contrast、2000 prompt-group配对bootstrap及acquired/fallback分层已生成matched_resource_performance_2026-10-04.json。主hot/1全池human10%逐项组合115/803=14.3213%，整体组合85/803=10.5853%；差+3.7360pp，95%CI[+.7068,+6.9273]。相对原分歧88/803的次要比较+3.3624pp，[+.6385,+5.8975]；不替换原主结果、不称确认性结论。
 - 主比较另用历史独立纯Python bootstrap实现逐项核3metrics×7字段=21值，1e-12全部通过。全suite438项通过23.214秒；随后追加实际结果的acquired/fallback层输出并成功重跑，主端点/CI保持不变，未声称追加后的fullsuite已重跑。
