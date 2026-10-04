@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-04 15:51 — 同成本四图闭环与2600全池实测启动
+
+- 前一目标轮全池输入freeze与availability分解，属实质进展。恢复检查队列空、normal资源可用，本地D剩余268GB；未开子agent、未占C盘缓存。实现新的双阶段完整image-block计时runner：历史atomic10462 calls vs额外Qwen3.8整体2600calls，固定全池SHA/hash顺序/native模板/greedy BF16，完整失败/缺失保留，不改历史primary artifacts。
+- 每call热attempt含preproc/inference/prob/decode；image成本求各call和，NPZ全vocab logits与JSON diagnostic IO另记且不算热获取。cold+hot只是accounted cached acquisition components，不等同全Slurm占用或完整fresh-productionGPU成本；实现文档明确不把diagnostic IO/容器启动/问题生成当免费。fatal partial block记账后abort，不使用半套atomic问题计算分数。
+- producer plan4项、独立full-logit/grid/block validator8项、成本prefix10项测试通过：expected No、缺题图整体仍测、失败照计、无跳过昂贵图、cold load/symmetric caps、非二元保留、概率/时间篡改拒绝。全suite412项通过（30.845秒，D盘TEMP/TMP/MPL），git diff --check通过。
+- 唯一smoke642941完成0:0（2:04），rsync完整回收16atomic+4extra judge全logits与五元数据文件，独立复核通过，1atomic不可用图保留，0失败/0mass<.9/0非二元。两phase热2.238/1.272秒、load17.489/41.035秒、diagnostic1.248/.540秒；只作canary门禁，不当quality或重复性能结果。
+- 刷新savail并核4份源锁全OK（runner7906ee2c.../cohortf19321bb.../protocol1f8a8e16.../batcha8c9eebe...）后唯一提交full642959，15:50:xx核RUNNING0:52，无失败证据，尚在启动阶段。2h为上限不是账单；不重提/改producer。后续等待时准备selection freeze与drift/cost-prefix核验，不能在完整实测前声称matched-cost Recall改善或E3完成。
+
 ## 2026-10-04 15:39 — 同成本全池输入冻结与native非思考来源核实
 
 - 前一目标轮完成真实加权canary和独立logits复核，属实质进展。当前worktree只有用户PDF删除，保留不stage；未凭原成功作业进一步扩大SenseNova。查固定tokenizer_config实际chat_template发现enable_thinking=false时明确追加空closed-think后缀；native neo1_0 chat自建conversation不转发该flag，不能直接把generate参数当非思考支持。尝试固定Gitcommit官方understanding/inference.py网页返回404，该URL不作为证据；新增单独variant B协议，要求nativequery与真实tokenizer模板严格等价后再跑，未执行B。
