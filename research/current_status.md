@@ -41,6 +41,8 @@ P2最新进展：[1600组候选prompt获取与筛查](genai_prompt_screen_2026-1
 
 23:51更新：[首轮接口作业644152](genai_canary_execution_2026-10-04.md)已提交并核实RUNNING（dgx-09，1GPU，1小时上限）。运行参数/source freeze、24图同步完成；正在容器导入，尚无GPU通过结果。extra judge与完整失败生成计时不在此接口canary中，不冒称已完成完整成本研究。
 
+23:54最新：644152在模型前校验FAILED（55秒），原因是Windows/Linux命令路径分隔符差异，输入hash一致。已改用POSIX命令路径、新建v2冻结并保留旧记录；Linux端source/命令/24图预检查通过。同批同参数修复作业644184已核实RUNNING，仍未声称评分完成。
+
 ## 证据入口
 
 - [全面审计](project_comprehensive_review_2026-10-04.md)

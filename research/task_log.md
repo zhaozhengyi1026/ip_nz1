@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-04 23:54 — canary首次失败定位与跨平台修复644184
+
+- 上轮86e344c有实质GPU提交进展且已推送。权威sacct核644152 FAILED1:0、55秒，step59秒；错误发生在输入/命令冻结检查，没有运行目录或模型评分。并非VPN断线或观察超时。
+- Linux只读probe验证manifest和acquisition SHA都一致，逐命令差异只有Windows反斜杠vsLinux正斜杠。修复wrapper为Path.as_posix，新增跨平台测试；2项针对性命令测试通过。新建runtime_freeze_v2 SHAae1d2c53…，旧冻结/manifest/图像/模型/template全部保留，没有覆盖历史产物或换样本。
+- rsync仅wrapper及v2freeze完成0；Linux轻量CPU预检查全部sources/commands/输入及24图hash通过。刷新savail后手动提交同配置作业644184，squeue/sacct权威RUNNING、dgx-09、1GPU、上限1小时；日志容器导入。旧失败资源时间仍记账，不计成模型推理或免费尝试。
+- 运行说明/current_status更新。下一步检查644184最终状态及四阶段结果，不能以RUNNING或绿色本地测试证明模型成功；整体目标保持active。
+
 ## 2026-10-04 23:51 — 固定GenAI24图GPU接口canary提交644152
 
 - 上轮a558dbf有实质图像获取进展且已推送。新增run_genai_canary.py与genai_canary.sbatch，复用历史生成/整体/原子评分代码，冻结revision、原template、1536生成上限、8整体token、repeat/batch诊断及问题失败保留。公开24行manifest与runtime freeze SHA18aeca83…；图片不加入Git。

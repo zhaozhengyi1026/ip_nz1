@@ -16,3 +16,7 @@ class CanaryCommandTests(unittest.TestCase):
                          stages[-1][stages[-1].index('--questions')+1])
         outputs=[stage[stage.index('--output')+1] for stage in stages]
         self.assertEqual(len(set(outputs)),4)
+
+    def test_command_paths_portable(self):
+        for command in commands():
+            self.assertTrue(all('\\' not in value for value in command))

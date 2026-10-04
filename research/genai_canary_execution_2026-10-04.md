@@ -18,3 +18,13 @@ extra judge不在本轮，不能把这次接口试跑称同成本完整对照。
 远端结果：`/scratch/mscbdtspod2026/zzhaodn/ip_nz1/artifacts/genai-canary-644152/`；Slurm日志同artifacts下`slurm-genai-canary-644152.{out,err}`。需要检查最终sacct和实际四阶段产物，不能只看squeue消失或进度文本判成功。任何失败保留记录，不自动重启或换样本。
 
 1项针对性命令测试通过（四阶段固定revision、不同输出、问题路径衔接和允许失败标志）。未把该测试当实际GPU成功；当前没有读取开发或保留人工评分。
+
+## 23:54更新：首次失败与同配置修复
+
+644152权威sacct为FAILED1:0、55秒，子step59秒。失败发生在模型启动前的命令一致性校验，没有创建运行输出目录。Linux只读逐项检查证明manifest和获取receipt SHA一致；差异仅Windows `str(Path)`反斜杠与Linux正斜杠。
+
+修复命令构造为`Path.as_posix()`，生成新冻结`genai_canary_runtime_freeze_v2_2026-10-04.json`（SHA ae1d2c53979af743eb319a8f0529c47a7d27de8503590b78fb3658d8113a6126）。旧freeze、manifest、图像、模型revision、template与调用参数不变；旧freeze描述旧代码，不能用更新后的wrapper重现旧代码hash，历史版本保留在Git。
+
+增加路径格式测试，2项针对性测试通过。只同步新wrapper和v2冻结后，在login节点做轻量CPU预检查：所有source SHA、命令、两个输入SHA及24图SHA均通过，未在login节点跑推理。刷新savail，再手动提交同一配置新作业644184；23:54 squeue/sacct核实RUNNING，dgx-09，容器导入。不是因观察超时重启，也不是自动按结果换样本。
+
+新输出为`artifacts/genai-canary-644184/`，其终态与输出仍待检查。旧失败已花费GPU allocation时间，不能忽略其资源费用或将55秒当模型推理时间。

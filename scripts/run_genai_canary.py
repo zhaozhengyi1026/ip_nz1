@@ -15,7 +15,7 @@ QWEN = ('--model','Qwen/Qwen3-VL-8B-Instruct','--revision','0c351dd01ed87e9c1b53
 GEMMA = ('--model','google/gemma-3-12b-it','--revision','96b6f1eccf38110c56df3a15bffe176da04bfd80')
 MANIFEST = Path('research/artifacts/genai_canary_manifest_2026-10-04.csv')
 IMAGES = Path('data/genai_canary_20261004/images')
-FREEZE = Path('research/artifacts/genai_canary_runtime_freeze_2026-10-04.json')
+FREEZE = Path('research/artifacts/genai_canary_runtime_freeze_v2_2026-10-04.json')
 ACQUISITION = Path('research/artifacts/genai_canary_image_acquisition_2026-10-04.json')
 
 
@@ -23,15 +23,15 @@ def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def commands():
-    common = ['--manifest',str(MANIFEST)]
+    common = ['--manifest',MANIFEST.as_posix()]
     return [
         ['scripts/generate_atomic_claim_questions.py',*common,'--output','questions.json',
          '--max-claim-tokens','1536','--max-question-tokens','1536',*QWEN],
-        ['scripts/run_holistic_smoke.py',*common,'--image-root',str(IMAGES),'--output','qwen-holistic.json',
+        ['scripts/run_holistic_smoke.py',*common,'--image-root',IMAGES.as_posix(),'--output','qwen-holistic.json',
          '--question-template','original','--max-new-tokens','8','--repeat-first','--batch-check-size','2',*QWEN],
-        ['scripts/run_holistic_smoke.py',*common,'--image-root',str(IMAGES),'--output','gemma-holistic.json',
+        ['scripts/run_holistic_smoke.py',*common,'--image-root',IMAGES.as_posix(),'--output','gemma-holistic.json',
          '--question-template','original','--max-new-tokens','8','--repeat-first','--batch-check-size','2',*GEMMA],
-        ['scripts/run_atomic_smoke.py',*common,'--image-root',str(IMAGES),'--questions','questions.json',
+        ['scripts/run_atomic_smoke.py',*common,'--image-root',IMAGES.as_posix(),'--questions','questions.json',
          '--allow-question-generation-failures','--question-template','original','--output','qwen-atomic.json',*QWEN]]
 
 
@@ -42,16 +42,22 @@ def main():
     args = parser.parse_args()
     acquisition = json.loads(ACQUISITION.read_text(encoding='utf-8'))
     if args.prepare:
-        if MANIFEST.exists() or FREEZE.exists(): raise FileExistsError('already frozen')
+        if FREEZE.exists(): raise FileExistsError('already frozen')
         plan = json.loads(Path('research/artifacts/genai_development_input_plan_2026-10-04.json').read_text(encoding='utf-8'))
         if sha(args.prepare) != plan['manifest_sha256']: raise ValueError('development source changed')
         with args.prepare.open(encoding='utf-8',newline='') as handle:
             rows = [r for r in csv.DictReader(handle) if r['canary']=='1']
         if len(rows)!=24 or {r['sample_id'] for r in rows}!={r['sample_id'] for r in acquisition['images']}:
             raise ValueError('acquisition membership mismatch')
-        with MANIFEST.open('x',encoding='utf-8',newline='') as handle:
-            writer=csv.DictWriter(handle,fieldnames=list(rows[0]),lineterminator='\n')
-            writer.writeheader();writer.writerows(rows)
+        import io
+        handle = io.StringIO(newline='')
+        writer=csv.DictWriter(handle,fieldnames=list(rows[0]),lineterminator='\n')
+        writer.writeheader();writer.writerows(rows)
+        expected_manifest=handle.getvalue().encode('utf-8')
+        if MANIFEST.exists():
+            if MANIFEST.read_bytes()!=expected_manifest: raise ValueError('existing manifest changed')
+        else:
+            with MANIFEST.open('xb') as output: output.write(expected_manifest)
         freeze=dict(status='development_interface_canary_not_confirmation',human_rating_values_read=False,
                     sources={p:sha(p) for p in SOURCES},manifest_sha256=sha(MANIFEST),
                     acquisition_sha256=sha(ACQUISITION),commands=commands(),
