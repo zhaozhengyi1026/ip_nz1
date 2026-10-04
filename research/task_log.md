@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-04 13:39:13 — Ming生成成功与24图固定panel提交
+
+- 权威sacct642353 COMPLETED43秒；GPU float32/bfloat16×causal/noncausal四例均与原SDPA零容差匹配，compatibility记录441次受限适配调用。四例通过不代表所有attention形状/版本普适认证，适配仍拒绝GQA=true。
+- Ming固定p01/seed6910/1024/12steps生成成功：缓存解析.465秒、加载35.312秒、生成3.832秒、peak54,307,600,896 bytes；图hash6e1f60a405b5869108f3eecfd99b69724f7f71f5d9363119e61f2c9a33cc34e6。尚未查看或人工评图，不认定prompt符合。
+- 新增run_ming_fresh_panel及batch：首canary四数值gate、实际image/timinghash与模型revision先校验，再全12prompt×2seed，固定与FLUX相同panel，不改写prompt，保留每次失败；独立输出、加载一次、复用同一HF缓存避免重复50GB下载。
+- 泛化现有图片检查器model-key支持Ming，原7项FLUX测试全部通过，runner py_compile通过；尚需Ming身份负例及真实全量结果检查。rsync/bash -n通过，真实提交642357，未重复canary任务。
+- 后续继续完整Ming结果校验、图像盲评材料与独立评估器评分，不把单图成功当项目完成或模型整体质量证据。
+
 ## 2026-10-04 13:35:46 — Ming SDPA受限兼容适配及数值gate
 
 - 权威sacct确认642350 FAILED1:52。读取已安装Diffusers原函数与官方v0.36源码、Torchv2.4官方接口，确认调用无条件传enable_gqa，而本Ming diffusion调用未启用GQA（默认false，配置30/30 heads）。

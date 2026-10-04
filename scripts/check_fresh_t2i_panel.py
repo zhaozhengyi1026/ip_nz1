@@ -7,10 +7,10 @@ import struct
 from pathlib import Path
 
 
-def validate(panel, receipt, rows, run):
+def validate(panel, receipt, rows, run, model_key='flux2'):
     if receipt.get('human_labels_available') is not False or receipt.get('prompt_rewriting') is not False:
         raise ValueError('generation-only literal prompt scope required')
-    definition = panel['models']['flux2']
+    definition = panel['models'][model_key]
     if any(receipt[key]!=definition[key] for key in ('model','revision')):
         raise ValueError('model identity mismatch')
     prompts = {r['prompt_id']:r for r in panel['prompts']}
@@ -42,13 +42,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--panel',type=Path,required=True)
     parser.add_argument('--run',type=Path,required=True)
+    parser.add_argument('--model-key',choices=('flux2','ming'),default='flux2')
     args = parser.parse_args()
     panel = json.loads(args.panel.read_text(encoding='utf-8'))
     receipt = json.loads((args.run/'receipt.json').read_text(encoding='utf-8'))
     if receipt['panel_sha256']!=hashlib.sha256(args.panel.read_bytes()).hexdigest():
         raise ValueError('panel provenance mismatch')
     rows = [json.loads(line) for line in (args.run/'results.jsonl').read_text(encoding='utf-8').splitlines()]
-    print(json.dumps(validate(panel,receipt,rows,args.run),indent=2))
+    print(json.dumps(validate(panel,receipt,rows,args.run,args.model_key),indent=2))
 
 
 if __name__ == '__main__': main()
