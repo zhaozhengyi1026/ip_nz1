@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-05 00:06 — canary完成、真实结果核验及语义风险定位
+
+- 上轮fa4ba18为实质修复/接续且已推送。本轮sacct权威644247 COMPLETED0:0/2:16，最终squeue为空。rsync回收7文件到Temp/runs/20261005/genai-canary-644247，退出0；原问题与644184逐字节一致，无重复生成。
+- 用既有validate_inference_bundle.py核24manifest/3成功1失败/全部固定模型revision/原问题SHA，valid=true/error0。两整体各24结果0失败；原子24行96真实调用6不可用行0运行失败。公开genai_canary_bundle_check_2026-10-05.json，未把不可用行当评分成功。
+- 新增summarize_genai_canary.py及公开interface_summary：Qwen/Gemma/atomic生产推理2.362/6.923/7.538秒、最小binary mass .999975/.996737/.999933，加载10.318/20.535/9.828秒；整体小范围repeat/batch差0。评分进程wall79.348秒、生成wall84.399秒，失败链Slurm55+142+136秒保留，不宣称完整成本/准确率优势。显示检查首次遇PowerShell Yes/YES键大小写限制，数值分析改标准Python JSON；汇总首条shell管道语法失败未运行脚本，修复语法后唯一输出成功。
+- 阅读真实3成功组claim/question定位01038长椅沿路关系被提取器丢失；00835风中摇摆静态不可直接验证、01034材质身份构念有局限；01539否定claim失败保留。这是agent文本诊断不是人工评分，不按发现改问题/评分。新增results报告/current_status更新。
+- 结论接口门禁通过、语义门禁尚不通过；不自动扩大1932开发图/保留确认。下一步在开发阶段约束修饰范围、否定和静态可观察性，旧管线/负面证据保持冻结。没有读取新人工评分，整体目标仍active。
+
 ## 2026-10-05 00:01 — 生成部分失败处理修复与评分接续644247
 
 - 上轮1bd4bb6为实质定位修复/提交进展且已推送。本轮权威sacct核644184 FAILED1:0/2:22（step2:27）。生成输出3records/1failure：01539 claim含显式否定被严格拒绝。阶段wall84.398875秒/exit2；原生成器文档源码确实用exit2报告存在failures，不是模型或VPN故障。

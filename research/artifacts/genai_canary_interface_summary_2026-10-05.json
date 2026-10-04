@@ -1,0 +1,62 @@
+{
+  "status": "completed_development_interface_canary",
+  "job": 644247,
+  "generation_job": 644184,
+  "question_groups_successful": 3,
+  "question_groups_failed": 1,
+  "phases": {
+    "qwen-holistic": {
+      "rows": 24,
+      "runtime_failures": 0,
+      "calls": 24,
+      "unavailable_rows": 0,
+      "minimum_binary_mass": 0.9999752640724182,
+      "inference_seconds": 2.3617149223573506,
+      "load_seconds": 10.317928056931123,
+      "repeat_difference": 0.0,
+      "batch_maximum_difference": 0.0
+    },
+    "gemma-holistic": {
+      "rows": 24,
+      "runtime_failures": 0,
+      "calls": 24,
+      "unavailable_rows": 0,
+      "minimum_binary_mass": 0.9967371225357056,
+      "inference_seconds": 6.922885101987049,
+      "load_seconds": 20.534521650057286,
+      "repeat_difference": 0.0,
+      "batch_maximum_difference": 0.0
+    },
+    "qwen-atomic": {
+      "rows": 24,
+      "runtime_failures": 0,
+      "calls": 96,
+      "unavailable_rows": 6,
+      "minimum_binary_mass": 0.9999329447746277,
+      "inference_seconds": 7.537886900128797,
+      "load_seconds": 9.828217085916549
+    }
+  },
+  "scoring_stage_wall_seconds": 79.3478637340013,
+  "generation_stage_wall_seconds": 84.39887516293675,
+  "wall_boundaries_include_load_and_process_startup": true,
+  "billing_job_elapsed_seconds": {
+    "644152": 55,
+    "644184": 142,
+    "644247": 136
+  },
+  "semantic_quality_certified": false,
+  "human_rating_values_read": false,
+  "complete_production_cost_superiority_claimed": false,
+  "extra_judge_run": false,
+  "input_sha256": {
+    "gemma-holistic.json": "6d8acd5a5102126214ad78e8cca107a95a8610ebd1aac99399f12173827fd0a6",
+    "questions.json": "8092376c012a576fd7b062d273e3a83d9c705bedef3feda970b179f4c2fc710a",
+    "question_reuse.json": "7e15b9eca8f2152e4d11f1e75211197e37504cb89e4bd5e6805c550ecef323a7",
+    "qwen-atomic.json": "22c296e58848614f69ce64d3371c285352ea07f35eac4338cc288140c7b74a34",
+    "qwen-holistic.json": "41e68e8d984941c0859e646e63c9144a734f87f69bc2e2b0c41ac0464c39a61a",
+    "runtime.json": "af5b8e0624dee982b227975835a9407fa25d617e078013e1220d3f63faa4cd50",
+    "stages.jsonl": "6656756203cbeed1e54119bd747401c53eba81182284a5a7603222041b1707a7"
+  },
+  "source_sha256": "ec3512eb77d01a12d21dbe8bbc7f8cd81e8e1bfd4a95ae19f2213c2e900553d0"
+}
