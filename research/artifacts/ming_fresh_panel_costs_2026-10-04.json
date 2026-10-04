@@ -1,0 +1,26 @@
+{
+  "model": "inclusionAI/Ming-Image-0.1-Design",
+  "revision": "208087ada1486931692c1896f38d4cd16ff3df82",
+  "validation": {
+    "completed_attempts": 24,
+    "successful_images": 24,
+    "failed_attempts": 0,
+    "visual_quality_certified": false,
+    "png_check": "SHA256, signature and IHDR dimensions; not full decoder validation"
+  },
+  "panel_sha256": "6e82362c4da281091f07e498c0e5035e4734931222084df858f0cdb2b3ff0349",
+  "scores_sha256": "1e76a8fd6323fa7204365f450e2b27afc9708845edf75b7e1a5237f290e3f002",
+  "receipt_sha256": "4c66b3559ef13a5f20fd0a136bd4d2aca751428f7b55d67861940d8e21883290",
+  "load_seconds": 32.11644059512764,
+  "attempt_seconds_sum": 83.54782966291532,
+  "attempt_seconds_mean": 3.4811595692881383,
+  "attempt_seconds_median": 3.487757713533938,
+  "attempt_seconds_min": 3.260261461837217,
+  "attempt_seconds_max": 3.955785777885467,
+  "peak_memory_bytes": 54308275200,
+  "timing_boundary": "attempt includes generation, PNG saving and image hashing; excludes queue and model load",
+  "total_recorded_seconds": 115.66427025804296,
+  "charged_gpu_hours_inferred": false,
+  "model_quality_certified": false,
+  "process_local_sdpa_compatibility": true
+}

@@ -1,0 +1,446 @@
+{
+  "status": "post_generation_pre_panel_inspection_exploratory_rubric",
+  "panel_sha256": "6e82362c4da281091f07e498c0e5035e4734931222084df858f0cdb2b3ff0349",
+  "protocol_sha256": "e1193fe595645091969ad2f2892007b7f8ab9b3786618b88f292dcf66847cf8e",
+  "answer_values": [
+    "yes",
+    "no",
+    "uncertain"
+  ],
+  "human_labels_available": false,
+  "prompts": [
+    {
+      "prompt_id": "p01",
+      "category": "count",
+      "prompt": "A studio photograph of exactly four yellow lemons on a plain white plate. No other fruit.",
+      "prompt_zh": "一张棚拍照片：白色无图案盘子上恰好有四个黄色柠檬，没有其他水果。",
+      "criteria": [
+        {
+          "criterion_id": "p01-c01",
+          "text_zh": "像棚拍照片"
+        },
+        {
+          "criterion_id": "p01-c02",
+          "text_zh": "恰好四个柠檬"
+        },
+        {
+          "criterion_id": "p01-c03",
+          "text_zh": "柠檬是黄色"
+        },
+        {
+          "criterion_id": "p01-c04",
+          "text_zh": "柠檬在盘子上"
+        },
+        {
+          "criterion_id": "p01-c05",
+          "text_zh": "盘子白色且无明显图案"
+        },
+        {
+          "criterion_id": "p01-c06",
+          "text_zh": "没有其他水果"
+        }
+      ]
+    },
+    {
+      "prompt_id": "p02",
+      "category": "count",
+      "prompt": "A simple illustration of exactly two black cats and exactly one white dog on a green lawn.",
+      "prompt_zh": "一幅简洁插画：绿色草地上恰好有两只黑猫和一只白狗。",
+      "criteria": [
+        {
+          "criterion_id": "p02-c01",
+          "text_zh": "像简洁插画"
+        },
+        {
+          "criterion_id": "p02-c02",
+          "text_zh": "恰好两只猫"
+        },
+        {
+          "criterion_id": "p02-c03",
+          "text_zh": "两只猫都黑色"
+        },
+        {
+          "criterion_id": "p02-c04",
+          "text_zh": "恰好一只狗"
+        },
+        {
+          "criterion_id": "p02-c05",
+          "text_zh": "狗白色"
+        },
+        {
+          "criterion_id": "p02-c06",
+          "text_zh": "动物位于草地"
+        },
+        {
+          "criterion_id": "p02-c07",
+          "text_zh": "草地绿色"
+        }
+      ]
+    },
+    {
+      "prompt_id": "p03",
+      "category": "attribute_binding",
+      "prompt": "A red bicycle beside a blue motorcycle on an empty street in daylight.",
+      "prompt_zh": "白天的空街道上，一辆红色自行车在一辆蓝色摩托车旁边。",
+      "criteria": [
+        {
+          "criterion_id": "p03-c01",
+          "text_zh": "有自行车"
+        },
+        {
+          "criterion_id": "p03-c02",
+          "text_zh": "自行车红色"
+        },
+        {
+          "criterion_id": "p03-c03",
+          "text_zh": "有摩托车"
+        },
+        {
+          "criterion_id": "p03-c04",
+          "text_zh": "摩托车蓝色"
+        },
+        {
+          "criterion_id": "p03-c05",
+          "text_zh": "两车并排"
+        },
+        {
+          "criterion_id": "p03-c06",
+          "text_zh": "场景是街道"
+        },
+        {
+          "criterion_id": "p03-c07",
+          "text_zh": "街道无额外人车"
+        },
+        {
+          "criterion_id": "p03-c08",
+          "text_zh": "有白天光照"
+        }
+      ]
+    },
+    {
+      "prompt_id": "p04",
+      "category": "attribute_binding",
+      "prompt": "A yellow ceramic bowl containing green grapes beside a purple ceramic bowl containing orange carrots.",
+      "prompt_zh": "黄色陶瓷碗装着绿色葡萄，旁边的紫色陶瓷碗装着橙色胡萝卜。",
+      "criteria": [
+        {
+          "criterion_id": "p04-c01",
+          "text_zh": "有黄色碗"
+        },
+        {
+          "criterion_id": "p04-c02",
+          "text_zh": "黄色碗看起来像陶瓷"
+        },
+        {
+          "criterion_id": "p04-c03",
+          "text_zh": "黄色碗内是葡萄"
+        },
+        {
+          "criterion_id": "p04-c04",
+          "text_zh": "葡萄绿色"
+        },
+        {
+          "criterion_id": "p04-c05",
+          "text_zh": "有紫色碗"
+        },
+        {
+          "criterion_id": "p04-c06",
+          "text_zh": "紫色碗看起来像陶瓷"
+        },
+        {
+          "criterion_id": "p04-c07",
+          "text_zh": "紫色碗内是胡萝卜"
+        },
+        {
+          "criterion_id": "p04-c08",
+          "text_zh": "胡萝卜橙色"
+        },
+        {
+          "criterion_id": "p04-c09",
+          "text_zh": "两碗相邻"
+        }
+      ]
+    },
+    {
+      "prompt_id": "p05",
+      "category": "spatial_relation",
+      "prompt": "A green cube to the left of a red sphere, with a blue cylinder behind both, on a white surface.",
+      "prompt_zh": "白色表面上，绿色立方体在红色球体左边，蓝色圆柱体在两者后面。",
+      "criteria": [
+        {
+          "criterion_id": "p05-c01",
+          "text_zh": "有立方体"
+        },
+        {
+          "criterion_id": "p05-c02",
+          "text_zh": "立方体绿色"
+        },
+        {
+          "criterion_id": "p05-c03",
+          "text_zh": "有球体"
+        },
+        {
+          "criterion_id": "p05-c04",
+          "text_zh": "球体红色"
+        },
+        {
+          "criterion_id": "p05-c05",
+          "text_zh": "有圆柱体"
+        },
+        {
+          "criterion_id": "p05-c06",
+          "text_zh": "圆柱体蓝色"
+        },
+        {
+          "criterion_id": "p05-c07",
+          "text_zh": "立方体在球体左边"
+        },
+        {
+          "criterion_id": "p05-c08",
+          "text_zh": "圆柱体在两者后面"
+        },
+        {
+          "criterion_id": "p05-c09",
+          "text_zh": "摆放表面白色"
+        }
+      ]
+    },
+    {
+      "prompt_id": "p06",
+      "category": "spatial_relation",
+      "prompt": "A brown teddy bear inside an open cardboard box, with a yellow ball outside the box to its right.",
+      "prompt_zh": "棕色泰迪熊在打开的纸箱里，黄色球在箱外、箱子右边。",
+      "criteria": [
+        {
+          "criterion_id": "p06-c01",
+          "text_zh": "有泰迪熊"
+        },
+        {
+          "criterion_id": "p06-c02",
+          "text_zh": "泰迪熊棕色"
+        },
+        {
+          "criterion_id": "p06-c03",
+          "text_zh": "有纸箱"
+        },
+        {
+          "criterion_id": "p06-c04",
+          "text_zh": "纸箱打开"
+        },
+        {
+          "criterion_id": "p06-c05",
+          "text_zh": "熊在箱内"
+        },
+        {
+          "criterion_id": "p06-c06",
+          "text_zh": "有球"
+        },
+        {
+          "criterion_id": "p06-c07",
+          "text_zh": "球黄色"
+        },
+        {
+          "criterion_id": "p06-c08",
+          "text_zh": "球在箱外"
+        },
+        {
+          "criterion_id": "p06-c09",
+          "text_zh": "球在箱子右边"
+        }
+      ]
+    },
+    {
+      "prompt_id": "p07",
+      "category": "text",
+      "prompt": "A front-facing shop sign displaying exactly the uppercase English word \"OPEN\" in black letters on a white background.",
+      "prompt_zh": "正面朝向观众的商店招牌，白底黑字，文字正好为大写英文OPEN。",
+      "criteria": [
+        {
+          "criterion_id": "p07-c01",
+          "text_zh": "有商店招牌"
+        },
+        {
+          "criterion_id": "p07-c02",
+          "text_zh": "招牌正面朝向观众"
+        },
+        {
+          "criterion_id": "p07-c03",
+          "text_zh": "文字正好为OPEN且没有多余文字"
+        },
+        {
+          "criterion_id": "p07-c04",
+          "text_zh": "四个字母均大写且拼写正确"
+        },
+        {
+          "criterion_id": "p07-c05",
+          "text_zh": "字为黑色"
+        },
+        {
+          "criterion_id": "p07-c06",
+          "text_zh": "背景为白色"
+        }
+      ]
+    },
+    {
+      "prompt_id": "p08",
+      "category": "text",
+      "prompt": "A minimalist poster with exactly the uppercase English words \"BLUE MOON\" on two separate lines, BLUE above MOON.",
+      "prompt_zh": "简洁海报上只有大写英文BLUE MOON，分成两行，BLUE在MOON上方。",
+      "criteria": [
+        {
+          "criterion_id": "p08-c01",
+          "text_zh": "像简洁海报"
+        },
+        {
+          "criterion_id": "p08-c02",
+          "text_zh": "文字正好为BLUE和MOON且无多余文字"
+        },
+        {
+          "criterion_id": "p08-c03",
+          "text_zh": "字母大写且拼写正确"
+        },
+        {
+          "criterion_id": "p08-c04",
+          "text_zh": "两词分成两行"
+        },
+        {
+          "criterion_id": "p08-c05",
+          "text_zh": "BLUE在MOON上方"
+        }
+      ]
+    },
+    {
+      "prompt_id": "p09",
+      "category": "exclusion",
+      "prompt": "A studio photograph of one blue ceramic teapot without a handle, on a plain white table.",
+      "prompt_zh": "一张棚拍照片：白色无图案桌子上有一个蓝色陶瓷茶壶，茶壶没有把手。",
+      "criteria": [
+        {
+          "criterion_id": "p09-c01",
+          "text_zh": "像棚拍照片"
+        },
+        {
+          "criterion_id": "p09-c02",
+          "text_zh": "恰好一个茶壶"
+        },
+        {
+          "criterion_id": "p09-c03",
+          "text_zh": "茶壶蓝色"
+        },
+        {
+          "criterion_id": "p09-c04",
+          "text_zh": "茶壶看起来像陶瓷"
+        },
+        {
+          "criterion_id": "p09-c05",
+          "text_zh": "茶壶没有把手（看不全就选不确定）"
+        },
+        {
+          "criterion_id": "p09-c06",
+          "text_zh": "茶壶在桌上"
+        },
+        {
+          "criterion_id": "p09-c07",
+          "text_zh": "桌面白色且无明显图案"
+        }
+      ]
+    },
+    {
+      "prompt_id": "p10",
+      "category": "exclusion",
+      "prompt": "An illustration of a red bicycle with no pedals, standing alone against a plain beige background.",
+      "prompt_zh": "一幅插画：一辆没有脚踏板的红色自行车独自出现，背景是无图案的米色。",
+      "criteria": [
+        {
+          "criterion_id": "p10-c01",
+          "text_zh": "像插画"
+        },
+        {
+          "criterion_id": "p10-c02",
+          "text_zh": "有自行车"
+        },
+        {
+          "criterion_id": "p10-c03",
+          "text_zh": "自行车红色"
+        },
+        {
+          "criterion_id": "p10-c04",
+          "text_zh": "自行车没有脚踏板（关键部位看不清就选不确定）"
+        },
+        {
+          "criterion_id": "p10-c05",
+          "text_zh": "自行车独自出现"
+        },
+        {
+          "criterion_id": "p10-c06",
+          "text_zh": "背景米色且无明显图案"
+        }
+      ]
+    },
+    {
+      "prompt_id": "p11",
+      "category": "style",
+      "prompt": "A watercolor painting of a lighthouse on a rocky coast at sunset, with visibly soft watercolor washes.",
+      "prompt_zh": "一幅水彩画：日落时分，岩石海岸上有一座灯塔，可见柔和水彩晕染。",
+      "criteria": [
+        {
+          "criterion_id": "p11-c01",
+          "text_zh": "像水彩画"
+        },
+        {
+          "criterion_id": "p11-c02",
+          "text_zh": "有灯塔"
+        },
+        {
+          "criterion_id": "p11-c03",
+          "text_zh": "灯塔位于海岸"
+        },
+        {
+          "criterion_id": "p11-c04",
+          "text_zh": "海岸有岩石"
+        },
+        {
+          "criterion_id": "p11-c05",
+          "text_zh": "有日落场景线索"
+        },
+        {
+          "criterion_id": "p11-c06",
+          "text_zh": "可见柔和水彩晕染"
+        }
+      ]
+    },
+    {
+      "prompt_id": "p12",
+      "category": "style",
+      "prompt": "A black-and-white pencil drawing of a single oak tree, with visible pencil hatching and no color.",
+      "prompt_zh": "一幅黑白铅笔画：只有一棵橡树，可见铅笔排线，没有彩色部分。",
+      "criteria": [
+        {
+          "criterion_id": "p12-c01",
+          "text_zh": "像铅笔画"
+        },
+        {
+          "criterion_id": "p12-c02",
+          "text_zh": "黑白画面"
+        },
+        {
+          "criterion_id": "p12-c03",
+          "text_zh": "恰好一棵树"
+        },
+        {
+          "criterion_id": "p12-c04",
+          "text_zh": "树看起来像橡树（不能确认则不确定）"
+        },
+        {
+          "criterion_id": "p12-c05",
+          "text_zh": "可见铅笔排线"
+        },
+        {
+          "criterion_id": "p12-c06",
+          "text_zh": "无彩色部分"
+        }
+      ]
+    }
+  ],
+  "caveat": "criterion units preserve the declared review checklist; some contain conjunctive constraints, not certified atomic claims"
+}

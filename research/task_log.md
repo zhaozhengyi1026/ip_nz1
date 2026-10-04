@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-04 13:45:04 — 两模型48图验证完整与固定rubric
+
+- 原Ming rsync会话87778正常完成（30,960,884 bytes），不重启；24/24实际图片通过固定grid、literal prompt、模型revision、图SHA/PNG头及尺寸校验，0失败。质量未认证，panel尚未视觉检查。
+- Ming成本回执公开：load32.116秒、24attempt合计83.548、均值3.481、中位3.488、范围3.260–3.956秒，peak54,308,275,200 bytes，明确受限process-only SDPA compatibility=true，非计费推算。
+- 将先前盲评协议固定为机器可读12prompt/84检查条目、中文prompt翻译、yes/no/uncertain英文值，rubric SHAb199b6b9681b9e46f9961ee710be29570cab8dbd09808353d97032bbabd6d3db。未改生成panel；部分清单条目含合取条件，明确非已认证原子claims，不混称完成提取稳健性研究。
+- 实际运行盲评资产builder成功，D盘Temp/fresh-t2i-blind-assets-20261004/review包含随机编号48图和CSV；PRIVATE_identity_map位于review外。此资产仅文件/CSV，还不是易懂可用审查页面；尚须独立身份泄露检查、UI及VLM逐项评分准备，不立即要求用户人工审查。
+
 ## 2026-10-04 13:41:38 — Ming全24完成与盲评资产入口
 
 - 同一任务642357从RUNNING12/24推进到权威COMPLETED1:58、results24行；未重提交。启动全目录rsync取回D盘Temp，具体传输handle按工具回执继续观察，尚未本地全量完整性检查。
