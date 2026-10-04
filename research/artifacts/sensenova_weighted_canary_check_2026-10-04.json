@@ -1,0 +1,25 @@
+{
+  "images": 4,
+  "full_logit_probability_checks": 4,
+  "low_binary_mass_below_09": 4,
+  "non_binary_answers": 4,
+  "structural_canary_passed": true,
+  "expansion_format_gate_passed": false,
+  "human_labels_read": false,
+  "evaluator_accuracy_verified": false,
+  "attempts_seconds": 2.5367941928561777,
+  "inference_seconds": 2.057261245092377,
+  "input_tokens": 3521,
+  "output_tokens": 32,
+  "input_sha256": {
+    "0020c25f9ed73eda93a9.npz": "6c5f3edb2908ceefe1ff639171ca5ed2b3133fb14b0235036f7753b3eab3865d",
+    "019e2e9e4958edf6d18b.npz": "8e0dc2696650958653299cd299c5d78c5059a5a5e69f401bf6fb45e5785c8c1b",
+    "01ca8b8fbe55ad0801dc.npz": "de6e57fdfdce8a7d90b9e454ddb3d8073f3b59d6ac155b6a7306c65f2e4ca6b2",
+    "023852e7973f697a8d83.npz": "54865ebe7f8023505d37c6a774a7db9fa969c90fda804bb1868cb55f3b7048d3",
+    "download.json": "0db7d50df30048c524dfb7e7b80630abcd9325e789af827055a21b6a4649432c",
+    "load.json": "cfdb836e7c127c95ce5bb78c9a54f5ec1f096cb14fc0e582cf815f66df0b2443",
+    "receipt.json": "b04274c70216687811c160bee6aa4c22faf6a1c1c9c47f9968c8fff03bd49de8",
+    "results.jsonl": "d7ba74e884866da6415b427d71cc89677436d14978962002c4240b33d00be2e4"
+  },
+  "checker_sha256": "14a79e91614e2b40c8ca15897226e5d92d0b735531a575cdd2563ba746be676d"
+}

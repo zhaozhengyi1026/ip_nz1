@@ -1,5 +1,20 @@
 # 项目任务记录
 
+## 2026-10-04 15:34 — SenseNova真实推理成功但二元评分门禁失败
+
+- 642602权威COMPLETED0:0（1:47；step1:53）。rsync回收成功，4图完整输出及全部first-token logits已本地保存；无missing/unexpected/mismatched权重，H800加载12.782秒、4图inference2.057秒/attempt2.537秒。失败642596的download/receipt也回收成功，不删除工程失败史。
+- 独立numpy float64对4份全vocab logits重新计算概率通过，核runner SHAf59ba93b571742b1a2121428a397ae417afb8bee154fa57934b25d2f92daea1a及helper/freeze匹配，固定4图身份/hash/score-step计数/grid/timing/8片下载metadata通过。为极小概率加强absolute tolerance至1e-40（rel2e-5），不让2e-7绝对容差掩盖量级错误；7项checker测试再次通过。
+- 关键科学/接口结果：4/4输出先<think>而非Yes/No，8-token上限截断，first binary mass2.13e-16–5.98e-15；4/4低质量概率质量、4/4非二元。structural_canary_passed=true但expansion_format_gate_passed=false/evaluator_accuracy_verified=false。normalized Yes .1146/.4692/.8851/.2945不可当合法图像评分，不校准、不扩展、不换真值。sensenova_weighted_canary_results及公开check保存此负面结果。
+- 补强后的全suite382项通过（30.625秒，全部临时/绘图缓存D盘）；随后独立概率checker容差进一步收紧并单测7项通过，未声称其后的全suite重跑。新同成本协议仍只是冻结设计，不标plan5.3/E3完成。后续核官方native非思考用法，再命名新variant；无需用户操作、旧依赖不变。
+
+## 2026-10-04 15:32 — SenseNova加权canary与同成本效果后续设计
+
+- 前一目标轮完整64成本回收、真实tokenizer门禁成功，属实质进展。恢复检查队列为空、账户squota显示8.02/160 GPU-hours（Oct1–4报告；非所有后续实时最终账单），正常资源可用。准备固定cohort前4图加权canary，逐图本地SHA及12源SHA通过；首个PowerShell python-c因引号被native传参剥离SyntaxError，改stdin执行同只读prepare后通过，未修改样本或模型。
+- 新runner固定SenseNova revision/原native源，BF16/eager/greedy8，512²–1024² bounded native preprocessing；权重仅SuperPOD scratch，8片safetensors的SHA/bytes与config/index固定核验。拒绝missing/unexpected/mismatched权重，不改旧依赖/第三方代码。首token完整logits NPZ保存供独立numpy概率复核；生成token数以score steps而非猜inputs_embeds序列前缀。
+- 初始源598422f9...及协议1f7602de...远端SHA与本地一致后唯一提交642596。实际FAILED1:0（2:33）：下载/哈希成功80.945秒、tensor_bytes35065708928，但Transformers加载诊断含set导致JSON写入TypeError，尚无4图scores；不算模型能力失败或成功理解。新增递归诊断序列化，非空missing集合不隐藏，未知类型拒绝，4项回归测试通过。修正版明确核所有binary变体为单token，使用缓存不重新下载。
+- 修正版rsync成功后唯一提交642602，15:32:07核RUNNING0:59。新独立checker初6项测试通过，后补weight acquisition receipt/byte/SHA门禁后7项通过；全suite旧381项在28.839秒通过，补强后的完整suite尚未重跑。不声称这些合成测试证明实际加权模型成功。
+- 新matched_resource_followup_protocol明确下一科学实验：实际2600池重测atomic/额外Qwen，固定hash acquisition顺序、共同cached热/冷成本帽、全失败/未获取D fallback、固定alpha及原error目标/3人工预算/3池/paired-group bootstrap，主contrast预先命名。64图外推不当观测全池成本；fresh question generation仍需另测，不置零。该文档是设计，不是已执行E3或同成本收益证据，历史结果不替换。
+
 ## 2026-10-04 15:21 — SenseNova真实分词器门禁闭环
 
 - 修订后的唯一作业642562完成0:0（1:07；step1:12）；rsync成功回收probe/receipt/diagnostics及失败642561的receipt。实际runner SHA6af90b46c60ac5ce4d8f4ad6d51e37172b2aeaa34b0c4f529369c909bac2bda0、helper16c48e09f69042364f3422b9f5b5ce598b0c6121e3b5a5c4dbf7eaf1884a32f2与本地一致。
