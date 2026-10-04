@@ -1,0 +1,24 @@
+{
+  "upstream_repository": "https://github.com/OpenSenseNova/SenseNova-U1",
+  "upstream_commit": "48bf8275478f2216d2e846f48bf7627bf56b1301",
+  "model": "sensenova/SenseNova-U1.5-8B-MoT",
+  "revision": "9feeeab8a2792514d109cd34589342a2cc1d4ab2",
+  "files_sha256": {
+    "sensenova_u1/__init__.py": "ea212423e96e0811b36d961dc3721600bb905d2febf433933fecfb42392b8ba3",
+    "sensenova_u1/models/neo_unify/__init__.py": "ac2911acc5306324086709030bb09a34a61805d44ea655d61ee90cf62540e560",
+    "sensenova_u1/models/neo_unify/configuration_neo_chat.py": "f4afbfc5d0cda3efbfdb7072abfb910b1db374625189af8612799af807d90bf8",
+    "sensenova_u1/models/neo_unify/configuration_neo_vit.py": "17d024a39e4b0c320b2078ebb14065907b015fa8068e812760f365381e63428f",
+    "sensenova_u1/models/neo_unify/conversation.py": "0afd416e8875789404745ab9f05445ce2f9492a7da7b34c67436424c84f68435",
+    "sensenova_u1/models/neo_unify/modeling_fm_modules.py": "7529a684527177b3f692c56209f3704833f0c4000d345547c372cb50413993c8",
+    "sensenova_u1/models/neo_unify/modeling_neo_chat.py": "5cd285131de1ab1ddc92d5d8f83d12dc7820f1c1b5823d5963dde644028e1953",
+    "sensenova_u1/models/neo_unify/modeling_neo_vit.py": "09dcb786a829ed6168504befd869ff27b81063665a4bc3c7112b8a2bd58cc75b",
+    "sensenova_u1/models/neo_unify/modeling_qwen3.py": "63f3e6397ed4e49d151e5401628c16bf44ea63c0e70312d37714e5bfcadf5205",
+    "sensenova_u1/models/neo_unify/modeling_qwen3_moe.py": "28bd65ad5d93f82fabd5b5e20cc1cba50ac1ad6ef61f10d035fe9632db658bd9",
+    "sensenova_u1/models/neo_unify/transformers_compat.py": "f2fb1118f7a60fe0a3f4c516319f06edeaabf3b581656a63543747f39a7e8893",
+    "sensenova_u1/models/neo_unify/utils.py": "6ba5efaa8bdf9a33fd3ab63767f0c8697906897ab25bacc4c3dd88926c4da003"
+  },
+  "subset_only": true,
+  "source_executed": false,
+  "security_certified": false,
+  "weights_downloaded": false
+}

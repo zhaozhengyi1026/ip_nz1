@@ -1,5 +1,15 @@
 # 项目任务记录
 
+## 2026-10-04 14:35:17 — SenseNova固定源码子集与无权重容器预检排队
+
+- 前一目标轮为完整提取比较入口、第三模型初步审计及351项测试。本轮642377仍RUNNING（14:34为20:17），未重提交；其32attempt尚未完成。
+- 本地git clone会话25350有意CtrlC停止、退出1，没有凭观测超时认定结束。替代codeload会话73090随后返回unexpected EOF，留下76,841,784-byte未校验ZIP；PowerShell整体exit0不代表下载成功，未解压/未当有效源码。该会话终态已确认，不再等待或重启。
+- 改用同一Gitcommit48bf827...的12个核心推理.py逐文件小下载，并保留LICENSE/config，不获取权重；SHA冻结artifact54cbb8c131bf3caff2efca19a47eefaf0b13b69eb5b5a6d7d7febe89e03fbb7a。CPU独立AST/文件集/hash检查通过，3项合成变更/额外文件拒绝测试通过，不称完整安全审计。
+- 静态阅读package注册、配置构建、native preprocessing、理解eager及其他flash/SDPA路径；发现可选interpolate_pos_embed有torch.load/save，probe不调用且阻断weight IO。项目models/忽略规则会让常规rg漏文件，已用--no-ignore重新检查。未执行自定义模型或修改第三方源码/旧env。
+- 登录节点激活容器venv后的pip查询实际上落到hostPython3.10/Pillow9，不是GPU容器env；未据此声称容器缺Torch。实际版本/接口要以待运行容器probe证据为准。
+- 准备probe：先核12源SHA/固定config，HF离线、仅注册类/解析配置、不实例化权重；合成256图native预处理、4组float32/BF16×causal/noncausal小GQA数值对照。明确不验证实际理解生成、非等长因果对齐或完整reference stack。
+- rsync源子集/脚本/冻结JSON成功；刷新normal可用资源、bash语法通过后唯一提交642467（1GPU/10分钟）并因QOSMaxJobsPerUserLimit排队，会在642377后启动。无安装/覆盖生产依赖，当前无需用户介入。源码ZIP失败不影响独立小文件方案。
+
 ## 2026-10-04 14:24:39 — 提取比较报告入口与第三模型家族源码审计
 
 - 前轮为实际GPU提交与人工CSV入口实施。本轮642377保持权威RUNNING（10:11于dgx-09），stdout已推进到00086原模板成功；尚未完整32attempt，不重提交也不提前判定修订有效。账户squota实测10月1–4日7.16/160 GPU-hours，并非已计入全部在运行作业的最终账单。
