@@ -1,5 +1,14 @@
 # 项目任务记录
 
+## 2026-10-04 14:24:39 — 提取比较报告入口与第三模型家族源码审计
+
+- 前轮为实际GPU提交与人工CSV入口实施。本轮642377保持权威RUNNING（10:11于dgx-09），stdout已推进到00086原模板成功；尚未完整32attempt，不重提交也不提前判定修订有效。账户squota实测10月1–4日7.16/160 GPU-hours，并非已计入全部在运行作业的最终账单。
+- 新增summarize_extraction_semantic_policy：要求完整冻结grid及receipt SHA，分别报告旧8/新8的成功失败、valid/invalid及reason prefixes、questions、含失败的tokens/时间；逐组精确命题差异仅作lexical变化，不当语义错误率或成功证明。3项新增测试通过；初次测试把导入fixture类也计入10项，已改模块导入避免重复，准确新增数为3。
+- 本地D盘CPU全套351项实际通过（26.152秒）；未使用GPU/人工标签，测试中的模拟fail-fast输出不是实际研究gate失败。
+- SenseNova仅审计小型metadata/源码：固定权重revision9feee...及官方Gitcommit48bf827...；tensor index total35,065,708,928bytes≈32.66GiB，不能把8B名称当实际总显存。未下载权重、未执行自定义模型代码；HF映射需官方package注册，chat不是直接概率API，understanding显式eager，与其他路径的flash/SDPA不能混称。
+- 官方Git clone会话25350仍live，未凭无输出判定结束或重启；GitHub tree API遇公开rate limit，使用同一固定commit raw小文件作独立接口/依赖阅读，不请求token。web raw访问失败后官方resolve下载成功，保留限制，不声称完整安全审计/第三VLM已能运行。
+- 审计记录具体源SHA、依赖范围、后续import/native preprocessing/first-token gates。仍须完成独立资源对照及新人工分析；现阶段没有要求用户介入。
+
 ## 2026-10-04 14:15:27 — 语义修订开发实验提交与人工数据入口校验
 
 - 前一目标轮实质完成双语新盲评及Gemma回收。本轮转回主研究未解决的semantic gate，不等新人工答案。
