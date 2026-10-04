@@ -1,5 +1,14 @@
 # 项目任务记录
 
+## 2026-10-04 13:53:43 — VPN恢复确认与新图逐项VLM评分启动
+
+- SSH实测slogin-01可达；首次队列为空，刷新normal资源后继续。无需用户额外操作，无子agent。
+- 固定新评分协议：48图、12 prompts共84检查条件，两种VLM分别336条，共672条；英文原prompt与中文固定条件、greedy8 tokens、固定模型revision。此为新探索性评分渠道，不复用历史校准器，不改原2600研究结果。
+- 推理前复核两生成器receipt中的panel SHA及固定model/revision，调用完整grid/PNG验证；rubric固定SHA b199b6b9681b9e46f9961ee710be29570cab8dbd09808353d97032bbabd6d3db。远端源码/协议/验证器SHA锁定全部通过，batch语法通过，rsync成功。
+- 唯一提交Qwen任务642365、Gemma任务642366。13:53队列实测前者RUNNING于dgx-09，后者因QOSMaxJobsPerUserLimit排队；未重复提交。尚无完整评分结果，不声称推理或质量验证已完成。
+- 新增CPU-only独立grid/概率校验及4项测试，全部通过；低Yes/No质量和非二元回答保留计数，不静默删除；未读人工标签。py_compile及git diff --check通过。
+- 机器评分输出保持在盲评共享目录外；48图盲评目前仅资产，页面仍需建设，因此尚未要求用户开始人工审查。后续继续校验实际评分、完善盲评材料及提取语义策略。
+
 ## 2026-10-04 13:45:04 — 两模型48图验证完整与固定rubric
 
 - 原Ming rsync会话87778正常完成（30,960,884 bytes），不重启；24/24实际图片通过固定grid、literal prompt、模型revision、图SHA/PNG头及尺寸校验，0失败。质量未认证，panel尚未视觉检查。
