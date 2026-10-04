@@ -754,7 +754,13 @@ A separately frozen post-reveal follow-up asks whether atomic acquisition is
 more useful than one additional Qwen3.8-27B holistic judge under a common
 measured acquisition-component cap. It keeps the original audited score,
 0.25 error threshold, development calibrators and fixed combination weight
-0.25. Image order is frozen by SHA256 of seed6910 and sample ID; acquisition
+0.25.
+The retained weight is not the retained ranking algorithm: the original
+implementation combines within-pool available-stratum percentile ranks,
+whereas this supplement uses raw calibrated signals, 0.25D + 0.75L.
+The planned development-reference-percentile rule is a third definition.
+The raw rule has not inherited the original rank rule's development validation.
+Image order is frozen by SHA256 of seed6910 and sample ID; acquisition
 and selection do not read human labels. All 2600 images are rerun, with
 10462 atomic and 2600 extra holistic calls, no runtime failures, and all209
 atomic-unavailable images retained. Historical/new extra-judge scores are
@@ -774,11 +780,24 @@ and fresh question generation are outside these boundaries, not free costs.
 For the fixed primary exploratory comparison (hot100%, all images,10% human
 budget), the common cap is791.97 seconds. Atomic-combined finds115 of803
 errors (14.32%) versus85 (10.59%) for extra-holistic-combined: +3.74 percentage
-points (95% CI [0.71,6.93]). The secondary comparison against original
-disagreement, which finds88 errors (10.96%), is +3.36 percentage points
+points (95% CI [0.71,6.93]). Captured error mass is12.40% versus10.43%,
+a +1.97-point difference (95% CI [-0.10,4.01]); the second principal endpoint
+does not establish improvement. In the held-out generator pool, recall differs
+by +3.80 points (95% CI [-1.73,9.27]) and captured error mass by +3.80 points
+(95% CI [-0.39,7.83]); transfer superiority is not established.
+The secondary comparison against the original disagreement signal under the
+new global allocation rule, which finds88 errors (10.96%), is +3.36 percentage points
 (95% CI [0.64,5.90]). Atomic acquisition supplies1566 usable images versus2600
 for the extra judge;1034 atomic-fallback images remain eligible for review.
 The selected178 usable images contain84 errors and82 fallback images contain31.
+
+The same-cost atomic-discrepancy-only selector also captures115 errors (14.32%)
+and12.28% of error mass. A separately published post-hoc component diagnostic,
+covering all54 frozen cells without changing the primary comparison, gives
+combined-minus-component recall0.00 points (95% CI [-1.23,1.26]) and captured
+error mass +0.12 points (95% CI [-0.69,0.96]) in the primary setting.
+Thus the positive extra-judge contrast does not establish a combination benefit.
+These are pointwise diagnostic intervals, not equivalence tests.
 
 All54 cost/pool/human-budget cells, five selectors, four fixed contrasts and
 usable/unavailable/unacquired strata are published, not only the favorable

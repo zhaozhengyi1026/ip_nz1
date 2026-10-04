@@ -1,5 +1,23 @@
 # 项目任务记录
 
+## 2026-10-04 23:20–23:26 — 按全面审计推进P0/P1并约束P2
+
+- 按用户要求实施审计建议；新增权威入口research/current_status.md并更新README，区分原计划、原rank实现与新raw缓存规则；不修改冻结协议、选择器、旧ID或历史artifact。
+- 新增scripts/analyze_matched_component_increment.py，在既有54配置冻结ID上发布明确事后性质的强组件对照research/artifacts/matched_component_increment_posthoc_2026-10-04.json。主要配置召回差0、CI[-1.2256,+1.2579]pp，误差总量差+.1152pp、CI[-.6945,+.9648]pp；并非等价证据，不更改预设主比较。
+- 论文5.14补充raw/rank定义、强组件相等点估计、主误差总量区间与留出双指标区间；澄清新D基线分配不等于旧冻结selection。
+- 原checker对已回收643719运行重新核验，发布fresh_generation_timing_full_check_2026-10-04.json：64组、58结构成功/6失败、250次调用、760.762秒，所有失败成本保留。成本分析区分缓存/从零/多图复用，不与旧评分拼接，不外推2600图全成本。
+- 新增independent_validation_readiness_2026-10-04.md，说明数据暴露、整体参考、开发功效、强组件/双指标、单次运行和停止条件；这是准备清单，不假称独立验证已完成或协议已冻结。下一步候选数据资格与新旧问题比较。
+- 本轮没有新GPU任务、模型下载或新增人工任务；所有临时路径在项目D盘Temp。原论文数字检查14片段通过，git diff --check通过；未重跑全套测试或把工程门禁视为科研确认。用户PDF删除保持未提交。
+
+## 2026-10-04 23:08 — 用户要求的全方位项目审计
+
+- 当前任务切换为诊断审计，未提交新GPU任务、未改选择器/论文结果。核plan原条款、已冻结研究与扩展授权，新增project_comprehensive_review_2026-10-04.md，结论为主线保留但分支/工程验证过多，组合增量、完整成本和迁移/独立性仍未获充分证据。
+- 在已冻结hot/1全池10%ID上作事后审计对照：atomic_discrepancy和combined_atomic均115/803；组合减组件召回0pp CI[-1.2256,+1.2579]，mass+.1152pp CI[-.6945,+.9648]。已有正面对额外judge召回+3.736pp，但mass CI[-.0999,+4.0115]、heldout召回CI[-1.7257,+9.2744]跨零。未把此诊断提升为预设主结果或覆盖artifact。
+- 识别plan开发集百分位、原实现测试可用层百分位、新cached原始分数加权三种规则不同；原alpha=.25不能自动证明新raw加权是同一开发选择。报告建议明确版本与强组件，保留旧记录。
+- 64组643719权威COMPLETED0:0（14:04），队列空；按新目录规则rsync回收至Temp/runs/20261004/full-project-audit/fresh-generation-643719，并独立checker通过：58成功/6管线失败、250calls、group760.762s/load17.796s，无缺失时间/token，不能外推full-test成本。squota当前10月1–4为9.38/160GPUh。
+- 干净bundle checkout65cbd7a运行14公开gate全部通过；新图PNG/SVG/provenance逐字节一致，matched输入SHA字节修复有效，未复制私有标签。最新本地65cbd7a仍领先origin1commit；本次检查不发布外部变更。未重跑全部GPU或把公开数字检查当语义认证。
+- 审计报告给出P0解释/方法与状态收口、P1成本场景、P2单个高信息量独立验证、P3 bounded48盲审、P4交付顺序，以及不稳定/无增量时按负面结论结束的条件。审计任务完成，整体研究目标仍未完成。
+
 ## 2026-10-04 21:14 — fresh成本canary通过、64组启动与论文v4
 
 - 前一目标轮本地归类/规则及455测试是实质进展。按AGENTS新规则回收643701至Temp/runs/20261004/fresh-generation-643701；四组16次stage traces独立完整检查通过，总group attempt66.4947秒、inference66.4001秒、load17.6113秒，0失败/0缺失，未读标签/像素，不声称语义正确或full-test成本。

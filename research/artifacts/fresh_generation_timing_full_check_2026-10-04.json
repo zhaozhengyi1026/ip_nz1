@@ -1,0 +1,28 @@
+{
+  "groups": 64,
+  "successful_groups": 58,
+  "failed_groups": 6,
+  "actual_stage_attempts": 250,
+  "failed_stage_attempts": 0,
+  "generation_attempt_seconds": 760.7619806390721,
+  "stage_attempt_seconds": 760.7224875835236,
+  "recorded_inference_seconds": 759.9976587968413,
+  "inference_time_missing_calls": 0,
+  "diagnostic_seconds": 0.4375342959538102,
+  "input_tokens": 198687,
+  "output_tokens": 45317,
+  "token_metadata_missing_calls": 0,
+  "complete_bounded_timing_grid": true,
+  "load_seconds": 17.796264440985397,
+  "human_labels_read": false,
+  "semantic_quality_certified": false,
+  "full_test_cost_measured": false,
+  "expansion_timing_gate_passed": true,
+  "input_sha256": {
+    "calls.jsonl": "d25e7e6bd9b1bd94c50060f9988b38ee345b8ebbf94183ddbdd8d93ecfd08fcf",
+    "groups.jsonl": "249d42d189c9b22f500f2a328ff55727ede2d508fe2f8f65f970f44b7f9f654d",
+    "load.json": "ca91c8eebe013fa4e765ab711354a4b75a2cf6f421b8404f8a00ec6c33a87019",
+    "receipt.json": "96a572cb4368f3271bc841240a34c0c9cea43fbb2e0b3368ce8b7ab0d6b09e88"
+  },
+  "checker_sha256": "ac187be0232137f4377b18deddc1b428b17c2ce74ae5cfe5b80bd286fac1f8b8"
+}

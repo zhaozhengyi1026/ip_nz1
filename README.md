@@ -7,7 +7,9 @@ errors and generator distribution shift.
 
 ## Current research handoff
 
-Start with the [Chinese research handoff](research/research_handoff_2026-10-03.md)
+Start with the [authoritative current status and next steps](research/current_status.md)
+and [comprehensive review](research/project_comprehensive_review_2026-10-04.md).
+The [Chinese research handoff](research/research_handoff_2026-10-03.md)
 and [working manuscript](research/manuscript_v0.md). The original formal study
 and fixed-pipeline follow-up are analyzed; neither establishes an incremental
 combined-selector benefit over discrepancy alone. This is not equivalence,
@@ -30,7 +32,7 @@ Local navigation and file-creation rules:
 All new local temporary files, caches and environments belong under this
 repository's `Temp/` on D:, never the C: system temporary directory.
 
-- `plan.md`: current research plan.
+- `plan.md`: original research plan (historical snapshot; current status is linked above).
 - `research/`: literature analysis, inference protocol, task log, and generated
   non-secret experiment manifests.
 - `scripts/`: deterministic dataset audit and sampling pipeline.
