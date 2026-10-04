@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-04 13:31 — VPN恢复、FLUX补传完成与Ming真实生成入队
+
+- 用户明确“已修复”，SSH实测恢复，原队列空。Ming642335权威COMPLETED9秒，自定义model/processor/diffusion导入成功，import4.787秒、native vision RMSNorm=true、CUDA可用，未加载权重。
+- 原rsync11012已明确失败后，启动补齐同一FLUX目录的新传输26979；正常结束，只补缺失/改变文件，未重跑生成。24张完整图及receipt/results均到D盘Temp；随后执行完整固定grid/PNG签名尺寸/哈希检查。
+- 新增 ming_generation_canary.sbatch，复用独立已验证env/固定代码，固定checkpoint revision、panel p01/seed6910、1024、12steps/CFG1/eager，记录独立download/load/infer/memory及图hash。bash -n通过，成功真实提交642350，尚未证明生成成功。
+- 本次恢复撤销VPN等待条件；目标继续推进而非complete。之前本地提交的日志/测试/协议将在本节点一并推送。没有重复提交FLUX或重做已完成VLM评分。
+
 ## 2026-10-04 13:25:10 — 原传输明确断开，VPN阻塞确认
 
 - 对同一原rsync会话11012继续观察，最终明确退出1：Connection reset by peer，receiver code12/generator code255。不是观察超时；未重启传输。权威本地目录只有13个完整PNG，没有results.jsonl，不能验证全24图。
