@@ -21,3 +21,4 @@ research/artifacts/expanded_vlm_stage_freeze_2026-10-03.json -text
 research/artifacts/fresh_generation_timing_*_2026-10-04.json -text
 research/figures/matched_cached_resource_contrasts_2026-10-04.provenance.json -text
 research/artifacts/genai_prompt_split_freeze_2026-10-04.json -text
+research/artifacts/genai_canary_image_acquisition_2026-10-04.json -text

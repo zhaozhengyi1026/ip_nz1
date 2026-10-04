@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-04 23:45 — GenAI固定24图获取并核验
+
+- 上轮c0766e5已推送且有实质输入准备进展。本轮核工作树后以官方固定revision测试HTTP服务，支持Range。新增fetch_genai_canary_images.py，读ZIP中央目录和固定24成员，HTTP206/Content-Range/ETag强校验，不下载完整3.49GB、不提取保留图片。
+- 本地会话53967真实完成退出0，24/24图取得。ZIP成员CRC通过、Pillow verify/load通过；PowerShell重算落盘24SHA均一致、24唯一hash。传输10,052,231字节（不含网络头），解压图像14,564,983字节；没有整包SHA主张。
+- 图片只在Temp/runs/20261004/genai-image-fetch-2342/canary/images，原始progress和receipt保留。核验后Copy-Item精确复制小汇总至research/artifacts/genai_canary_image_acquisition_2026-10-04.json，未发布图像、评分或全logits；新增精确字节Git规则。
+- 3项针对性HTTP Range测试通过；输入清单/24成员不按成功结果更换。获取报告/current_status更新。尚未对旧来源所有图像重复审查或认证图像再分发权利，未提交GPU；下一步调用参数source freeze及SuperPOD canary。
+
 ## 2026-10-04 23:39 — 开发输入清单与SuperPOD资源核查
 
 - 上轮a08bdb2为实质进展且已推送。本轮读取真实成员freeze和prompt投影，新增build_genai_development_manifest.py，校验投影SHA、开发/保留完整不交叉、路径安全、明确拒绝覆盖。

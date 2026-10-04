@@ -37,6 +37,8 @@ P2最新进展：[1600组候选prompt获取与筛查](genai_prompt_screen_2026-1
 
 开发输入清单已生成：1932唯一图文对、322prompt；首轮4prompt×6生成器=24个输入，无保留集行。[开发准备协议](genai_development_pilot_protocol_2026-10-04.md)仍有图像许可/实际成员/hash及模型参数门禁，不等于图像已获取。2026-10-04 23:39 SuperPOD登录正常、队列空且normal有空闲GPU；尚未提交新作业。
 
+23:45更新：[24张首轮图像已获取](genai_canary_image_acquisition_2026-10-04.md)，落盘hash独立复核通过，无内部精确重复。HTTP Range只传约10MB，未提取保留图片。仍需旧图重复/权利边界审查与调用参数冻结；尚未进行GPU评分。
+
 ## 证据入口
 
 - [全面审计](project_comprehensive_review_2026-10-04.md)
