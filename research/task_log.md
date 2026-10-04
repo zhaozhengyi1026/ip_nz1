@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-04 13:21:02 — FLUX panel完成与Ming自定义导入入队
+
+- 权威sacct确认FLUX642326 COMPLETED1:39，末尾p12两seed均成功，不能仅据末两行认定全24完整；全目录rsync会话11012仍在逐图传输，保留同一handle、不重启传输。待完整后用固定grid/checksum检查器验证。
+- 在D盘固定Ming源码clone扩展import/危险调用搜索，审查模型、processor及diffusion入口导入。网络requests出现在媒体读取函数内，模型组件读取采用safetensors；搜索/局部源码审查并非完整安全认证。Python3.10 processor已提供typing_extensions.Unpack路径。
+- 新增 ming_custom_import_canary.sbatch：固定git3515cd7b1e3049fc517eed7d35020251cd06519a，使用成功安装的独立venv，HF/Transformers offline，仅导入自定义model/processor/diffusion类，不实例化模型、不下权重，记录源码hash/native RMSNorm路径。
+- 远端bash -n通过，真实提交642335；尚无导入成功回执。仍需独立完整生成canary及Ming panel，不能以依赖或基础类成功代替自定义模型成功。
+
 ## 2026-10-04 13:18:00 — Ming环境成功、FLUX运行与重复作业纠正
 
 - 上一SSH handle7342挂起，独立只读查询暂未发现FLUX提交；停止本地handle后再次检查并提交642326。但本地停止并未保证远端shell终止，后续权威队列发现额外642327排队，同一FLUX panel，属于本次重复提交风险的真实发生。确认job信息后取消尚未运行的642327，保留运行中的642326，不重启或取消正常实验。
