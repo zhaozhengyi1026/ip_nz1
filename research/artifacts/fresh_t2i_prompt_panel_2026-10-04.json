@@ -1,0 +1,94 @@
+{
+  "status": "post_reveal_purpose_designed_exploratory_panel",
+  "prompts": [
+    {
+      "prompt_id": "p01",
+      "category": "count",
+      "prompt": "A studio photograph of exactly four yellow lemons on a plain white plate. No other fruit."
+    },
+    {
+      "prompt_id": "p02",
+      "category": "count",
+      "prompt": "A simple illustration of exactly two black cats and exactly one white dog on a green lawn."
+    },
+    {
+      "prompt_id": "p03",
+      "category": "attribute_binding",
+      "prompt": "A red bicycle beside a blue motorcycle on an empty street in daylight."
+    },
+    {
+      "prompt_id": "p04",
+      "category": "attribute_binding",
+      "prompt": "A yellow ceramic bowl containing green grapes beside a purple ceramic bowl containing orange carrots."
+    },
+    {
+      "prompt_id": "p05",
+      "category": "spatial_relation",
+      "prompt": "A green cube to the left of a red sphere, with a blue cylinder behind both, on a white surface."
+    },
+    {
+      "prompt_id": "p06",
+      "category": "spatial_relation",
+      "prompt": "A brown teddy bear inside an open cardboard box, with a yellow ball outside the box to its right."
+    },
+    {
+      "prompt_id": "p07",
+      "category": "text",
+      "prompt": "A front-facing shop sign displaying exactly the uppercase English word \"OPEN\" in black letters on a white background."
+    },
+    {
+      "prompt_id": "p08",
+      "category": "text",
+      "prompt": "A minimalist poster with exactly the uppercase English words \"BLUE MOON\" on two separate lines, BLUE above MOON."
+    },
+    {
+      "prompt_id": "p09",
+      "category": "exclusion",
+      "prompt": "A studio photograph of one blue ceramic teapot without a handle, on a plain white table."
+    },
+    {
+      "prompt_id": "p10",
+      "category": "exclusion",
+      "prompt": "An illustration of a red bicycle with no pedals, standing alone against a plain beige background."
+    },
+    {
+      "prompt_id": "p11",
+      "category": "style",
+      "prompt": "A watercolor painting of a lighthouse on a rocky coast at sunset, with visibly soft watercolor washes."
+    },
+    {
+      "prompt_id": "p12",
+      "category": "style",
+      "prompt": "A black-and-white pencil drawing of a single oak tree, with visible pencil hatching and no color."
+    }
+  ],
+  "seeds": [
+    6910,
+    6911
+  ],
+  "model_outputs_expected": 24,
+  "models_expected": 2,
+  "total_images_expected": 48,
+  "selection_rule": "fixed twelve author-written prompts, two per category; not benchmark representative",
+  "existing_flux_smoke_image_excluded": true,
+  "prompt_rewriting": false,
+  "human_labels_available": false,
+  "annotation_gate": "blind model/seed identity; score prompt compliance separately from aesthetic quality; retain all failures",
+  "inference": {
+    "width": 1024,
+    "height": 1024,
+    "flux_steps": 4,
+    "ming_steps": 12,
+    "guidance_scale": 1.0
+  },
+  "models": {
+    "flux2": {
+      "model": "black-forest-labs/FLUX.2-klein-4B",
+      "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294"
+    },
+    "ming": {
+      "model": "inclusionAI/Ming-Image-0.1-Design",
+      "revision": "208087ada1486931692c1896f38d4cd16ff3df82"
+    }
+  }
+}

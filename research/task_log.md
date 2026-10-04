@@ -1,5 +1,14 @@
 # 项目任务记录
 
+## 2026-10-04 13:11:47 — 提取完成、Ming依赖解析成功与安装入队
+
+- 本机时间跨过上午；重新查询Slurm而非沿用凌晨状态：639596 COMPLETED17:14，639599 COMPLETED18秒，当前原队列为空。两任务输出经rsync取回，传输会话67422/20515均正常结束。
+- 完整提取检查器实测16/16尝试成功，64次生成、总生成946.140秒、20548输出tokens，结构/questions/coverage/trace验证通过；未认证语义正确，下一步独立逐prompt检查原要求遗漏/新增。
+- Ming依赖预检实际在Python3.10.12解析50项packages，未安装模型依赖/未下载权重。新增 ming_dependency_install.sbatch 按该解析报告的官方wheel URL和SHA256锁定安装到全新job专属venv，pip check后检查Torch CUDA及基础类导入，不导入Ming自定义代码。
+- savail -p normal重新检查有空闲GPU，远端bash -n通过后真实提交安装/import预检642321。尚未得到安装成功证据，不改原VLM环境。
+- 固定新T2I panel：12个人工编写prompt、6类各2个、2seeds、2模型计划48图，SHA6e82362c4da281091f07e498c0e5035e4734931222084df858f0cdb2b3ff0349。排除已看过的FLUX三苹果smoke图，明确探索性非总体代表；尚未生成panel，后续需要单独盲评参考。
+- 修订交付说明中已过期“不追加模型/无需GPU”的决定，明确用户后续授权覆盖该阶段选择，保留原负面结果及揭示后限制。任务目标仍未完成。
+
 ## 2026-10-04 00:07:17 — 新模型端点与bootstrap独立复现
 
 - 新增 verify_recent_vlm_endpoints.py，独立读原features/labels/选样/控制组，用NumPy重新计算完整端点和prompt-group加权bootstrap，不导入项目原metric/bootstrap函数。
