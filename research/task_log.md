@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-04 13:35:46 — Ming SDPA受限兼容适配及数值gate
+
+- 权威sacct确认642350 FAILED1:52。读取已安装Diffusers原函数与官方v0.36源码、Torchv2.4官方接口，确认调用无条件传enable_gqa，而本Ming diffusion调用未启用GQA（默认false，配置30/30 heads）。
+- 新增 ming_sdpa_compat，仅Torch2.4当前进程安装：enable_gqa严格False且Q/K/V头数一致时转发原SDPA所有其他参数；True或不一致立即拒绝，不伪造GQA、不改包文件/环境/原作者源码。3项本地接口测试通过。
+- 新batch先在GPU float32/bfloat16×causal/noncausal四例对原SDPA做零容差一致性检查，只有通过才执行未修改原生成canary Python体；保留兼容回执及调用次数，清楚声明运行时偏离。
+- 脚本rsync及bash -n通过，已提交兼容生成任务，具体jobID以本轮工具回执为准。当前还没有实际数值gate或生成成功证据；不能用本地mock测试替代GPU验证。
+
 ## 2026-10-04 13:33 — Ming真实生成发现SDPA接口不兼容
 
 - 最新SSH队列为空，Ming642350生成路径已报错：Diffusers attention_dispatch._native_attention调用torch.nn.functional.scaled_dot_product_attention，Torch2.4不接受enable_gqa关键字，TypeError。日志已出现单GPU20层MLLM device plan；不能沿用上一“正在下载”状态判断。
