@@ -1,0 +1,69 @@
+{
+  "summaries": [
+    {
+      "phase": "qwen3vl_atomic",
+      "cohort_images": 64,
+      "unavailable_images": 6,
+      "actual_visual_attempts": 244,
+      "successes": 244,
+      "failures": 0,
+      "load_seconds": 11.053356213029474,
+      "attempt_seconds_including_failures": 28.21395536023192,
+      "successful_preprocessing_seconds": 7.782869720831513,
+      "successful_inference_seconds": 20.402982891071588,
+      "successful_input_tokens": 218751,
+      "successful_output_tokens": 489,
+      "peak_memory_bytes": 18077818880,
+      "low_binary_mass_below_09": 0,
+      "non_binary_answers": 0
+    },
+    {
+      "phase": "qwen38_holistic",
+      "cohort_images": 64,
+      "unavailable_images": 0,
+      "actual_visual_attempts": 64,
+      "successes": 64,
+      "failures": 0,
+      "load_seconds": 24.879421015037224,
+      "attempt_seconds_including_failures": 19.504540267400444,
+      "successful_preprocessing_seconds": 2.16331617673859,
+      "successful_inference_seconds": 17.333385577891022,
+      "successful_input_tokens": 59142,
+      "successful_output_tokens": 128,
+      "peak_memory_bytes": 55709901824,
+      "low_binary_mass_below_09": 1,
+      "non_binary_answers": 0
+    },
+    {
+      "phase": "gemma4_holistic",
+      "cohort_images": 64,
+      "unavailable_images": 0,
+      "actual_visual_attempts": 64,
+      "successes": 64,
+      "failures": 0,
+      "load_seconds": 27.50763802509755,
+      "attempt_seconds_including_failures": 37.70331818354316,
+      "successful_preprocessing_seconds": 2.0590142854489386,
+      "successful_inference_seconds": 35.635990543989465,
+      "successful_input_tokens": 19238,
+      "successful_output_tokens": 128,
+      "peak_memory_bytes": 51858566656,
+      "low_binary_mass_below_09": 0,
+      "non_binary_answers": 0
+    }
+  ],
+  "complete_timing_grid": true,
+  "human_labels_read": false,
+  "question_generation_cost_measured": false,
+  "semantic_quality_certified": false,
+  "matched_cost_error_recall_comparison_completed": false,
+  "failure_tokens_reconstructed": false,
+  "input_sha256": {
+    "gemma4_holistic.jsonl": "57b8af72fdd0abd8aa0e87eb32fa8aa44efc64116f6e1dedd2225f3a252e9451",
+    "loads.jsonl": "6ef7734a348fb455777f83944fe2a220eab379184622f5ff90e11b254b30fe28",
+    "qwen38_holistic.jsonl": "2a07517b60ad1df0dc1e951949d236fb7a6426282cae8f6f4d06b00b420bcb40",
+    "qwen3vl_atomic.jsonl": "91a03518b5dd7189f3c5fbe2339ce21832a4a055c90cf1ca372585580380fc6f",
+    "receipt.json": "ab484786fe8d519f212a2df5d7041ef3587432ddb13d887de69732824162e839"
+  },
+  "source_sha256": "ec4a4eee89cd48f264e990358f1547271313e37fe3b591da5dcd2cc90e88c81f"
+}

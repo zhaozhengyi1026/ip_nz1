@@ -1,5 +1,14 @@
 # 项目任务记录
 
+## 2026-10-04 15:16 — 64图成本完整回收与真实tokenizer预检
+
+- 15:17核642561实际FAILED1:0（1:13），失败于IMG_CONTEXT真实encode校验，未跳过/改token ID。官方固定revision siblings确认没有tokenizer.json，而是added_tokens.json/merges.txt/special_tokens_map.json/tokenizer_config.json/vocab.json；初稿allowlist漏后三种词表文件，是本项目下载清单错误，不归咎模型质量。修正为官方五文件清单并强制缺文件拒绝、增加实际encode诊断与五文件SHA，准备重新提交；保留失败receipt和Slurm stderr，尚无修正版成功证据。根gitignore *token*误屏蔽tokenizer源代码，显式stage这两份已检查无凭据的源码，不放宽全局凭据忽略。
+- 前一目标轮完成提取语义负面审查/371项测试/四图smoke并提交642556，属实质进展。恢复核实该任务实际RUNNING至Gemma末阶段，后确认COMPLETED0:0（3:28），rsync会话25434最终exit0回收全部五文件；未凭早期观测或局部文件宣告完成。
+- 独立checker通过full64三阶段完整网格：244atomic+64Qwen3.8+64Gemma4真实调用全部成功，6atomic不可用图保留。hot attempt28.214/19.505/37.703秒，loading11.053/24.879/27.508秒；1条Qwen binary mass<.9保留。结果JSON与resource_control_results_2026-10-04.md区分热成本/加载/Slurm计费，不将同图数、同调用量或64图外推视作正式同成本效果实验。
+- 新增SenseNova真实tokenizer预检，固定HF revision且仅允许tokenizer文件下载；阻断torch.load/save、不实例化模型。核4特殊token真实encode、native neo1_0格式及16/32patch grids、Yes/No四种大小写/空格变体单token与互斥。源12SHA先校验，receipt保留runner/helper SHA；脚本CPU py_compile通过，源码rsync成功。
+- 首次CPU-only normal提交被QOSMinGRES拒绝，没有创建job；改为最小1GPU/10分钟资源请求后唯一提交642561。此配置修订是调度兼容，不是模型评分成功。还需回收实际tokenizer结果，之后才准备有权重理解canary。
+- 上一轮结果与日志已commit/push b65848d；用户PDF删除未stage。本轮新成本结果仍不读取human labels；plan5.3/E3同成本error-triage效果与fresh48用户盲评仍未闭环，项目目标不标完成。
+
 ## 2026-10-04 15:10 — 提取修订负面结果、SenseNova预检与64图成本实验启动
 
 - CPU完整371项测试通过（25.890秒，TEMP/TMP/MPL均D盘），git diff --check通过。测试中的模拟gate失败输出是预期回归fixture，suite最终OK；不是实际科学gate失败。15:10:59核642556已RUNNING1:35于dgx-09，atomic评分持续成功，尚未全量完成。
