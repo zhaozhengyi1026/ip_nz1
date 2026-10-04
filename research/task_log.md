@@ -1,5 +1,15 @@
 # 项目任务记录
 
+## 2026-10-04 15:10 — 提取修订负面结果、SenseNova预检与64图成本实验启动
+
+- CPU完整371项测试通过（25.890秒，TEMP/TMP/MPL均D盘），git diff --check通过。测试中的模拟gate失败输出是预期回归fixture，suite最终OK；不是实际科学gate失败。15:10:59核642556已RUNNING1:35于dgx-09，atomic评分持续成功，尚未全量完成。
+- 用户报告已修复后恢复核验。642377以COMPLETED 0:0结束（46:26），642467以COMPLETED 0:0结束（1:03）；rsync回收两份结果成功，没有重提交。
+- 提取32/32结构通过，128次生成、58051输出tokens、2689.995秒generation。逐一阅读16组两种方案的prompt/final claims/questions，形成extraction_semantic_policy_review_2026-10-04.md。部分年份/奖项/模糊尾数修正，但仍臆造1938可见文字，并新增4K像素可验、相似飞机必有蝠鲼、调色刀生产事实等退步；语义门禁不通过，不全量替换历史问题或声称准确率提升。该审阅是assistant文本分析，不是独立人工或图像真值。
+- SenseNova实际H800容器import/config/native预处理通过，Torch2.8.0a0 nv25.08/Transformers5.17.0/vision0.23.0a0；4个数值检查最大误差float32 4.77e-7、BF16 .00410/.00723。未下载权重、未实例化模型、未验证理解生成或非等长因果对齐；不能称真实VLM评分跑通。
+- 新增独立资源计时checker及7项测试、native prompt纯函数及3项测试，分别通过；native helper测试不等同实际tokenizer/model验证。读取固定HF tokenizer配置确认特殊token，未修改旧推理环境。
+- 642554四图smoke以COMPLETED 0:0结束（2:30），回收后完整网格/模型/概率/时间核验通过：17 atomic+4 Qwen3.8+4 Gemma4调用，全部成功，无低binary mass或非二元回答。加载与推理耗时分别记录，未读取human labels，未测缓存问题生成成本，仍不是matched-cost error Recall比较。
+- 刷新savail并核对三份source锁后唯一提交full64作业642556，初态PD Priority。固定64图含6个atomic不可用图/244个atomic调用，不能删除失败图；三阶段完成后继续回收核验。本轮查询smoke日志时使用了错误logs路径，tail失败，但sacct明确完成；不把错误路径当作GPU失败。
+
 ## 2026-10-04 14:46:22 — 固定64图资源对照样本与三阶段计时管线
 
 - 前一目标轮为SenseNova源冻结与probe提交，实质进展。本轮642377权威RUNNING32:20于dgx-09，进入semantic_policy_v1且已到00086；642467仍因QOSMaxJobsPerUserLimit排队。两提交槽已占用，不额外提交第三任务，也不取消现有实验。

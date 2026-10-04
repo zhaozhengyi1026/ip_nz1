@@ -1,0 +1,28 @@
+# Semantic policy v1: development review
+
+Reviewed the literal prompts, final claims and final questions for both variants in all 16 groups (32 attempts) from job 642377. This is an assistant textual review, not independent human annotation or image verification. The first eight groups informed policy construction; the additional eight are development cases, not an untouched confirmatory test. Raw generation/repair traces remain in `Temp/extraction-semantic-policy-642377`; the structural comparison records their hashes and all 128 generations.
+
+All 32 attempts passed structural checks. That does **not** establish semantic validity. The revised policy is **not accepted for full-scale question replacement**: it fixes some examples but retains failures and introduces others. Historical questions and primary results remain unchanged.
+
+| Group | Unchanged control | Semantic policy v1 | Review finding |
+| --- | --- | --- | --- |
+| 00011 | Invents visible written `1 9 3 8`; literal “line is power devil blood” is unclear. | Still invents visible digits, and resolves ambiguous “power devil blood” into two concrete subjects. | Core ambiguity failure persists; changed parsing is not proof of correctness. |
+| 00012 | Treats trailing `4` as visible text. | Retains `4` but excludes it as AMBIGUOUS_SOURCE. | Targeted improvement; 1950s visual style remains eligible, unlike an exact production year. |
+| 00019 | Treats manufacturing year 1965 as pixel-verifiable. | Excludes year; retains car/Ford/Focus. | Targeted improvement; model recognition remains a difficult visual question rather than guaranteed accuracy. |
+| 00027 | One bundled “3D character model” claim. | Separates character and bandit but keeps “image is a 3D model.” | Reduced bundling, but pixels can show a rendered appearance, not certify the existence of a 3D asset. No unconditional pass. |
+| 00054 | Correctly excludes exact tree age and separates fantasy/painting. | Excludes age, combines fantasy painting. | Provenance preserved; atomicity regresses through conjunction. |
+| 00064 | Futuristic style, spaceship, in space, close-up. | Same four propositions. | No obvious source invention in either; rendering/recognition not certified. |
+| 00072 | Excludes 2010 and award status already. | Also excludes both, with standardized reasons. | No newly demonstrated semantic improvement; category choice for awards is secondary to exclusion. |
+| 00086 | Includes “great” and bundles grass/moss relation. | Excludes “great” and ancient era, still bundles grass/moss relation. | Status fix, unresolved atomicity; excluding ancient appearance may also discard an intended visual style, so report ambiguity rather than a definitive new error rate. |
+| 00097 | Includes masterpiece as verifiable. | Excludes masterpiece; keeps trapped, dark woods, exclusive light. | Targeted status fix; “trapped” requires visible evidence of confinement and may overstate an ordinary occupant. |
+| 00104 | Has photo claim, excludes 4K file resolution; fruit relations bundled. | Drops explicit photo claim, marks 4K verifiable; fruit relations still bundled. | Clear regression: file resolution cannot be verified from displayed pixels; source-style omission and conjunction persist. “Delicious” is subjective appearance, not actual taste evidence. |
+| 00106 | Treats 1976 model year as verifiable; excludes photo date. | Excludes both years, keeps rust/color/field. | Targeted provenance fix; “broken down” mechanical status should not be certified solely from wear. |
+| 00129 | Adds tautological “view of scene”; other scene elements retained. | Removes tautology and retains path/downhill/sunset/flare/clouds. | No obvious new invention; “overhead” is still viewpoint-dependent. |
+| 00137 | Airplane resembles manta ray; no separate animal requirement. | Adds “A manta ray is present.” | Clear regression: resemblance does not entail a separate manta ray. Flying-over relation also bundled. |
+| 00149 | Abstract death/artistic interpretation marked verifiable. | Excludes both under ambiguity; painting remains. | Conservative handling improves specificity, but excludes broad artistic intent rather than measuring it; not universal correctness. |
+| 00166 | Palette-knife claim uses visible marks consistent with technique. | Claims actual palette-knife production as verifiable. | Regression from observable appearance to production provenance. Other style/face conditions retained; broad style judgments remain uncertain. |
+| 00215 | Conditional metaphor converted into literal eye/paper objects. | Excludes more abstract clauses but still asserts literal eye and shelf-paper and a gaze relation. | Logical failure persists: a conditional/metaphorical passage does not unambiguously request those objects. Coverage is not entailment. |
+
+Questions track the retained valid claims, including the unwanted digit, 4K, manta-ray, palette-knife and metaphor questions. Thus question formatting does not repair extraction meaning. Fewer questions (105 control versus 96 revised) is neither a quality metric nor a free cost improvement: rejected useful intent and unmeasured extraction cost matter. Generation totals were 2689.995 seconds and 58051 output tokens across both variants, including repairs; these are not billed GPU hours.
+
+Next research direction: retain this negative result; separate source-span coverage from logical entailment, rendered appearance from historical/file/production properties, and resemblance from object existence. Any new rule must be frozen and evaluated on additional development cases before a truly independent test. Do not tune on historical test labels or replace frozen primary scores.

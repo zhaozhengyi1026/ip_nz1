@@ -1,0 +1,259 @@
+{
+  "structural_validation": {
+    "completed_attempts": 32,
+    "successful_attempts": 32,
+    "generation_count": 128,
+    "generation_seconds": 2689.994627494132,
+    "generated_tokens": 58051,
+    "semantic_correctness_certified": false
+  },
+  "variants": [
+    "unchanged_source_order",
+    "semantic_policy_v1"
+  ],
+  "summaries": [
+    {
+      "variant": "unchanged_source_order",
+      "subset": "previously_inspected",
+      "attempts": 8,
+      "successes": 8,
+      "failures": 0,
+      "claims_on_successes": 42,
+      "valid_claims_on_successes": 39,
+      "invalid_claims_on_successes": 3,
+      "invalid_reason_prefixes": {
+        "other_unclassified": 3
+      },
+      "successful_groups_with_zero_valid_claims": [],
+      "question_count_on_successes": 39,
+      "generation_count_including_failures": 32,
+      "input_tokens_including_failures": 27488,
+      "output_tokens_including_failures": 10470,
+      "generation_seconds_including_failures": 484.27736873878166,
+      "attempt_seconds_including_failures": 484.4283884118777
+    },
+    {
+      "variant": "unchanged_source_order",
+      "subset": "additional_development",
+      "attempts": 8,
+      "successes": 8,
+      "failures": 0,
+      "claims_on_successes": 71,
+      "valid_claims_on_successes": 66,
+      "invalid_claims_on_successes": 5,
+      "invalid_reason_prefixes": {
+        "other_unclassified": 5
+      },
+      "successful_groups_with_zero_valid_claims": [],
+      "question_count_on_successes": 66,
+      "generation_count_including_failures": 32,
+      "input_tokens_including_failures": 32077,
+      "output_tokens_including_failures": 17910,
+      "generation_seconds_including_failures": 827.8746608791407,
+      "attempt_seconds_including_failures": 827.9879182812292
+    },
+    {
+      "variant": "semantic_policy_v1",
+      "subset": "previously_inspected",
+      "attempts": 8,
+      "successes": 8,
+      "failures": 0,
+      "claims_on_successes": 43,
+      "valid_claims_on_successes": 36,
+      "invalid_claims_on_successes": 7,
+      "invalid_reason_prefixes": {
+        "AMBIGUOUS_SOURCE": 1,
+        "NONVISUAL_PROVENANCE": 4,
+        "SUBJECTIVE_STATUS": 2
+      },
+      "successful_groups_with_zero_valid_claims": [],
+      "question_count_on_successes": 36,
+      "generation_count_including_failures": 32,
+      "input_tokens_including_failures": 36971,
+      "output_tokens_including_failures": 11070,
+      "generation_seconds_including_failures": 516.0936243925244,
+      "attempt_seconds_including_failures": 516.2412864824291
+    },
+    {
+      "variant": "semantic_policy_v1",
+      "subset": "additional_development",
+      "attempts": 8,
+      "successes": 8,
+      "failures": 0,
+      "claims_on_successes": 69,
+      "valid_claims_on_successes": 60,
+      "invalid_claims_on_successes": 9,
+      "invalid_reason_prefixes": {
+        "SUBJECTIVE_STATUS": 1,
+        "NONVISUAL_PROVENANCE": 2,
+        "AMBIGUOUS_SOURCE": 6
+      },
+      "successful_groups_with_zero_valid_claims": [],
+      "question_count_on_successes": 60,
+      "generation_count_including_failures": 32,
+      "input_tokens_including_failures": 41638,
+      "output_tokens_including_failures": 18601,
+      "generation_seconds_including_failures": 861.7489734836854,
+      "attempt_seconds_including_failures": 861.8805671676528
+    }
+  ],
+  "paired_exact_text_differences": [
+    {
+      "prompt_group": "00011",
+      "subset": "previously_inspected",
+      "left_success": true,
+      "right_success": true,
+      "exact_proposition_overlap": 6,
+      "left_only_exact_propositions": 5,
+      "right_only_exact_propositions": 6
+    },
+    {
+      "prompt_group": "00012",
+      "subset": "previously_inspected",
+      "left_success": true,
+      "right_success": true,
+      "exact_proposition_overlap": 2,
+      "left_only_exact_propositions": 2,
+      "right_only_exact_propositions": 2
+    },
+    {
+      "prompt_group": "00019",
+      "subset": "previously_inspected",
+      "left_success": true,
+      "right_success": true,
+      "exact_proposition_overlap": 2,
+      "left_only_exact_propositions": 2,
+      "right_only_exact_propositions": 2
+    },
+    {
+      "prompt_group": "00027",
+      "subset": "previously_inspected",
+      "left_success": true,
+      "right_success": true,
+      "exact_proposition_overlap": 1,
+      "left_only_exact_propositions": 1,
+      "right_only_exact_propositions": 2
+    },
+    {
+      "prompt_group": "00054",
+      "subset": "previously_inspected",
+      "left_success": true,
+      "right_success": true,
+      "exact_proposition_overlap": 2,
+      "left_only_exact_propositions": 3,
+      "right_only_exact_propositions": 2
+    },
+    {
+      "prompt_group": "00064",
+      "subset": "previously_inspected",
+      "left_success": true,
+      "right_success": true,
+      "exact_proposition_overlap": 3,
+      "left_only_exact_propositions": 1,
+      "right_only_exact_propositions": 1
+    },
+    {
+      "prompt_group": "00072",
+      "subset": "previously_inspected",
+      "left_success": true,
+      "right_success": true,
+      "exact_proposition_overlap": 2,
+      "left_only_exact_propositions": 2,
+      "right_only_exact_propositions": 2
+    },
+    {
+      "prompt_group": "00086",
+      "subset": "previously_inspected",
+      "left_success": true,
+      "right_success": true,
+      "exact_proposition_overlap": 5,
+      "left_only_exact_propositions": 3,
+      "right_only_exact_propositions": 3
+    },
+    {
+      "prompt_group": "00097",
+      "subset": "additional_development",
+      "left_success": true,
+      "right_success": true,
+      "exact_proposition_overlap": 7,
+      "left_only_exact_propositions": 2,
+      "right_only_exact_propositions": 2
+    },
+    {
+      "prompt_group": "00104",
+      "subset": "additional_development",
+      "left_success": true,
+      "right_success": true,
+      "exact_proposition_overlap": 13,
+      "left_only_exact_propositions": 4,
+      "right_only_exact_propositions": 3
+    },
+    {
+      "prompt_group": "00106",
+      "subset": "additional_development",
+      "left_success": true,
+      "right_success": true,
+      "exact_proposition_overlap": 9,
+      "left_only_exact_propositions": 2,
+      "right_only_exact_propositions": 2
+    },
+    {
+      "prompt_group": "00129",
+      "subset": "additional_development",
+      "left_success": true,
+      "right_success": true,
+      "exact_proposition_overlap": 6,
+      "left_only_exact_propositions": 2,
+      "right_only_exact_propositions": 1
+    },
+    {
+      "prompt_group": "00137",
+      "subset": "additional_development",
+      "left_success": true,
+      "right_success": true,
+      "exact_proposition_overlap": 2,
+      "left_only_exact_propositions": 3,
+      "right_only_exact_propositions": 3
+    },
+    {
+      "prompt_group": "00149",
+      "subset": "additional_development",
+      "left_success": true,
+      "right_success": true,
+      "exact_proposition_overlap": 1,
+      "left_only_exact_propositions": 2,
+      "right_only_exact_propositions": 2
+    },
+    {
+      "prompt_group": "00166",
+      "subset": "additional_development",
+      "left_success": true,
+      "right_success": true,
+      "exact_proposition_overlap": 10,
+      "left_only_exact_propositions": 2,
+      "right_only_exact_propositions": 1
+    },
+    {
+      "prompt_group": "00215",
+      "subset": "additional_development",
+      "left_success": true,
+      "right_success": true,
+      "exact_proposition_overlap": 3,
+      "left_only_exact_propositions": 3,
+      "right_only_exact_propositions": 4
+    }
+  ],
+  "semantic_review_complete": false,
+  "lower_invalid_count_means_better": false,
+  "greater_invalid_count_means_better": false,
+  "lexical_difference_is_semantic_error": false,
+  "human_labels_read": false,
+  "failure_counts_excluded_from_denominator": false,
+  "source_sha256": "7c03e97657e269cf0e738e0e0de22affd67b1d3aac49c35fd3b4ce7453d4284c",
+  "input_sha256": {
+    "receipt.json": "8ce1cd195cf649f4564e13625dc8b9c737728167bbcdbe7c47d11adda900eb03",
+    "results.jsonl": "19cfd74978acd11f8efc3586710b965460930c329be34349ec7309ac69795478",
+    "generations.jsonl": "bc9ac7052ad61d8fccb4c9d62f8710421c125da7bf12ef55b05c64b695d69f8a"
+  },
+  "freeze_sha256": "235e7d3406b13f285b02769044df5899e3067412b46a29bcc94cb42302356c6e"
+}

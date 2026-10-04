@@ -1,0 +1,69 @@
+{
+  "summaries": [
+    {
+      "phase": "qwen3vl_atomic",
+      "cohort_images": 4,
+      "unavailable_images": 0,
+      "actual_visual_attempts": 17,
+      "successes": 17,
+      "failures": 0,
+      "load_seconds": 15.57246581488289,
+      "attempt_seconds_including_failures": 2.587594130076468,
+      "successful_preprocessing_seconds": 0.600735463667661,
+      "successful_inference_seconds": 1.98492524609901,
+      "successful_input_tokens": 15628,
+      "successful_output_tokens": 35,
+      "peak_memory_bytes": 18078457344,
+      "low_binary_mass_below_09": 0,
+      "non_binary_answers": 0
+    },
+    {
+      "phase": "qwen38_holistic",
+      "cohort_images": 4,
+      "unavailable_images": 0,
+      "actual_visual_attempts": 4,
+      "successes": 4,
+      "failures": 0,
+      "load_seconds": 32.09783787000924,
+      "attempt_seconds_including_failures": 1.327666245866567,
+      "successful_preprocessing_seconds": 0.17332303058356047,
+      "successful_inference_seconds": 1.1538300840184093,
+      "successful_input_tokens": 3533,
+      "successful_output_tokens": 8,
+      "peak_memory_bytes": 55677344768,
+      "low_binary_mass_below_09": 0,
+      "non_binary_answers": 0
+    },
+    {
+      "phase": "gemma4_holistic",
+      "cohort_images": 4,
+      "unavailable_images": 0,
+      "actual_visual_attempts": 4,
+      "successes": 4,
+      "failures": 0,
+      "load_seconds": 32.69852216797881,
+      "attempt_seconds_including_failures": 2.608619926730171,
+      "successful_preprocessing_seconds": 0.19453241606242955,
+      "successful_inference_seconds": 2.4136182407382876,
+      "successful_input_tokens": 1231,
+      "successful_output_tokens": 8,
+      "peak_memory_bytes": 51858566656,
+      "low_binary_mass_below_09": 0,
+      "non_binary_answers": 0
+    }
+  ],
+  "complete_timing_grid": true,
+  "human_labels_read": false,
+  "question_generation_cost_measured": false,
+  "semantic_quality_certified": false,
+  "matched_cost_error_recall_comparison_completed": false,
+  "failure_tokens_reconstructed": false,
+  "input_sha256": {
+    "gemma4_holistic.jsonl": "f15aa1bddb6c87f525e8dfbcccd1d07df8e3834a4f5e45b054b5b9e9a8ff0f3b",
+    "loads.jsonl": "7025d8ec90890a1fd03a69689df39732f93897d8695640faff3d1f9cc62e3ab9",
+    "qwen38_holistic.jsonl": "f234f0b753e9e54f4c6fd8b7ee66bb727a788bb13ad0a77f12fdebb4fdc5286e",
+    "qwen3vl_atomic.jsonl": "284f4e880cdbc90faa970bba500301bffad2c1bec9bffe7ba5c5690c8f2b60fb",
+    "receipt.json": "b819df7af7a377b1f4a0350ff7601f245e0a7ad268eda97274c6ee62af52c30c"
+  },
+  "source_sha256": "ec4a4eee89cd48f264e990358f1547271313e37fe3b591da5dcd2cc90e88c81f"
+}
