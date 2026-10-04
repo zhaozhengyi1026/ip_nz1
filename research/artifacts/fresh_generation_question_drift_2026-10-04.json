@@ -1,0 +1,61 @@
+{
+  "counts": {
+    "exact_questions": 58,
+    "cached_questions": 244,
+    "fresh_success_questions": 244,
+    "fresh_failed": 6
+  },
+  "all_attempts": {
+    "groups": 64,
+    "total_seconds": 760.7619806390721,
+    "quantiles_seconds": {
+      "min": 0.36720500816591084,
+      "p25": 8.62071934301639,
+      "median": 11.162505098734982,
+      "p75": 13.515350110363215,
+      "p90": 17.460932168457656,
+      "max": 31.30993992718868
+    }
+  },
+  "successful_attempts": {
+    "groups": 58,
+    "total_seconds": 711.5686375217047,
+    "quantiles_seconds": {
+      "min": 2.728210728149861,
+      "p25": 8.633397201367188,
+      "median": 11.617585022002459,
+      "p75": 13.940496928815264,
+      "p90": 17.63142478449736,
+      "max": 31.30993992718868
+    }
+  },
+  "failed_attempts": {
+    "groups": 6,
+    "total_seconds": 49.193343117367476,
+    "quantiles_seconds": {
+      "min": 0.36720500816591084,
+      "p25": 7.408434683107771,
+      "median": 10.499445932568051,
+      "p75": 10.66100109537365,
+      "p90": 10.722897485480644,
+      "max": 10.73429582780227
+    }
+  },
+  "failure_reasons": {
+    "StageValidationError('claim_repair validation failed: claim count outside [1, 20]: 0')": 1,
+    "StageValidationError('claim_repair validation failed: claim 2 source_text is not an exact prompt substring: \\'with text \\\\\\' \" \\\\\\' on it\\'')": 1,
+    "StageValidationError(\"claim_repair validation failed: claim 2 source_text is not an exact prompt substring: 'the signed CD is between a soldier'\")": 1,
+    "StageValidationError(\"claim_repair validation failed: explicit plurality 'Some' requires a separate count claim\")": 1,
+    "StageValidationError(\"claim_repair validation failed: claim 3 source_text is not an exact prompt substring: 'the artist is right of an Earthworm'\")": 1,
+    "StageValidationError(\"claim_repair validation failed: claim 3 source_text is not an exact prompt substring: 'the mobile phone is next to a nurse'\")": 1
+  },
+  "status": "development_question_drift_diagnostic",
+  "human_labels_read": false,
+  "semantic_equivalence_certified": false,
+  "old_scores_reusable_for_changed_questions": false,
+  "input_sha256": {
+    "resource_control_development_cohort_2026-10-04.json": "9cdab71778e39f4b916b74f239528ba3dd0d6d258c979dce3cce7f874b728263",
+    "groups.jsonl": "249d42d189c9b22f500f2a328ff55727ede2d508fe2f8f65f970f44b7f9f654d"
+  },
+  "source_sha256": "2f3cf0a2ace2f2ce1ab5c3c086209e6b2421458d30b39895bafc056dbf4acfca"
+}
