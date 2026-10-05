@@ -2,7 +2,7 @@
 
 Zhengyi Zhao
 
-Draft v10 — 2026-10-05
+Draft v11 — 2026-10-05
 
 > This draft is grounded in the frozen formal-test artifacts. The 64-case
 > failure review is included only as a post-reveal exploratory analysis.
@@ -1043,6 +1043,15 @@ operation per image. The 64-case failure review is exploratory and was performed
 by one reviewer; it cannot establish a new multi-rater taxonomy or replacement
 gold standard.
 
+The external GenAI experiment is a development pilot rather than independent
+reserve confirmation. Its reference-relative under-scoring cannot distinguish
+calibration transport, score constructs, content differences and extraction
+failures. The fresh-image panel likewise uses one reviewer and authored prompts;
+its fixed requirements and condition-level discrepancies are not an independent
+human overall-score test of the original acquisition task. Uncertain responses
+remain uncertain, and normalized binary-token scores do not certify confidence
+in correctness.
+
 Finally, the public code and metadata licenses do not necessarily grant
 redistribution rights for every generated image. Reproduction therefore
 requires obtaining EvalMuse from its source and validating file hashes rather
@@ -1082,6 +1091,17 @@ and independently rebuilt the entire lexical grouping and2600-image sample.
 Additional upstream CSV and candidate-inventory byte preservation was required:
 the earlier selection-input gates did not cover those upstream sampling inputs.
 These repairs restore frozen bytes rather than change membership or outcomes.
+
+For the external development pilot, the saved production outputs and private
+development references were replayed through the CPU signal, measurement and
+evaluation chain, reproducing five outputs byte-for-byte; commands and input
+boundaries are in `genai_cpu_reproduction_2026-10-05.md`. The fresh human panel
+was separately replayed from its original CSV, private identity mapping and
+fixed judge outputs through summarization, paired bootstrap, allowlisted public
+aggregation and uncertain-response sensitivity. All four outputs matched their
+saved SHA-256 hashes; see `fresh_human_cpu_reproduction_2026-10-05.md`. These are
+local saved-input reproductions, not independent GPU inference or self-contained
+public-dataset releases. A public checkout alone lacks their private inputs.
 
 ## 9. Conclusion
 
