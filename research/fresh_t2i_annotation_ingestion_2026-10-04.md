@@ -39,3 +39,14 @@ mapping rejection, and image rather than requirement-count weighting. No real
 human summary has been run because no fresh-panel export has been supplied.
 Machine/human joining and paired statistical inference remain separate work;
 this descriptive implementation is not an independent human result.
+
+16:47 update: optional repeated `--judge-run` now joins pinned Qwen3.8/Gemma4
+score directories after human input validation. It verifies receipt model/revision,
+rubric and complete score grid, then reports per-image and per-prompt/channel
+mismatch only on certain human Yes/No answers with defined machine probability.
+The frozen >=0.5 threshold includes ties as Yes. Low mass and malformed generated
+text remain reported, not excluded after observing answers. Uncertain, blank,
+undefined probabilities and comparable denominators are separate. These are
+descriptive differences from a reviewer, not certified machine errors or calibrated
+probabilities. Statistical paired inference and inter-reviewer analysis are still
+not implemented or claimed. Five synthetic tests passed; no real join was run.

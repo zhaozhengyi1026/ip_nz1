@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from summarize_fresh_human_panel import summarize
+from summarize_fresh_human_panel import summarize,compare_judge
 from check_fresh_t2i_annotations import DATASET,RUBRIC_SHA
 
 
@@ -50,6 +50,23 @@ class SummaryTest(unittest.TestCase):
         for row in self.rows:
             if self.images[int(row['image_id'][1:])-1]['prompt_id']=='p01':row['answer']='no'
         self.assertAlmostEqual(self.run_summary()['models']['flux2']['image_equal_weight_lower'],11/12)
+
+    def test_judge_uncertainty_and_low_mass_retained(self):
+        scores=[]
+        by_id={m['image_id']:m for m in self.mapping}
+        images={r['image_id']:r for r in self.images}
+        for row in self.rows:
+            identity=by_id[row['image_id']]
+            scores.append(dict(channel=identity['channel'],prompt_id=images[row['image_id']]['prompt_id'],
+                seed=identity['seed'],criterion_id=row['criterion_id'],yes_probability=.05,no_probability=.05,
+                yes_no_mass=.1,normalized_yes=.5,inference_seconds=1,input_tokens=1,output_tokens=1,answer='maybe'))
+        self.rows[0]['answer']='uncertain';self.rows[1]['answer']=''
+        r=compare_judge(self.rows,self.images,self.mapping,self.rubric,scores)['images']['r001']
+        self.assertEqual(r['human_uncertain'],1)
+        self.assertEqual(r['human_unanswered'],1)
+        self.assertEqual(r['low_binary_mass'],4)
+        self.assertEqual(r['certain_compared'],2)
+        self.assertEqual(r['mismatches'],0)
 
 
 if __name__=='__main__':unittest.main()
