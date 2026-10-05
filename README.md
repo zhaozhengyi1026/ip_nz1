@@ -37,6 +37,9 @@ is now complete and included in draft v9, including uncertain-response sensitivi
 evidence, not a population model ranking. Raw answers and identity mappings
 remain private. See the [updated delivery-scope audit](research/delivery_scope_audit_2026-10-05.md)
 for completed work and original requirements that remain unproved.
+The [fresh human CPU replay](research/fresh_human_cpu_reproduction_2026-10-05.md)
+reproduced four saved outputs byte-for-byte; the full chain requires private
+review inputs and saved judge outputs, not just a public checkout.
 
 ## Repository layout
 

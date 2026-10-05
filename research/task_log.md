@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-05 19:07 — 原始人工输入完整CPU链重放
+
+- 上轮外部偏差六处关联为进展。本轮从真实原CSV/images.csv/私有map/固定rubric与两judge receipt/scores，实际依次运行summary、paired、publisher、sensitivity到新Temp/runs/20261005/fresh-cpu-replay-1907，不是读取已有结果冒称重算。
+- 四文件逐字节一致：summary 13eace5b…、paired 65892ea1…、public fc4a0596…、sensitivity 2706ad9b…。12prompt/2000seed6910区间与32不确定情景均重现，未改人工答案、Q或冻结aggregate；四步exit0。
+- 新fresh_human_cpu_reproduction_2026-10-05.md记录完整SHA、执行链命令、项目内TEMP及每步fail-fast、私有输入前提；公开clone不足以全链运行，且重放不认证图片/标签客观正确、不包含GPU推理。无网络/保留评分或新GPU操作。下一步按当前证据收口复现交付并保持原限制。
+
 ## 2026-10-05 19:05 — 外部偏差段落的实际数值关联
 
 - 上轮范围与fresh八项关联是进展。本轮扩展现有GenAI正文检查器，原11项接口/测试保留，新增独立check_transport六处：低估100/高估5、Q/参考均值/bias、64prompt CI/MAE、D/L/E相关、available L相关以及六生成器偏差均负；校验未重拟合/未读保留/不声称因果。
