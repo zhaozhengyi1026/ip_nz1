@@ -1,6 +1,6 @@
 # 项目任务记录
 
-## 2026-10-05 19:02 — fresh分类报告真实勘误
+## 2026-10-05 18:59 — fresh分类报告真实勘误
 
 - 上轮权威入口修正为进展。本轮读配对计算源码、公开aggregate v2、原summary结构、论文5.18，发现17:45报告类别表与公开聚合不一致：文字表写属性绑定0/空间3，实际为属性2/空间1。
 - 独立只读CSV/PRIVATE_identity_map/scores/rubric重新关联(channel,seed,criterion_id)，按固定normalized_yes>=.5和明确人工yes/no计算。两judge分类分别为count0、binding2、spatial1、text1/0、exclusion0/3、style1；与冻结公开聚合一致。修正研究报告表格并明确prompt分类与条件语义分类不能混同，保留本日志历史错误来源，不改人工数据或冻结aggregate。
