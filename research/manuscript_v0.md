@@ -2,7 +2,7 @@
 
 Zhengyi Zhao
 
-Draft v11 — 2026-10-05
+Draft v12 — 2026-10-05
 
 > This draft is grounded in the frozen formal-test artifacts. The 64-case
 > failure review is included only as a post-reveal exploratory analysis.
@@ -879,6 +879,23 @@ failures, and correlation over the entire pool is not a test of top-budget
 effectiveness. We retain the original Q and selections rather than refit the
 target to improve these outcomes. Aggregate diagnostics are in
 `genai_score_transport_diagnostic_2026-10-05.json`.
+
+A further post-result reference-spread diagnostic required Q to differ from
+all three individual ratings by more than .25 in the same direction. Of the
+105 mean-reference errors, 53 met this stricter requirement: 51 under-scores
+and two over-scores. Among 131 images with identical ratings, 44 were large
+errors, all satisfying the strict requirement. Thus reference disagreement
+does not explain all observed under-scoring; conversely, the other 52 mean-reference
+errors cannot be described as unanimously supported large deviations. Rater
+agreement itself does not certify objective truth or identify a causal mechanism.
+Without reselecting within this subset, the original 38-slot full-pool lists
+captured five strict events for D, zero for L, five for E, one for raw combined
+atomic and three for raw combined extra. This does not restore the atomic
+signal's point-estimate advantage in this pilot, but no new paired interval or
+corresponding continuous-mass comparison was computed. It is not a replacement
+for the two primary endpoints or independent reserve confirmation. Input hashes,
+all three fixed budgets and reference-spread strata are retained in
+`genai_reference_spread_diagnostic_v2_2026-10-05.json`.
 
 ### 5.16 Whole-pool uniform-random supplement
 

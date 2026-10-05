@@ -33,7 +33,7 @@ The earlier cached contrast does not establish an increment over the strongest
 atomic component on both primary metrics.
 
 The [fresh 48-image human review](research/fresh_human_panel_results_2026-10-05.md)
-is now complete and included in draft v11, including uncertain-response sensitivity and shared-mismatch direction. It is single-reviewer exploratory
+is now complete and included in draft v12, including uncertain-response sensitivity and shared-mismatch direction. It is single-reviewer exploratory
 evidence, not a population model ranking. Raw answers and identity mappings
 remain private. See the [updated delivery-scope audit](research/delivery_scope_audit_2026-10-05.md)
 for completed work and original requirements that remain unproved.
