@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-05 15:57 — 固定校准信号与标签隔离选样接通
+
+- 上轮ad9a683完成当前稿真实PDF渲染核查，属于实质进展。本轮645547重新核RUNNING，从13:05/51组推进到14:51/57组；没有重启或改运行source。
+- 新增build_genai_pilot_signals.py，将本次已验证measurement run接旧raw行构建函数和旧400校准apply_models，同时使用固定expanded qwen38校准；检查完整run文件集合/hash及measurement来源，固定D/L/E和两种raw组合。未伪造旧writer强制repeat/batch receipt，未重拟合Q，保留无atomic分数图并回退D；公开语义coverage风险与计算成本未匹配边界。
+- 真实24图试接输出Temp/runs/20261005/genai-cost-smoke-signals-1557，18有分数/6不可用、coverage不完整0；5/10/20%固定名单已生成，仅为管线试接、不在4簇选权重/报收益。与此前24图校准CSV逐ID核Q，最大差值0.0，无人工参考读取。两项选样定向测试通过：字典序平分、不可用图仍可选。
+- 首次extra JSON按Windows GBK读取报错发生在输出目录建立前，显式UTF-8修正后唯一输出成功，没有覆盖结果。初始试接版本是本地开发证据；下一步在384图实际转换前进一步绑定当前manifest/runtime freeze的精确hash，随后回收全pilot与按既定64簇边界分析。
+
 ## 2026-10-05 15:54 — 等待pilot期间完成当前论文阅读渲染核查
 
 - 上轮4eb65b3发布真实小试成本并提交384图，属于实质进展。本轮重新核645547 RUNNING dgx-09，从7:01/24组推进到9:01；出现明确claim negation/plurality严格失败，保留未重试/换样本，无源或参数修改。
