@@ -2,7 +2,7 @@
 
 Zhengyi Zhao
 
-Draft v6 — 2026-10-05
+Draft v7 — 2026-10-05
 
 > This draft is grounded in the frozen formal-test artifacts. The 64-case
 > failure review is included only as a post-reveal exploratory analysis.
@@ -886,6 +886,30 @@ expectation exactly. All budgets and pools are retained in the two public
 `uniform_random_*_aggregate_2026-10-03.json` files. This supplement does not
 establish combined superiority over discrepancy alone.
 
+### 5.17 Development-only semantic extraction policy
+
+A separate development experiment compared the unchanged source-order template
+with a semantic-policy revision on 16 development prompts. The first eight
+informed policy construction; the additional eight were development checks,
+not untouched confirmation. No image or human-score inspection was used in
+this experiment. All 32 attempts passed structural validation, but direct
+assistant review of prompts, claims and questions found surviving semantic
+failures and new regressions. The revision removed some nonvisual provenance
+claims yet treated file resolution as pixel-verifiable, omitted a photographic
+style requirement, and turned airplane resemblance into a separate animal
+requirement. Other failures involved ambiguous digits, conjunctions and
+production-method claims unsupported by pixels.
+
+The revision produced 96 questions versus 105 for the control; fewer questions
+do not demonstrate better decomposition because useful intent may be omitted.
+The two variants consumed 128 generation calls, 2,689.995 generation seconds
+and 58,051 output tokens, including repair stages. These are recorded generation
+measurements, not billed GPU hours. We rejected the revision for full-scale
+replacement and preserved the original scores. This is a negative iterative
+development result, not independent human semantic certification or an
+estimated population extraction-error rate. Detailed cases and source boundaries
+are in `extraction_semantic_policy_review_2026-10-04.md`.
+
 ## 6. Discussion
 
 The strongest result is diagnostic. Two cross-family holistic judges agree on
@@ -946,8 +970,9 @@ compute-fair and implementation-robustness claims. Post-reveal controls do not
 repair that temporal limitation; their backend differences also depend on
 calibration and fallback treatment. The post-reveal claim-to-question supplement
 tests wording changes with extraction fixed, not full semantic decomposition
-robustness. Agent-only spot checks identify possible resolution literalization
-and appearance-to-description shifts; structural validity is not semantic proof.
+robustness. The separate development policy experiment in Section5.17 adds
+documented semantic regressions, but not independent human certification or
+full-distribution extraction robustness. Structural validity is not semantic proof.
 
 The human scores are existing multi-rater dataset labels, so “10% budget” means
 offline access to 10% of image-level aggregate labels, not one new annotation
