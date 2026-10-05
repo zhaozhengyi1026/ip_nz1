@@ -1,0 +1,24 @@
+{
+  "unknown_answers": 5,
+  "scenarios": 32,
+  "qwen_range": [
+    0.015162037037037036,
+    0.0320271164021164
+  ],
+  "gemma_range": [
+    0.0199239417989418,
+    0.03678902116402116
+  ],
+  "difference_range": [
+    -0.004761904761904766,
+    -0.004761904761904759
+  ],
+  "unknown_predictions_same": 5,
+  "unknown_predictions_both_yes": 5,
+  "status": "hypothetical_completions_not_new_labels",
+  "denominator": "all_fixed_conditions_per_image_then_image_equal_weight",
+  "bounds_are_confidence_intervals": false,
+  "population_ranking_claimed": false,
+  "input_summary_sha256": "13eace5b2e7b08fd51c03ebf9668de953c4ef2b81486ad60dd0b1e3d6f05a6db",
+  "source_sha256": "1ac6f35b6cc418498f00db0113cfe68d34064884599292aa6440eae3927665d7"
+}

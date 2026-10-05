@@ -12,6 +12,14 @@
 
 ### 17:49保留不确定性的假设敏感性
 
+可复现实现：`scripts/analyze_fresh_uncertain_sensitivity.py`；公开结果见[敏感性聚合](artifacts/fresh_uncertain_sensitivity_2026-10-05.json)。脚本校验原CSV/映射及两机器receipt/scores与已验证summary的SHA，直接读取固定预测，按全部固定条件作分母枚举32情景；只输出范围、计数和来源SHA，不输出假设标签或逐图答案。真实重算与原临时计算一致；三个合成测试覆盖相同预测差值恒定、相反预测差值可变、图等权而非条件等权。完整重放仍需私有输入。
+
+```powershell
+& Temp/analysis-cpu-venv-20261003/Scripts/python.exe scripts/analyze_fresh_uncertain_sensitivity.py --summary Temp/runs/20261005/fresh-human-review-1737/summary.json --annotations data/human_reviews/incoming/fresh48-20261005-1737/fresh_t2i_annotations.csv --mapping Temp/fresh-t2i-blind-assets-20261004/PRIVATE_identity_map.csv --qwen-run Temp/fresh-t2i-vlm-qwen38-642365 --gemma-run Temp/fresh-t2i-vlm-gemma4-642366 --output Temp/runs/20261005/<unique-run>/sensitivity.json
+```
+
+运行前创建唯一输出目录并设置项目内TEMP/TMP；脚本拒绝覆盖既有文件。示例需替换`<unique-run>`。
+
 五条uncertain两机器均预测Yes，直接重读冻结scores/原映射逐项核对。只在内存枚举2^5=32种可能的符合/不符合完成方式，未修改原答案或保存为新标签。以各图全部固定K条件为分母、图等权计算潜在判断差异：Qwen范围1.52%—3.20%，Gemma1.99%—3.68%。这是未知回答的假设范围，不是统计CI或客观错误率。
 
 因为这五条的两judge预测相同，每次假设给两者增加相同差异；全部32种情景Qwen−Gemma差值均−.4762pp（浮点容差内）。因此现有方向不由排除这五条制造；不能因此建立排名，12prompt重采样区间仍[-2.68,+1.25]pp，单人判断/非随机面板/只有2prompt非零的局限保留。假设二元完成也不意味着现实中的歧义必然可被消除。
