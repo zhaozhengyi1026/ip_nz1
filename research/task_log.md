@@ -1,5 +1,14 @@
 # 项目任务记录
 
+## 2026-10-05 15:18 — 旧图重复实际核查与同输入成本范围固定
+
+- 上轮0f3ad1f已启动真实下载并推送，属于实质进展。本轮重新核PID29864活跃、stdout增长、stderr空，15:17:57达到980/1932；没有重复启动下载。核查进程20660完成后已消失，不以PID文件冒称仍运行。
+- 新增audit_genai_image_overlap.py，逐图读取旧400开发+2600测试实际文件与24canary图片，计算文件SHA及解码RGB SHA。后台15:15:05启动，约15:17完成；实际3000旧图/24新图，两种匹配均0，无标签读取。原始receipt及旧图hash index位于Temp/runs/20261005/genai-image-overlap-1518/audit，公开零匹配receipt发布到research/artifacts/genai_canary_old_image_overlap_2026-10-05.json。仅此24图，不能外推1932/近重复/训练数据曝光独立。
+- 核原生成与评分计时实现：成功推理已有时间，但失败视觉/JSON路径缺逐调用完整尝试时间；原holistic加载器不支持Qwen3.8，不能直接传模型名假装兼容，更不能改历史固定cohort SHA绕门禁。
+- 制定genai_cost_pilot_protocol_2026-10-05.md；新增prepare_genai_cost_pilot.py，按冻结开发SHA顺序前64组件的最小prompt ID×六模型固定384图，与评分/可用率无关。输出Temp/runs/20261005/genai-cost-scope-1520；manifest SHA3c3a7c5a…，状态明确scope_fixed_not_runtime_ready，没有实际图像hash/命令运行freeze。两项定向测试通过：完整排序、缺失及保留行拒绝。
+- 成本比较明确共同基础整体评分、同一批新问题的生成失败/视觉调用、额外judge，以及实际加载/诊断/Slurm边界；不混用旧视觉结果，不承诺共享模型只加载一次，不启动全1932图GPU。既有4GPU小时开发上限不变，保留1278prompt评分隔离，无人工请求/SSH/GPU提交。
+- 下一步实现仅为补齐失败计时所必需的端到端runner并冻结，核pilot图像覆盖，再联系SuperPOD实际资源；全部下载结束后用旧hash index扩展图像重复检查。
+
 ## 2026-10-05 15:08 — 固定开发图像后台获取启动
 
 - 继续核对目录规则、开发input plan与原canary下载代码；D盘可用约250GB。上轮中断没有提交任务；本轮不需要VPN/GPU，未登录集群。
