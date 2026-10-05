@@ -53,6 +53,8 @@ P2最新进展：[1600组候选prompt获取与筛查](genai_prompt_screen_2026-1
 
 ## 证据入口
 
+2026-10-05 15:54：[当前Draft v4 PDF核查](manuscript_rendering_2026-10-05.md)完成：22页/5图，文本越界/缺标题/页尾独立标题候选均0；已看全页总览及17—19细图，非全部数字或投稿认证。384图pilot645547仍在生成，失败保留；后续GenAI结果并入论文后须重新渲染。
+
 2026-10-05 15:47：[端到端24图小试](genai_cost_smoke_results_2026-10-05.md)完成并核计时账目。fresh atomic实际进程增量139.159秒对extra65.162秒，本4簇不能支持从零成本优势。固定64簇384图pilot645547已核RUNNING，正在生成问题（15/64）；[开发分析边界](genai_cost_pilot_analysis_boundary_2026-10-05.md)已写，原Q不变、两指标与强组件并列，未启动保留确认。
 
 2026-10-05 15:35：开发1932图全部获取，独立逐文件hash复核0不一致；[全开发图对旧3000图](artifacts/genai_development_old_image_overlap_2026-10-05.json)文件/像素精确重复均0。384图成本runtime freeze与输入hash已完成、图像已同步且远端384hash一致；新端到端24图小试645539正在RUNNING，已完成3成功1失败问题生成及Qwen整体24图，尚非完整结果。下一步验证小试后才启动384图pilot；保留确认未启动。

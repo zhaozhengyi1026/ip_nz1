@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-05 15:54 — 等待pilot期间完成当前论文阅读渲染核查
+
+- 上轮4eb65b3发布真实小试成本并提交384图，属于实质进展。本轮重新核645547 RUNNING dgx-09，从7:01/24组推进到9:01；出现明确claim negation/plurality严格失败，保留未重试/换样本，无源或参数修改。
+- 按全面审计P4处理当前Draft v4正文的最新PDF排版缺口，不用GPU等待时间再扩模型。沿用既有Pandoc/打印CSS，新增可复用render_manuscript_preview.mjs及check_manuscript_pdf_layout.py；源码没有改论文文字或冻结图。
+- 输出Temp/runs/20261005/manuscript-render-1550，Chrome实际加载1h1/31MathML/5图，生成22页A4阅读PDF，SHAecbfd7f9…f8b82。源MD SHA3b71086f…90dae3。全页文本bbox越界0/缺标题0/页尾孤立标题候选0，实际查看22页缩略总览及17/18/19全页细图，未观察明显裁切；不当作全文数字/投稿排版认证。
+- CPU分析venv缺fitz，使用已有D:/anaconda3/python.exe的PyMuPDF1.27.2.2，未安装新库。一次GBK数学Unicode打印报错后设UTF-8，诊断恢复；所有browser profile、截图、PDF、临时输出在项目D盘，没有覆盖10月3日历史PDF/profile。拥有的headless browser已关闭。
+- 新增manuscript_rendering_2026-10-05.md与更新当前入口：此P4子项仅覆盖v4当前正文，GenAI384图尚在运行且未并入正文；完成实验/修改论文后仍需新渲染。下一步继续pilot结果/开发分析与独立确认设计，不把阅读PDF完成当目标完成。
+
 ## 2026-10-05 15:47 — 同输入小试实测成本发布与384图pilot启动
 
 - 上轮c89189e完成1932图获取/完整图像重复核查/冻结及真实小试启动，属于实质进展。本轮sacct核645539 COMPLETED0:0，主作业348秒、容器step352秒（覆盖关系不相加）。rsync完整回收生产结果和五阶段trace到Temp/runs/20261005/genai-cost-smoke-645539，exit0。
