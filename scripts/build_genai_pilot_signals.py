@@ -66,6 +66,7 @@ def main():
         e = abs(q - predict(extra_model, extra[row['sample_id']]['normalized_yes_probability']))
         l = row['discrepancy'] if available else d
         signals.append(dict(sample_id=row['sample_id'], prompt_group=row['prompt_group'], generator=row['generator'],
+                            judge_1_score=row['judge_1_score'], judge_2_score=row['judge_2_score'],
                             Q=q, D=d, L=l, E=e, combined_atomic=.25*d+.75*l, combined_extra=.25*d+.75*e,
                             atomic_available=available, atomic_coverage_pass=row['atomic_question_coverage_pass']))
     args.output.mkdir(parents=True, exist_ok=False)
