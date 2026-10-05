@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-05 17:46 — 当前v8完整本地交付验收
+
+- 上轮f23630e完成真实差异内容解释为进展。本轮当前源码/论文v8下实际运行unittest discover完整508项全部通过/25.313秒/exit0，session23360续查终态，不重启。测试打印的首个模拟checker passed=false属于fail-fast测试场景，不是实际交付失败；本地suite不是clean-clone或GPU重现证据。
+- 新唯一Temp/runs/20261005/delivery-v8-1747设置TEMP/TMP及D盘matplotlib缓存，无新C盘输出。git status仅用户PDF删除；git ls-files data/human_reviews空，私有CSV/身份映射未加入Git。未删除/恢复任何文件。
+- 更新delivery_scope_audit最新事实：新人工缺口已解除，论文v8/全部真实分析完成当前面板；README链接真实结果及未满足范围。原隔离反证、历史成本缺失、未执行保留确认、全文逐数/视觉认证仍不假装达成。可交付有界负面稿不等于原计划每项强保证完成。
+- 下一步只推进能提高科研解释或真实交付质量的工作，不因测试数/剩余额度重复模型循环；当前无人工输入或GPU等待，目标未据绿灯标complete。
+
 ## 2026-10-05 17:45 — 人工/机器差异条件解释
 
 - 上轮c2e3fab真实配对/论文v8为进展。本轮只读人工CSV、原匿名映射、固定rubric和两judge分数，检查9条至少一judge不同的明确条件及5uncertain；未改人工/查看图片再裁决，避免助手判断覆盖原盲审。
