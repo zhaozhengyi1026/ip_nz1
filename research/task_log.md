@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-05 15:08 — 固定开发图像后台获取启动
+
+- 继续核对目录规则、开发input plan与原canary下载代码；D盘可用约250GB。上轮中断没有提交任务；本轮不需要VPN/GPU，未登录集群。
+- 新增fetch_genai_development_images.py，固定1932开发图及manifest SHA；6生成器并行HTTP Range获取，复用24canary但逐图核SHA/ZIP CRC；新图CRC/解码/SHA校验，逐图progress，resume核代码/输入/已有文件。原冻结canary脚本未改，保留集图像/评分不读。
+- 两项定向单元测试通过：路径及身份拒绝、非法图片拒绝。这些不是完整网络/中断续传测试；部分写入.part会明确拒绝并要求检查，不掩盖为任意中断可续传。
+- 15:08:17以隐藏独立进程PID29864启动，外层日志Temp/runs/20261005/genai-dev-fetch-1510，图像子目录acquisition；15:08:29 stdout已6/1932、stderr空，尚未全部完成。TEMP/TMP均在该D盘目录。新增acquisition说明与接续命令。
+- 当前仅扩大开发输入获取，不启动1932图GPU，不改变既有4GPU小时开发上限或原科学结论。下一步核下载实际状态、固定成本对照和旧图重复；保留确认实验仍未启动。
+
 ## 2026-10-05 00:16 — 开发整体参考隔离解析与原目标衔接
 
 - 上轮df3837c有实质科学边界澄清且已推送。本轮核原实现apply_frozen_calibration：Q=(校准j1+j2)/2，而非原始probability均值；校准receipt实际SHA7b7184df…确认不变。先制定genai_development_reference_boundary（固定322prompt/六模型、(mean−1)/4、原Q不重拟合），后解析具体开发评分。

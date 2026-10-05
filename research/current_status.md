@@ -53,6 +53,8 @@ P2最新进展：[1600组候选prompt获取与筛查](genai_prompt_screen_2026-1
 
 ## 证据入口
 
+2026-10-05 15:08：[固定开发图像获取](genai_development_acquisition_2026-10-05.md)已本机独立后台启动，首次核实6/1932且无报错；不代表下载完成。仅获取开发输入，未扩大全量GPU实验；当前不需VPN。保留图像及评分仍隔离。
+
 - [全面审计](project_comprehensive_review_2026-10-04.md)
 - [论文](manuscript_v0.md)；[缓存研究](matched_resource_results_2026-10-04.md)
 - [54配置组件诊断](artifacts/matched_component_increment_posthoc_2026-10-04.json)
