@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-05 19:11 — 共同差异方向与联合判断诊断
+
+- 上轮完整517项回归是进展。本轮回到科学主线，独立只读原CSV/私有map/固定scores，按(channel,seed,criterion_id)及>=.5阈值构造明确331条件的完整八格联合表，五uncertain排除且未修改。
+- 实测两judge相同325/不同6；共同差异3全部为human No而两者Yes，无human Yes两者No。human Yes310分成共同Yes305/仅Qwen否2/仅Gemma否3；human No21分成共同No17/仅Gemma是1/共同Yes3。公开fresh_joint_judge_diagnostic_2026-10-05.json只含计数/概率范围/hash，不含逐图身份或答案。
+- 三共同差异normalized_yes范围Qwen .817575—.999447、Gemma .992423—近1；明确token归一化不是正确性置信，不能称已校准高置信错误。报告补充方向解释，不将条件级结果混作原图级>.25误差或总体频率。论文暂未纳入，本轮没有改阈值/原标签或GPU操作。下一步将此机制解释与原主线的共同错误定义分清。
+
 ## 2026-10-05 19:09 — 当前新增代码的完整本地回归
 
 - 上轮实际fresh四文件CPU重放为进展。本轮对当前9002792源码实际完整unittest discover，517项通过、31.032秒、exit0；Temp/TMP为新Temp/runs/20261005/release-tests-1909，禁pycache。新增敏感性/正文检查也包含在这次完整发现中，不靠把专项数量加到旧508得到总数。

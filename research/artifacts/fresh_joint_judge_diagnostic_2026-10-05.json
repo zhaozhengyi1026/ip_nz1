@@ -1,0 +1,34 @@
+{
+  "status": "post_result_single_reviewer_condition_level_diagnostic",
+  "certain_conditions": 331,
+  "uncertain_conditions_excluded": 5,
+  "normalized_yes_threshold": 0.5,
+  "joint_table": [
+    {"human": "yes", "qwen": "yes", "gemma": "yes", "count": 305},
+    {"human": "yes", "qwen": "yes", "gemma": "no", "count": 3},
+    {"human": "yes", "qwen": "no", "gemma": "yes", "count": 2},
+    {"human": "yes", "qwen": "no", "gemma": "no", "count": 0},
+    {"human": "no", "qwen": "yes", "gemma": "yes", "count": 3},
+    {"human": "no", "qwen": "yes", "gemma": "no", "count": 0},
+    {"human": "no", "qwen": "no", "gemma": "yes", "count": 1},
+    {"human": "no", "qwen": "no", "gemma": "no", "count": 17}
+  ],
+  "judge_agreement": 325,
+  "judge_disagreement": 6,
+  "shared_mismatch_human_no_both_yes": 3,
+  "shared_mismatch_human_yes_both_no": 0,
+  "shared_mismatch_normalized_yes_ranges": {
+    "qwen": [0.8175750735129728, 0.9994472211418625],
+    "gemma": [0.9924227592701839, 0.9999999994452258]
+  },
+  "probabilities_are_calibrated_error_confidence": false,
+  "population_prevalence_claimed": false,
+  "original_image_error_definition_used": false,
+  "causal_mechanism_identified": false,
+  "input_sha256": {
+    "annotations": "344edcdebdd1d7f8bf56c1906958d9ee5575d1401940d29d5e59ac92011eaa88",
+    "mapping": "510ba90253782a9e953446be0890d4700513bc4c988a9166f706c1d3cfa85b56",
+    "qwen_scores": "f7fe9ab3697065cb98ef51b302c76d3d5a8ee72c4bd598c710eedb7a48e89520",
+    "gemma_scores": "4d271eaa3b8f45223d841e7c9b763d5e95743c86958489cf2be27d3abfc76694"
+  }
+}
