@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
-from check_manuscript_genai_numbers import check
+from check_manuscript_genai_numbers import check, check_transport
 
 
 class GenaiProseTest(unittest.TestCase):
@@ -28,6 +28,14 @@ class GenaiProseTest(unittest.TestCase):
     def test_wrong_cost_ratio_is_rejected(self):
         altered = self.text.replace('a 6.733 ratio', 'a 0.733 ratio')
         with self.assertRaises(ValueError): check(altered, *self.inputs)
+
+    def test_transport_associations(self):
+        diagnostic = json.loads((ROOT/'research/artifacts/genai_score_transport_diagnostic_2026-10-05.json').read_text(encoding='utf-8'))
+        self.assertEqual(check_transport(self.text, diagnostic), 6)
+        with self.assertRaises(ValueError):
+            check_transport(self.text.replace('signed bias -.1195', 'signed bias .1195'), diagnostic)
+        with self.assertRaises(ValueError):
+            check_transport(self.text.replace('gave -.0740 for atomic', 'gave .0740 for atomic'), diagnostic)
 
 
 if __name__ == '__main__': unittest.main()

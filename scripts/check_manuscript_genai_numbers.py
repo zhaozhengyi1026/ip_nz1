@@ -43,13 +43,40 @@ def check(text, result, cost, diagnostic):
     return len(expected)
 
 
+def check_transport(text, diagnostic):
+    section = ' '.join(text.split('### 5.15 ', 1)[1].split('### 5.16 ', 1)[0].split())
+    point = diagnostic['scopes']['all']
+    rho = diagnostic['spearman_point_estimates']
+    fmt = lambda v: f'{v:.4f}'.replace('-0.', '-.').removeprefix('0')
+    total = point['large_under_scores'] + point['large_over_scores']
+    expected = [
+        f"{point['large_under_scores']} of the {total} large reference-relative errors were under-scores and five were over-scores.",
+        f"Mean Q was {fmt(point['Q_mean'])} versus {fmt(point['reference_mean'])} for the reference, giving signed bias {fmt(point['signed_bias'])}",
+        f"({diagnostic['clusters']}-prompt bootstrap interval [{fmt(point['bias_ci95'][0])}, {fmt(point['bias_ci95'][1])}]) and MAE {fmt(point['mae'])}.",
+        f"{fmt(rho['D'])} for disagreement, {fmt(rho['L'])} for the full fallback-treated atomic signal, and {fmt(rho['E'])} for the extra-judge signal;",
+        f"gave {fmt(rho['L_available_only'])} for atomic discrepancy.",
+        'All six generators had negative mean bias.',
+    ]
+    groups = [v for k, v in diagnostic['scopes'].items() if k != 'all']
+    if (point['large_over_scores'] != 5 or len(groups) != 6
+            or any(g['signed_bias'] >= 0 for g in groups)
+            or diagnostic['calibration_refitted'] or diagnostic['reserve_labels_read']
+            or diagnostic['causal_mechanism_identified']):
+        raise ValueError('transport diagnostic count or interpretation boundary changed')
+    if any(claim not in section for claim in expected):
+        raise ValueError('transport diagnostic prose association mismatch')
+    return len(expected)
+
+
 def main():
     load = lambda name: json.loads((ROOT/'research/artifacts'/name).read_text(encoding='utf-8'))
     count = check((ROOT/'research/manuscript_v0.md').read_text(encoding='utf-8'),
                   load('genai_development_pilot_results_2026-10-05.json'),
                   load('genai_cost_pilot_measurements_2026-10-05.json'),
                   load('genai_selector_definition_diagnostic_2026-10-05.json'))
-    print(f'OK: {count} named aggregate associations in section 5.15; no private labels read')
+    transport_count = check_transport((ROOT/'research/manuscript_v0.md').read_text(encoding='utf-8'),
+                                     load('genai_score_transport_diagnostic_2026-10-05.json'))
+    print(f'OK: {count} pilot and {transport_count} transport associations in section 5.15; no private labels read')
 
 
 if __name__ == '__main__': main()
