@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-05 16:27 — 原规则开发诊断、负面边界与论文v5
+
+- 新增diagnose_genai_selector_versions.py并实际运行固定384图/64簇既有分数：核原selector SHA、manifest顺序、原alpha=.25和seed6910，比较原percentile、分层raw、全池raw及两预算取整；无新增GPU。公开genai_selector_definition_diagnostic_2026-10-05.json，私有无标签名单Temp/runs/20261005/genai-selector-diagnostic-1618。诊断在已看到pilot结果后，明确事后开发，不伪称盲确认。
+- 同38名额原D/L/组合找到18/5/3，mass12.26/8.59/7.99%；组合−D召回−14.29pp区间[-27.55,-3.03]，mass−4.27pp[-14.35,+3.93]，不能宣称两指标均显著。原ceil39名额错误数相同；5%原ceil20名额与pilot19区别公开。原规则未恢复组合优势，按全面审计停止扩样条件不自动跑1932/保留池或轮换到显著；保留评分未解析。
+- 发布诊断说明，更新current_status。manuscript_v0升v5，新增5.15外部开发/fullcost边界、摘要及讨论/结论限制原子优势的适用池，加入GenAI原论文引用23；不改变原正式结果。引用覆盖检查23条通过。
+- 新阅读渲染Temp/runs/20261005/manuscript-v5-1627：23页/5图/31MathML，source SHA de5a1e936c4aaac4c8673ad495fc41e49690a92fcf21cde15f3e250506a95d24，PDF SHA2849712556f15d8eed81de17da632456b6229c49d2a5e81c39c4933a3ab5df38；layout检查越界文字/缺失标题/孤立标题均0，目视第19页新增完整章节可读。不是所有数字独立重算或投稿格式认证。所有新输出D盘Temp，无覆盖/删除；保留用户PDF删除不提交。
+- 下一步：面向交付核对新科学结论与证据入口，整理尚缺48图真实人工复核及投稿要求；不把机器回答补成人工标签。持续目标未完成。
+
 ## 2026-10-05 16:11 — 384图完成与真实负面开发结果
 
 - 上轮2640ae2准备固定簇统计，属于实质进展。本轮核645547 RUNNING后具体等待35秒，随后sacct COMPLETED0:0/主25:37、step25:41，squeue空；没有因观测时间重启。rsync完整回收4.42MB/exit0到Temp/runs/20261005/genai-cost-pilot-645547。

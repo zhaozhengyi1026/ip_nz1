@@ -2,7 +2,7 @@
 
 Zhengyi Zhao
 
-Draft v4 — 2026-10-04
+Draft v5 — 2026-10-05
 
 > This draft is grounded in the frozen formal-test artifacts. The 64-case
 > failure review is included only as a post-reveal exploratory analysis.
@@ -40,6 +40,9 @@ near-duplicate prompt gap; retrospective exclusions preserve the observed
 method ordering but do not repair prospective prompt isolation.
 An additional metadata-unused fixed-pipeline follow-up likewise does not
 establish combined superiority; it remains post-original-reveal evidence.
+A 384-image external development pilot reverses the discrepancy-versus-disagreement
+point ordering and shows unfavorable from-zero atomic acquisition costs. It is
+development evidence, not independent reserve confirmation.
 
 ## 1. Introduction
 
@@ -815,6 +818,54 @@ repair of historical prompt isolation and decomposition semantics. The
 original combined-versus-discrepancy conclusion remains unchanged. Detailed
 lineage and cost limitations are in `matched_resource_results_2026-10-04.md`.
 
+### 5.15 External development pilot and from-zero costs
+
+We subsequently used GenAI-Bench [23] to examine the deployment boundary rather
+than retune a selector until it improved. A prompt-component split assigned 322
+prompts to development and 1,278 to a reserve whose rating values remain
+unparsed. The pilot used one prompt from each of the first 64 frozen development
+components and six generators, totaling 384 images. Existing three-person
+holistic ratings were mapped by (mean minus 1)/4; the original 400-image
+calibration and audited score Q were not refitted. This is an external
+development test of old calibration, not a confirmed generator-transfer result.
+
+There were 105 reference-relative errors at the fixed .25 threshold. At 38
+review slots, global raw disagreement found 17 errors, atomic discrepancy 4,
+extra-judge discrepancy 6, raw combined atomic 6, and raw combined extra 5.
+Their captured-error-mass percentages were respectively 13.16, 9.62, 10.00,
+9.97, and 8.92. Disagreement had the highest point estimates on both metrics at
+all three budgets. Atomic discrepancy minus disagreement recall was -12.38
+percentage points (95% paired prompt-cluster interval [-26.37, 0.00]); its
+error-mass difference was -3.54 points ([-13.31, 4.59]). Neither contrast
+establishes a two-metric improvement. These intervals use 64 clusters, 2,000
+fixed-list resamples and seed 6910, without multiplicity adjustment.
+
+The raw selector is not the original percentile selector. A post-result
+diagnostic reused the unchanged original selector, alpha .25, available-stratum
+percentiles and shared seeded failure-stratum slots. At the same 38 slots,
+original disagreement, discrepancy and combination found 18, 5 and 3 errors.
+The original ceiling rule instead gives 39 slots and the same error counts;
+the raw pilot rounded to nearest. This diagnostic also failed to restore a
+combination advantage, but is explicitly post-result development evidence.
+
+Question generation succeeded structurally for 51 of 64 prompts and failed
+for 13; all failed attempts remain charged. There were 306 available atomic
+scores and 78 unavailable images; 72 scored images had incomplete question
+coverage and were retained under the existing operational definition. Scoring
+availability and parse success do not certify semantic correctness.
+
+Measured on these same inputs, generation, the two holistic stages, atomic
+scoring and extra scoring took 940.429, 66.614, 156.261, 153.797 and 162.513
+process seconds. From-zero atomic acquisition adds generation plus scoring:
+1,094.226 seconds versus 162.513 for the extra judge, a 6.733 ratio in the
+actual separately loaded deployment. The shared baseline costs 222.875 seconds.
+Nested call and group timers are not added again. Cached-question process
+times alone do not demonstrate cheaper visual acquisition because model-load
+and image-decode boundaries differ. We therefore do not automatically expand
+this pipeline or reveal reserve ratings. Calibration transport, reference
+constructs, omitted requirements and unknown training exposure remain possible
+explanations, not isolated causes.
+
 ## 6. Discussion
 
 The strongest result is diagnostic. Two cross-family holistic judges agree on
@@ -823,8 +874,9 @@ errors. Disagreement is therefore a poor certificate for deciding which items
 can safely remain automatic. This finding is consistent with general work on
 dependent judge errors [6,9], but supplies a concrete T2I fixed-budget case.
 
-Holistic--atomic discrepancy is more useful than disagreement for finding the
-largest errors in point estimates. The benefit is not equivalent to declaring
+On EvalMuse, holistic--atomic discrepancy is more useful than disagreement for
+finding the largest errors in point estimates; the external development pilot
+reverses that ordering. The EvalMuse benefit is not equivalent to declaring
 the atomic evaluator correct. A discrepancy can arise because the holistic
 score is wrong, the atomic score is wrong, calibration differs, or the two
 represent different constructs. Its usefulness is empirical and threshold
@@ -938,7 +990,10 @@ matched-compute superiority claim. Audit selectors should be evaluated against
 their strongest component and their full cost rather than justified by
 consensus alone. The contribution is a bounded empirical diagnosis and a
 reproducible negative result, not a universal solution to evaluator drift or
-a demonstrated cost-effective replacement for human review.
+a demonstrated cost-effective replacement for human review. The external
+development pilot additionally provides a negative transport and full-cost
+boundary; it does not supply independent reserve confirmation or establish
+that discrepancy is universally inferior.
 
 ## Acknowledgements
 
@@ -969,3 +1024,4 @@ in this work.
 20. S. Abdel Magid, G. Guo, E. Tureci, A. Dharmasiri, V. V. Ramaswamy, H. Pfister, and O. Russakovsky. “Bias at the End of the Score.” *CVPR*, 2026, pp. 24460–24470.
 21. C. Zavattari, A. Tommasi, and G. Prencipe. “One Human, N Agents: Audit-Budget Allocation for LLM Agent Fleets under Miscalibrated, Correlated Confidence.” arXiv:2607.28317, 2026.
 22. H. Liu, H.-T. Wu, and Y. Fang. “Auditing and Repairing LLM-as-Judge Failures in a Production Text-to-SQL Pipeline.” arXiv:2609.30290, 2026.
+23. B. Li, Z. Lin, D. Pathak, J. Li, Y. Fei, K. Wu, T. Ling, X. Xia, P. Zhang, G. Neubig, and D. Ramanan. “GenAI-Bench: Evaluating and Improving Compositional Text-to-Visual Generation.” arXiv:2406.13743, 2024.
