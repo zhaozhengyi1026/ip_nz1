@@ -1,0 +1,43 @@
+{
+  "status": "post_result_development_reference_spread_diagnostic",
+  "counts": {
+    "images": 384,
+    "primary_mean_errors": 105,
+    "all_raters_same_direction_large": 53,
+    "mean_error_not_all_raters_large": 52,
+    "robust_under_scores": 51,
+    "robust_over_scores": 2
+  },
+  "raw_1_to_5_rater_span_strata": {
+    "0.0": {
+      "images": 131,
+      "primary_mean_errors": 44,
+      "all_raters_same_direction_large": 44
+    },
+    "1.0": {
+      "images": 201,
+      "primary_mean_errors": 42,
+      "all_raters_same_direction_large": 9
+    },
+    "2.0": {
+      "images": 51,
+      "primary_mean_errors": 19,
+      "all_raters_same_direction_large": 0
+    },
+    "3.0": {
+      "images": 1,
+      "primary_mean_errors": 0,
+      "all_raters_same_direction_large": 0
+    }
+  },
+  "robust_definition": "all three references more than .25 from Q in the same direction",
+  "primary_mean_reference_unchanged": true,
+  "reserve_labels_read": false,
+  "rater_scores_are_objective_truth": false,
+  "selection_recomputed": false,
+  "input_sha256": {
+    "signals": "e9da0bcfdd64eb821e375ff72cbabd5d938a7f883d45cbf8df3002218e1cbc2e",
+    "labels": "0ba7d32f4877f91f86d546a063421a5abd70c5db7202bbdba4a9bb231aace701"
+  },
+  "source_sha256": "b5429e73248e2b9c5b1aeb37493f51782d3e6660f924a6e90d6adc782e92740b"
+}
