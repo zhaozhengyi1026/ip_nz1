@@ -2,7 +2,7 @@
 
 Zhengyi Zhao
 
-Draft v5 — 2026-10-05
+Draft v6 — 2026-10-05
 
 > This draft is grounded in the frozen formal-test artifacts. The 64-case
 > failure review is included only as a post-reveal exploratory analysis.
@@ -865,6 +865,26 @@ and image-decode boundaries differ. We therefore do not automatically expand
 this pipeline or reveal reserve ratings. Calibration transport, reference
 constructs, omitted requirements and unknown training exposure remain possible
 explanations, not isolated causes.
+
+### 5.16 Whole-pool uniform-random supplement
+
+The original random baseline fixes the missingness stratum, whereas the plan
+also requested unrestricted whole-pool sampling. A post-reveal supplement
+therefore sampled the entire pool without atomic-missingness quotas, using 100
+seeds (6910--7009), three pools and three budgets in each study. These 900
+selections per study do not replace the original frozen baseline or repair
+prospective protocol compliance.
+
+At the all-pool 10% budget, mean error recall was 9.7883% in the original study
+and 9.9281% in the fixed-pipeline follow-up; mean captured error mass was
+9.9223% and 9.9920%, respectively. Between-seed recall standard deviations were
+0.9464 and 0.9242 percentage points. They measure randomized selection
+variability on a fixed pool, not population confidence intervals or a
+significance test for deterministic selectors. Uniform-sampling expected
+recall and captured mass equal B/N; a finite seed average need not equal that
+expectation exactly. All budgets and pools are retained in the two public
+`uniform_random_*_aggregate_2026-10-03.json` files. This supplement does not
+establish combined superiority over discrepancy alone.
 
 ## 6. Discussion
 
