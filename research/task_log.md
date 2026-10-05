@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-05 19:09 — 当前新增代码的完整本地回归
+
+- 上轮实际fresh四文件CPU重放为进展。本轮对当前9002792源码实际完整unittest discover，517项通过、31.032秒、exit0；Temp/TMP为新Temp/runs/20261005/release-tests-1909，禁pycache。新增敏感性/正文检查也包含在这次完整发现中，不靠把专项数量加到旧508得到总数。
+- 首个mock sample checker passed=false仍是既有fail-fast回归的预期输出，后续门禁与suite成功；不隐藏它或称真实失败。更新当前入口为真实517时点，保留旧测试历史。
+- 这是有本机私有数据/已保存生产结果前提的本地验证，不是clean-clone、独立GPU复现、全文语义认证或研究完成。论文主张/标签未改，无GPU/保留标签读取。下一步继续按照真实尚缺证据而非测试数量安排科学交付。
+
 ## 2026-10-05 19:07 — 原始人工输入完整CPU链重放
 
 - 上轮外部偏差六处关联为进展。本轮从真实原CSV/images.csv/私有map/固定rubric与两judge receipt/scores，实际依次运行summary、paired、publisher、sensitivity到新Temp/runs/20261005/fresh-cpu-replay-1907，不是读取已有结果冒称重算。
