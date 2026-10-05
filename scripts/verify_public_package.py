@@ -12,7 +12,8 @@ CHECKS=('verify_fixed_pipeline_followup_sample.py','verify_frozen_failure_strata
         'check_manuscript_structure_numbers.py','check_manuscript_exclusion_numbers.py',
         'check_manuscript_resource_numbers.py','check_manuscript_wording_numbers.py',
         'check_manuscript_backend_numbers.py','check_residual_error_reporting.py',
-    'check_manuscript_citations.py','check_followup_design_counts.py','check_manuscript_matched_resource_numbers.py')
+    'check_manuscript_citations.py','check_followup_design_counts.py','check_manuscript_matched_resource_numbers.py',
+    'check_manuscript_genai_numbers.py','check_manuscript_fresh_numbers.py','check_review_delivery.py')
 
 
 def run_checks(root,interpreter,env,runner=subprocess.run):

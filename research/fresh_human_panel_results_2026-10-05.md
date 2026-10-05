@@ -1,5 +1,7 @@
 # 新48图单人盲审：首次真实结果
 
+交付更新：配对分析、不确定回答敏感性、共同遗漏方向与论文整合均已完成；当前阅读入口为[精简主稿](manuscript_review_2026-10-05.md)。下文时间标记及“尚未入稿/下一步”保留对应历史时点，现不再是待办。完整重放见[fresh CPU说明](fresh_human_cpu_reproduction_2026-10-05.md)。
+
 19:02分类勘误：直接重新关联原始CSV、私有身份映射、固定scores与rubric prompt类别，发现17:45文字表将两条attribute_binding差异误记为spatial_relation。正确计数与已发布aggregate v2一致：两judge均为属性绑定2条、空间关系1条。下表已改正；总差异5/7、共同差异3、配对区间和论文5.18均不受影响。按条件语义描述“两车并排/球在箱外”不等于它们的prompt原分类是空间关系，不能混用这两种分类。
 
 18:46导出加固：最新公开文件为[aggregate v2](artifacts/fresh_human_panel_aggregate_v2_2026-10-05.json)，配对对象及input-hash也改为固定字段清单。恶意附加身份/备注字段不被导出，非SHA私有字符串拒绝，两个测试通过。与v1逐键比较除publisher源码hash外全部一致；v1保留历史，无结果变化或原始数据改动。

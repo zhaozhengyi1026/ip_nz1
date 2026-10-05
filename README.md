@@ -7,6 +7,17 @@ errors and generator distribution shift.
 
 ## Current research handoff
 
+The current supervisor-reading package starts with the
+[concise main manuscript](research/manuscript_review_2026-10-05.md),
+[core evidence table](research/core_evidence_2026-10-05.md), and
+[Chinese result summary](research/supervisor_summary_2026-10-05.md).
+The [delivery guide](research/review_delivery_2026-10-05.md) provides one public
+verification command and explicit private-input replay prerequisites;
+[acceptance evidence](research/review_delivery_acceptance_2026-10-05.md) records
+the selected source revision and reading PDF. The full v12 manuscript below is
+retained as the technical supplement. Historical progress is archived; the
+current task stops after this documented delivery, as requested.
+
 Start with the [authoritative current status and next steps](research/current_status.md)
 and [comprehensive review](research/project_comprehensive_review_2026-10-04.md).
 The [Chinese research handoff](research/research_handoff_2026-10-03.md)

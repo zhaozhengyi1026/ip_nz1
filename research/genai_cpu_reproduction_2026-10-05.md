@@ -1,5 +1,7 @@
 # GenAI CPU分析复现与公开边界
 
+交付更新：当前统一公开命令为`python scripts/verify_public_package.py --output Temp/runs/20261005/<new-run>/public-receipt.json`，具体环境设置见[交付说明](review_delivery_2026-10-05.md)。GenAI专项现在同时核原11项pilot和新6项transport关联；下文11项/三个测试是16:32历史时点。
+
 ## 实际完成的重放
 
 2026-10-05 16:32，在新的`Temp/runs/20261005/genai-cpu-reproduction-1634/`中依次运行成本checker、固定校准信号/名单构建和开发统计。使用既有CPU环境，不下载、不联网、不启动GPU、不解析保留评分。成本checker不读参考，信号构建隔离参考；最后统计步骤确实读取既有私有开发参考。
