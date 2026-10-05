@@ -2,7 +2,7 @@
 
 Zhengyi Zhao
 
-Draft v9 — 2026-10-05
+Draft v10 — 2026-10-05
 
 > This draft is grounded in the frozen formal-test artifacts. The 64-case
 > failure review is included only as a post-reveal exploratory analysis.
@@ -940,6 +940,17 @@ both judges agreeing with each other but differing from the reviewer; six had
 judge disagreement. These condition-level differences are not the original
 >.25 image-score error definition. No low-mass, undefined-probability or
 nonbinary-output cases occurred, and no unfavorable cases were excluded.
+
+A post-result joint table separated the direction of these shared differences:
+all three were human No with both judges predicting Yes; none were human Yes
+with both judges predicting No. Across the 331 certain conditions, the judges
+agreed on 325 and disagreed on six. This supplies examples of shared omissions
+relative to the reviewer, not causal proof or population prevalence. On the
+three shared differences, normalized-Yes scores ranged from .8176 to .9994 for
+Qwen and .9924 to approximately 1 for Gemma. These binary-token normalized
+scores are not calibrated probabilities of judgment correctness; we therefore
+do not describe the cases as established high-confidence errors. The joint
+aggregate is retained in `fresh_joint_judge_diagnostic_2026-10-05.json`.
 
 A post-human-result exploratory analysis first averaged image mismatch fractions
 within each prompt and resampled the 12 paired prompts, rather than treating
