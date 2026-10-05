@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-05 16:28 — 最新入口纠偏与剩余人工交接
+
+- 上轮bd2fa51原规则诊断/论文v5属于实质进展。本轮重新读本地规则、当前状态、fresh release/ingestion协议及plan成功标准；发现current_status仍将已完成下载、成本小试和原规则复核列为下一步。更新P0—P4为当前事实，将旧观察明确标记历史快照，不改冻结记录。
+- 只核有意交回目录的文件元数据：仅旧failure_review_annotations_hidden_labels.csv；与旧64例复核区分，新48图真实人工答案仍缺，不搜索/导入浏览器测试下载。review/index.html真实存在；重新运行check_fresh_t2i_blind_assets.py，通过48图/12prompt/固定rubric/图像hash/共享allowlist。结构checker的ui_ready=false不冒充浏览器验证失败或全界面认证，既有浏览器证据另见release。
+- 新增human_review_handoff_2026-10-05.md，提供真实本机入口、336条工作量、备份/英文CSV/独立审查/接收后冻结和私有检查规则；不追加样本、不伪造标签。当前无需VPN/GPU。下一步继续交付范围核查；人工面板与投稿模板尚待实际输入，目标保持未完成。
+
 ## 2026-10-05 16:27 — 原规则开发诊断、负面边界与论文v5
 
 - 新增diagnose_genai_selector_versions.py并实际运行固定384图/64簇既有分数：核原selector SHA、manifest顺序、原alpha=.25和seed6910，比较原percentile、分层raw、全池raw及两预算取整；无新增GPU。公开genai_selector_definition_diagnostic_2026-10-05.json，私有无标签名单Temp/runs/20261005/genai-selector-diagnostic-1618。诊断在已看到pilot结果后，明确事后开发，不伪称盲确认。
