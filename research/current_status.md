@@ -78,6 +78,7 @@ P2最新进展：[1600组候选prompt获取与筛查](genai_prompt_screen_2026-1
 
 ## 当前证据入口
 
+- [原计划交付范围更新与实际剩余项](delivery_scope_audit_2026-10-05.md)
 - [GenAI开发结果与完整成本](genai_development_pilot_results_2026-10-05.md)
 - [原selector诊断与停止扩样决策](genai_selector_definition_diagnostic_2026-10-05.md)
 - [48图人工工作交接](human_review_handoff_2026-10-05.md)
