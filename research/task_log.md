@@ -1,5 +1,16 @@
 # 项目任务记录
 
+## 2026-10-05 15:35 — 开发图像全量完成、端到端计时小试运行
+
+- 上轮8e75b5b完成真实重复核查及固定范围，属于实质进展。本轮先核下载PID29864活跃/1148图增长，最终约15:29完成1932图receipt；逐文件独立SHA复核1932个唯一ID/1932个唯一文件hash/0不一致，共1,152,629,859字节。公开genai_development_image_acquisition_2026-10-05.json；不提取保留图像、不读评分、不认证再分发权利。
+- 全开发图像重复核查PID30104于15:31:18启动并已终止完成：实际旧3000图/新1932图，文件SHA及decoded RGB跨池匹配均0。原始receipt位于Temp/runs/20261005/genai-full-image-overlap-1532/audit，公开genai_development_old_image_overlap_2026-10-05.json。仍不是近重复/语义/训练曝光独立性证明。
+- 新增run_genai_timed_stage.py，保持原生成/原整体/原子生产函数，记录成功与失败调用、组级时间、嵌套诊断写入；原子解码留在stage wall，失败token可能不可得，避免重叠计时相加。致命GPU异常停止普通Exception续跑。额外judge明确Qwen3_5/历史matched模板/关闭thinking适配，seed0与log-mass实现边界在protocol中披露，不冒称原matched代码逐字节复放。
+- 新增run_genai_cost_pilot.py及superpod/genai_cost_pilot.sbatch，固定generation/Qwen整体/Gemma整体/原子/extra五阶段；部分生成exit2在身份/覆盖验证后继续，非0/2致命停止，保留全失败记录。7项定向CPU测试通过（4计时/异常、3命令/模型/重复成员），Linux源码compile及bash -n通过；未用CPU测试声称真实CUDA/语义通过。
+- 15:29:51实际校验384图/固定成员后生成不可覆盖manifest及runtime freeze，SHA5e5f674a…；.gitattributes保留精确字节。模型/模板/源码/协议/小试与pilot命令分别冻结。全部远端源SHA相符；原冻结源未改。
+- SSH成功，当前队列空且normal有空闲GPU；squota10月1–5为9.47/160GPU小时，非整个历史成本。重读官方quick-start（https://hkust-hpc-docs.readthedocs.io/latest/quick-start/index.html）确认batch/容器/不手设mem原则。提交24图计时/extra小试645539（1GPU、1h），核RUNNING dgx-09；15:34时3:47，generation完成3成功1失败（95.700秒），Qwen整体24图0失败（进程40.641秒），后续阶段仍运行。未提交384图扩大作业，未宣称端到端结果完成。
+- 384张pilot图已rsync传输229,543,124字节/exit0；远端384hash逐一匹配。首次rsync因新父目录不存在exit11，无图像覆盖；建立明确目标目录后接续成功。首次远端compile因PowerShell/SSH引号解析未运行，改stdin脚本后通过，不误归因为VPN。
+- 下一步回收645539，核生成失败计时、整体/原子/extra概率与调用账目；通过后才在同freeze下跑384图，仍受整体开发4GPU小时上限。保留评分、用户PDF删除均不stage，无新增人工请求。
+
 ## 2026-10-05 15:18 — 旧图重复实际核查与同输入成本范围固定
 
 - 上轮0f3ad1f已启动真实下载并推送，属于实质进展。本轮重新核PID29864活跃、stdout增长、stderr空，15:17:57达到980/1932；没有重复启动下载。核查进程20660完成后已消失，不以PID文件冒称仍运行。

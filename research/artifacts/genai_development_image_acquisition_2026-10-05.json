@@ -1,0 +1,15 @@
+{
+  "status": "development_images_acquired",
+  "images": 1932,
+  "reserve_images_extracted": 0,
+  "rating_inputs_read": false,
+  "manifest_sha256": "390cbc8ef7af2cbb5224baf0124f018f3ca271a1f6a3eeaa01625869b557a2dd",
+  "revision": "e51e8a8070fadfbfe1f160436bf14e7664e87247",
+  "source_sha256": "9a867e861d2be810339a8b5e78489bf138981686dfabeb17b2c0be8dd0810e92",
+  "range_source_sha256": "e846bd85212df1b957d293399fa60c5af15819235d06ad644ec6c76648e41676",
+  "independently_rehashed_images": 1932,
+  "hash_mismatches": 0,
+  "unique_file_hashes": 1932,
+  "uncompressed_bytes": 1152629859,
+  "redistribution_rights_certified": false
+}

@@ -1,0 +1,2159 @@
+{
+  "status": "development_cost_pilot_not_confirmation",
+  "manifest_sha256": "3c3a7c5aa75dadeefb0adf3262c32fc926a65b75d35709f1c73535583b0774e4",
+  "split_sha256": "54f5a0ed00f191665012a7a6e00f59eb357f4e9ec877dcb762cd036ccaa75851",
+  "images": [
+    {
+      "sample_id": "d15fc700183dcb39c014",
+      "img_path": "DALLE_3/01034.jpeg",
+      "sha256": "a0e4027790254ad8f7b11b16ce4cc3544b6be11ca5356b5a8ff660d3ed5e479c"
+    },
+    {
+      "sample_id": "45bbd78c68acb10bed64",
+      "img_path": "SDXL_Turbo/01034.jpeg",
+      "sha256": "b2fbfe39e86e499989ade491b860801287efb363c74be67b37c28c100c28c433"
+    },
+    {
+      "sample_id": "acab19414ff27e14430a",
+      "img_path": "DeepFloyd_I_XL_v1/01034.jpeg",
+      "sha256": "84073aca28781696b6e31b292fc5b05edfd0d75f3a1f842f2435eaf2f6a34b03"
+    },
+    {
+      "sample_id": "4ae6b70d2c897783dc8b",
+      "img_path": "Midjourney_6/01034.jpeg",
+      "sha256": "59c5bad47893f5d72421e930e3021b1a3a2ac7dc03d161053ec8a74867cc7a1f"
+    },
+    {
+      "sample_id": "b855040124af5f8f2694",
+      "img_path": "SDXL_2_1/01034.jpeg",
+      "sha256": "1c25003c8dcd4dd9cd54dca99339f2bbec5a83b636a218bca320060e888eb0a9"
+    },
+    {
+      "sample_id": "d575b4e2c404433602fc",
+      "img_path": "SDXL_Base/01034.jpeg",
+      "sha256": "99814fc8251e68e6a811271b38202a6a920d75fd7510cd4e741ef44960e9ede9"
+    },
+    {
+      "sample_id": "7ba5a36f47194ec9a2cb",
+      "img_path": "DALLE_3/00835.jpeg",
+      "sha256": "54a2d45736a52f939939294f930d21cb15623aa9bbd5723357055e77c8430b66"
+    },
+    {
+      "sample_id": "ff1373032f3ed8c80239",
+      "img_path": "SDXL_Turbo/00835.jpeg",
+      "sha256": "48c6cc0d254993ac6c001da30017c678b03e230836a470e19d4c17e4d40ac2ec"
+    },
+    {
+      "sample_id": "64040a41e101a31c115e",
+      "img_path": "DeepFloyd_I_XL_v1/00835.jpeg",
+      "sha256": "73525c07a72e6a9f9422a89819711bd517523ff6bfbdd7359a08f21e9ac9cf88"
+    },
+    {
+      "sample_id": "4d8f51c9de67f9444953",
+      "img_path": "Midjourney_6/00835.jpeg",
+      "sha256": "ae1b953365c0cd89d533387f6cb835398f425fa0c67d56e2947e0ad114cb0265"
+    },
+    {
+      "sample_id": "f494b5177976c5d51df6",
+      "img_path": "SDXL_2_1/00835.jpeg",
+      "sha256": "582a47619f4644edf7cc843faac7d05741efdf44dbbc1cf873bf0dec1eef57c5"
+    },
+    {
+      "sample_id": "26d400ff8ce795e06c79",
+      "img_path": "SDXL_Base/00835.jpeg",
+      "sha256": "62d3476f3747354781de7e7a985b9605c4b12c01ee189f30b9ede3e98e842054"
+    },
+    {
+      "sample_id": "06e0629b56222b835f67",
+      "img_path": "DALLE_3/01038.jpeg",
+      "sha256": "b8a18e070f13eb5e09a0bee84776fc2006c13c923f2e7459d830d99b7e9814cc"
+    },
+    {
+      "sample_id": "20e6fa6776e15737dc25",
+      "img_path": "SDXL_Turbo/01038.jpeg",
+      "sha256": "2d82a9f764f973ceaa9864dd1e400fdfe21e074a8db3b6a09ff575d20cb85b32"
+    },
+    {
+      "sample_id": "dee4474e1ecacdaba82f",
+      "img_path": "DeepFloyd_I_XL_v1/01038.jpeg",
+      "sha256": "4b5efcbd40bec30de44212df262adedf128b71a0be170486e64b3d7404c207de"
+    },
+    {
+      "sample_id": "76adf6e31e0fdec8b7c5",
+      "img_path": "Midjourney_6/01038.jpeg",
+      "sha256": "5f1290ca23a5f020f3aa110731664dd410d5b0e7de54f6aebf6d4fc283c20974"
+    },
+    {
+      "sample_id": "07d5cc4a6a02833917e1",
+      "img_path": "SDXL_2_1/01038.jpeg",
+      "sha256": "d4d6229853f133a685e96543540d1cd3ab249792e3e74140157eda60c897793d"
+    },
+    {
+      "sample_id": "5c57a33de06169b1d707",
+      "img_path": "SDXL_Base/01038.jpeg",
+      "sha256": "7eeb6035320b5b8c356b4d3444f1318d3a2cea71393ac7eeb5430332692791e4"
+    },
+    {
+      "sample_id": "b670c878e8ddd432c535",
+      "img_path": "DALLE_3/01539.jpeg",
+      "sha256": "c95fd28494d903745b0a448bfa792cdb0857f27c5c615a5aa4ea4dea3466c034"
+    },
+    {
+      "sample_id": "730e9af3141995b306cc",
+      "img_path": "SDXL_Turbo/01539.jpeg",
+      "sha256": "12fea49f076cfdc85ebc885ae4200326a899f667189e34a02f6cd8a769fd03a5"
+    },
+    {
+      "sample_id": "50956e4462c47969e934",
+      "img_path": "DeepFloyd_I_XL_v1/01539.jpeg",
+      "sha256": "18c35945c58c872464d285d25d8770bed00325b9296042e9316421208a832b3a"
+    },
+    {
+      "sample_id": "1254747ac357cb61d55e",
+      "img_path": "Midjourney_6/01539.jpeg",
+      "sha256": "ba07b23d526c6e3adcd23aeb0a8290ae5f8e74aeeea76baf232bc9b190b864e2"
+    },
+    {
+      "sample_id": "da4de3e980c59cf86066",
+      "img_path": "SDXL_2_1/01539.jpeg",
+      "sha256": "a236224eaebed90448330391b4be3331a8b37862d5da55294a2e7c3db5f8bd4f"
+    },
+    {
+      "sample_id": "2aaeb1a19e65f2f08763",
+      "img_path": "SDXL_Base/01539.jpeg",
+      "sha256": "4880a798ceeb55aca24ad168efa3855b950a7116e524afc089905dad77dadb18"
+    },
+    {
+      "sample_id": "e78072e79e9f6ab4a9da",
+      "img_path": "DALLE_3/00394.jpeg",
+      "sha256": "fa5f9e79ade849e366715611d9ccc28f2f0af7b09defa50293bd5a5dd74186bb"
+    },
+    {
+      "sample_id": "4cb0495710c254aed2b3",
+      "img_path": "SDXL_Turbo/00394.jpeg",
+      "sha256": "ec9492859eb9ffc8198ed93fb4114ed53138e4438c5d13652e115c83ddbf38f9"
+    },
+    {
+      "sample_id": "02ad7864fa494ab0eca8",
+      "img_path": "DeepFloyd_I_XL_v1/00394.jpeg",
+      "sha256": "afbcb3c38ff7eb883e7e82a854352c2a135e44e5567e76a25752149c7890eac8"
+    },
+    {
+      "sample_id": "505ad62a60ca583a1fa6",
+      "img_path": "Midjourney_6/00394.jpeg",
+      "sha256": "6f1a4c15af6889f4a771c37a58ab77a515a3007056271c26687066272f6790ac"
+    },
+    {
+      "sample_id": "1e9d5e27cda811e969a3",
+      "img_path": "SDXL_2_1/00394.jpeg",
+      "sha256": "88af89b74cd3bf2b562d2b80ca95c773ddc2434caebdfbcbec7054f0d22931b2"
+    },
+    {
+      "sample_id": "839638cbb3b7c1e00708",
+      "img_path": "SDXL_Base/00394.jpeg",
+      "sha256": "d95b523251308e3f027483c71192e5b35505b50f83bc91d8867125dca0df92e8"
+    },
+    {
+      "sample_id": "c48c488c58b913de33d0",
+      "img_path": "DALLE_3/01264.jpeg",
+      "sha256": "9019e8e2111784ea0bbee4e3bd70a65ba97463dc08b487910cc35e0079717556"
+    },
+    {
+      "sample_id": "3a709a27d7a6096f703f",
+      "img_path": "SDXL_Turbo/01264.jpeg",
+      "sha256": "adebf3f3a0e4a267b60ae89a342a14c65a4b6c5e1fb41686cf0c91be9d22a686"
+    },
+    {
+      "sample_id": "1a7e6b382ba28bc68e79",
+      "img_path": "DeepFloyd_I_XL_v1/01264.jpeg",
+      "sha256": "45e18118737f19bbad0abba534e1aac51b70a03d33e4221210863e23faa94e04"
+    },
+    {
+      "sample_id": "106b147a52e91d62bcea",
+      "img_path": "Midjourney_6/01264.jpeg",
+      "sha256": "d44e9c3a42cdb1d63421f1e44bdcc1e0405c0b7e90e096583fc031f47b9dd408"
+    },
+    {
+      "sample_id": "9d4117ae608bccc28bf6",
+      "img_path": "SDXL_2_1/01264.jpeg",
+      "sha256": "1047563ff652a47498db8db9da7f203b12aa103da6c8ccbd2faae6282cccc62c"
+    },
+    {
+      "sample_id": "85467758388518299b8c",
+      "img_path": "SDXL_Base/01264.jpeg",
+      "sha256": "b27bead74926e243f98f26403fae4b878d7ae72a8a064339161590625a56c89c"
+    },
+    {
+      "sample_id": "30f74c3c24d70fc6edc2",
+      "img_path": "DALLE_3/01023.jpeg",
+      "sha256": "0a33f3a1edaa92d6f5a30439b0be8bbce5aa62510b2cc715cd9fdf98ecc7b4c5"
+    },
+    {
+      "sample_id": "a21da965141d43ef34b0",
+      "img_path": "SDXL_Turbo/01023.jpeg",
+      "sha256": "dcc0e4d81392b5e031789fd546935f0d06af548e4d692c8a6b37c4b752d40efa"
+    },
+    {
+      "sample_id": "b203f40e743a8d14f29a",
+      "img_path": "DeepFloyd_I_XL_v1/01023.jpeg",
+      "sha256": "74f5534a0ea7da55a87131a65cd9be2e90380d3a3af644d71a3f1368473e9025"
+    },
+    {
+      "sample_id": "acb1ff73ae329ea90036",
+      "img_path": "Midjourney_6/01023.jpeg",
+      "sha256": "7e98b4a4c0a7fbe03c3a5d71a629e104a0cf8281d47558f33755af8095d51291"
+    },
+    {
+      "sample_id": "5d846d688350212c6297",
+      "img_path": "SDXL_2_1/01023.jpeg",
+      "sha256": "2b157dd68a97d7e9b21c058a02065d1967e953a157c6e2c0138a41fa369dcef7"
+    },
+    {
+      "sample_id": "b148b0501430a7f06292",
+      "img_path": "SDXL_Base/01023.jpeg",
+      "sha256": "c4a5491119c92db241e7b0497c65fb0db8e59ddfbf5afff2b7243920766dc8da"
+    },
+    {
+      "sample_id": "9dce1b7f268f99384aaa",
+      "img_path": "DALLE_3/00611.jpeg",
+      "sha256": "669b9cf3b7383a578d08f522d7444f7a931b96acb5f55fc4a7ef10012bd339d4"
+    },
+    {
+      "sample_id": "25cb145b61a13df76a24",
+      "img_path": "SDXL_Turbo/00611.jpeg",
+      "sha256": "8f089df886cc90e769639aa0781a4917f5d8901105128c96a7c41ae5bf73702c"
+    },
+    {
+      "sample_id": "1bc8d961167bb627b302",
+      "img_path": "DeepFloyd_I_XL_v1/00611.jpeg",
+      "sha256": "f56d4c267b8b040a152d96ff217658432884dc188194f92a466342333fd86825"
+    },
+    {
+      "sample_id": "88cdcd33255da4fe3c65",
+      "img_path": "Midjourney_6/00611.jpeg",
+      "sha256": "8ff80d41fb3f700eb66534f5d565ecd1f075ce0b49f006d05f81ba32a00a5878"
+    },
+    {
+      "sample_id": "5c342a0cb7cd0de5ced8",
+      "img_path": "SDXL_2_1/00611.jpeg",
+      "sha256": "f3f1be97859d01f3f3a121327b3f6ecf666272b3133ecb66d2edce095bccc89a"
+    },
+    {
+      "sample_id": "3e712d50fef235b31c5a",
+      "img_path": "SDXL_Base/00611.jpeg",
+      "sha256": "71a0587cf8cee58dbb8d84dabfc540925c1afa0892e49275c69423b18e2d9ddb"
+    },
+    {
+      "sample_id": "2e1f5caa6f9aa2091a98",
+      "img_path": "DALLE_3/01226.jpeg",
+      "sha256": "5dd678db05ae91ad62a695bc89e3526210c53068e4287c822d0a643079ea995d"
+    },
+    {
+      "sample_id": "bcbb366279ed9576a531",
+      "img_path": "SDXL_Turbo/01226.jpeg",
+      "sha256": "b9698f344aabb9e5954897beb89db95da9a4bc39254e61d36a290a3f4eaca733"
+    },
+    {
+      "sample_id": "2db268ccf036d7200625",
+      "img_path": "DeepFloyd_I_XL_v1/01226.jpeg",
+      "sha256": "8f44788736b6dcf1fce5d34f7dfc33a3eb8468b6ce1af77360b5eb20a59fc35b"
+    },
+    {
+      "sample_id": "b5305b876efb0a51d66d",
+      "img_path": "Midjourney_6/01226.jpeg",
+      "sha256": "beb570767350358b363b04a66382a9155210615a83932068dbb799d537d2702f"
+    },
+    {
+      "sample_id": "2e48014efd5fe766d51a",
+      "img_path": "SDXL_2_1/01226.jpeg",
+      "sha256": "3e907e3506c4595fe0f4534ad2bead502baea4140af8a1d3c1a3865c4912e00b"
+    },
+    {
+      "sample_id": "5ccdc7f89917a63b0d49",
+      "img_path": "SDXL_Base/01226.jpeg",
+      "sha256": "ae8ef9c838cb6e835e2cf70ca5fb107c7d8435a2f61379b50addebcfc46040e2"
+    },
+    {
+      "sample_id": "57034f02364a5562c64c",
+      "img_path": "DALLE_3/01058.jpeg",
+      "sha256": "1333ebf5575631b8ec2e18c7e477dd8b823b91820bd9f54f192e72ff7d1cc471"
+    },
+    {
+      "sample_id": "0b6931610383ca8845e7",
+      "img_path": "SDXL_Turbo/01058.jpeg",
+      "sha256": "f32a7dde275c383bf25f92dd8edc5d3a5cf86de981afdd05e8e061bbb7e45a02"
+    },
+    {
+      "sample_id": "cddbd1f779754a2de8cb",
+      "img_path": "DeepFloyd_I_XL_v1/01058.jpeg",
+      "sha256": "d2a3f34ae9871f540c08320b03e91580fc7861322eb250752fd1341dbffd17dc"
+    },
+    {
+      "sample_id": "d0aa89220f02346638c6",
+      "img_path": "Midjourney_6/01058.jpeg",
+      "sha256": "8d1b03a9f06b845fac4b4da3276db97abd925ed93cd21867f8d1e78f2b5a2937"
+    },
+    {
+      "sample_id": "25f12d209c3dcb7a66ff",
+      "img_path": "SDXL_2_1/01058.jpeg",
+      "sha256": "e8b8e64fbbcd9758a19f967286e57b050646842a94118071828ad0845cb616ac"
+    },
+    {
+      "sample_id": "306632618e4badf111f6",
+      "img_path": "SDXL_Base/01058.jpeg",
+      "sha256": "76f428456d1416af558881b611401ce91f246519ac3da4ffd8250d1c36660a88"
+    },
+    {
+      "sample_id": "1f137a3ccc97e37540e9",
+      "img_path": "DALLE_3/01516.jpeg",
+      "sha256": "fe44baa67c0de50f8ee38251edd2e7ce00dca453f8f11f2488a0d2558136097a"
+    },
+    {
+      "sample_id": "bf14811dafe22306207f",
+      "img_path": "SDXL_Turbo/01516.jpeg",
+      "sha256": "cc3ef8d1ea8531276192b8d2c847ac09b30bba820d20f06fef416fba13beca63"
+    },
+    {
+      "sample_id": "e121f5c84d80328019be",
+      "img_path": "DeepFloyd_I_XL_v1/01516.jpeg",
+      "sha256": "280f0c8d77ea9971f89906d4fc2fd195fca037be88e207fd78a7702b438d5c14"
+    },
+    {
+      "sample_id": "661ebc2939e9f4d51a5b",
+      "img_path": "Midjourney_6/01516.jpeg",
+      "sha256": "1068efba307aab79491da9c195cef1fb7aca0fd79fcdaa355c61f6326c06babf"
+    },
+    {
+      "sample_id": "bcfa02957847096fa9af",
+      "img_path": "SDXL_2_1/01516.jpeg",
+      "sha256": "991cb73e9ae4eb9767a633c0be9d985fe634b51f0f37a84b2b95ebe0fafb7104"
+    },
+    {
+      "sample_id": "d43edc745832390a6700",
+      "img_path": "SDXL_Base/01516.jpeg",
+      "sha256": "eb7fd9afc9d15ae20e10b8d39177c5eda59c6809eec387c51feee760e6d22879"
+    },
+    {
+      "sample_id": "2cbdf5ec4076f560e647",
+      "img_path": "DALLE_3/01530.jpeg",
+      "sha256": "68a33eb5fb13c607b4b254f515f8fa0ff3ac14793bf02573279f66d66b6a29e5"
+    },
+    {
+      "sample_id": "c3cc95aa4bb13b5ff3c4",
+      "img_path": "SDXL_Turbo/01530.jpeg",
+      "sha256": "41308fb9f72b21bdacc27e425a605887ca8fdad436ba7b812874ea52ff65eefe"
+    },
+    {
+      "sample_id": "09777175453e1bd2ee49",
+      "img_path": "DeepFloyd_I_XL_v1/01530.jpeg",
+      "sha256": "3607fa2d7e08a3db43c38f31d4b3eab8e52c51b4bb6a8a02b766b352e8ca619a"
+    },
+    {
+      "sample_id": "49d091cbbc6a9c021cd4",
+      "img_path": "Midjourney_6/01530.jpeg",
+      "sha256": "9f02ccfeb7eff73fc8011c9c247353b1810db34a83f1046524ae4c8d3f083616"
+    },
+    {
+      "sample_id": "41266b407322e2c385f9",
+      "img_path": "SDXL_2_1/01530.jpeg",
+      "sha256": "f243086b9c28633bb69160e3a975874171242823e9bfc6613d069b3665573d8f"
+    },
+    {
+      "sample_id": "d11a5811b3e9d98e61c0",
+      "img_path": "SDXL_Base/01530.jpeg",
+      "sha256": "4869cf2c557506c84dcfc2a2d11f5be93bda03af728aeca3aa070b7cbfe744c6"
+    },
+    {
+      "sample_id": "4e563ebfd312528444aa",
+      "img_path": "DALLE_3/01131.jpeg",
+      "sha256": "864ceac6d640d9668d896a2039e19f21ba940f3a7f542a3436cde2e72e31915e"
+    },
+    {
+      "sample_id": "c86799f60e45b7ba54ac",
+      "img_path": "SDXL_Turbo/01131.jpeg",
+      "sha256": "213da4dd3a9d8b97259a2de21af82c01a27a393c8cabfccbd92137005e00444b"
+    },
+    {
+      "sample_id": "321ecc9604c080c3c8a7",
+      "img_path": "DeepFloyd_I_XL_v1/01131.jpeg",
+      "sha256": "db3f3445327cc7d476e0d8fd9d8716f9fc0e0f312b3c046620f2cdd47ffe645b"
+    },
+    {
+      "sample_id": "594e76d12ab5bd57adeb",
+      "img_path": "Midjourney_6/01131.jpeg",
+      "sha256": "3a8bf9260c2bf0ae75263f6362b09b832f5663e72ae466dc1e4b7d144315a1b6"
+    },
+    {
+      "sample_id": "eeaba207e3e3f54333f3",
+      "img_path": "SDXL_2_1/01131.jpeg",
+      "sha256": "40ab841d174ab8ab9d71704a3230d76a58418b255ac5a5e851f2e2817c692f3f"
+    },
+    {
+      "sample_id": "07db3352dc8b741090f8",
+      "img_path": "SDXL_Base/01131.jpeg",
+      "sha256": "45ef914a766d151fb53b0e3b113f51f844125a96bcd44af6d2dab4b9ea86231a"
+    },
+    {
+      "sample_id": "a4098d3f80bb0509cce1",
+      "img_path": "DALLE_3/00708.jpeg",
+      "sha256": "1a6e4d1d0b4e187b0431b06a5d54e5e33461643e6032629a2e1b8b7af0a3ceec"
+    },
+    {
+      "sample_id": "97beac1f87cd027534a1",
+      "img_path": "SDXL_Turbo/00708.jpeg",
+      "sha256": "dd8816426e26037fb379a1d39f038616d18fb4d582572c03026dc67ea861d0a0"
+    },
+    {
+      "sample_id": "280c49eec1dff2aceb60",
+      "img_path": "DeepFloyd_I_XL_v1/00708.jpeg",
+      "sha256": "413ead3c5a00446be78d14af4e59cca5ef55dccdd0480457b36f7a6b07a82353"
+    },
+    {
+      "sample_id": "76e7ea066ceca6612ee7",
+      "img_path": "Midjourney_6/00708.jpeg",
+      "sha256": "6167394148492bb9fdc6722abcdeff129dc369c7776065018b67ff7e7368b902"
+    },
+    {
+      "sample_id": "f8db412b8beea7e93868",
+      "img_path": "SDXL_2_1/00708.jpeg",
+      "sha256": "39397bc46d0a17c3413e81ffc41bc961a4b4f0d6b7364f80e74a4bac8a8e95cf"
+    },
+    {
+      "sample_id": "6a17a49e2a54b3f1ed4f",
+      "img_path": "SDXL_Base/00708.jpeg",
+      "sha256": "ca2d187d12c1efa8a7eac129ce157ddf17e2b3cdfe8c529897bbad5e9701b469"
+    },
+    {
+      "sample_id": "8bd994c864a461cb0f79",
+      "img_path": "DALLE_3/00002.jpeg",
+      "sha256": "cc3aafc900a1e925b63c0e00da776bb222e2d69fed3a0facd5531640de46e7d2"
+    },
+    {
+      "sample_id": "89e4e4d1138a6a605fbd",
+      "img_path": "SDXL_Turbo/00002.jpeg",
+      "sha256": "7db969c62f208b32be8e7377b05890b71e971c46e60075089a56c973067b1b8e"
+    },
+    {
+      "sample_id": "06698d3064bddbdb6ad0",
+      "img_path": "DeepFloyd_I_XL_v1/00002.jpeg",
+      "sha256": "5d223c400f5fd9488a45441f23c93306435c1d9d4fc4e45917ef20459236b143"
+    },
+    {
+      "sample_id": "a1b9cfaec70146e76d44",
+      "img_path": "Midjourney_6/00002.jpeg",
+      "sha256": "d687944aa0d7d86abe7a58967b7340ca74066ede29716f7d4a5c89177dc8fdd9"
+    },
+    {
+      "sample_id": "d1e0395e195970bc2ffe",
+      "img_path": "SDXL_2_1/00002.jpeg",
+      "sha256": "afee365581374fed2d85d92f7892066d7cdec07e4f859be0345e9b433addf351"
+    },
+    {
+      "sample_id": "3070c94eaa2a37c3bd41",
+      "img_path": "SDXL_Base/00002.jpeg",
+      "sha256": "9ac98707a6b16f0f3ddc345b2c8596e77c42fe07ddaecfd01598812cdbe09b58"
+    },
+    {
+      "sample_id": "6de87ee9b4f54cf77919",
+      "img_path": "DALLE_3/01367.jpeg",
+      "sha256": "e2dc5c8536ec5bf00f90bf1dc3eddb64a0d829c0d8822bc894fbd38088211d8a"
+    },
+    {
+      "sample_id": "bdd3cc87027667a48be3",
+      "img_path": "SDXL_Turbo/01367.jpeg",
+      "sha256": "898d493fc1ebf0ce1157cd362b150f14e6e543f6b5fe30d986b898dd29c2af8f"
+    },
+    {
+      "sample_id": "7417765190df80530287",
+      "img_path": "DeepFloyd_I_XL_v1/01367.jpeg",
+      "sha256": "5864997b45c6f090c324afec60003224259aeaa6626338e7c9a12875e37e99d4"
+    },
+    {
+      "sample_id": "a083b27d2291bcd33b77",
+      "img_path": "Midjourney_6/01367.jpeg",
+      "sha256": "e23afc631b37680e2b32538e858cb36609c592b7dc8647639c1cf69e0396a4b2"
+    },
+    {
+      "sample_id": "d3e60914cc7ded205e11",
+      "img_path": "SDXL_2_1/01367.jpeg",
+      "sha256": "944d0d5212dea7b9109f3be958672a48e542726a48bd62832921f290e00c0803"
+    },
+    {
+      "sample_id": "6b0f711f74fc49a898f2",
+      "img_path": "SDXL_Base/01367.jpeg",
+      "sha256": "38964e0c0ff736a3df6e786f4ae4c6547b794f515672dfe01756da75cb0b470a"
+    },
+    {
+      "sample_id": "b3c6920e9633c5ddd280",
+      "img_path": "DALLE_3/00084.jpeg",
+      "sha256": "e6eea645e3b5f3bb621e125c1a8945f31c07b9d14b8563c0731d4f310e49afd5"
+    },
+    {
+      "sample_id": "efbb1c499705458cc176",
+      "img_path": "SDXL_Turbo/00084.jpeg",
+      "sha256": "9cfbad07a7947addb91325502766d5a4ca1497c5c583ca3291e9d3593b4aa14c"
+    },
+    {
+      "sample_id": "a6acd9320faaeb3858c4",
+      "img_path": "DeepFloyd_I_XL_v1/00084.jpeg",
+      "sha256": "254c9b4ff7f64b33655208d0c12cb4f01958bf1348bb05da4b3320abf8a49270"
+    },
+    {
+      "sample_id": "8563fa9f444eee538054",
+      "img_path": "Midjourney_6/00084.jpeg",
+      "sha256": "ef74da57cf6264ffecb5b80bbc4b1e7a2737bbf56eea447d6ea76fd5de0c6590"
+    },
+    {
+      "sample_id": "a24ce08171c5c7adb8c8",
+      "img_path": "SDXL_2_1/00084.jpeg",
+      "sha256": "9be82d142b577d6caec859d70e1014145deeed2994cc6dd61289f16991c55fdd"
+    },
+    {
+      "sample_id": "de8ef9298b08405a8256",
+      "img_path": "SDXL_Base/00084.jpeg",
+      "sha256": "9729333c96bab104e311fa844602e83e41c6a0ef8745b634b0a8b85b59403bdd"
+    },
+    {
+      "sample_id": "b28be9f8822731cdd0e4",
+      "img_path": "DALLE_3/00098.jpeg",
+      "sha256": "fff1546eb7305a918048cb9e88e2f8ba0666659405018c4fa60715fbed059217"
+    },
+    {
+      "sample_id": "5cc09cb97b087e121651",
+      "img_path": "SDXL_Turbo/00098.jpeg",
+      "sha256": "ca063f75287729ebb861bf15e6bb60a6a386b81809ca53416e2a90e86c76321d"
+    },
+    {
+      "sample_id": "8eb55e05024bebdedfbe",
+      "img_path": "DeepFloyd_I_XL_v1/00098.jpeg",
+      "sha256": "d08081dcfde9db9279fb12999843f3be364dd1e49b3da405d01ea333d9306822"
+    },
+    {
+      "sample_id": "183f868b311203cdd1dc",
+      "img_path": "Midjourney_6/00098.jpeg",
+      "sha256": "c2e621942dacae964aade5a2335f9ec570436592fee26ea55703b06cffcb921f"
+    },
+    {
+      "sample_id": "039404504932a5d2c3df",
+      "img_path": "SDXL_2_1/00098.jpeg",
+      "sha256": "e9300de70818bfb1da964cc57949f00022f971bd2c9190272a35fba6674c287c"
+    },
+    {
+      "sample_id": "8dd381598415713f31a5",
+      "img_path": "SDXL_Base/00098.jpeg",
+      "sha256": "ee0dbb20c1af14fa57632ad0564ef412a56c49d3a84c31f6c7a10b754473f909"
+    },
+    {
+      "sample_id": "f4b651a0c542dcbe15b3",
+      "img_path": "DALLE_3/00527.jpeg",
+      "sha256": "472ec54cfc5814726c4aeb70353dc18d6220684c170103ec275f632f7dc71aa1"
+    },
+    {
+      "sample_id": "924ca7f34dcf7b73191c",
+      "img_path": "SDXL_Turbo/00527.jpeg",
+      "sha256": "41f86932dc26abb43fdbdc9c2dbc9bacf7226c54e3fa2a810c294ac28bf9c77b"
+    },
+    {
+      "sample_id": "b6fbcef29b73f8e98a7d",
+      "img_path": "DeepFloyd_I_XL_v1/00527.jpeg",
+      "sha256": "80de57eef5107c80ed5326f53510b82f2479219c54f3d9cb6b306a39614e9477"
+    },
+    {
+      "sample_id": "56cab61e9d3ef127c84d",
+      "img_path": "Midjourney_6/00527.jpeg",
+      "sha256": "7818faaac1e49ef730dd4f72b2589aa6adbad4bd2d8867c4f139978831dd9dd9"
+    },
+    {
+      "sample_id": "ccc1e7521f7aee7152fa",
+      "img_path": "SDXL_2_1/00527.jpeg",
+      "sha256": "084d2159991073b58e6f49f4f2af5f656fc99c574afab0768b4d6854038ff62d"
+    },
+    {
+      "sample_id": "238083047e2592283620",
+      "img_path": "SDXL_Base/00527.jpeg",
+      "sha256": "e38fc557993627d312ac1b7ed4eb7b9a60240b721d674390e055307a1f1b8749"
+    },
+    {
+      "sample_id": "3f96487f99d072a7524d",
+      "img_path": "DALLE_3/01010.jpeg",
+      "sha256": "7a792db8eea1ed63e00068535cb17b14b4620c03ce8425ec16015d1826c5c47f"
+    },
+    {
+      "sample_id": "7de489469c2fdb6fc075",
+      "img_path": "SDXL_Turbo/01010.jpeg",
+      "sha256": "8930f2640c7c5af3ee36202983d9ef13514f82909abdc2b592b4867b2585bc22"
+    },
+    {
+      "sample_id": "564ce291e300c6e7c0fe",
+      "img_path": "DeepFloyd_I_XL_v1/01010.jpeg",
+      "sha256": "0ba73efa8351a1fec495479e90448b233f8deafc8f8c37a41027784141d0c5ab"
+    },
+    {
+      "sample_id": "ce7784f12c9d26b47da7",
+      "img_path": "Midjourney_6/01010.jpeg",
+      "sha256": "7219fd2f405f564c3c985b2d1ae29b8888a6c584a88cb534ad42569e4ad1fb51"
+    },
+    {
+      "sample_id": "28c31c089cabf3ca9f2b",
+      "img_path": "SDXL_2_1/01010.jpeg",
+      "sha256": "b28d76ea796759b73df8e5beda7f163d8303a51251e290e6db2578d7966e406e"
+    },
+    {
+      "sample_id": "78ab80a4e761e9308876",
+      "img_path": "SDXL_Base/01010.jpeg",
+      "sha256": "cb313f86b24b874c8cc2634c3683c76886b77a202aabd4c3dfd9dc17dc6fd90b"
+    },
+    {
+      "sample_id": "24aaf3d9d6cee21c1f15",
+      "img_path": "DALLE_3/00540.jpeg",
+      "sha256": "ccbc0b7dd8f93c44ac045be49d59396706599541f693fbde786c57d1a2e20a87"
+    },
+    {
+      "sample_id": "1fe44c5a101b9f7d71cf",
+      "img_path": "SDXL_Turbo/00540.jpeg",
+      "sha256": "6ad8a8d0b9ce30888e042943210bc4b6d1db8098a34dcaac0670dc4297059865"
+    },
+    {
+      "sample_id": "e742218778ef59baf58d",
+      "img_path": "DeepFloyd_I_XL_v1/00540.jpeg",
+      "sha256": "8b297c5fb9c4bb955134666a313a0878a7fde9bf7f9f91a92901a9fc398b11d6"
+    },
+    {
+      "sample_id": "da8fcee5ce37d442ce07",
+      "img_path": "Midjourney_6/00540.jpeg",
+      "sha256": "30d4c1151daf1b467509a92478567b5b1d7fccf083a057f72f1d2294eba75e91"
+    },
+    {
+      "sample_id": "abb667dab6f38f7ce787",
+      "img_path": "SDXL_2_1/00540.jpeg",
+      "sha256": "8e80f4a86c1c32b872168176607cd7c2b43e6946a9763d31255ef400b1d05bb4"
+    },
+    {
+      "sample_id": "2def8160463e533de100",
+      "img_path": "SDXL_Base/00540.jpeg",
+      "sha256": "adc2828f0f6cfc86763877f2f8ae1e06a840a93f0e3ed0029057d67e1e86f94e"
+    },
+    {
+      "sample_id": "3067c37ac168b884d29b",
+      "img_path": "DALLE_3/01365.jpeg",
+      "sha256": "05d24fed6753d0733607da8df5916337297bf39d54e1780b69c0531a4cc2afeb"
+    },
+    {
+      "sample_id": "f2a34b6a4b5b3f0321cb",
+      "img_path": "SDXL_Turbo/01365.jpeg",
+      "sha256": "5ef87d1253e3b699dc2956bd61f31cdabb42bb05f2ea1298bc53348cec6084b1"
+    },
+    {
+      "sample_id": "afcda94d864f87e190a3",
+      "img_path": "DeepFloyd_I_XL_v1/01365.jpeg",
+      "sha256": "cef5cf7f5736bddd2f1df2775f7195ac313eadaa2cbf70c9ee5825c01238b8fa"
+    },
+    {
+      "sample_id": "af450b7acb71669c76cb",
+      "img_path": "Midjourney_6/01365.jpeg",
+      "sha256": "508a0ccfac56bb8037e286f715f8a5877dfde6435cec5a10e057484024f94421"
+    },
+    {
+      "sample_id": "c89444c5ac9ddee97e41",
+      "img_path": "SDXL_2_1/01365.jpeg",
+      "sha256": "013753d59cd33aff2574d45217a10d53f82aef9f99b86bfb0b702bb9cd9d7582"
+    },
+    {
+      "sample_id": "6cfc3271389e8b2e88a8",
+      "img_path": "SDXL_Base/01365.jpeg",
+      "sha256": "bb61cf40ebddeee82ddab68f2e9ead0c4c4c7797488f9dd4dba824cf88cd5fae"
+    },
+    {
+      "sample_id": "126cbc6be21ece17062a",
+      "img_path": "DALLE_3/00887.jpeg",
+      "sha256": "3e410583e6c5c4ac7e362869f3c64c85fe87d60195b1fb9c6198788db9ee9a83"
+    },
+    {
+      "sample_id": "abeb4ff206b57085d5f6",
+      "img_path": "SDXL_Turbo/00887.jpeg",
+      "sha256": "788770bcd20ee83720e8b0b6dd092a02ce9e1fb45d5f5997d6d8d0ae2298f4bb"
+    },
+    {
+      "sample_id": "6f86eb395689ed3c9b95",
+      "img_path": "DeepFloyd_I_XL_v1/00887.jpeg",
+      "sha256": "c37b3379965c83746329f0a044207f8118da985bd4319ce120ce8f5fa1c6c36b"
+    },
+    {
+      "sample_id": "8b57dbe9ed7ad1bb4fbe",
+      "img_path": "Midjourney_6/00887.jpeg",
+      "sha256": "a9297fe417af881f844ed83aefd481adaf0ff97c35916626ba433ae1f91bfabc"
+    },
+    {
+      "sample_id": "d53598261e11d5f14870",
+      "img_path": "SDXL_2_1/00887.jpeg",
+      "sha256": "9c000e433304c8359ad6d0b3fcdd7580c9405a0d35bc2d0e09521aa3aa10a04e"
+    },
+    {
+      "sample_id": "30bf0764376c7d1a06bf",
+      "img_path": "SDXL_Base/00887.jpeg",
+      "sha256": "497623726677e7007b72a9d5e4c36ac3cbd624faf1a77a043ad2ad3318e09478"
+    },
+    {
+      "sample_id": "4f34041b36a80c3c75ba",
+      "img_path": "DALLE_3/00129.jpeg",
+      "sha256": "93a753c8c396245dafcab1a7d65dd39ce898eb72f24085e3496815a8e85979f0"
+    },
+    {
+      "sample_id": "77d4a7793325dd896552",
+      "img_path": "SDXL_Turbo/00129.jpeg",
+      "sha256": "e6c1ee4361eb7373723c407660f93a784ea6b412e3ad4ee684a3485e27fc8310"
+    },
+    {
+      "sample_id": "8a800bfed2fd4bf937f6",
+      "img_path": "DeepFloyd_I_XL_v1/00129.jpeg",
+      "sha256": "816f8138aee67a2914b65ffd68152027458909d925d98415042ab7f94526bcb4"
+    },
+    {
+      "sample_id": "7aed4cc2c7f1c2d41060",
+      "img_path": "Midjourney_6/00129.jpeg",
+      "sha256": "7a171947efacea1b052c2673c12c8c71507f7e3bbf231d7276225e70de108e6b"
+    },
+    {
+      "sample_id": "969ce77a7102320973c4",
+      "img_path": "SDXL_2_1/00129.jpeg",
+      "sha256": "ca1311d32563039cd0bc7367bc623c51f83c8d54613c8496cbd99040da20f8f6"
+    },
+    {
+      "sample_id": "398667898050f4905229",
+      "img_path": "SDXL_Base/00129.jpeg",
+      "sha256": "5866f15ec866013f644c1d31038d1076ef9cef147bf8a51af7359f35e60e1f91"
+    },
+    {
+      "sample_id": "93925518da226cc0aee5",
+      "img_path": "DALLE_3/00898.jpeg",
+      "sha256": "23db50cde53a9d20690ab065e2c49c982f3e206bb9003d5f5739bbd8383ab3d4"
+    },
+    {
+      "sample_id": "b75d736d85623724c958",
+      "img_path": "SDXL_Turbo/00898.jpeg",
+      "sha256": "02acd1b2d8e66b708d74ec5e947bec39e241b9c22f344b61a071cfc3b78eef7b"
+    },
+    {
+      "sample_id": "91ac554167081bac8453",
+      "img_path": "DeepFloyd_I_XL_v1/00898.jpeg",
+      "sha256": "75bb59bd093b445d5f060bc7b8122fbd57ed0983366d155618799457cbf2463c"
+    },
+    {
+      "sample_id": "e2a486d76ab62a39d043",
+      "img_path": "Midjourney_6/00898.jpeg",
+      "sha256": "a8d2e37ca7d5c79b7ba5418043fc782af8df358e9b2054376f238a6503b6cdf0"
+    },
+    {
+      "sample_id": "1176db2d8e2dc3df818b",
+      "img_path": "SDXL_2_1/00898.jpeg",
+      "sha256": "7c59f99b2b43ba299441b93244c01535b7ff5443e649aad4a610da43e5ef9b39"
+    },
+    {
+      "sample_id": "a76bbb4a01bcf883cb6c",
+      "img_path": "SDXL_Base/00898.jpeg",
+      "sha256": "6cec1b0b131ad05b8f1b9e9b221ab94d9ac924d19a0667066dbde4fa22c70785"
+    },
+    {
+      "sample_id": "a3b777eeadc627f0f919",
+      "img_path": "DALLE_3/01172.jpeg",
+      "sha256": "f423f25fb0f8a7b62479aa8584e007558a4b3026ff6f7ce18d1a341b4fb7b514"
+    },
+    {
+      "sample_id": "ff5bb992211349f62a2b",
+      "img_path": "SDXL_Turbo/01172.jpeg",
+      "sha256": "3cfd5f0ad0b74e53865df559b6c3496eb1c9a3dcc272ee92090d07ab247c79df"
+    },
+    {
+      "sample_id": "9fb9f9426d787a57a2e5",
+      "img_path": "DeepFloyd_I_XL_v1/01172.jpeg",
+      "sha256": "390f0d65b07ff77e12d73014b8928527bd815f95fc29815faf6a6c534080deb9"
+    },
+    {
+      "sample_id": "4ea480942aaf285eec3e",
+      "img_path": "Midjourney_6/01172.jpeg",
+      "sha256": "d8c22b88f0d845501b324628d4da4564c7360a20a0efb3d58e96306d61e54ec9"
+    },
+    {
+      "sample_id": "76e4df56eb8318453d02",
+      "img_path": "SDXL_2_1/01172.jpeg",
+      "sha256": "ffc879dc7a2229eea1e654ce7ec153f01048ba07bafeea79ed82d822668098de"
+    },
+    {
+      "sample_id": "8fab6581def9dc54de49",
+      "img_path": "SDXL_Base/01172.jpeg",
+      "sha256": "4383c82dcb38b0980394b9ee78f07ee37eeac063a6bf569252b1e8c80e7e4aa1"
+    },
+    {
+      "sample_id": "fa330b74eaacfff45093",
+      "img_path": "DALLE_3/01067.jpeg",
+      "sha256": "cea6610dcc54ebf8b769dab5d32b90250fea54ed6180b006b305717cc5f5b38b"
+    },
+    {
+      "sample_id": "eac88ec0575df97e79f5",
+      "img_path": "SDXL_Turbo/01067.jpeg",
+      "sha256": "710cc325c09f14fd54e5a19273ee002982df2ede6a25e3b1103b31bc5b0885ad"
+    },
+    {
+      "sample_id": "08690dbd4b0cf530bd6d",
+      "img_path": "DeepFloyd_I_XL_v1/01067.jpeg",
+      "sha256": "4685e2a88d658a61d4f8d67ac3f91dce4a4e3e0950833ed980bebc476550543a"
+    },
+    {
+      "sample_id": "4aa6ae177ca04c71b654",
+      "img_path": "Midjourney_6/01067.jpeg",
+      "sha256": "13ef0e212bb2827db961f64d48bd5d8ecbb80b354b6758dc49874688b35c2cf8"
+    },
+    {
+      "sample_id": "33cf124f5ee08c554f12",
+      "img_path": "SDXL_2_1/01067.jpeg",
+      "sha256": "3c71111a682600a258801d81447c185ece6bf716ebe2ff8573bab89725c38f3d"
+    },
+    {
+      "sample_id": "ed00ace7e7469c80448e",
+      "img_path": "SDXL_Base/01067.jpeg",
+      "sha256": "adba69e4c337b88e9ddf15aea5ac7e1686f55473f1fe9b5d5a1f716ba4d602a3"
+    },
+    {
+      "sample_id": "5ea20622e96126be989f",
+      "img_path": "DALLE_3/00935.jpeg",
+      "sha256": "27d5611c035758c4019891f2c68cd392a71fdfd5c70d2aba735ac868c1a6b009"
+    },
+    {
+      "sample_id": "a205eb6e1e1fe8b8d0a4",
+      "img_path": "SDXL_Turbo/00935.jpeg",
+      "sha256": "2b7433a363bd580f3711e2d9af03a3f8b1304a347e63040584e1076b0ef41e34"
+    },
+    {
+      "sample_id": "0948c62e796b797dd6db",
+      "img_path": "DeepFloyd_I_XL_v1/00935.jpeg",
+      "sha256": "a70bb406a225d19433b358a1944e53f75045bc51967120ce35406777966f5ab4"
+    },
+    {
+      "sample_id": "60d1c84e2cf29e0d5389",
+      "img_path": "Midjourney_6/00935.jpeg",
+      "sha256": "1372354b8945872a230ce64ef47e811f811c77ab23a9024c5c34ac78b539797a"
+    },
+    {
+      "sample_id": "ccf01fd11b2179147f41",
+      "img_path": "SDXL_2_1/00935.jpeg",
+      "sha256": "c24f55340881ee91d45c2efd2f652fe4ea2099d84f238484da22577a87ae66e3"
+    },
+    {
+      "sample_id": "97c68192f6bad60713bf",
+      "img_path": "SDXL_Base/00935.jpeg",
+      "sha256": "81679f1b927cbc198a9169a508cff61275157a6aee621999641318a64ab4c043"
+    },
+    {
+      "sample_id": "91207019159feb71f0a3",
+      "img_path": "DALLE_3/00728.jpeg",
+      "sha256": "d2c7eff3f3cd21eeb075f9105fcb1d297ebc48e6a3ade1ef539148f4c2290084"
+    },
+    {
+      "sample_id": "289354df780ef6964f0d",
+      "img_path": "SDXL_Turbo/00728.jpeg",
+      "sha256": "2d7e7b7104f2e7923fdc90317391c067242e472b152405755c99c5c403dbc059"
+    },
+    {
+      "sample_id": "7c5c08afafd435f96287",
+      "img_path": "DeepFloyd_I_XL_v1/00728.jpeg",
+      "sha256": "acefdea8c41e7a80c433e1f1f830fe83925b5be11a9027f1355c424640341e89"
+    },
+    {
+      "sample_id": "dad654a178ffd2c01dd1",
+      "img_path": "Midjourney_6/00728.jpeg",
+      "sha256": "6c003a5277f7e27c52acc7e31e6a8df608606ce06c190f889ea14af43a24f0f0"
+    },
+    {
+      "sample_id": "5a8d6cddea396960e764",
+      "img_path": "SDXL_2_1/00728.jpeg",
+      "sha256": "d04c239df9cf648d8f9b18ecd5cf7886a3a54a7b7181d00a0eba311ec1ca0841"
+    },
+    {
+      "sample_id": "629c5e37408f9e71086a",
+      "img_path": "SDXL_Base/00728.jpeg",
+      "sha256": "ddd7ad49c3f53304134584509958d224603f6fa5c48930d246caf5ef8f43c7da"
+    },
+    {
+      "sample_id": "7b7d1d0e2c5e37e50bd5",
+      "img_path": "DALLE_3/00490.jpeg",
+      "sha256": "782173a01cb995791ffdcf9a883748ce330f65aeb28fd4823289faa7dceed642"
+    },
+    {
+      "sample_id": "07216040967918b84418",
+      "img_path": "SDXL_Turbo/00490.jpeg",
+      "sha256": "a724b216787bb79a8d46643ae3bd957cc79b917e383df7b2f509e456a2b0eb85"
+    },
+    {
+      "sample_id": "3df93a777af77e1aa4ef",
+      "img_path": "DeepFloyd_I_XL_v1/00490.jpeg",
+      "sha256": "76a81de5a09b34cf3c079374e63f8fa153907b77215e8456bedc5eed6cc08632"
+    },
+    {
+      "sample_id": "845e8df22996c60ae7d8",
+      "img_path": "Midjourney_6/00490.jpeg",
+      "sha256": "a295cc0c640139b1a15527b58d071d621f529bc810cff0b8a888a47df05c96ef"
+    },
+    {
+      "sample_id": "8953cb6cb6e1dd890e5f",
+      "img_path": "SDXL_2_1/00490.jpeg",
+      "sha256": "8544d519d7fe42e8a9be4ecc6458219d7a0e1271e87d6d78b7fee4827c4ea646"
+    },
+    {
+      "sample_id": "af1c4337e5332637786c",
+      "img_path": "SDXL_Base/00490.jpeg",
+      "sha256": "11e6d440d1cbdb1336ba9dfe0b6c71524eb7a631d2ca5bc924fdbd4eb8997705"
+    },
+    {
+      "sample_id": "a9e17fd4aab7f1e544bb",
+      "img_path": "DALLE_3/01030.jpeg",
+      "sha256": "faf7b71e701bbf28a32f23c9b17222185680c9470ce9675f12c20b6b56f78b75"
+    },
+    {
+      "sample_id": "750323f5086c0ac93a60",
+      "img_path": "SDXL_Turbo/01030.jpeg",
+      "sha256": "3044b4b65481394e3e23796d4edbb798025af7062079ca9e4f51d62c5c9d954f"
+    },
+    {
+      "sample_id": "0198b076229950a3f46b",
+      "img_path": "DeepFloyd_I_XL_v1/01030.jpeg",
+      "sha256": "ec7809f77747159e8cacf95bee438980a9a35259381067d8acc64e0effd1e1f8"
+    },
+    {
+      "sample_id": "3127041075c2afa18eb1",
+      "img_path": "Midjourney_6/01030.jpeg",
+      "sha256": "47fd7bc067a4c425468635a170e699c006aaf08fbbfbc21188f1549339d21a3b"
+    },
+    {
+      "sample_id": "c3c0411b7eb65a4a8acb",
+      "img_path": "SDXL_2_1/01030.jpeg",
+      "sha256": "c91feba385e482e72ffc191a481b19f846e2bc5bc37050414eb7e1f4ed0333ee"
+    },
+    {
+      "sample_id": "874815c41d07c71a5728",
+      "img_path": "SDXL_Base/01030.jpeg",
+      "sha256": "f02fdf750a215db348bc9637c765106bda6d4737e1c2c7d31c666172190993df"
+    },
+    {
+      "sample_id": "bd6c139ffada30dbb711",
+      "img_path": "DALLE_3/01471.jpeg",
+      "sha256": "3dfcebc3b39f176be1a3ee1f67413a119852af7670e008ef43683bcbe0cc68b7"
+    },
+    {
+      "sample_id": "24322e37a4456c1cd6a6",
+      "img_path": "SDXL_Turbo/01471.jpeg",
+      "sha256": "b8ca1e5864d0bc81abc195b6aaab85f845a4ef12bbe75031cd7a8373f4174f28"
+    },
+    {
+      "sample_id": "d4df6f2d510f1f746420",
+      "img_path": "DeepFloyd_I_XL_v1/01471.jpeg",
+      "sha256": "9ecbe0fc99c369209a9ef19869526045ab6354c1496f566b6fc6aee77f407b14"
+    },
+    {
+      "sample_id": "498de27c98267f49c982",
+      "img_path": "Midjourney_6/01471.jpeg",
+      "sha256": "92c4e9e048a784705e3d3083162020d701a6ba0f38fa9a881fa650ed4bd2169b"
+    },
+    {
+      "sample_id": "ff24a18a1ee51c56ab9c",
+      "img_path": "SDXL_2_1/01471.jpeg",
+      "sha256": "aa0136c46c684d69550bb3c8ab9eb75792ab860b56b828affad7ad45dafbbca9"
+    },
+    {
+      "sample_id": "fd62d349bf085d51c9c9",
+      "img_path": "SDXL_Base/01471.jpeg",
+      "sha256": "99f9103bff3251bbca5e3b4f4aefceef6f8a0e11f3e6cc5ead7e7b70059ff6c0"
+    },
+    {
+      "sample_id": "3b28ef719326f97feebb",
+      "img_path": "DALLE_3/00776.jpeg",
+      "sha256": "46ad10fdaf56831b2765af4b6eaaadc99a8cf4cdf7d0eb534dd021e9e044ccfc"
+    },
+    {
+      "sample_id": "ebc925f6f000a8462b43",
+      "img_path": "SDXL_Turbo/00776.jpeg",
+      "sha256": "375fdfb12a293a29fed97dc0a4ff19b040334b3255300fb785e2ccd5aa4cde41"
+    },
+    {
+      "sample_id": "db50e31f66208aea1f74",
+      "img_path": "DeepFloyd_I_XL_v1/00776.jpeg",
+      "sha256": "7590511c0a89ba2d0f3d09df13398ae2629e22b326794d32a013004bf8d5fee4"
+    },
+    {
+      "sample_id": "de6e38438e408f25f750",
+      "img_path": "Midjourney_6/00776.jpeg",
+      "sha256": "1e02f9934b93c1d14e1555567f027f9bcd7d938c261ca9d2fe1dcf7da2e47bf8"
+    },
+    {
+      "sample_id": "d8f0a540ff01b1860611",
+      "img_path": "SDXL_2_1/00776.jpeg",
+      "sha256": "d8e8a193bcd6caad7b5f22fd7c5715ba2e14809a9908e7e31612aa8ee36bbeb2"
+    },
+    {
+      "sample_id": "8eff531d3c601a3d4207",
+      "img_path": "SDXL_Base/00776.jpeg",
+      "sha256": "da7792b353fc699d1baef133aea9c546d856835c96c678fa0c55e4dbe6daafe3"
+    },
+    {
+      "sample_id": "72467d41b42f5b54a1c1",
+      "img_path": "DALLE_3/01219.jpeg",
+      "sha256": "d659ed1d89c3827f4aafbcb43a93f834b8edb37a28ec5a1b77db0725bc135bb3"
+    },
+    {
+      "sample_id": "37bbebcf06fbd400b458",
+      "img_path": "SDXL_Turbo/01219.jpeg",
+      "sha256": "08c3462e5768e55cd5362693136f66b532ab2bebb5384cfb3164cab9ae78b151"
+    },
+    {
+      "sample_id": "ef433445648a7e0765ef",
+      "img_path": "DeepFloyd_I_XL_v1/01219.jpeg",
+      "sha256": "56c286caf0f77cf5f8703d6a87132a9dbb28093afdc8c6887d4bd40b47b18695"
+    },
+    {
+      "sample_id": "68cff966e095d7b88f27",
+      "img_path": "Midjourney_6/01219.jpeg",
+      "sha256": "035edcb954a634a1139ce870ee9399ca801257a42df29f314cf58d32530d3340"
+    },
+    {
+      "sample_id": "07d98856561199fea9a5",
+      "img_path": "SDXL_2_1/01219.jpeg",
+      "sha256": "2b642e140df52488d5edaa6762c09ed94ea02855a3c3ce4692e7355499adfccd"
+    },
+    {
+      "sample_id": "d70454e9e0d12e358709",
+      "img_path": "SDXL_Base/01219.jpeg",
+      "sha256": "8a9d7cb70350e1cd81e883edded564cd2889fc182067e9a5b527fda1755f935a"
+    },
+    {
+      "sample_id": "7ed7937075673e90d873",
+      "img_path": "DALLE_3/01576.jpeg",
+      "sha256": "d46e3e7b798b59da8a39c81347ee8a176dd698a8e0242307458fcccf581c08ab"
+    },
+    {
+      "sample_id": "a396df2345bf8a136055",
+      "img_path": "SDXL_Turbo/01576.jpeg",
+      "sha256": "739c83bdbb0e434087a46d9f1afc0a426e1a2bd8a4731d7428c767c21c9771e1"
+    },
+    {
+      "sample_id": "04182670b542e3f05698",
+      "img_path": "DeepFloyd_I_XL_v1/01576.jpeg",
+      "sha256": "6a314dc64007ba96da7fb465221b56905353a23a16838cd37e11338af33864aa"
+    },
+    {
+      "sample_id": "67f9d39720296770e955",
+      "img_path": "Midjourney_6/01576.jpeg",
+      "sha256": "df1a654fac2c59980c07a3175e09a9a64f34b572a6d0ab723cb2c6ec1015e139"
+    },
+    {
+      "sample_id": "199b128b36ccb84f042e",
+      "img_path": "SDXL_2_1/01576.jpeg",
+      "sha256": "b1c8d41ad43b85d34d031cfd7f31cdc852881447d28efdbf33df1ec9a48f3555"
+    },
+    {
+      "sample_id": "68d58402fc42139f07af",
+      "img_path": "SDXL_Base/01576.jpeg",
+      "sha256": "7e9eea79f5d7e572adfe9d84974aa678a3918822c79f3b7b7f7b7d9969fb7756"
+    },
+    {
+      "sample_id": "d155c797bd1362b6d96b",
+      "img_path": "DALLE_3/00968.jpeg",
+      "sha256": "6efc2107dd47361c0f683bafcd261e5f71567d21f2d85ff85b0bd3067fa92685"
+    },
+    {
+      "sample_id": "eaee5bf85eddc33851ae",
+      "img_path": "SDXL_Turbo/00968.jpeg",
+      "sha256": "8416886256711108fbf2668fafea0aed1aff98d5974928c1822ef510b7984c6e"
+    },
+    {
+      "sample_id": "1afb1b0ef4d61fd0c5a5",
+      "img_path": "DeepFloyd_I_XL_v1/00968.jpeg",
+      "sha256": "00dca17da9317bb85676b321289db20b07e97d4ec989a04ab45d8bcfebb5b322"
+    },
+    {
+      "sample_id": "edc1a73149bcc14c7697",
+      "img_path": "Midjourney_6/00968.jpeg",
+      "sha256": "21139ba2bfc874f2623a49c0339c6793d606a9f8339f76ef179306d6106eef9c"
+    },
+    {
+      "sample_id": "0a37707b53cd412b27c6",
+      "img_path": "SDXL_2_1/00968.jpeg",
+      "sha256": "9a7518b8b3b82784b7931491b5853ff7aead39e886c462e691f3c404bcedb994"
+    },
+    {
+      "sample_id": "d3b82bdac3311be9bf94",
+      "img_path": "SDXL_Base/00968.jpeg",
+      "sha256": "e7fc42ade9aa85d95321aff4802d58521fd52f906bd69bcfe34e49bc05a71635"
+    },
+    {
+      "sample_id": "698e6ccc8dec4ec2d2c1",
+      "img_path": "DALLE_3/00922.jpeg",
+      "sha256": "dc4842fd02d373f7c197731968ae11803d18ad4aabfccceb59df7ae8184d1f63"
+    },
+    {
+      "sample_id": "900e9f0ccc85e5cf8d15",
+      "img_path": "SDXL_Turbo/00922.jpeg",
+      "sha256": "4a9f947b945f863d3328992a178b182311f159430ba8eaf99489593b596ae790"
+    },
+    {
+      "sample_id": "dca381e73330c4d35cb3",
+      "img_path": "DeepFloyd_I_XL_v1/00922.jpeg",
+      "sha256": "f5bcde97261ea850300d6c5533d070f7937a5ccdb32b5c0f3df1aeeb1e60c0ae"
+    },
+    {
+      "sample_id": "073b53c1486c1c992be7",
+      "img_path": "Midjourney_6/00922.jpeg",
+      "sha256": "598410c80e2c0edb12c4c38924c2ded551732f693b753f2aa6dc5ea7c4b4528e"
+    },
+    {
+      "sample_id": "aec0ae3ff750f67307ae",
+      "img_path": "SDXL_2_1/00922.jpeg",
+      "sha256": "d4311154bf562be21d404acecdc1454e7c3f1406dd2d60b2ea296367adc345a2"
+    },
+    {
+      "sample_id": "25f7110f538de0e4dc84",
+      "img_path": "SDXL_Base/00922.jpeg",
+      "sha256": "7e883f000b0a328ba5b6e73b93387616a5905bc977f62cb91b61582af36e54d9"
+    },
+    {
+      "sample_id": "5aef1e0a81e201a75340",
+      "img_path": "DALLE_3/01249.jpeg",
+      "sha256": "d1fde58663f98a8bf12571adf236346b8622954c09d7142a65b82ce83538b9be"
+    },
+    {
+      "sample_id": "f0fcc5b3467cd6005af6",
+      "img_path": "SDXL_Turbo/01249.jpeg",
+      "sha256": "b8cad1a1b479f993c835fcacc95b339f166886e99273b684e74896865dc67b9c"
+    },
+    {
+      "sample_id": "a3664e5bc3679e322d7a",
+      "img_path": "DeepFloyd_I_XL_v1/01249.jpeg",
+      "sha256": "abae9676bae27ae14b0c021be213ec56f9d6685d85353f5edd7f96bfa39e9f7a"
+    },
+    {
+      "sample_id": "ec9a7c831873f2092a6b",
+      "img_path": "Midjourney_6/01249.jpeg",
+      "sha256": "0b556c0225294c0deeb41be460f050e673c1cf440d8962c099719b467132cd28"
+    },
+    {
+      "sample_id": "0a28b9795395b922349d",
+      "img_path": "SDXL_2_1/01249.jpeg",
+      "sha256": "05c95574bfa1999d5dec7e93f33c8875bd62e070d38836d7232c20c65f941e5b"
+    },
+    {
+      "sample_id": "d6823037a4d879c1dafc",
+      "img_path": "SDXL_Base/01249.jpeg",
+      "sha256": "62024396e84474239100ab3531c2e7fba1ecbe955a2b38812edc376cc2ce9330"
+    },
+    {
+      "sample_id": "002d238bf73bdca92ea6",
+      "img_path": "DALLE_3/00518.jpeg",
+      "sha256": "4168f338b91d26418f0310d57c328a616e3790367e75361c76344088fc1cbdbd"
+    },
+    {
+      "sample_id": "312d5b0ed48a3b5a5a52",
+      "img_path": "SDXL_Turbo/00518.jpeg",
+      "sha256": "1adcc0f88e52a913700414c6d3938dd679c12b03d2818a073923b4265e924fa7"
+    },
+    {
+      "sample_id": "a5e5f4f927519b1203d8",
+      "img_path": "DeepFloyd_I_XL_v1/00518.jpeg",
+      "sha256": "6f76284276bc11f25beea3af683103541ed22da2d1bfd577f031aaa75c52df31"
+    },
+    {
+      "sample_id": "bd36ddf9c163b28c2165",
+      "img_path": "Midjourney_6/00518.jpeg",
+      "sha256": "7221d06bbfdfb053506b1a9f2fcea635f2d35fd4d45ecf313bcea36f03a859db"
+    },
+    {
+      "sample_id": "944f2fe235369fcecbf7",
+      "img_path": "SDXL_2_1/00518.jpeg",
+      "sha256": "9380063195b8813a5b43886afbdb7a7ab5db2fce58170295a2a097a35d9a78e7"
+    },
+    {
+      "sample_id": "06f424f2e167e2d651ee",
+      "img_path": "SDXL_Base/00518.jpeg",
+      "sha256": "c06d0528876ddaedf4266222669e459adf1a77af1264e2a1581e5da17c7d9667"
+    },
+    {
+      "sample_id": "cd683cd967c732e4c4d2",
+      "img_path": "DALLE_3/00829.jpeg",
+      "sha256": "fe2c655135b4e6f0f0a27ede269733d3c5417a32bfbe6055e8de5b905f93db1c"
+    },
+    {
+      "sample_id": "990cea7365372332015b",
+      "img_path": "SDXL_Turbo/00829.jpeg",
+      "sha256": "cea1fc3114b14c9e5b415fdfa5056d8156355bdcf2f54229a12afd6ac191f21f"
+    },
+    {
+      "sample_id": "f65cde07246858f1c5f7",
+      "img_path": "DeepFloyd_I_XL_v1/00829.jpeg",
+      "sha256": "3e84078c86c77b3581db9836e5469cc2cdec71e67a7bf8f4cd687caa30e922d1"
+    },
+    {
+      "sample_id": "8ed091c083d6a84921c7",
+      "img_path": "Midjourney_6/00829.jpeg",
+      "sha256": "8f5ec92940eb2db20b71e0fa7926ae3f34efb2159aabe8cb842635d3577dda51"
+    },
+    {
+      "sample_id": "9fc8e344b0b8aec87c2a",
+      "img_path": "SDXL_2_1/00829.jpeg",
+      "sha256": "56dfe88465b86d547cf476c23d35ff99be72612433f2d32518e194085fb68efd"
+    },
+    {
+      "sample_id": "c1f3c09c565a9712b5e7",
+      "img_path": "SDXL_Base/00829.jpeg",
+      "sha256": "5168f5b083509a526ad9dd09144dcb4d163b8159689005d04b28cb0d5e4e7552"
+    },
+    {
+      "sample_id": "c50f64a63faf54146262",
+      "img_path": "DALLE_3/00962.jpeg",
+      "sha256": "f0de4aef577e885cc5d7bff4631e074acbf9a4aef3f3228dab501d128885b27a"
+    },
+    {
+      "sample_id": "8ba3dc7a29bafde5e0b1",
+      "img_path": "SDXL_Turbo/00962.jpeg",
+      "sha256": "833791bca616b41b19e7127c9bad003bce3a09cbd676c5b9d7ab182bd6f4422c"
+    },
+    {
+      "sample_id": "5cb3484ceaba8e5f5190",
+      "img_path": "DeepFloyd_I_XL_v1/00962.jpeg",
+      "sha256": "7fdc44950f000262c9444b5348e4710c29cea83413f295c597cec05c8b8ddfc9"
+    },
+    {
+      "sample_id": "faba2b918078fd9f3c7b",
+      "img_path": "Midjourney_6/00962.jpeg",
+      "sha256": "5195758bdfcf8611bdd82f6a411f158703cde2088dd75a9a8791a0c66aaf2a4f"
+    },
+    {
+      "sample_id": "3e5529e6ffafef433a03",
+      "img_path": "SDXL_2_1/00962.jpeg",
+      "sha256": "a4f82f6f64730dc146e0c46726e5405d05a704fc83031ed4ca459e5fe9b860fd"
+    },
+    {
+      "sample_id": "09ab6000c64802153a28",
+      "img_path": "SDXL_Base/00962.jpeg",
+      "sha256": "868bada02b363b47b239f10e1481f873b610347f88452747b1a50c1edd401d4c"
+    },
+    {
+      "sample_id": "7e8ee61e80b1e26f211b",
+      "img_path": "DALLE_3/00164.jpeg",
+      "sha256": "e91015a957a7f2f3b4c4c4579881d2bf592e2b2d49e9e8f237673c33013b2f83"
+    },
+    {
+      "sample_id": "acf93d6cbad3fe532066",
+      "img_path": "SDXL_Turbo/00164.jpeg",
+      "sha256": "e14f23716791145837b9251426835321bf7ed8a20215265808c2e42e348da7f4"
+    },
+    {
+      "sample_id": "3541946508cf6157f84b",
+      "img_path": "DeepFloyd_I_XL_v1/00164.jpeg",
+      "sha256": "7958daa82ffe4eeb722ecb8120106eff7bde1813afe4ec219bd4111a0c7a9bfe"
+    },
+    {
+      "sample_id": "e91b2ce088881f6816fd",
+      "img_path": "Midjourney_6/00164.jpeg",
+      "sha256": "4df4501bba2273f13c08eec5035467d9b8fad0dfb0f364f3ef15036ad18a8e90"
+    },
+    {
+      "sample_id": "efc939dc86e376ebc5aa",
+      "img_path": "SDXL_2_1/00164.jpeg",
+      "sha256": "38af291548c188455d26c96e3a78797e80243d761c2330f72242969ce54ef285"
+    },
+    {
+      "sample_id": "d6e00ef0d52f312220ec",
+      "img_path": "SDXL_Base/00164.jpeg",
+      "sha256": "03fee587bffbb5746493920f534eb1ed98e99b25ca032201913dfdcc09a2a1fd"
+    },
+    {
+      "sample_id": "430d39b18c6a2d616ba3",
+      "img_path": "DALLE_3/00558.jpeg",
+      "sha256": "779dc293b0794b7539f2d88c538d454d310bc350e07ad3d5ee9f0f963faac6ab"
+    },
+    {
+      "sample_id": "aad13899ec5f0879ad87",
+      "img_path": "SDXL_Turbo/00558.jpeg",
+      "sha256": "ed3248dfca74741b3b2be0e18e55287a12da485039a68a301838e60d1a68a858"
+    },
+    {
+      "sample_id": "67ca2f4d91f864349d0a",
+      "img_path": "DeepFloyd_I_XL_v1/00558.jpeg",
+      "sha256": "0640455783364e77673244bf8f3dd8603fc3703c0d6ebadc86d369a7da5db3f2"
+    },
+    {
+      "sample_id": "f4459b1c3a38c89d3a5a",
+      "img_path": "Midjourney_6/00558.jpeg",
+      "sha256": "14724c801f8856f101c911ef0ab9bdb18ba01361f36e5c4eeb801da312d2738f"
+    },
+    {
+      "sample_id": "3be4459bc96adc6a21a9",
+      "img_path": "SDXL_2_1/00558.jpeg",
+      "sha256": "160232228cb505b4ae368ed35fe271916d6d95e8b7173b5e9badbb08cb7c00bf"
+    },
+    {
+      "sample_id": "54419017489e434fd864",
+      "img_path": "SDXL_Base/00558.jpeg",
+      "sha256": "f2defede49f04210cc8d1ddfdfb1e286cc0c7be23bc20b345faf9ad10f8a155a"
+    },
+    {
+      "sample_id": "dcc8d86d97425a81ccbd",
+      "img_path": "DALLE_3/01317.jpeg",
+      "sha256": "1af6891c6c3042d66d8dbf0480067577614f3cd6aa821ec766b7d2be4abd4e79"
+    },
+    {
+      "sample_id": "c2a34456a60f230ae7e0",
+      "img_path": "SDXL_Turbo/01317.jpeg",
+      "sha256": "906cb3ff2054cd11962d6c9a8d7464b023f48cab88d093c6443192dfe81bb911"
+    },
+    {
+      "sample_id": "977bef5f85f0b0ed238c",
+      "img_path": "DeepFloyd_I_XL_v1/01317.jpeg",
+      "sha256": "4990cc8c81ea1036e8d7521f5b6e41f8ea28a22c69baf80e3dde1d6417904f89"
+    },
+    {
+      "sample_id": "2f9e1fd9d0e22699af88",
+      "img_path": "Midjourney_6/01317.jpeg",
+      "sha256": "6187652a7934f922c6b2ca429695c04cf02e6aba1feb333e8558da16c13b9590"
+    },
+    {
+      "sample_id": "2fcfaa08969c53a95455",
+      "img_path": "SDXL_2_1/01317.jpeg",
+      "sha256": "261b1cee26547ec2919f735a41ae30eb9b82afcb8b7fe653cba7eda361101dc5"
+    },
+    {
+      "sample_id": "43abb731a6d2a567e781",
+      "img_path": "SDXL_Base/01317.jpeg",
+      "sha256": "20c4be51b675d2b41fbadc58c8b3aa78e4984cf78b5d14ba90af0ac819a14951"
+    },
+    {
+      "sample_id": "ead2bb0836ad44c1aebe",
+      "img_path": "DALLE_3/00484.jpeg",
+      "sha256": "1e12cb638f58211ea4aa32c877f9b279dc1d4620f9c3c94a145618f9503e151b"
+    },
+    {
+      "sample_id": "d19a554b4bc687d69e6b",
+      "img_path": "SDXL_Turbo/00484.jpeg",
+      "sha256": "315e6a3763d974033e5ec5f33ae9df2b30e3c0fa6e3359e34681950923db6e8e"
+    },
+    {
+      "sample_id": "cd6f5d981a2bab7a7008",
+      "img_path": "DeepFloyd_I_XL_v1/00484.jpeg",
+      "sha256": "722cee406c10b88671b31a6eb01cd8bb88125493b9c5698524d5b85e18fc0348"
+    },
+    {
+      "sample_id": "3e9e2ff0c18c0efc99bf",
+      "img_path": "Midjourney_6/00484.jpeg",
+      "sha256": "007b1556ad120a538ce95877790e42087325d06381474bf2f501282288cdd7fe"
+    },
+    {
+      "sample_id": "4d19b91a0c33d8eecd34",
+      "img_path": "SDXL_2_1/00484.jpeg",
+      "sha256": "d0bb66526a53175e9138be9ff3a85f5fbbfd33ff40f43c493f481e3793ca3589"
+    },
+    {
+      "sample_id": "c842484b035775e438b9",
+      "img_path": "SDXL_Base/00484.jpeg",
+      "sha256": "82742368d72ac284f34d7934e0289e9186cc5437aceeba9783900ec564dadba8"
+    },
+    {
+      "sample_id": "ced8e9cbe5823e081a7f",
+      "img_path": "DALLE_3/01211.jpeg",
+      "sha256": "2d1478f81e06ea53279447c25db3efe4a235474f3cc0bfe528e7dbfa35531c7a"
+    },
+    {
+      "sample_id": "e57bce95d787f541dab5",
+      "img_path": "SDXL_Turbo/01211.jpeg",
+      "sha256": "fb0e4f50353e412fae7fb0c4daa2944ad6e7af713e9fc62393e7e98738f671bf"
+    },
+    {
+      "sample_id": "31f8125a647a2bf468ad",
+      "img_path": "DeepFloyd_I_XL_v1/01211.jpeg",
+      "sha256": "13db830bfa4ee2c1ec54e8aa761b5375ddfb5673727d61f858d393e2ed88defc"
+    },
+    {
+      "sample_id": "6340dde3cbc77801c01b",
+      "img_path": "Midjourney_6/01211.jpeg",
+      "sha256": "0c70ddc9d2de9dde6048e1ae74acb7473cbd7a4d49517341bb8c768ca99205ee"
+    },
+    {
+      "sample_id": "50203feae6e2fa226c74",
+      "img_path": "SDXL_2_1/01211.jpeg",
+      "sha256": "4dcb782df1dcf08060ad4086d8e248b25a3f4c8ec7e73740810470e6f0c8c8b0"
+    },
+    {
+      "sample_id": "15dd03be30e8045bf24f",
+      "img_path": "SDXL_Base/01211.jpeg",
+      "sha256": "d8a0e28ade043e9a1e510da6d98cd7b19469900b943bafffc5b02ae69f6d12aa"
+    },
+    {
+      "sample_id": "3190175bc1ae1768ea77",
+      "img_path": "DALLE_3/01526.jpeg",
+      "sha256": "093268c487197d884c343e8423ff065b8b9904a4729f5879c87e85de2a89b994"
+    },
+    {
+      "sample_id": "8dbc23413fcac46e6601",
+      "img_path": "SDXL_Turbo/01526.jpeg",
+      "sha256": "74747be00ec4d0a556e58fa660e6de5ff1a9231886a1ef961d2141584c7dfa07"
+    },
+    {
+      "sample_id": "6a88f82428a7cc2e4033",
+      "img_path": "DeepFloyd_I_XL_v1/01526.jpeg",
+      "sha256": "70fb40067825c3c35023d2c7476b90156799b17fb064179ed0fe11f6126b918b"
+    },
+    {
+      "sample_id": "c1f74c05e266ef0f71d9",
+      "img_path": "Midjourney_6/01526.jpeg",
+      "sha256": "ca72b4175a0d99ad9792572ac9ba2fe4c12b8b07ca967b3bd22b460077ab91fd"
+    },
+    {
+      "sample_id": "fefc1f56682722420a81",
+      "img_path": "SDXL_2_1/01526.jpeg",
+      "sha256": "577c2b6ef1f871ddac0b6a8862a06c8e2970ab722ed3f53cb57c5eafb3a5d8f3"
+    },
+    {
+      "sample_id": "32f1aa566fb239e02b02",
+      "img_path": "SDXL_Base/01526.jpeg",
+      "sha256": "cdb3d5d439e23c562f8bcb4b7dbfc505fbc9c67de4c1627f94a1e0d354e26ac4"
+    },
+    {
+      "sample_id": "8c7e20f6ab30c2b2f9df",
+      "img_path": "DALLE_3/01083.jpeg",
+      "sha256": "2b9b9538aa07d12518c27980fd695116186b8a0e916920b11700bca6567763e1"
+    },
+    {
+      "sample_id": "d4adf0ebf03bda45a6c9",
+      "img_path": "SDXL_Turbo/01083.jpeg",
+      "sha256": "45b42e77d1e402228e7abb4ca1731cc67de1ff9231df0495f3ca3e8a8da3de97"
+    },
+    {
+      "sample_id": "02d4a155ee4b420ad14b",
+      "img_path": "DeepFloyd_I_XL_v1/01083.jpeg",
+      "sha256": "116a72932b90ee47964518ed99aded83688bf22529778a6df7ce3ead1d42f650"
+    },
+    {
+      "sample_id": "1832c759d6aac8c408ae",
+      "img_path": "Midjourney_6/01083.jpeg",
+      "sha256": "8668da4bf9c62309cd9e299dafc75f38cf86daf3f13d4c21e2b5ed17493125c8"
+    },
+    {
+      "sample_id": "1d567e6a7903f2ff8a37",
+      "img_path": "SDXL_2_1/01083.jpeg",
+      "sha256": "0f405bee3e187f2136c00efcadb22aa613ea2f1ed93c78665cdfe99652a121bc"
+    },
+    {
+      "sample_id": "0306b33455433ff89244",
+      "img_path": "SDXL_Base/01083.jpeg",
+      "sha256": "a4c55c2cd7f7b44c6fdeceeb29f43339d7968b0c99541b8e33e3162514ba1c0a"
+    },
+    {
+      "sample_id": "11bef162f9a7e61c38b3",
+      "img_path": "DALLE_3/00669.jpeg",
+      "sha256": "cad77b23219f86c70e48c56adc887022bd54e54d711db8ecf28c3361f8afdf78"
+    },
+    {
+      "sample_id": "231bb5698bf24f0754a5",
+      "img_path": "SDXL_Turbo/00669.jpeg",
+      "sha256": "c937a9e193b6ad29c092a88385ad1cc96697eb41737b58544797785cce485f89"
+    },
+    {
+      "sample_id": "8e3a730f525f18146155",
+      "img_path": "DeepFloyd_I_XL_v1/00669.jpeg",
+      "sha256": "807f6e04c8308b53e429a6ce52505e9084fba31d6fd41c0a0a7084bd5c023d6c"
+    },
+    {
+      "sample_id": "bd19fae6788952a26736",
+      "img_path": "Midjourney_6/00669.jpeg",
+      "sha256": "b6ede4b48951dc65c54a9269a345cece9a1967ce85c0f34038e29a9be4e9dc1a"
+    },
+    {
+      "sample_id": "2d099379b3facfa549aa",
+      "img_path": "SDXL_2_1/00669.jpeg",
+      "sha256": "6afd83eac44534689b9c86b0e215b164b63d5e76ecdd07640110b1c40af9f33d"
+    },
+    {
+      "sample_id": "22388455f57f49e8d8a2",
+      "img_path": "SDXL_Base/00669.jpeg",
+      "sha256": "3d653f1c49c679677606bda5e9aedbef2d13250acfb897c0346ca0974fa86cfc"
+    },
+    {
+      "sample_id": "b98b7d26953cad193775",
+      "img_path": "DALLE_3/01563.jpeg",
+      "sha256": "01197c9f232b5a54a7f3fcc3cc8ed92a09e98575c4f4f9f3636f82b1a97e4b89"
+    },
+    {
+      "sample_id": "c32c241d8174720b17fa",
+      "img_path": "SDXL_Turbo/01563.jpeg",
+      "sha256": "fe1b60fb3f88d202916fa7ebc4f42aa4cb720d4436d0948bda4c7acd40b3cff9"
+    },
+    {
+      "sample_id": "edf6b8d2f88e4f1396f2",
+      "img_path": "DeepFloyd_I_XL_v1/01563.jpeg",
+      "sha256": "edfa86434fc2f2722c0d0e7b0468e10032a3ebd71fbecf44d9f0b22b5ad12d25"
+    },
+    {
+      "sample_id": "14dcd00ba48301e9343b",
+      "img_path": "Midjourney_6/01563.jpeg",
+      "sha256": "642e3128a20e62a74bc23b731a84713d4a0489aa0d472eaf94ca3fb10cdad283"
+    },
+    {
+      "sample_id": "43e8417d126bc94fe6cb",
+      "img_path": "SDXL_2_1/01563.jpeg",
+      "sha256": "9879b756818a62a7695cb284b0c0d7e5d4b87b46fca4316801881367adbb2b31"
+    },
+    {
+      "sample_id": "c3e9788df78c5942e192",
+      "img_path": "SDXL_Base/01563.jpeg",
+      "sha256": "fa7272c3d1d4ce09a1ac52bd2b38d9e2b8e671ac390d9479938aab08de509d70"
+    },
+    {
+      "sample_id": "d081007a4f71f8bfe75e",
+      "img_path": "DALLE_3/00568.jpeg",
+      "sha256": "1b1c0a696e503c269f4392a1eb702389a836e6464051661de7efbce6fb1e94b9"
+    },
+    {
+      "sample_id": "179c93ccecfab984fdcf",
+      "img_path": "SDXL_Turbo/00568.jpeg",
+      "sha256": "02d40ea7059b4a29856ecac046d8ccb4e50d4de87c2c6ae88fce5f01f0241d83"
+    },
+    {
+      "sample_id": "7d9f53912b9b16a5ffd4",
+      "img_path": "DeepFloyd_I_XL_v1/00568.jpeg",
+      "sha256": "c1916081501aa7a229a43a5c6790bc6ec8f913e6d7c3353f5478cb57f226f3f4"
+    },
+    {
+      "sample_id": "052090ebda005b0a2549",
+      "img_path": "Midjourney_6/00568.jpeg",
+      "sha256": "314f3f7dd959629b5c627c35b117bfb21576ca290534dba2698d65885143f49b"
+    },
+    {
+      "sample_id": "686a1ad874244165cc81",
+      "img_path": "SDXL_2_1/00568.jpeg",
+      "sha256": "bba8b148c443af9f2d9de14b93dc3c1ef5001579e16a628f28468573531d3c83"
+    },
+    {
+      "sample_id": "aa68213b3c1c2825b7c4",
+      "img_path": "SDXL_Base/00568.jpeg",
+      "sha256": "fc030dd202b349af7e91e2a29b22ab960c0cfade8b2f108aba984f5c2d93084d"
+    },
+    {
+      "sample_id": "48c72d99af28480d2e6d",
+      "img_path": "DALLE_3/01044.jpeg",
+      "sha256": "927667d3d375e335ad415af408d993333378fcecf4c2f67d917800d5e12ce4e6"
+    },
+    {
+      "sample_id": "7c5905c70a27e87f7f76",
+      "img_path": "SDXL_Turbo/01044.jpeg",
+      "sha256": "a9ffbc120520590d5a91bd50eacdf803d033713e0db9d6b342c7dbe0a1fe1b28"
+    },
+    {
+      "sample_id": "56eb9e58699ce68b1b71",
+      "img_path": "DeepFloyd_I_XL_v1/01044.jpeg",
+      "sha256": "0810b59f6532911cd461e945912ddd4a13b09e17c36bc3463ae9592697300ebe"
+    },
+    {
+      "sample_id": "39df432d3f1ca9ca4679",
+      "img_path": "Midjourney_6/01044.jpeg",
+      "sha256": "c81b04991ce02a2d9354da5ec316694a67bf261471bdaff25d10258b0c6b97ee"
+    },
+    {
+      "sample_id": "6d75c3a1bbd75b022c65",
+      "img_path": "SDXL_2_1/01044.jpeg",
+      "sha256": "4c3def4c79280a55b757a37fec39a30059f8a148fbf72350b2b005fdd3a9043e"
+    },
+    {
+      "sample_id": "70b900273eb72b6f650f",
+      "img_path": "SDXL_Base/01044.jpeg",
+      "sha256": "19424f55b5e7ed6be4c60690c9ba8cd89791f4cb5df8631c86e0607bc089b409"
+    },
+    {
+      "sample_id": "333666a4fdb2ba60e8ae",
+      "img_path": "DALLE_3/01480.jpeg",
+      "sha256": "e5b9ba5daa5bfb26b574ae8bad266948a75b26c71dd6aba7095e9a5b0a0e82d6"
+    },
+    {
+      "sample_id": "a91931f90b21341ce0a1",
+      "img_path": "SDXL_Turbo/01480.jpeg",
+      "sha256": "b57bdbd6a57048aa70ea937467d09727fd804440a66404cbccb99f799e4111fb"
+    },
+    {
+      "sample_id": "50dd8122a10edf84040f",
+      "img_path": "DeepFloyd_I_XL_v1/01480.jpeg",
+      "sha256": "12983411a18c864ff8fb7b5128352c1be203088feac0ccba5a183ed91694ecd6"
+    },
+    {
+      "sample_id": "47404fa162f09e7409bc",
+      "img_path": "Midjourney_6/01480.jpeg",
+      "sha256": "7287e7c8c0fc77bc812219758ad4d98080deccae296ec29cd1ac3b7a26ff7055"
+    },
+    {
+      "sample_id": "88f5224ec7b7a3727cb7",
+      "img_path": "SDXL_2_1/01480.jpeg",
+      "sha256": "eedc197dbabcb7734b415a1f49c744ca38129f4f0eecae51190041bc256cb01d"
+    },
+    {
+      "sample_id": "e966e474a8cc6795a027",
+      "img_path": "SDXL_Base/01480.jpeg",
+      "sha256": "07b8341478032ed1b922d545aa54bdb0c691d0a41b692e6eac85dfc60a3c18f7"
+    },
+    {
+      "sample_id": "97628304adbfdb9ff28e",
+      "img_path": "DALLE_3/01059.jpeg",
+      "sha256": "a5ab66d17d51f19e5f3a1b17cffa3001266c1296cf8346fa8a64be7cfa842b94"
+    },
+    {
+      "sample_id": "293eabfc9df0aff36dc9",
+      "img_path": "SDXL_Turbo/01059.jpeg",
+      "sha256": "8bcac5423595e530ba54c3ceab60667423744f58509140e916d1b136085a185e"
+    },
+    {
+      "sample_id": "ddce1492c49304aaecc8",
+      "img_path": "DeepFloyd_I_XL_v1/01059.jpeg",
+      "sha256": "f04631b7370b6dba657342932bf452d03cfe2e3caf12056f122486ab60c6435d"
+    },
+    {
+      "sample_id": "aaeb504a574471ae1346",
+      "img_path": "Midjourney_6/01059.jpeg",
+      "sha256": "275e80d504a3fb02c0e1f037ce009423f53b8be6690ee7de2f64b105c6510528"
+    },
+    {
+      "sample_id": "ddd7389fda17d7a42333",
+      "img_path": "SDXL_2_1/01059.jpeg",
+      "sha256": "f6dfba5b418d01c68c27212feb6fd0f4e0f46022b72f43935256c4fa292b72c0"
+    },
+    {
+      "sample_id": "79188ecd08d721964a8d",
+      "img_path": "SDXL_Base/01059.jpeg",
+      "sha256": "72db00227876df9b54f802fa39849794582b954a8561154238a9389daf006627"
+    },
+    {
+      "sample_id": "b149753cc4e40c7c207b",
+      "img_path": "DALLE_3/00683.jpeg",
+      "sha256": "8da94e90493f8e38da3561b259627decb7f71443291f37a23e0bc25d8fc7c613"
+    },
+    {
+      "sample_id": "b020f8d791e5a0dc8ad2",
+      "img_path": "SDXL_Turbo/00683.jpeg",
+      "sha256": "9e2ae084266e25807d30004874c3a0b2b14cf09e3cc95972cba1f1ab345673dd"
+    },
+    {
+      "sample_id": "34777bb6bc76af9a554c",
+      "img_path": "DeepFloyd_I_XL_v1/00683.jpeg",
+      "sha256": "0875544014df29d5a7d6a3b3c25e91d4ff3f2419dfa1cb36916fd3155c4bbfb0"
+    },
+    {
+      "sample_id": "2d89addb7bd561067cb0",
+      "img_path": "Midjourney_6/00683.jpeg",
+      "sha256": "f91c8b2ac30ce740c93acb9f16ca65ca014b33b11f8e7eeed1f133f21f90b6bd"
+    },
+    {
+      "sample_id": "673cd801884036d905ec",
+      "img_path": "SDXL_2_1/00683.jpeg",
+      "sha256": "5cb86b2d4905c79cea011951b0321c3882d28762157c6d68c18be53fb203112e"
+    },
+    {
+      "sample_id": "ea5fb9cc8caad502c7a6",
+      "img_path": "SDXL_Base/00683.jpeg",
+      "sha256": "a54aa5216baa6a27c94704b6c2a617abe746c25d0eaee73bae975b11623d7c3c"
+    },
+    {
+      "sample_id": "11fdb7695be982264436",
+      "img_path": "DALLE_3/01227.jpeg",
+      "sha256": "a778a20169baa6b4648eb134c43c46873e995394d7ed106bc1ec9f03d5d74968"
+    },
+    {
+      "sample_id": "70f38f7d2129545b9072",
+      "img_path": "SDXL_Turbo/01227.jpeg",
+      "sha256": "540c11ae93e203d88a675d323427c9882f1258ff6cd12d01bff89307596500dd"
+    },
+    {
+      "sample_id": "b126368ac042cf676e76",
+      "img_path": "DeepFloyd_I_XL_v1/01227.jpeg",
+      "sha256": "6d2ef459d9431932bf848c786f53f3243521b85bc9adb2ac43744221299723f8"
+    },
+    {
+      "sample_id": "3d46a1fbf6857d52765a",
+      "img_path": "Midjourney_6/01227.jpeg",
+      "sha256": "7688a4677a5cd650843cb508823852b597ff29913d617a207f04e0273310865b"
+    },
+    {
+      "sample_id": "62217de60d0fbfb1074c",
+      "img_path": "SDXL_2_1/01227.jpeg",
+      "sha256": "574e96fb77475f457fe28faaf812607872c1bbbbd98da3adcd993b40bd0e995f"
+    },
+    {
+      "sample_id": "985f29937e8c03195511",
+      "img_path": "SDXL_Base/01227.jpeg",
+      "sha256": "218faf7889412b6aed62c50965db3528a51934fe75956a8239114b8d6045a354"
+    },
+    {
+      "sample_id": "b9138136359e290d9d8b",
+      "img_path": "DALLE_3/00837.jpeg",
+      "sha256": "859b683363cc015d28028bc4a72ad998c7807c33cfde48a438de6d7eb963707c"
+    },
+    {
+      "sample_id": "1d35ef36eaa1486aaf5b",
+      "img_path": "SDXL_Turbo/00837.jpeg",
+      "sha256": "c04ea8131f7244a7632479a81c39422a517a5c20e8c7d7f9f59b5a901e685fc2"
+    },
+    {
+      "sample_id": "b2f9844fb575a4c543a7",
+      "img_path": "DeepFloyd_I_XL_v1/00837.jpeg",
+      "sha256": "d444c116e71f863bd536bbf9cb4ef1c5d8767a70cad8cc0584bdd2e9d5a0da3f"
+    },
+    {
+      "sample_id": "0d414da99a8635df4284",
+      "img_path": "Midjourney_6/00837.jpeg",
+      "sha256": "8b5e850284175359c8d1c79a5499f7c47e3b9780b44a349b85c74f78adf4075e"
+    },
+    {
+      "sample_id": "97aabbdc434de9531833",
+      "img_path": "SDXL_2_1/00837.jpeg",
+      "sha256": "fbcdbaab12b42a0a0e08b7524a16a18305b66bbacca9e73fd3885b7888af37d1"
+    },
+    {
+      "sample_id": "7ce698ca807c0042347e",
+      "img_path": "SDXL_Base/00837.jpeg",
+      "sha256": "e87a21998d0ac607015f7130a411e04a6e8f148b0c500f17ac2f9f4b79500397"
+    },
+    {
+      "sample_id": "d0e008110a4a7625b644",
+      "img_path": "DALLE_3/01489.jpeg",
+      "sha256": "09a9be58a110f071239b214a183c22ce77e7ec5d79c295586d5d72f6eb1fdfbd"
+    },
+    {
+      "sample_id": "649661c605f1072fe847",
+      "img_path": "SDXL_Turbo/01489.jpeg",
+      "sha256": "4c78a7c2c9f37c075944707f838948f0c1c50fef9b4038aeedec8e96328c0601"
+    },
+    {
+      "sample_id": "3cecd2597f14a8669671",
+      "img_path": "DeepFloyd_I_XL_v1/01489.jpeg",
+      "sha256": "51342fb4f75f39e59ace600c1db36f87ae51643ed220a63e0a20a7962e0e64c4"
+    },
+    {
+      "sample_id": "69efd76e0232ef29b3b3",
+      "img_path": "Midjourney_6/01489.jpeg",
+      "sha256": "c8852012bc02298da0e9dcd73820466a9a8370957e0f4f6d64dcf6d787eb6cc0"
+    },
+    {
+      "sample_id": "74fb946a3b342019c0df",
+      "img_path": "SDXL_2_1/01489.jpeg",
+      "sha256": "a597a18a68532454ee1d1cfd2c24c8dfb7ddf3576bf3f1302fe0d4820a5ffabc"
+    },
+    {
+      "sample_id": "d040220883ad2a54b320",
+      "img_path": "SDXL_Base/01489.jpeg",
+      "sha256": "f2c109e70d1ccf0c8df63ae747d89c14454535679d2231570a74a3cf02648eea"
+    },
+    {
+      "sample_id": "c0f84194f1ef046906c7",
+      "img_path": "DALLE_3/00915.jpeg",
+      "sha256": "828868e0ab621e729a1f71adc3174f19298dea03a759fb3968ed33ddb783be4e"
+    },
+    {
+      "sample_id": "29c3652506e2660929e8",
+      "img_path": "SDXL_Turbo/00915.jpeg",
+      "sha256": "fbfc5ebe6dd016727995a8bf2cac921f6b75a3ae569dc935b420b88f1b0cfa28"
+    },
+    {
+      "sample_id": "967c58b130e915923b24",
+      "img_path": "DeepFloyd_I_XL_v1/00915.jpeg",
+      "sha256": "8fb57383d124f2e5c62f1b5102edec397b8a4c271962070f93eae8a51fc4298c"
+    },
+    {
+      "sample_id": "8fbf98958f7ab43b34f9",
+      "img_path": "Midjourney_6/00915.jpeg",
+      "sha256": "0df07dbbf4e2bb5a8e7289cb068edd87c9f65a9b1011e1bab87d57c21f536eef"
+    },
+    {
+      "sample_id": "f5675b2f5573b4e39904",
+      "img_path": "SDXL_2_1/00915.jpeg",
+      "sha256": "b73e2904aee71e57fa9432c90139adf1f0cd53d847077a1d575629cfaae0329a"
+    },
+    {
+      "sample_id": "9f61ac259e0b5da642da",
+      "img_path": "SDXL_Base/00915.jpeg",
+      "sha256": "86364aa94e87b1c63773b064d241a52e130529518b9f56d686cbb2786bbaa298"
+    },
+    {
+      "sample_id": "1aa51a7eb374cc186b85",
+      "img_path": "DALLE_3/01375.jpeg",
+      "sha256": "cac3b7c37ff6051708227739ffd2a0e62c036112cc7050dec6652f9fb5ab99db"
+    },
+    {
+      "sample_id": "71d9e51e5a41527e1c67",
+      "img_path": "SDXL_Turbo/01375.jpeg",
+      "sha256": "1b912168bf5b54d1e5d0c89661df2aac92606b2102cb2f8d47e44384c9b76f8b"
+    },
+    {
+      "sample_id": "87872cd50e2ba1c94c4b",
+      "img_path": "DeepFloyd_I_XL_v1/01375.jpeg",
+      "sha256": "84eec8b2121a0155c18fa3cd2e88098f4e7ee38e6a24901dea4cc90fd4c201f0"
+    },
+    {
+      "sample_id": "93d94ebccfdc4faff908",
+      "img_path": "Midjourney_6/01375.jpeg",
+      "sha256": "c91bbad5bebff1906ab3820426a0a922bdd7166ad8136950bddac38d119a956a"
+    },
+    {
+      "sample_id": "e03114f88071ecccbd6e",
+      "img_path": "SDXL_2_1/01375.jpeg",
+      "sha256": "fc3ff366710df994149d5018c9ac7b471d82e37db9f8f522b1e4736bab315420"
+    },
+    {
+      "sample_id": "2259a4e06142d43f5136",
+      "img_path": "SDXL_Base/01375.jpeg",
+      "sha256": "c1e8e968646ccf282ad83cc4d33a8a70e188235af236d9e17e695dca48f873ff"
+    },
+    {
+      "sample_id": "55635002615f163689b1",
+      "img_path": "DALLE_3/01188.jpeg",
+      "sha256": "fe7ac2692dea79b448c5e9a1208fb8db48f0c22151aa804196cb1952f680a797"
+    },
+    {
+      "sample_id": "7fcfbd8b796789280273",
+      "img_path": "SDXL_Turbo/01188.jpeg",
+      "sha256": "b6fb909f97b3fd8e89db2813ce628ba262ee69534d71bf5b0c3de5799738ebdb"
+    },
+    {
+      "sample_id": "d77ec027c497a29059d8",
+      "img_path": "DeepFloyd_I_XL_v1/01188.jpeg",
+      "sha256": "adf828f0da3d33c81ccd39d9f916945b8df81d02717ab68579b7f828bc00db9a"
+    },
+    {
+      "sample_id": "2448f1f2846fa7e583ba",
+      "img_path": "Midjourney_6/01188.jpeg",
+      "sha256": "106771f70e367d5ff26808d5f3cc5241e7567d6dfe4e50c385ca9d3379d28409"
+    },
+    {
+      "sample_id": "f023aafa495f416c2e77",
+      "img_path": "SDXL_2_1/01188.jpeg",
+      "sha256": "c59b799a49f19dd8ce0a6126562bb135745228a1ab73b6e6e662c6e56c6ba3e3"
+    },
+    {
+      "sample_id": "718b6c98fc0b257f3abc",
+      "img_path": "SDXL_Base/01188.jpeg",
+      "sha256": "65f1b0c7b6f7aa95c2489ef1ef714b83c352be5200c6c53e7bf82eb0b7233cef"
+    },
+    {
+      "sample_id": "f1f957c113dc61b47e3d",
+      "img_path": "DALLE_3/01462.jpeg",
+      "sha256": "ac26ba94bb966bd582ed432428f531a0091044e09f08a946a587cee0378e7c01"
+    },
+    {
+      "sample_id": "d01bf4fedfeef152cdf8",
+      "img_path": "SDXL_Turbo/01462.jpeg",
+      "sha256": "39b57bf489857d62b5ea636fad1b789dfe0058dd41688bcca2d0647f8b7218d2"
+    },
+    {
+      "sample_id": "9eea3cb69835da6a0581",
+      "img_path": "DeepFloyd_I_XL_v1/01462.jpeg",
+      "sha256": "fa8c6a31d7e823c754f0a7ddb1e371be0e812b1d55e6cb8c43a2f00192c1fc81"
+    },
+    {
+      "sample_id": "9cf100b98e739ce9a32f",
+      "img_path": "Midjourney_6/01462.jpeg",
+      "sha256": "87823419bb2577a501c8d882eb4b55ae78cefdcd43a2234ea2573725a244a2cc"
+    },
+    {
+      "sample_id": "9ffba0f4bab5b0389287",
+      "img_path": "SDXL_2_1/01462.jpeg",
+      "sha256": "5130ff61e5a3a7b38393bad6474c337bcb9924e80a79e0995cfc7301d61bc4d3"
+    },
+    {
+      "sample_id": "4306a50d2eb313bc49bd",
+      "img_path": "SDXL_Base/01462.jpeg",
+      "sha256": "a395dbf81a2b3ad460c8159100ea003246091179f919984c6ec9813b09240df6"
+    },
+    {
+      "sample_id": "626c77ff7edce7082fa5",
+      "img_path": "DALLE_3/01404.jpeg",
+      "sha256": "53ab8b7e1b73a6e1380c89dd29c2fd1104f57e54896a5edcd66ae989111e30bb"
+    },
+    {
+      "sample_id": "dce41076f1e258940bde",
+      "img_path": "SDXL_Turbo/01404.jpeg",
+      "sha256": "fe2bdb8dbfb1b2073526356bc46773b041088e691931dee0b3b983b6ccedc45d"
+    },
+    {
+      "sample_id": "4ec6fa1713c00d81fb68",
+      "img_path": "DeepFloyd_I_XL_v1/01404.jpeg",
+      "sha256": "dc5f8473d4e9d2a2a553009d34e4f12a007a00e8c02196b8c9932bd5f12220d7"
+    },
+    {
+      "sample_id": "3fd6ef1500115d6158f9",
+      "img_path": "Midjourney_6/01404.jpeg",
+      "sha256": "8344752a31e00ef13e48b6e82a79a1dc9592f1b9eba6024f2a077353790e80ac"
+    },
+    {
+      "sample_id": "2cd83f464cf3331000d2",
+      "img_path": "SDXL_2_1/01404.jpeg",
+      "sha256": "a95f4780def96b26993fafb1e76051f15aa4b3f6f8bbc5fd836dd4894f689e5f"
+    },
+    {
+      "sample_id": "a006c88bebceba8fdcae",
+      "img_path": "SDXL_Base/01404.jpeg",
+      "sha256": "0b8b8e473923f61481a45366f2942e9b325ce9bcd62c55d257c061c3bc77f856"
+    },
+    {
+      "sample_id": "2bd2da756bd488de5958",
+      "img_path": "DALLE_3/00876.jpeg",
+      "sha256": "e4e8bb9318521d8cfb7e42d4151f0f6b679e5ae5c9de58bb77e7676c9f1333d3"
+    },
+    {
+      "sample_id": "3e7de6e942aa82d1da70",
+      "img_path": "SDXL_Turbo/00876.jpeg",
+      "sha256": "9ae9bc20ebd0fbb10660b55ee15031fbad318da1d189370c92f7c34c356e4636"
+    },
+    {
+      "sample_id": "1b1b6326853dd3b4163b",
+      "img_path": "DeepFloyd_I_XL_v1/00876.jpeg",
+      "sha256": "4cfb769f3b341999720ee8aaa0e25647df4454bf49b9f35bd38da2ea3b13e690"
+    },
+    {
+      "sample_id": "9fe266001873eb251013",
+      "img_path": "Midjourney_6/00876.jpeg",
+      "sha256": "680d4b93f896e1d87cfb46d10d41d7518da19d8626ca9922aa40867a81d6fa18"
+    },
+    {
+      "sample_id": "33beb1ee9355673f58e5",
+      "img_path": "SDXL_2_1/00876.jpeg",
+      "sha256": "69f6caab373d4b19578aa4053b5c19d4238a7f9c375c758608e6164fbfff7d26"
+    },
+    {
+      "sample_id": "83dd949636ec98dbaca0",
+      "img_path": "SDXL_Base/00876.jpeg",
+      "sha256": "ccb5974f3708d17021db2050f5b7cac92fb73d5eb949d76ff618b6d0e5b5fc1b"
+    }
+  ],
+  "commands": [
+    [
+      "scripts/run_genai_timed_stage.py",
+      "--stage",
+      "generation",
+      "--trace-dir",
+      "trace-0",
+      "--manifest",
+      "research/artifacts/genai_cost_pilot_manifest_2026-10-05.csv",
+      "--output",
+      "questions.json",
+      "--model",
+      "Qwen/Qwen3-VL-8B-Instruct",
+      "--revision",
+      "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "--max-claim-tokens",
+      "1536",
+      "--max-question-tokens",
+      "1536"
+    ],
+    [
+      "scripts/run_genai_timed_stage.py",
+      "--stage",
+      "holistic",
+      "--trace-dir",
+      "trace-1",
+      "--manifest",
+      "research/artifacts/genai_cost_pilot_manifest_2026-10-05.csv",
+      "--output",
+      "qwen-holistic.json",
+      "--model",
+      "Qwen/Qwen3-VL-8B-Instruct",
+      "--revision",
+      "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "--image-root",
+      "data/genai_development_20261005/images",
+      "--question-template",
+      "original",
+      "--max-new-tokens",
+      "8"
+    ],
+    [
+      "scripts/run_genai_timed_stage.py",
+      "--stage",
+      "holistic",
+      "--trace-dir",
+      "trace-2",
+      "--manifest",
+      "research/artifacts/genai_cost_pilot_manifest_2026-10-05.csv",
+      "--output",
+      "gemma-holistic.json",
+      "--model",
+      "google/gemma-3-12b-it",
+      "--revision",
+      "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+      "--image-root",
+      "data/genai_development_20261005/images",
+      "--question-template",
+      "original",
+      "--max-new-tokens",
+      "8"
+    ],
+    [
+      "scripts/run_genai_timed_stage.py",
+      "--stage",
+      "atomic",
+      "--trace-dir",
+      "trace-3",
+      "--manifest",
+      "research/artifacts/genai_cost_pilot_manifest_2026-10-05.csv",
+      "--output",
+      "qwen-atomic.json",
+      "--model",
+      "Qwen/Qwen3-VL-8B-Instruct",
+      "--revision",
+      "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "--image-root",
+      "data/genai_development_20261005/images",
+      "--question-template",
+      "original",
+      "--questions",
+      "questions.json",
+      "--allow-question-generation-failures"
+    ],
+    [
+      "scripts/run_genai_timed_stage.py",
+      "--stage",
+      "extra",
+      "--trace-dir",
+      "trace-4",
+      "--manifest",
+      "research/artifacts/genai_cost_pilot_manifest_2026-10-05.csv",
+      "--output",
+      "extra-holistic.json",
+      "--model",
+      "Qwen/Qwen3.8-27B",
+      "--revision",
+      "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+      "--image-root",
+      "data/genai_development_20261005/images",
+      "--question-template",
+      "original",
+      "--max-new-tokens",
+      "8"
+    ]
+  ],
+  "smoke_commands": [
+    [
+      "scripts/run_genai_timed_stage.py",
+      "--stage",
+      "generation",
+      "--trace-dir",
+      "trace-0",
+      "--manifest",
+      "research/artifacts/genai_canary_manifest_2026-10-04.csv",
+      "--output",
+      "questions.json",
+      "--model",
+      "Qwen/Qwen3-VL-8B-Instruct",
+      "--revision",
+      "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "--max-claim-tokens",
+      "1536",
+      "--max-question-tokens",
+      "1536"
+    ],
+    [
+      "scripts/run_genai_timed_stage.py",
+      "--stage",
+      "holistic",
+      "--trace-dir",
+      "trace-1",
+      "--manifest",
+      "research/artifacts/genai_canary_manifest_2026-10-04.csv",
+      "--output",
+      "qwen-holistic.json",
+      "--model",
+      "Qwen/Qwen3-VL-8B-Instruct",
+      "--revision",
+      "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "--image-root",
+      "data/genai_canary_20261004/images",
+      "--question-template",
+      "original",
+      "--max-new-tokens",
+      "8"
+    ],
+    [
+      "scripts/run_genai_timed_stage.py",
+      "--stage",
+      "holistic",
+      "--trace-dir",
+      "trace-2",
+      "--manifest",
+      "research/artifacts/genai_canary_manifest_2026-10-04.csv",
+      "--output",
+      "gemma-holistic.json",
+      "--model",
+      "google/gemma-3-12b-it",
+      "--revision",
+      "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+      "--image-root",
+      "data/genai_canary_20261004/images",
+      "--question-template",
+      "original",
+      "--max-new-tokens",
+      "8"
+    ],
+    [
+      "scripts/run_genai_timed_stage.py",
+      "--stage",
+      "atomic",
+      "--trace-dir",
+      "trace-3",
+      "--manifest",
+      "research/artifacts/genai_canary_manifest_2026-10-04.csv",
+      "--output",
+      "qwen-atomic.json",
+      "--model",
+      "Qwen/Qwen3-VL-8B-Instruct",
+      "--revision",
+      "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "--image-root",
+      "data/genai_canary_20261004/images",
+      "--question-template",
+      "original",
+      "--questions",
+      "questions.json",
+      "--allow-question-generation-failures"
+    ],
+    [
+      "scripts/run_genai_timed_stage.py",
+      "--stage",
+      "extra",
+      "--trace-dir",
+      "trace-4",
+      "--manifest",
+      "research/artifacts/genai_canary_manifest_2026-10-04.csv",
+      "--output",
+      "extra-holistic.json",
+      "--model",
+      "Qwen/Qwen3.8-27B",
+      "--revision",
+      "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+      "--image-root",
+      "data/genai_canary_20261004/images",
+      "--question-template",
+      "original",
+      "--max-new-tokens",
+      "8"
+    ]
+  ],
+  "smoke_manifest_sha256": "d7111de9dfeab197c9816574b4f78de64a76374948ba88c246ef754e5a789ac8",
+  "sources": {
+    "scripts/run_genai_cost_pilot.py": "579f87f9213e4b2811e876bd284067e4fd9534c983061a767a111c927dedcaf1",
+    "scripts/run_genai_timed_stage.py": "9cf52f44c502ffa55860c49594db936371c17b896c51d062a58253a4e07c53c9",
+    "scripts/prepare_genai_cost_pilot.py": "48effd2cd10c921fbb5d5f796efc9ac6c5d6a70f2a51ad7f5a51a497532a0509",
+    "scripts/generate_atomic_claim_questions.py": "7fe2f529cb6f7617611770092251e81a2cd5b440260356ed4aa287e6c4997745",
+    "scripts/generate_atomic_questions.py": "1202352c6bf40a27e02d5672a9998430dc0f451c6f0fdb33905886104962eff5",
+    "scripts/atomic_claims.py": "6fa1da2bc2ea7a607673c8c1dc5745ea77a18b7e70ea53701533c507dcd62901",
+    "scripts/run_holistic_smoke.py": "85396da66690b3198f6aa958fb4198ae812af9121246a728866e901c3cfc708d",
+    "scripts/run_atomic_smoke.py": "87279dd3de773f4e5ffc39125c6a9bc0ad33af24b94b3604c2621e6c16c5f989",
+    "scripts/exploratory_prompt_templates.py": "f24a0498dd25b6b370bda68db946b885f74c676ddcf8f626db50d55cb4577a48",
+    "scripts/validate_inference_bundle.py": "0242d8737e509b16d6fa125302cbd9d95985583d12aab1e41f532ef381c5264c",
+    "superpod/genai_cost_pilot.sbatch": "dade787f966dba6fec57bf6866766973318484ee9ba3a2356d928f4808bf75f4"
+  },
+  "protocol_sha256": "85bfec5bc6f1f21d513f5347e0f3b57fcc2c475f5c8c0a5dc8469f19776e4475",
+  "rating_inputs_read_by_runner": false,
+  "development_ratings_previously_exposed": true,
+  "original_Q_not_refitted": true,
+  "overall_development_gpu_hour_cap": 4,
+  "failed_token_counts_may_be_unavailable": true
+}

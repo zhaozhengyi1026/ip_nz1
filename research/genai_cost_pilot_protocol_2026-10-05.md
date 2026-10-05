@@ -28,3 +28,13 @@
 总体开发GPU暂定上限仍4小时，包含已用canary与失败链，不能因下载1932图自动扩大。首次新的端到端作业最长1小时；提交前查费用、资源和当前队列；若异常OOM、源SHA不一致、图像不一致或计时缺失，保留记录停止同配置扩大。不能用重试不断替换失败组。无需新模型探索或追加人工标注。
 
 下一步仅在实际图片/运行代码与日志门禁完成后提交pilot；之后用开发参考及配对簇信息量决定是否具备保留确认可行性，未达到则收口为适用条件/负面研究结果。
+
+## 计时实现的明确边界（运行冻结前补充）
+
+`run_genai_timed_stage.py`包装原生产函数，不改历史源文件：generation记录每组及每次generate_json的成功/失败尝试，holistic记录含图片解码的score_one，atomic记录score_question。原子图片解码在原main里、调用计时之外，仍包含于stage wall。组时间包含内部调用与部分诊断写入，`nested_trace_write_seconds`单列；不得把组/调用/加载/stage wall全相加重复计费。完整pipeline以实际各进程wall及Slurm用时为总量，子项只是分解。
+
+失败时仍保存attempt_seconds，但原生产函数在JSON解析失败前未返回token数，失败token项可能不可得；不能称逐失败调用token记录完备。GPU致命异常通过BaseException子类停止原生产函数的普通Exception继续处理。包装层CPU测试只验证记录/异常传播，不证明CUDA真实计时或科学语义。
+
+额外judge采用明确的运行适配：Qwen3_5加载类、历史matched模板、关闭thinking，沿用原holistic二元log-mass计算与seed0。与历史matched的softmax分组/seed6910实现并非逐字节完全同一函数；模型revision、模板与二元定义不变，运行freeze记录新实现，不能冒称复放旧matched原始logits。没有新增模型或重新定义Q。
+
+新计时/extra适配先在原固定4开发簇24图做一次smoke，重新生成并为失败付费，不复用旧问题冒充新生成；使用旧24图同哈希输入。该小试是新端到端实现门禁，不用于选权重。通过日志/概率/成员门禁之后才提交64簇384图pilot；两者都计入4GPU小时上限。smoke与pilot命令分别冻结，不能把24图成本称384图结果。

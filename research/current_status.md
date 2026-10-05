@@ -53,6 +53,8 @@ P2最新进展：[1600组候选prompt获取与筛查](genai_prompt_screen_2026-1
 
 ## 证据入口
 
+2026-10-05 15:35：开发1932图全部获取，独立逐文件hash复核0不一致；[全开发图对旧3000图](artifacts/genai_development_old_image_overlap_2026-10-05.json)文件/像素精确重复均0。384图成本runtime freeze与输入hash已完成、图像已同步且远端384hash一致；新端到端24图小试645539正在RUNNING，已完成3成功1失败问题生成及Qwen整体24图，尚非完整结果。下一步验证小试后才启动384图pilot；保留确认未启动。
+
 2026-10-05 15:18：下载核实980/1932、进程活跃且stderr空；[24图对旧3000图精确重复核查](artifacts/genai_canary_old_image_overlap_2026-10-05.json)完成，两种匹配均0，仅覆盖canary。下一轮[64簇/384图同输入成本pilot](genai_cost_pilot_protocol_2026-10-05.md)范围已固定，尚缺失败计时runner/实际图像hash/运行freeze，未提交GPU。
 
 2026-10-05 15:08：[固定开发图像获取](genai_development_acquisition_2026-10-05.md)已本机独立后台启动，首次核实6/1932且无报错；不代表下载完成。仅获取开发输入，未扩大全量GPU实验；当前不需VPN。保留图像及评分仍隔离。

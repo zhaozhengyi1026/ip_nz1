@@ -1,0 +1,385 @@
+sample_id,prompt_group,prompt,generator,img_path,experiment_pool,canary
+d15fc700183dcb39c014,01034,A cotton canvas bag is lying on a wooden kitchen counter.,DALLE_3,DALLE_3/01034.jpeg,development,1
+45bbd78c68acb10bed64,01034,A cotton canvas bag is lying on a wooden kitchen counter.,SDXL_Turbo,SDXL_Turbo/01034.jpeg,development,1
+acab19414ff27e14430a,01034,A cotton canvas bag is lying on a wooden kitchen counter.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01034.jpeg,development,1
+4ae6b70d2c897783dc8b,01034,A cotton canvas bag is lying on a wooden kitchen counter.,Midjourney_6,Midjourney_6/01034.jpeg,development,1
+b855040124af5f8f2694,01034,A cotton canvas bag is lying on a wooden kitchen counter.,SDXL_2_1,SDXL_2_1/01034.jpeg,development,1
+d575b4e2c404433602fc,01034,A cotton canvas bag is lying on a wooden kitchen counter.,SDXL_Base,SDXL_Base/01034.jpeg,development,1
+7ba5a36f47194ec9a2cb,00835,"Three colorful lanterns hang from the branches of the tree, each one swaying gently in the wind.",DALLE_3,DALLE_3/00835.jpeg,development,1
+ff1373032f3ed8c80239,00835,"Three colorful lanterns hang from the branches of the tree, each one swaying gently in the wind.",SDXL_Turbo,SDXL_Turbo/00835.jpeg,development,1
+64040a41e101a31c115e,00835,"Three colorful lanterns hang from the branches of the tree, each one swaying gently in the wind.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00835.jpeg,development,1
+4d8f51c9de67f9444953,00835,"Three colorful lanterns hang from the branches of the tree, each one swaying gently in the wind.",Midjourney_6,Midjourney_6/00835.jpeg,development,1
+f494b5177976c5d51df6,00835,"Three colorful lanterns hang from the branches of the tree, each one swaying gently in the wind.",SDXL_2_1,SDXL_2_1/00835.jpeg,development,1
+26d400ff8ce795e06c79,00835,"Three colorful lanterns hang from the branches of the tree, each one swaying gently in the wind.",SDXL_Base,SDXL_Base/00835.jpeg,development,1
+06e0629b56222b835f67,01038,"A stone pathway leading through a lush garden, lined with bronze sculptures and marble benches.",DALLE_3,DALLE_3/01038.jpeg,development,1
+20e6fa6776e15737dc25,01038,"A stone pathway leading through a lush garden, lined with bronze sculptures and marble benches.",SDXL_Turbo,SDXL_Turbo/01038.jpeg,development,1
+dee4474e1ecacdaba82f,01038,"A stone pathway leading through a lush garden, lined with bronze sculptures and marble benches.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01038.jpeg,development,1
+76adf6e31e0fdec8b7c5,01038,"A stone pathway leading through a lush garden, lined with bronze sculptures and marble benches.",Midjourney_6,Midjourney_6/01038.jpeg,development,1
+07d5cc4a6a02833917e1,01038,"A stone pathway leading through a lush garden, lined with bronze sculptures and marble benches.",SDXL_2_1,SDXL_2_1/01038.jpeg,development,1
+5c57a33de06169b1d707,01038,"A stone pathway leading through a lush garden, lined with bronze sculptures and marble benches.",SDXL_Base,SDXL_Base/01038.jpeg,development,1
+b670c878e8ddd432c535,01539,"A studio with two girls in suits, the girl without a tie looks busier than the one with a tie.",DALLE_3,DALLE_3/01539.jpeg,development,1
+730e9af3141995b306cc,01539,"A studio with two girls in suits, the girl without a tie looks busier than the one with a tie.",SDXL_Turbo,SDXL_Turbo/01539.jpeg,development,1
+50956e4462c47969e934,01539,"A studio with two girls in suits, the girl without a tie looks busier than the one with a tie.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01539.jpeg,development,1
+1254747ac357cb61d55e,01539,"A studio with two girls in suits, the girl without a tie looks busier than the one with a tie.",Midjourney_6,Midjourney_6/01539.jpeg,development,1
+da4de3e980c59cf86066,01539,"A studio with two girls in suits, the girl without a tie looks busier than the one with a tie.",SDXL_2_1,SDXL_2_1/01539.jpeg,development,1
+2aaeb1a19e65f2f08763,01539,"A studio with two girls in suits, the girl without a tie looks busier than the one with a tie.",SDXL_Base,SDXL_Base/01539.jpeg,development,1
+e78072e79e9f6ab4a9da,00394,A red rose in full bloom next to a pink rosebud in a garden.,DALLE_3,DALLE_3/00394.jpeg,development,0
+4cb0495710c254aed2b3,00394,A red rose in full bloom next to a pink rosebud in a garden.,SDXL_Turbo,SDXL_Turbo/00394.jpeg,development,0
+02ad7864fa494ab0eca8,00394,A red rose in full bloom next to a pink rosebud in a garden.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00394.jpeg,development,0
+505ad62a60ca583a1fa6,00394,A red rose in full bloom next to a pink rosebud in a garden.,Midjourney_6,Midjourney_6/00394.jpeg,development,0
+1e9d5e27cda811e969a3,00394,A red rose in full bloom next to a pink rosebud in a garden.,SDXL_2_1,SDXL_2_1/00394.jpeg,development,0
+839638cbb3b7c1e00708,00394,A red rose in full bloom next to a pink rosebud in a garden.,SDXL_Base,SDXL_Base/00394.jpeg,development,0
+c48c488c58b913de33d0,01264,"There are two bananas in the basket, but no apples.",DALLE_3,DALLE_3/01264.jpeg,development,0
+3a709a27d7a6096f703f,01264,"There are two bananas in the basket, but no apples.",SDXL_Turbo,SDXL_Turbo/01264.jpeg,development,0
+1a7e6b382ba28bc68e79,01264,"There are two bananas in the basket, but no apples.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01264.jpeg,development,0
+106b147a52e91d62bcea,01264,"There are two bananas in the basket, but no apples.",Midjourney_6,Midjourney_6/01264.jpeg,development,0
+9d4117ae608bccc28bf6,01264,"There are two bananas in the basket, but no apples.",SDXL_2_1,SDXL_2_1/01264.jpeg,development,0
+85467758388518299b8c,01264,"There are two bananas in the basket, but no apples.",SDXL_Base,SDXL_Base/01264.jpeg,development,0
+30f74c3c24d70fc6edc2,01023,"A wooden dresser adorned with brass handles, filled with soft, linen clothes.",DALLE_3,DALLE_3/01023.jpeg,development,0
+a21da965141d43ef34b0,01023,"A wooden dresser adorned with brass handles, filled with soft, linen clothes.",SDXL_Turbo,SDXL_Turbo/01023.jpeg,development,0
+b203f40e743a8d14f29a,01023,"A wooden dresser adorned with brass handles, filled with soft, linen clothes.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01023.jpeg,development,0
+acb1ff73ae329ea90036,01023,"A wooden dresser adorned with brass handles, filled with soft, linen clothes.",Midjourney_6,Midjourney_6/01023.jpeg,development,0
+5d846d688350212c6297,01023,"A wooden dresser adorned with brass handles, filled with soft, linen clothes.",SDXL_2_1,SDXL_2_1/01023.jpeg,development,0
+b148b0501430a7f06292,01023,"A wooden dresser adorned with brass handles, filled with soft, linen clothes.",SDXL_Base,SDXL_Base/01023.jpeg,development,0
+9dce1b7f268f99384aaa,00611,"A skateboard rests against a wall, with stickers decorating its underside.",DALLE_3,DALLE_3/00611.jpeg,development,0
+25cb145b61a13df76a24,00611,"A skateboard rests against a wall, with stickers decorating its underside.",SDXL_Turbo,SDXL_Turbo/00611.jpeg,development,0
+1bc8d961167bb627b302,00611,"A skateboard rests against a wall, with stickers decorating its underside.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00611.jpeg,development,0
+88cdcd33255da4fe3c65,00611,"A skateboard rests against a wall, with stickers decorating its underside.",Midjourney_6,Midjourney_6/00611.jpeg,development,0
+5c342a0cb7cd0de5ced8,00611,"A skateboard rests against a wall, with stickers decorating its underside.",SDXL_2_1,SDXL_2_1/00611.jpeg,development,0
+3e712d50fef235b31c5a,00611,"A skateboard rests against a wall, with stickers decorating its underside.",SDXL_Base,SDXL_Base/00611.jpeg,development,0
+2e1f5caa6f9aa2091a98,01226,Three curious monkeys.,DALLE_3,DALLE_3/01226.jpeg,development,0
+bcbb366279ed9576a531,01226,Three curious monkeys.,SDXL_Turbo,SDXL_Turbo/01226.jpeg,development,0
+2db268ccf036d7200625,01226,Three curious monkeys.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01226.jpeg,development,0
+b5305b876efb0a51d66d,01226,Three curious monkeys.,Midjourney_6,Midjourney_6/01226.jpeg,development,0
+2e48014efd5fe766d51a,01226,Three curious monkeys.,SDXL_2_1,SDXL_2_1/01226.jpeg,development,0
+5ccdc7f89917a63b0d49,01226,Three curious monkeys.,SDXL_Base,SDXL_Base/01226.jpeg,development,0
+57034f02364a5562c64c,01058,"A group of firefighters taking a break, sitting on concrete steps.",DALLE_3,DALLE_3/01058.jpeg,development,0
+0b6931610383ca8845e7,01058,"A group of firefighters taking a break, sitting on concrete steps.",SDXL_Turbo,SDXL_Turbo/01058.jpeg,development,0
+cddbd1f779754a2de8cb,01058,"A group of firefighters taking a break, sitting on concrete steps.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01058.jpeg,development,0
+d0aa89220f02346638c6,01058,"A group of firefighters taking a break, sitting on concrete steps.",Midjourney_6,Midjourney_6/01058.jpeg,development,0
+25f12d209c3dcb7a66ff,01058,"A group of firefighters taking a break, sitting on concrete steps.",SDXL_2_1,SDXL_2_1/01058.jpeg,development,0
+306632618e4badf111f6,01058,"A group of firefighters taking a break, sitting on concrete steps.",SDXL_Base,SDXL_Base/01058.jpeg,development,0
+1f137a3ccc97e37540e9,01516,"In the zoo, there are two groups of monkeys: the ones on the left are all brown, and the ones on the right are all red.",DALLE_3,DALLE_3/01516.jpeg,development,0
+bf14811dafe22306207f,01516,"In the zoo, there are two groups of monkeys: the ones on the left are all brown, and the ones on the right are all red.",SDXL_Turbo,SDXL_Turbo/01516.jpeg,development,0
+e121f5c84d80328019be,01516,"In the zoo, there are two groups of monkeys: the ones on the left are all brown, and the ones on the right are all red.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01516.jpeg,development,0
+661ebc2939e9f4d51a5b,01516,"In the zoo, there are two groups of monkeys: the ones on the left are all brown, and the ones on the right are all red.",Midjourney_6,Midjourney_6/01516.jpeg,development,0
+bcfa02957847096fa9af,01516,"In the zoo, there are two groups of monkeys: the ones on the left are all brown, and the ones on the right are all red.",SDXL_2_1,SDXL_2_1/01516.jpeg,development,0
+d43edc745832390a6700,01516,"In the zoo, there are two groups of monkeys: the ones on the left are all brown, and the ones on the right are all red.",SDXL_Base,SDXL_Base/01516.jpeg,development,0
+2cbdf5ec4076f560e647,01530,"A couple walking together in the rain, each holding an umbrella, yet neither of the umbrellas is open.",DALLE_3,DALLE_3/01530.jpeg,development,0
+c3cc95aa4bb13b5ff3c4,01530,"A couple walking together in the rain, each holding an umbrella, yet neither of the umbrellas is open.",SDXL_Turbo,SDXL_Turbo/01530.jpeg,development,0
+09777175453e1bd2ee49,01530,"A couple walking together in the rain, each holding an umbrella, yet neither of the umbrellas is open.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01530.jpeg,development,0
+49d091cbbc6a9c021cd4,01530,"A couple walking together in the rain, each holding an umbrella, yet neither of the umbrellas is open.",Midjourney_6,Midjourney_6/01530.jpeg,development,0
+41266b407322e2c385f9,01530,"A couple walking together in the rain, each holding an umbrella, yet neither of the umbrellas is open.",SDXL_2_1,SDXL_2_1/01530.jpeg,development,0
+d11a5811b3e9d98e61c0,01530,"A couple walking together in the rain, each holding an umbrella, yet neither of the umbrellas is open.",SDXL_Base,SDXL_Base/01530.jpeg,development,0
+4e563ebfd312528444aa,01131,A sandy beach where 'Love Lives Here' is written with seashells and driftwood.,DALLE_3,DALLE_3/01131.jpeg,development,0
+c86799f60e45b7ba54ac,01131,A sandy beach where 'Love Lives Here' is written with seashells and driftwood.,SDXL_Turbo,SDXL_Turbo/01131.jpeg,development,0
+321ecc9604c080c3c8a7,01131,A sandy beach where 'Love Lives Here' is written with seashells and driftwood.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01131.jpeg,development,0
+594e76d12ab5bd57adeb,01131,A sandy beach where 'Love Lives Here' is written with seashells and driftwood.,Midjourney_6,Midjourney_6/01131.jpeg,development,0
+eeaba207e3e3f54333f3,01131,A sandy beach where 'Love Lives Here' is written with seashells and driftwood.,SDXL_2_1,SDXL_2_1/01131.jpeg,development,0
+07db3352dc8b741090f8,01131,A sandy beach where 'Love Lives Here' is written with seashells and driftwood.,SDXL_Base,SDXL_Base/01131.jpeg,development,0
+a4098d3f80bb0509cce1,00708,A reusable grocery bag filled with fresh produce on a kitchen counter.,DALLE_3,DALLE_3/00708.jpeg,development,0
+97beac1f87cd027534a1,00708,A reusable grocery bag filled with fresh produce on a kitchen counter.,SDXL_Turbo,SDXL_Turbo/00708.jpeg,development,0
+280c49eec1dff2aceb60,00708,A reusable grocery bag filled with fresh produce on a kitchen counter.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00708.jpeg,development,0
+76e7ea066ceca6612ee7,00708,A reusable grocery bag filled with fresh produce on a kitchen counter.,Midjourney_6,Midjourney_6/00708.jpeg,development,0
+f8db412b8beea7e93868,00708,A reusable grocery bag filled with fresh produce on a kitchen counter.,SDXL_2_1,SDXL_2_1/00708.jpeg,development,0
+6a17a49e2a54b3f1ed4f,00708,A reusable grocery bag filled with fresh produce on a kitchen counter.,SDXL_Base,SDXL_Base/00708.jpeg,development,0
+8bd994c864a461cb0f79,00002,A gardener tending to flowers in a greenhouse filled with sunlight.,DALLE_3,DALLE_3/00002.jpeg,development,0
+89e4e4d1138a6a605fbd,00002,A gardener tending to flowers in a greenhouse filled with sunlight.,SDXL_Turbo,SDXL_Turbo/00002.jpeg,development,0
+06698d3064bddbdb6ad0,00002,A gardener tending to flowers in a greenhouse filled with sunlight.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00002.jpeg,development,0
+a1b9cfaec70146e76d44,00002,A gardener tending to flowers in a greenhouse filled with sunlight.,Midjourney_6,Midjourney_6/00002.jpeg,development,0
+d1e0395e195970bc2ffe,00002,A gardener tending to flowers in a greenhouse filled with sunlight.,SDXL_2_1,SDXL_2_1/00002.jpeg,development,0
+3070c94eaa2a37c3bd41,00002,A gardener tending to flowers in a greenhouse filled with sunlight.,SDXL_Base,SDXL_Base/00002.jpeg,development,0
+6de87ee9b4f54cf77919,01367,A cartoon puppy without a collar and with a necklace.,DALLE_3,DALLE_3/01367.jpeg,development,0
+bdd3cc87027667a48be3,01367,A cartoon puppy without a collar and with a necklace.,SDXL_Turbo,SDXL_Turbo/01367.jpeg,development,0
+7417765190df80530287,01367,A cartoon puppy without a collar and with a necklace.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01367.jpeg,development,0
+a083b27d2291bcd33b77,01367,A cartoon puppy without a collar and with a necklace.,Midjourney_6,Midjourney_6/01367.jpeg,development,0
+d3e60914cc7ded205e11,01367,A cartoon puppy without a collar and with a necklace.,SDXL_2_1,SDXL_2_1/01367.jpeg,development,0
+6b0f711f74fc49a898f2,01367,A cartoon puppy without a collar and with a necklace.,SDXL_Base,SDXL_Base/01367.jpeg,development,0
+b3c6920e9633c5ddd280,00084,A row of colorful townhouses on a sunny street.,DALLE_3,DALLE_3/00084.jpeg,development,0
+efbb1c499705458cc176,00084,A row of colorful townhouses on a sunny street.,SDXL_Turbo,SDXL_Turbo/00084.jpeg,development,0
+a6acd9320faaeb3858c4,00084,A row of colorful townhouses on a sunny street.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00084.jpeg,development,0
+8563fa9f444eee538054,00084,A row of colorful townhouses on a sunny street.,Midjourney_6,Midjourney_6/00084.jpeg,development,0
+a24ce08171c5c7adb8c8,00084,A row of colorful townhouses on a sunny street.,SDXL_2_1,SDXL_2_1/00084.jpeg,development,0
+de8ef9298b08405a8256,00084,A row of colorful townhouses on a sunny street.,SDXL_Base,SDXL_Base/00084.jpeg,development,0
+b28be9f8822731cdd0e4,00098,A group of children playing hide-and-seek in a blooming garden.,DALLE_3,DALLE_3/00098.jpeg,development,0
+5cc09cb97b087e121651,00098,A group of children playing hide-and-seek in a blooming garden.,SDXL_Turbo,SDXL_Turbo/00098.jpeg,development,0
+8eb55e05024bebdedfbe,00098,A group of children playing hide-and-seek in a blooming garden.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00098.jpeg,development,0
+183f868b311203cdd1dc,00098,A group of children playing hide-and-seek in a blooming garden.,Midjourney_6,Midjourney_6/00098.jpeg,development,0
+039404504932a5d2c3df,00098,A group of children playing hide-and-seek in a blooming garden.,SDXL_2_1,SDXL_2_1/00098.jpeg,development,0
+8dd381598415713f31a5,00098,A group of children playing hide-and-seek in a blooming garden.,SDXL_Base,SDXL_Base/00098.jpeg,development,0
+f4b651a0c542dcbe15b3,00527,"A vibrant apple tree performing a juggling act using its own apples under a bright, circus-style tent.",DALLE_3,DALLE_3/00527.jpeg,development,0
+924ca7f34dcf7b73191c,00527,"A vibrant apple tree performing a juggling act using its own apples under a bright, circus-style tent.",SDXL_Turbo,SDXL_Turbo/00527.jpeg,development,0
+b6fbcef29b73f8e98a7d,00527,"A vibrant apple tree performing a juggling act using its own apples under a bright, circus-style tent.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00527.jpeg,development,0
+56cab61e9d3ef127c84d,00527,"A vibrant apple tree performing a juggling act using its own apples under a bright, circus-style tent.",Midjourney_6,Midjourney_6/00527.jpeg,development,0
+ccc1e7521f7aee7152fa,00527,"A vibrant apple tree performing a juggling act using its own apples under a bright, circus-style tent.",SDXL_2_1,SDXL_2_1/00527.jpeg,development,0
+238083047e2592283620,00527,"A vibrant apple tree performing a juggling act using its own apples under a bright, circus-style tent.",SDXL_Base,SDXL_Base/00527.jpeg,development,0
+3f96487f99d072a7524d,01010,"Sunlight filtering through the linen curtains, casting a warm glow on the ceramic coffee mug.",DALLE_3,DALLE_3/01010.jpeg,development,0
+7de489469c2fdb6fc075,01010,"Sunlight filtering through the linen curtains, casting a warm glow on the ceramic coffee mug.",SDXL_Turbo,SDXL_Turbo/01010.jpeg,development,0
+564ce291e300c6e7c0fe,01010,"Sunlight filtering through the linen curtains, casting a warm glow on the ceramic coffee mug.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01010.jpeg,development,0
+ce7784f12c9d26b47da7,01010,"Sunlight filtering through the linen curtains, casting a warm glow on the ceramic coffee mug.",Midjourney_6,Midjourney_6/01010.jpeg,development,0
+28c31c089cabf3ca9f2b,01010,"Sunlight filtering through the linen curtains, casting a warm glow on the ceramic coffee mug.",SDXL_2_1,SDXL_2_1/01010.jpeg,development,0
+78ab80a4e761e9308876,01010,"Sunlight filtering through the linen curtains, casting a warm glow on the ceramic coffee mug.",SDXL_Base,SDXL_Base/01010.jpeg,development,0
+24aaf3d9d6cee21c1f15,00540,A sparrow pilot flying a paper plane between the clouds.,DALLE_3,DALLE_3/00540.jpeg,development,0
+1fe44c5a101b9f7d71cf,00540,A sparrow pilot flying a paper plane between the clouds.,SDXL_Turbo,SDXL_Turbo/00540.jpeg,development,0
+e742218778ef59baf58d,00540,A sparrow pilot flying a paper plane between the clouds.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00540.jpeg,development,0
+da8fcee5ce37d442ce07,00540,A sparrow pilot flying a paper plane between the clouds.,Midjourney_6,Midjourney_6/00540.jpeg,development,0
+abb667dab6f38f7ce787,00540,A sparrow pilot flying a paper plane between the clouds.,SDXL_2_1,SDXL_2_1/00540.jpeg,development,0
+2def8160463e533de100,00540,A sparrow pilot flying a paper plane between the clouds.,SDXL_Base,SDXL_Base/00540.jpeg,development,0
+3067c37ac168b884d29b,01365,A woman without a bracelet is talking with a boy with a bracelet.,DALLE_3,DALLE_3/01365.jpeg,development,0
+f2a34b6a4b5b3f0321cb,01365,A woman without a bracelet is talking with a boy with a bracelet.,SDXL_Turbo,SDXL_Turbo/01365.jpeg,development,0
+afcda94d864f87e190a3,01365,A woman without a bracelet is talking with a boy with a bracelet.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01365.jpeg,development,0
+af450b7acb71669c76cb,01365,A woman without a bracelet is talking with a boy with a bracelet.,Midjourney_6,Midjourney_6/01365.jpeg,development,0
+c89444c5ac9ddee97e41,01365,A woman without a bracelet is talking with a boy with a bracelet.,SDXL_2_1,SDXL_2_1/01365.jpeg,development,0
+6cfc3271389e8b2e88a8,01365,A woman without a bracelet is talking with a boy with a bracelet.,SDXL_Base,SDXL_Base/01365.jpeg,development,0
+126cbc6be21ece17062a,00887,A vase with five purple roses on a kitchen table.,DALLE_3,DALLE_3/00887.jpeg,development,0
+abeb4ff206b57085d5f6,00887,A vase with five purple roses on a kitchen table.,SDXL_Turbo,SDXL_Turbo/00887.jpeg,development,0
+6f86eb395689ed3c9b95,00887,A vase with five purple roses on a kitchen table.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00887.jpeg,development,0
+8b57dbe9ed7ad1bb4fbe,00887,A vase with five purple roses on a kitchen table.,Midjourney_6,Midjourney_6/00887.jpeg,development,0
+d53598261e11d5f14870,00887,A vase with five purple roses on a kitchen table.,SDXL_2_1,SDXL_2_1/00887.jpeg,development,0
+30bf0764376c7d1a06bf,00887,A vase with five purple roses on a kitchen table.,SDXL_Base,SDXL_Base/00887.jpeg,development,0
+4f34041b36a80c3c75ba,00129,In one bedroom the pillows were plump and the blankets neatly folded.,DALLE_3,DALLE_3/00129.jpeg,development,0
+77d4a7793325dd896552,00129,In one bedroom the pillows were plump and the blankets neatly folded.,SDXL_Turbo,SDXL_Turbo/00129.jpeg,development,0
+8a800bfed2fd4bf937f6,00129,In one bedroom the pillows were plump and the blankets neatly folded.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00129.jpeg,development,0
+7aed4cc2c7f1c2d41060,00129,In one bedroom the pillows were plump and the blankets neatly folded.,Midjourney_6,Midjourney_6/00129.jpeg,development,0
+969ce77a7102320973c4,00129,In one bedroom the pillows were plump and the blankets neatly folded.,SDXL_2_1,SDXL_2_1/00129.jpeg,development,0
+398667898050f4905229,00129,In one bedroom the pillows were plump and the blankets neatly folded.,SDXL_Base,SDXL_Base/00129.jpeg,development,0
+93925518da226cc0aee5,00898,"In the winter park, all the snowmen are wearing their adventure hats.",DALLE_3,DALLE_3/00898.jpeg,development,0
+b75d736d85623724c958,00898,"In the winter park, all the snowmen are wearing their adventure hats.",SDXL_Turbo,SDXL_Turbo/00898.jpeg,development,0
+91ac554167081bac8453,00898,"In the winter park, all the snowmen are wearing their adventure hats.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00898.jpeg,development,0
+e2a486d76ab62a39d043,00898,"In the winter park, all the snowmen are wearing their adventure hats.",Midjourney_6,Midjourney_6/00898.jpeg,development,0
+1176db2d8e2dc3df818b,00898,"In the winter park, all the snowmen are wearing their adventure hats.",SDXL_2_1,SDXL_2_1/00898.jpeg,development,0
+a76bbb4a01bcf883cb6c,00898,"In the winter park, all the snowmen are wearing their adventure hats.",SDXL_Base,SDXL_Base/00898.jpeg,development,0
+a3b777eeadc627f0f919,01172,"A tranquil harbor at sunset, boats gently rocking in the water.",DALLE_3,DALLE_3/01172.jpeg,development,0
+ff5bb992211349f62a2b,01172,"A tranquil harbor at sunset, boats gently rocking in the water.",SDXL_Turbo,SDXL_Turbo/01172.jpeg,development,0
+9fb9f9426d787a57a2e5,01172,"A tranquil harbor at sunset, boats gently rocking in the water.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01172.jpeg,development,0
+4ea480942aaf285eec3e,01172,"A tranquil harbor at sunset, boats gently rocking in the water.",Midjourney_6,Midjourney_6/01172.jpeg,development,0
+76e4df56eb8318453d02,01172,"A tranquil harbor at sunset, boats gently rocking in the water.",SDXL_2_1,SDXL_2_1/01172.jpeg,development,0
+8fab6581def9dc54de49,01172,"A tranquil harbor at sunset, boats gently rocking in the water.",SDXL_Base,SDXL_Base/01172.jpeg,development,0
+fa330b74eaacfff45093,01067," A dog chases a mouse from behind, and the mouse hits a round table leg.",DALLE_3,DALLE_3/01067.jpeg,development,0
+eac88ec0575df97e79f5,01067," A dog chases a mouse from behind, and the mouse hits a round table leg.",SDXL_Turbo,SDXL_Turbo/01067.jpeg,development,0
+08690dbd4b0cf530bd6d,01067," A dog chases a mouse from behind, and the mouse hits a round table leg.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01067.jpeg,development,0
+4aa6ae177ca04c71b654,01067," A dog chases a mouse from behind, and the mouse hits a round table leg.",Midjourney_6,Midjourney_6/01067.jpeg,development,0
+33cf124f5ee08c554f12,01067," A dog chases a mouse from behind, and the mouse hits a round table leg.",SDXL_2_1,SDXL_2_1/01067.jpeg,development,0
+ed00ace7e7469c80448e,01067," A dog chases a mouse from behind, and the mouse hits a round table leg.",SDXL_Base,SDXL_Base/01067.jpeg,development,0
+5ea20622e96126be989f,00935,A canary stands beside a green book.,DALLE_3,DALLE_3/00935.jpeg,development,0
+a205eb6e1e1fe8b8d0a4,00935,A canary stands beside a green book.,SDXL_Turbo,SDXL_Turbo/00935.jpeg,development,0
+0948c62e796b797dd6db,00935,A canary stands beside a green book.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00935.jpeg,development,0
+60d1c84e2cf29e0d5389,00935,A canary stands beside a green book.,Midjourney_6,Midjourney_6/00935.jpeg,development,0
+ccf01fd11b2179147f41,00935,A canary stands beside a green book.,SDXL_2_1,SDXL_2_1/00935.jpeg,development,0
+97c68192f6bad60713bf,00935,A canary stands beside a green book.,SDXL_Base,SDXL_Base/00935.jpeg,development,0
+91207019159feb71f0a3,00728,An owl perched on the right part of a branch under moonlight.,DALLE_3,DALLE_3/00728.jpeg,development,0
+289354df780ef6964f0d,00728,An owl perched on the right part of a branch under moonlight.,SDXL_Turbo,SDXL_Turbo/00728.jpeg,development,0
+7c5c08afafd435f96287,00728,An owl perched on the right part of a branch under moonlight.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00728.jpeg,development,0
+dad654a178ffd2c01dd1,00728,An owl perched on the right part of a branch under moonlight.,Midjourney_6,Midjourney_6/00728.jpeg,development,0
+5a8d6cddea396960e764,00728,An owl perched on the right part of a branch under moonlight.,SDXL_2_1,SDXL_2_1/00728.jpeg,development,0
+629c5e37408f9e71086a,00728,An owl perched on the right part of a branch under moonlight.,SDXL_Base,SDXL_Base/00728.jpeg,development,0
+7b7d1d0e2c5e37e50bd5,00490,A fountain with no water flowing.,DALLE_3,DALLE_3/00490.jpeg,development,0
+07216040967918b84418,00490,A fountain with no water flowing.,SDXL_Turbo,SDXL_Turbo/00490.jpeg,development,0
+3df93a777af77e1aa4ef,00490,A fountain with no water flowing.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00490.jpeg,development,0
+845e8df22996c60ae7d8,00490,A fountain with no water flowing.,Midjourney_6,Midjourney_6/00490.jpeg,development,0
+8953cb6cb6e1dd890e5f,00490,A fountain with no water flowing.,SDXL_2_1,SDXL_2_1/00490.jpeg,development,0
+af1c4337e5332637786c,00490,A fountain with no water flowing.,SDXL_Base,SDXL_Base/00490.jpeg,development,0
+a9e17fd4aab7f1e544bb,01030,"A pair of shiny, leather shoes neatly placed beside the soft, woolen rug at the entrance.",DALLE_3,DALLE_3/01030.jpeg,development,0
+750323f5086c0ac93a60,01030,"A pair of shiny, leather shoes neatly placed beside the soft, woolen rug at the entrance.",SDXL_Turbo,SDXL_Turbo/01030.jpeg,development,0
+0198b076229950a3f46b,01030,"A pair of shiny, leather shoes neatly placed beside the soft, woolen rug at the entrance.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01030.jpeg,development,0
+3127041075c2afa18eb1,01030,"A pair of shiny, leather shoes neatly placed beside the soft, woolen rug at the entrance.",Midjourney_6,Midjourney_6/01030.jpeg,development,0
+c3c0411b7eb65a4a8acb,01030,"A pair of shiny, leather shoes neatly placed beside the soft, woolen rug at the entrance.",SDXL_2_1,SDXL_2_1/01030.jpeg,development,0
+874815c41d07c71a5728,01030,"A pair of shiny, leather shoes neatly placed beside the soft, woolen rug at the entrance.",SDXL_Base,SDXL_Base/01030.jpeg,development,0
+bd6c139ffada30dbb711,01471,There is a glass without orange juice next to a glass filled with orange juice.,DALLE_3,DALLE_3/01471.jpeg,development,0
+24322e37a4456c1cd6a6,01471,There is a glass without orange juice next to a glass filled with orange juice.,SDXL_Turbo,SDXL_Turbo/01471.jpeg,development,0
+d4df6f2d510f1f746420,01471,There is a glass without orange juice next to a glass filled with orange juice.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01471.jpeg,development,0
+498de27c98267f49c982,01471,There is a glass without orange juice next to a glass filled with orange juice.,Midjourney_6,Midjourney_6/01471.jpeg,development,0
+ff24a18a1ee51c56ab9c,01471,There is a glass without orange juice next to a glass filled with orange juice.,SDXL_2_1,SDXL_2_1/01471.jpeg,development,0
+fd62d349bf085d51c9c9,01471,There is a glass without orange juice next to a glass filled with orange juice.,SDXL_Base,SDXL_Base/01471.jpeg,development,0
+3b28ef719326f97feebb,00776,"A Calico cat watching a Coyote, hidden in the bushes.",DALLE_3,DALLE_3/00776.jpeg,development,0
+ebc925f6f000a8462b43,00776,"A Calico cat watching a Coyote, hidden in the bushes.",SDXL_Turbo,SDXL_Turbo/00776.jpeg,development,0
+db50e31f66208aea1f74,00776,"A Calico cat watching a Coyote, hidden in the bushes.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00776.jpeg,development,0
+de6e38438e408f25f750,00776,"A Calico cat watching a Coyote, hidden in the bushes.",Midjourney_6,Midjourney_6/00776.jpeg,development,0
+d8f0a540ff01b1860611,00776,"A Calico cat watching a Coyote, hidden in the bushes.",SDXL_2_1,SDXL_2_1/00776.jpeg,development,0
+8eff531d3c601a3d4207,00776,"A Calico cat watching a Coyote, hidden in the bushes.",SDXL_Base,SDXL_Base/00776.jpeg,development,0
+72467d41b42f5b54a1c1,01219,Three nervous lizards.,DALLE_3,DALLE_3/01219.jpeg,development,0
+37bbebcf06fbd400b458,01219,Three nervous lizards.,SDXL_Turbo,SDXL_Turbo/01219.jpeg,development,0
+ef433445648a7e0765ef,01219,Three nervous lizards.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01219.jpeg,development,0
+68cff966e095d7b88f27,01219,Three nervous lizards.,Midjourney_6,Midjourney_6/01219.jpeg,development,0
+07d98856561199fea9a5,01219,Three nervous lizards.,SDXL_2_1,SDXL_2_1/01219.jpeg,development,0
+d70454e9e0d12e358709,01219,Three nervous lizards.,SDXL_Base,SDXL_Base/01219.jpeg,development,0
+7ed7937075673e90d873,01576,"In the gym, everyone is resting except for a child who is still running on the treadmill.",DALLE_3,DALLE_3/01576.jpeg,development,0
+a396df2345bf8a136055,01576,"In the gym, everyone is resting except for a child who is still running on the treadmill.",SDXL_Turbo,SDXL_Turbo/01576.jpeg,development,0
+04182670b542e3f05698,01576,"In the gym, everyone is resting except for a child who is still running on the treadmill.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01576.jpeg,development,0
+67f9d39720296770e955,01576,"In the gym, everyone is resting except for a child who is still running on the treadmill.",Midjourney_6,Midjourney_6/01576.jpeg,development,0
+199b128b36ccb84f042e,01576,"In the gym, everyone is resting except for a child who is still running on the treadmill.",SDXL_2_1,SDXL_2_1/01576.jpeg,development,0
+68d58402fc42139f07af,01576,"In the gym, everyone is resting except for a child who is still running on the treadmill.",SDXL_Base,SDXL_Base/01576.jpeg,development,0
+d155c797bd1362b6d96b,00968,"There is a shell and a coin on the beach, the coin is bigger than the shell.",DALLE_3,DALLE_3/00968.jpeg,development,0
+eaee5bf85eddc33851ae,00968,"There is a shell and a coin on the beach, the coin is bigger than the shell.",SDXL_Turbo,SDXL_Turbo/00968.jpeg,development,0
+1afb1b0ef4d61fd0c5a5,00968,"There is a shell and a coin on the beach, the coin is bigger than the shell.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00968.jpeg,development,0
+edc1a73149bcc14c7697,00968,"There is a shell and a coin on the beach, the coin is bigger than the shell.",Midjourney_6,Midjourney_6/00968.jpeg,development,0
+0a37707b53cd412b27c6,00968,"There is a shell and a coin on the beach, the coin is bigger than the shell.",SDXL_2_1,SDXL_2_1/00968.jpeg,development,0
+d3b82bdac3311be9bf94,00968,"There is a shell and a coin on the beach, the coin is bigger than the shell.",SDXL_Base,SDXL_Base/00968.jpeg,development,0
+698e6ccc8dec4ec2d2c1,00922,All the boys on the platform are singing.,DALLE_3,DALLE_3/00922.jpeg,development,0
+900e9f0ccc85e5cf8d15,00922,All the boys on the platform are singing.,SDXL_Turbo,SDXL_Turbo/00922.jpeg,development,0
+dca381e73330c4d35cb3,00922,All the boys on the platform are singing.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00922.jpeg,development,0
+073b53c1486c1c992be7,00922,All the boys on the platform are singing.,Midjourney_6,Midjourney_6/00922.jpeg,development,0
+aec0ae3ff750f67307ae,00922,All the boys on the platform are singing.,SDXL_2_1,SDXL_2_1/00922.jpeg,development,0
+25f7110f538de0e4dc84,00922,All the boys on the platform are singing.,SDXL_Base,SDXL_Base/00922.jpeg,development,0
+5aef1e0a81e201a75340,01249,Two wooden statues and three bronze statues.,DALLE_3,DALLE_3/01249.jpeg,development,0
+f0fcc5b3467cd6005af6,01249,Two wooden statues and three bronze statues.,SDXL_Turbo,SDXL_Turbo/01249.jpeg,development,0
+a3664e5bc3679e322d7a,01249,Two wooden statues and three bronze statues.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01249.jpeg,development,0
+ec9a7c831873f2092a6b,01249,Two wooden statues and three bronze statues.,Midjourney_6,Midjourney_6/01249.jpeg,development,0
+0a28b9795395b922349d,01249,Two wooden statues and three bronze statues.,SDXL_2_1,SDXL_2_1/01249.jpeg,development,0
+d6823037a4d879c1dafc,01249,Two wooden statues and three bronze statues.,SDXL_Base,SDXL_Base/01249.jpeg,development,0
+002d238bf73bdca92ea6,00518,Two apples on a kitchen counter.,DALLE_3,DALLE_3/00518.jpeg,development,0
+312d5b0ed48a3b5a5a52,00518,Two apples on a kitchen counter.,SDXL_Turbo,SDXL_Turbo/00518.jpeg,development,0
+a5e5f4f927519b1203d8,00518,Two apples on a kitchen counter.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00518.jpeg,development,0
+bd36ddf9c163b28c2165,00518,Two apples on a kitchen counter.,Midjourney_6,Midjourney_6/00518.jpeg,development,0
+944f2fe235369fcecbf7,00518,Two apples on a kitchen counter.,SDXL_2_1,SDXL_2_1/00518.jpeg,development,0
+06f424f2e167e2d651ee,00518,Two apples on a kitchen counter.,SDXL_Base,SDXL_Base/00518.jpeg,development,0
+cd683cd967c732e4c4d2,00829,"A girl in pink boots splashing in a puddle, holding an umbrella.",DALLE_3,DALLE_3/00829.jpeg,development,0
+990cea7365372332015b,00829,"A girl in pink boots splashing in a puddle, holding an umbrella.",SDXL_Turbo,SDXL_Turbo/00829.jpeg,development,0
+f65cde07246858f1c5f7,00829,"A girl in pink boots splashing in a puddle, holding an umbrella.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00829.jpeg,development,0
+8ed091c083d6a84921c7,00829,"A girl in pink boots splashing in a puddle, holding an umbrella.",Midjourney_6,Midjourney_6/00829.jpeg,development,0
+9fc8e344b0b8aec87c2a,00829,"A girl in pink boots splashing in a puddle, holding an umbrella.",SDXL_2_1,SDXL_2_1/00829.jpeg,development,0
+c1f3c09c565a9712b5e7,00829,"A girl in pink boots splashing in a puddle, holding an umbrella.",SDXL_Base,SDXL_Base/00829.jpeg,development,0
+c50f64a63faf54146262,00962,An electric toothbrush with a cartoon design is cleaner than another without a cartoon design.,DALLE_3,DALLE_3/00962.jpeg,development,0
+8ba3dc7a29bafde5e0b1,00962,An electric toothbrush with a cartoon design is cleaner than another without a cartoon design.,SDXL_Turbo,SDXL_Turbo/00962.jpeg,development,0
+5cb3484ceaba8e5f5190,00962,An electric toothbrush with a cartoon design is cleaner than another without a cartoon design.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00962.jpeg,development,0
+faba2b918078fd9f3c7b,00962,An electric toothbrush with a cartoon design is cleaner than another without a cartoon design.,Midjourney_6,Midjourney_6/00962.jpeg,development,0
+3e5529e6ffafef433a03,00962,An electric toothbrush with a cartoon design is cleaner than another without a cartoon design.,SDXL_2_1,SDXL_2_1/00962.jpeg,development,0
+09ab6000c64802153a28,00962,An electric toothbrush with a cartoon design is cleaner than another without a cartoon design.,SDXL_Base,SDXL_Base/00962.jpeg,development,0
+7e8ee61e80b1e26f211b,00164,Some oranges on the left are moldy while an orange on the right is fresh.,DALLE_3,DALLE_3/00164.jpeg,development,0
+acf93d6cbad3fe532066,00164,Some oranges on the left are moldy while an orange on the right is fresh.,SDXL_Turbo,SDXL_Turbo/00164.jpeg,development,0
+3541946508cf6157f84b,00164,Some oranges on the left are moldy while an orange on the right is fresh.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00164.jpeg,development,0
+e91b2ce088881f6816fd,00164,Some oranges on the left are moldy while an orange on the right is fresh.,Midjourney_6,Midjourney_6/00164.jpeg,development,0
+efc939dc86e376ebc5aa,00164,Some oranges on the left are moldy while an orange on the right is fresh.,SDXL_2_1,SDXL_2_1/00164.jpeg,development,0
+d6e00ef0d52f312220ec,00164,Some oranges on the left are moldy while an orange on the right is fresh.,SDXL_Base,SDXL_Base/00164.jpeg,development,0
+430d39b18c6a2d616ba3,00558,A knight in shining armor polishes his shield.,DALLE_3,DALLE_3/00558.jpeg,development,0
+aad13899ec5f0879ad87,00558,A knight in shining armor polishes his shield.,SDXL_Turbo,SDXL_Turbo/00558.jpeg,development,0
+67ca2f4d91f864349d0a,00558,A knight in shining armor polishes his shield.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00558.jpeg,development,0
+f4459b1c3a38c89d3a5a,00558,A knight in shining armor polishes his shield.,Midjourney_6,Midjourney_6/00558.jpeg,development,0
+3be4459bc96adc6a21a9,00558,A knight in shining armor polishes his shield.,SDXL_2_1,SDXL_2_1/00558.jpeg,development,0
+54419017489e434fd864,00558,A knight in shining armor polishes his shield.,SDXL_Base,SDXL_Base/00558.jpeg,development,0
+dcc8d86d97425a81ccbd,01317,A sandy beach without any soft towels spread out.,DALLE_3,DALLE_3/01317.jpeg,development,0
+c2a34456a60f230ae7e0,01317,A sandy beach without any soft towels spread out.,SDXL_Turbo,SDXL_Turbo/01317.jpeg,development,0
+977bef5f85f0b0ed238c,01317,A sandy beach without any soft towels spread out.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01317.jpeg,development,0
+2f9e1fd9d0e22699af88,01317,A sandy beach without any soft towels spread out.,Midjourney_6,Midjourney_6/01317.jpeg,development,0
+2fcfaa08969c53a95455,01317,A sandy beach without any soft towels spread out.,SDXL_2_1,SDXL_2_1/01317.jpeg,development,0
+43abb731a6d2a567e781,01317,A sandy beach without any soft towels spread out.,SDXL_Base,SDXL_Base/01317.jpeg,development,0
+ead2bb0836ad44c1aebe,00484,A zoo with no animals in the enclosures.,DALLE_3,DALLE_3/00484.jpeg,development,0
+d19a554b4bc687d69e6b,00484,A zoo with no animals in the enclosures.,SDXL_Turbo,SDXL_Turbo/00484.jpeg,development,0
+cd6f5d981a2bab7a7008,00484,A zoo with no animals in the enclosures.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00484.jpeg,development,0
+3e9e2ff0c18c0efc99bf,00484,A zoo with no animals in the enclosures.,Midjourney_6,Midjourney_6/00484.jpeg,development,0
+4d19b91a0c33d8eecd34,00484,A zoo with no animals in the enclosures.,SDXL_2_1,SDXL_2_1/00484.jpeg,development,0
+c842484b035775e438b9,00484,A zoo with no animals in the enclosures.,SDXL_Base,SDXL_Base/00484.jpeg,development,0
+ced8e9cbe5823e081a7f,01211,A nurse bandaging a child's scraped knee.,DALLE_3,DALLE_3/01211.jpeg,development,0
+e57bce95d787f541dab5,01211,A nurse bandaging a child's scraped knee.,SDXL_Turbo,SDXL_Turbo/01211.jpeg,development,0
+31f8125a647a2bf468ad,01211,A nurse bandaging a child's scraped knee.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01211.jpeg,development,0
+6340dde3cbc77801c01b,01211,A nurse bandaging a child's scraped knee.,Midjourney_6,Midjourney_6/01211.jpeg,development,0
+50203feae6e2fa226c74,01211,A nurse bandaging a child's scraped knee.,SDXL_2_1,SDXL_2_1/01211.jpeg,development,0
+15dd03be30e8045bf24f,01211,A nurse bandaging a child's scraped knee.,SDXL_Base,SDXL_Base/01211.jpeg,development,0
+3190175bc1ae1768ea77,01526,"A swarm of bees is flying through the flowers, the bee flying at the front is wearing a hat, and the others are not.",DALLE_3,DALLE_3/01526.jpeg,development,0
+8dbc23413fcac46e6601,01526,"A swarm of bees is flying through the flowers, the bee flying at the front is wearing a hat, and the others are not.",SDXL_Turbo,SDXL_Turbo/01526.jpeg,development,0
+6a88f82428a7cc2e4033,01526,"A swarm of bees is flying through the flowers, the bee flying at the front is wearing a hat, and the others are not.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01526.jpeg,development,0
+c1f74c05e266ef0f71d9,01526,"A swarm of bees is flying through the flowers, the bee flying at the front is wearing a hat, and the others are not.",Midjourney_6,Midjourney_6/01526.jpeg,development,0
+fefc1f56682722420a81,01526,"A swarm of bees is flying through the flowers, the bee flying at the front is wearing a hat, and the others are not.",SDXL_2_1,SDXL_2_1/01526.jpeg,development,0
+32f1aa566fb239e02b02,01526,"A swarm of bees is flying through the flowers, the bee flying at the front is wearing a hat, and the others are not.",SDXL_Base,SDXL_Base/01526.jpeg,development,0
+8c7e20f6ab30c2b2f9df,01083,A bored squirrel looking out from its tree hole at a group of excited children playing below.,DALLE_3,DALLE_3/01083.jpeg,development,0
+d4adf0ebf03bda45a6c9,01083,A bored squirrel looking out from its tree hole at a group of excited children playing below.,SDXL_Turbo,SDXL_Turbo/01083.jpeg,development,0
+02d4a155ee4b420ad14b,01083,A bored squirrel looking out from its tree hole at a group of excited children playing below.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01083.jpeg,development,0
+1832c759d6aac8c408ae,01083,A bored squirrel looking out from its tree hole at a group of excited children playing below.,Midjourney_6,Midjourney_6/01083.jpeg,development,0
+1d567e6a7903f2ff8a37,01083,A bored squirrel looking out from its tree hole at a group of excited children playing below.,SDXL_2_1,SDXL_2_1/01083.jpeg,development,0
+0306b33455433ff89244,01083,A bored squirrel looking out from its tree hole at a group of excited children playing below.,SDXL_Base,SDXL_Base/01083.jpeg,development,0
+11bef162f9a7e61c38b3,00669,"A vintage jukebox in a retro diner, its selection panel lit up with the numbers '45'.",DALLE_3,DALLE_3/00669.jpeg,development,0
+231bb5698bf24f0754a5,00669,"A vintage jukebox in a retro diner, its selection panel lit up with the numbers '45'.",SDXL_Turbo,SDXL_Turbo/00669.jpeg,development,0
+8e3a730f525f18146155,00669,"A vintage jukebox in a retro diner, its selection panel lit up with the numbers '45'.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00669.jpeg,development,0
+bd19fae6788952a26736,00669,"A vintage jukebox in a retro diner, its selection panel lit up with the numbers '45'.",Midjourney_6,Midjourney_6/00669.jpeg,development,0
+2d099379b3facfa549aa,00669,"A vintage jukebox in a retro diner, its selection panel lit up with the numbers '45'.",SDXL_2_1,SDXL_2_1/00669.jpeg,development,0
+22388455f57f49e8d8a2,00669,"A vintage jukebox in a retro diner, its selection panel lit up with the numbers '45'.",SDXL_Base,SDXL_Base/00669.jpeg,development,0
+b98b7d26953cad193775,01563,"An angrier frog sits on the steps, looking at a frog that is jumping up.",DALLE_3,DALLE_3/01563.jpeg,development,0
+c32c241d8174720b17fa,01563,"An angrier frog sits on the steps, looking at a frog that is jumping up.",SDXL_Turbo,SDXL_Turbo/01563.jpeg,development,0
+edf6b8d2f88e4f1396f2,01563,"An angrier frog sits on the steps, looking at a frog that is jumping up.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01563.jpeg,development,0
+14dcd00ba48301e9343b,01563,"An angrier frog sits on the steps, looking at a frog that is jumping up.",Midjourney_6,Midjourney_6/01563.jpeg,development,0
+43e8417d126bc94fe6cb,01563,"An angrier frog sits on the steps, looking at a frog that is jumping up.",SDXL_2_1,SDXL_2_1/01563.jpeg,development,0
+c3e9788df78c5942e192,01563,"An angrier frog sits on the steps, looking at a frog that is jumping up.",SDXL_Base,SDXL_Base/01563.jpeg,development,0
+d081007a4f71f8bfe75e,00568,A robot and a dinosaur play chess in a post-apocalyptic landscape.,DALLE_3,DALLE_3/00568.jpeg,development,0
+179c93ccecfab984fdcf,00568,A robot and a dinosaur play chess in a post-apocalyptic landscape.,SDXL_Turbo,SDXL_Turbo/00568.jpeg,development,0
+7d9f53912b9b16a5ffd4,00568,A robot and a dinosaur play chess in a post-apocalyptic landscape.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00568.jpeg,development,0
+052090ebda005b0a2549,00568,A robot and a dinosaur play chess in a post-apocalyptic landscape.,Midjourney_6,Midjourney_6/00568.jpeg,development,0
+686a1ad874244165cc81,00568,A robot and a dinosaur play chess in a post-apocalyptic landscape.,SDXL_2_1,SDXL_2_1/00568.jpeg,development,0
+aa68213b3c1c2825b7c4,00568,A robot and a dinosaur play chess in a post-apocalyptic landscape.,SDXL_Base,SDXL_Base/00568.jpeg,development,0
+48c72d99af28480d2e6d,01044,"A soft, fabric teddy bear sitting on a child's wooden chair, under the warm glow of a brass lamp.",DALLE_3,DALLE_3/01044.jpeg,development,0
+7c5905c70a27e87f7f76,01044,"A soft, fabric teddy bear sitting on a child's wooden chair, under the warm glow of a brass lamp.",SDXL_Turbo,SDXL_Turbo/01044.jpeg,development,0
+56eb9e58699ce68b1b71,01044,"A soft, fabric teddy bear sitting on a child's wooden chair, under the warm glow of a brass lamp.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01044.jpeg,development,0
+39df432d3f1ca9ca4679,01044,"A soft, fabric teddy bear sitting on a child's wooden chair, under the warm glow of a brass lamp.",Midjourney_6,Midjourney_6/01044.jpeg,development,0
+6d75c3a1bbd75b022c65,01044,"A soft, fabric teddy bear sitting on a child's wooden chair, under the warm glow of a brass lamp.",SDXL_2_1,SDXL_2_1/01044.jpeg,development,0
+70b900273eb72b6f650f,01044,"A soft, fabric teddy bear sitting on a child's wooden chair, under the warm glow of a brass lamp.",SDXL_Base,SDXL_Base/01044.jpeg,development,0
+333666a4fdb2ba60e8ae,01480,Three students who are not wearing white are standing in front of four students who are wearing white.,DALLE_3,DALLE_3/01480.jpeg,development,0
+a91931f90b21341ce0a1,01480,Three students who are not wearing white are standing in front of four students who are wearing white.,SDXL_Turbo,SDXL_Turbo/01480.jpeg,development,0
+50dd8122a10edf84040f,01480,Three students who are not wearing white are standing in front of four students who are wearing white.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01480.jpeg,development,0
+47404fa162f09e7409bc,01480,Three students who are not wearing white are standing in front of four students who are wearing white.,Midjourney_6,Midjourney_6/01480.jpeg,development,0
+88f5224ec7b7a3727cb7,01480,Three students who are not wearing white are standing in front of four students who are wearing white.,SDXL_2_1,SDXL_2_1/01480.jpeg,development,0
+e966e474a8cc6795a027,01480,Three students who are not wearing white are standing in front of four students who are wearing white.,SDXL_Base,SDXL_Base/01480.jpeg,development,0
+97628304adbfdb9ff28e,01059,An oil painting of a majestic lion hanging above the fireplace.,DALLE_3,DALLE_3/01059.jpeg,development,0
+293eabfc9df0aff36dc9,01059,An oil painting of a majestic lion hanging above the fireplace.,SDXL_Turbo,SDXL_Turbo/01059.jpeg,development,0
+ddce1492c49304aaecc8,01059,An oil painting of a majestic lion hanging above the fireplace.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01059.jpeg,development,0
+aaeb504a574471ae1346,01059,An oil painting of a majestic lion hanging above the fireplace.,Midjourney_6,Midjourney_6/01059.jpeg,development,0
+ddd7389fda17d7a42333,01059,An oil painting of a majestic lion hanging above the fireplace.,SDXL_2_1,SDXL_2_1/01059.jpeg,development,0
+79188ecd08d721964a8d,01059,An oil painting of a majestic lion hanging above the fireplace.,SDXL_Base,SDXL_Base/01059.jpeg,development,0
+b149753cc4e40c7c207b,00683,Petals of a blooming rose.,DALLE_3,DALLE_3/00683.jpeg,development,0
+b020f8d791e5a0dc8ad2,00683,Petals of a blooming rose.,SDXL_Turbo,SDXL_Turbo/00683.jpeg,development,0
+34777bb6bc76af9a554c,00683,Petals of a blooming rose.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00683.jpeg,development,0
+2d89addb7bd561067cb0,00683,Petals of a blooming rose.,Midjourney_6,Midjourney_6/00683.jpeg,development,0
+673cd801884036d905ec,00683,Petals of a blooming rose.,SDXL_2_1,SDXL_2_1/00683.jpeg,development,0
+ea5fb9cc8caad502c7a6,00683,Petals of a blooming rose.,SDXL_Base,SDXL_Base/00683.jpeg,development,0
+11fdb7695be982264436,01227,Five frustrated horses.,DALLE_3,DALLE_3/01227.jpeg,development,0
+70f38f7d2129545b9072,01227,Five frustrated horses.,SDXL_Turbo,SDXL_Turbo/01227.jpeg,development,0
+b126368ac042cf676e76,01227,Five frustrated horses.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01227.jpeg,development,0
+3d46a1fbf6857d52765a,01227,Five frustrated horses.,Midjourney_6,Midjourney_6/01227.jpeg,development,0
+62217de60d0fbfb1074c,01227,Five frustrated horses.,SDXL_2_1,SDXL_2_1/01227.jpeg,development,0
+985f29937e8c03195511,01227,Five frustrated horses.,SDXL_Base,SDXL_Base/01227.jpeg,development,0
+b9138136359e290d9d8b,00837,"Several tulips are dancing in the sun, and they are all purple.",DALLE_3,DALLE_3/00837.jpeg,development,0
+1d35ef36eaa1486aaf5b,00837,"Several tulips are dancing in the sun, and they are all purple.",SDXL_Turbo,SDXL_Turbo/00837.jpeg,development,0
+b2f9844fb575a4c543a7,00837,"Several tulips are dancing in the sun, and they are all purple.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00837.jpeg,development,0
+0d414da99a8635df4284,00837,"Several tulips are dancing in the sun, and they are all purple.",Midjourney_6,Midjourney_6/00837.jpeg,development,0
+97aabbdc434de9531833,00837,"Several tulips are dancing in the sun, and they are all purple.",SDXL_2_1,SDXL_2_1/00837.jpeg,development,0
+7ce698ca807c0042347e,00837,"Several tulips are dancing in the sun, and they are all purple.",SDXL_Base,SDXL_Base/00837.jpeg,development,0
+d0e008110a4a7625b644,01489,"A packet of tissues has two cartoon characters on the packaging, the cartoon character in the red dress is on the left and the cartoon character without the red dress is on the right.",DALLE_3,DALLE_3/01489.jpeg,development,0
+649661c605f1072fe847,01489,"A packet of tissues has two cartoon characters on the packaging, the cartoon character in the red dress is on the left and the cartoon character without the red dress is on the right.",SDXL_Turbo,SDXL_Turbo/01489.jpeg,development,0
+3cecd2597f14a8669671,01489,"A packet of tissues has two cartoon characters on the packaging, the cartoon character in the red dress is on the left and the cartoon character without the red dress is on the right.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01489.jpeg,development,0
+69efd76e0232ef29b3b3,01489,"A packet of tissues has two cartoon characters on the packaging, the cartoon character in the red dress is on the left and the cartoon character without the red dress is on the right.",Midjourney_6,Midjourney_6/01489.jpeg,development,0
+74fb946a3b342019c0df,01489,"A packet of tissues has two cartoon characters on the packaging, the cartoon character in the red dress is on the left and the cartoon character without the red dress is on the right.",SDXL_2_1,SDXL_2_1/01489.jpeg,development,0
+d040220883ad2a54b320,01489,"A packet of tissues has two cartoon characters on the packaging, the cartoon character in the red dress is on the left and the cartoon character without the red dress is on the right.",SDXL_Base,SDXL_Base/01489.jpeg,development,0
+c0f84194f1ef046906c7,00915,A frosted glass bottle is to the left of a smooth glass bottle.,DALLE_3,DALLE_3/00915.jpeg,development,0
+29c3652506e2660929e8,00915,A frosted glass bottle is to the left of a smooth glass bottle.,SDXL_Turbo,SDXL_Turbo/00915.jpeg,development,0
+967c58b130e915923b24,00915,A frosted glass bottle is to the left of a smooth glass bottle.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00915.jpeg,development,0
+8fbf98958f7ab43b34f9,00915,A frosted glass bottle is to the left of a smooth glass bottle.,Midjourney_6,Midjourney_6/00915.jpeg,development,0
+f5675b2f5573b4e39904,00915,A frosted glass bottle is to the left of a smooth glass bottle.,SDXL_2_1,SDXL_2_1/00915.jpeg,development,0
+9f61ac259e0b5da642da,00915,A frosted glass bottle is to the left of a smooth glass bottle.,SDXL_Base,SDXL_Base/00915.jpeg,development,0
+1aa51a7eb374cc186b85,01375,"In the sunny backyard, many bubbles are floating around a little girl, but she is not the one blowing them.",DALLE_3,DALLE_3/01375.jpeg,development,0
+71d9e51e5a41527e1c67,01375,"In the sunny backyard, many bubbles are floating around a little girl, but she is not the one blowing them.",SDXL_Turbo,SDXL_Turbo/01375.jpeg,development,0
+87872cd50e2ba1c94c4b,01375,"In the sunny backyard, many bubbles are floating around a little girl, but she is not the one blowing them.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01375.jpeg,development,0
+93d94ebccfdc4faff908,01375,"In the sunny backyard, many bubbles are floating around a little girl, but she is not the one blowing them.",Midjourney_6,Midjourney_6/01375.jpeg,development,0
+e03114f88071ecccbd6e,01375,"In the sunny backyard, many bubbles are floating around a little girl, but she is not the one blowing them.",SDXL_2_1,SDXL_2_1/01375.jpeg,development,0
+2259a4e06142d43f5136,01375,"In the sunny backyard, many bubbles are floating around a little girl, but she is not the one blowing them.",SDXL_Base,SDXL_Base/01375.jpeg,development,0
+55635002615f163689b1,01188,"A lively plaza in the heart of the city, filled with artists and performers.",DALLE_3,DALLE_3/01188.jpeg,development,0
+7fcfbd8b796789280273,01188,"A lively plaza in the heart of the city, filled with artists and performers.",SDXL_Turbo,SDXL_Turbo/01188.jpeg,development,0
+d77ec027c497a29059d8,01188,"A lively plaza in the heart of the city, filled with artists and performers.",DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01188.jpeg,development,0
+2448f1f2846fa7e583ba,01188,"A lively plaza in the heart of the city, filled with artists and performers.",Midjourney_6,Midjourney_6/01188.jpeg,development,0
+f023aafa495f416c2e77,01188,"A lively plaza in the heart of the city, filled with artists and performers.",SDXL_2_1,SDXL_2_1/01188.jpeg,development,0
+718b6c98fc0b257f3abc,01188,"A lively plaza in the heart of the city, filled with artists and performers.",SDXL_Base,SDXL_Base/01188.jpeg,development,0
+f1f957c113dc61b47e3d,01462,Three small boxes that are not yellow on a large blue box.,DALLE_3,DALLE_3/01462.jpeg,development,0
+d01bf4fedfeef152cdf8,01462,Three small boxes that are not yellow on a large blue box.,SDXL_Turbo,SDXL_Turbo/01462.jpeg,development,0
+9eea3cb69835da6a0581,01462,Three small boxes that are not yellow on a large blue box.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01462.jpeg,development,0
+9cf100b98e739ce9a32f,01462,Three small boxes that are not yellow on a large blue box.,Midjourney_6,Midjourney_6/01462.jpeg,development,0
+9ffba0f4bab5b0389287,01462,Three small boxes that are not yellow on a large blue box.,SDXL_2_1,SDXL_2_1/01462.jpeg,development,0
+4306a50d2eb313bc49bd,01462,Three small boxes that are not yellow on a large blue box.,SDXL_Base,SDXL_Base/01462.jpeg,development,0
+626c77ff7edce7082fa5,01404,A colorful fish swimming in water with no colorful coral.,DALLE_3,DALLE_3/01404.jpeg,development,0
+dce41076f1e258940bde,01404,A colorful fish swimming in water with no colorful coral.,SDXL_Turbo,SDXL_Turbo/01404.jpeg,development,0
+4ec6fa1713c00d81fb68,01404,A colorful fish swimming in water with no colorful coral.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/01404.jpeg,development,0
+3fd6ef1500115d6158f9,01404,A colorful fish swimming in water with no colorful coral.,Midjourney_6,Midjourney_6/01404.jpeg,development,0
+2cd83f464cf3331000d2,01404,A colorful fish swimming in water with no colorful coral.,SDXL_2_1,SDXL_2_1/01404.jpeg,development,0
+a006c88bebceba8fdcae,01404,A colorful fish swimming in water with no colorful coral.,SDXL_Base,SDXL_Base/01404.jpeg,development,0
+2bd2da756bd488de5958,00876,A Bengal tiger in the shade looks stronger than another Bengal tiger not in the shade.,DALLE_3,DALLE_3/00876.jpeg,development,0
+3e7de6e942aa82d1da70,00876,A Bengal tiger in the shade looks stronger than another Bengal tiger not in the shade.,SDXL_Turbo,SDXL_Turbo/00876.jpeg,development,0
+1b1b6326853dd3b4163b,00876,A Bengal tiger in the shade looks stronger than another Bengal tiger not in the shade.,DeepFloyd_I_XL_v1,DeepFloyd_I_XL_v1/00876.jpeg,development,0
+9fe266001873eb251013,00876,A Bengal tiger in the shade looks stronger than another Bengal tiger not in the shade.,Midjourney_6,Midjourney_6/00876.jpeg,development,0
+33beb1ee9355673f58e5,00876,A Bengal tiger in the shade looks stronger than another Bengal tiger not in the shade.,SDXL_2_1,SDXL_2_1/00876.jpeg,development,0
+83dd949636ec98dbaca0,00876,A Bengal tiger in the shade looks stronger than another Bengal tiger not in the shade.,SDXL_Base,SDXL_Base/00876.jpeg,development,0

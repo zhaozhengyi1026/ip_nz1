@@ -26,3 +26,5 @@ research/artifacts/genai_canary_runtime_freeze_2026-10-04.json -text
 research/artifacts/genai_canary_runtime_freeze_v2_2026-10-04.json -text
 research/artifacts/genai_canary_runtime_freeze_v3_2026-10-04.json -text
 research/artifacts/genai_canary_manifest_2026-10-04.csv -text
+research/artifacts/genai_cost_pilot_manifest_2026-10-05.csv -text
+research/artifacts/genai_cost_pilot_runtime_freeze_2026-10-05.json -text

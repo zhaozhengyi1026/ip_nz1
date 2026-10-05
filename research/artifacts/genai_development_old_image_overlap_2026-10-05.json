@@ -1,0 +1,16 @@
+{
+  "old_images": 3000,
+  "new_images": 1932,
+  "matches": {
+    "file_sha256": [],
+    "rgb_sha256": []
+  },
+  "old_manifest_sha256": {
+    "evalmuse_replacement_development_400_manifest.csv": "353c41324790684b3656f18b4508787d5621c0d97664a347eac3e3fa1e00c26d",
+    "evalmuse_test_2600_manifest.csv": "450e7a4c27bf344237c9332ed27692f5932023e4a86f76b1f76c9690f62952be"
+  },
+  "new_manifest_sha256": "390cbc8ef7af2cbb5224baf0124f018f3ca271a1f6a3eeaa01625869b557a2dd",
+  "implementation_sha256": "3aa1bd81ea5a97fdb2322b0b3b8a27c04c874485770922cc01335c8bde9655f1",
+  "human_labels_read": false,
+  "limitation": "Exact bytes and decoded RGB only; not semantic/perceptual independence or training exposure."
+}
