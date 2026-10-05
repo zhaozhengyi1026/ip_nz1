@@ -2,7 +2,7 @@
 
 Zhengyi Zhao
 
-Draft v7 — 2026-10-05
+Draft v8 — 2026-10-05
 
 > This draft is grounded in the frozen formal-test artifacts. The 64-case
 > failure review is included only as a post-reveal exploratory analysis.
@@ -909,6 +909,35 @@ replacement and preserved the original scores. This is a negative iterative
 development result, not independent human semantic certification or an
 estimated population extraction-error rate. Detailed cases and source boundaries
 are in `extraction_semantic_policy_review_2026-10-04.md`.
+
+### 5.18 Fresh-image single-reviewer diagnostic panel
+
+A purpose-designed exploratory panel contains 12 prompts, six categories and
+two seeds from each of FLUX.2 and Ming, totaling 48 images. The bilingual
+requirement rubric, anonymous review order and two VLM scoring channels were
+fixed before human answers. The reviewer completed all 336 judgments: 310 Yes,
+21 No and five Uncertain. Image-equal-weight satisfaction bounds were
+90.41--91.80% for FLUX.2 and 93.56--95.55% for Ming. These bounds represent
+uncertain responses, not confidence intervals or general generator rankings.
+
+Using the frozen normalized-Yes threshold >=.5, Qwen3.8 differed from five of
+331 certain human judgments and Gemma4 from seven. Three certain judgments had
+both judges agreeing with each other but differing from the reviewer; six had
+judge disagreement. These condition-level differences are not the original
+>.25 image-score error definition. No low-mass, undefined-probability or
+nonbinary-output cases occurred, and no unfavorable cases were excluded.
+
+A post-human-result exploratory analysis first averaged image mismatch fractions
+within each prompt and resampled the 12 paired prompts, rather than treating
+336 conditions as independent. Qwen minus Gemma mismatch was -0.48 percentage
+points (2,000 resamples, seed 6910; 95% interval [-2.68, 1.25]). Only two prompts
+had nonzero differences in the pooled comparison. The interval crosses zero;
+it does not establish superiority or equivalence. Uncertain human responses
+remain outside the certain-answer comparison, and the interval does not model
+reviewer uncertainty or adjust for multiple exploratory comparisons. The
+single-reviewer, authored small panel supports diagnostic examples, not
+population error prevalence, selector effectiveness or independent GenAI
+transfer confirmation. No new calibration or model training was performed.
 
 ## 6. Discussion
 

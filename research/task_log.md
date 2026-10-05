@@ -1,5 +1,12 @@
 # 项目任务记录
 
+## 2026-10-05 17:43 — 真实人工面板12prompt配对与论文v8
+
+- 上轮1f2cdaa真实接收/分析为进展。本轮新增analyze_fresh_prompt_pairs.py，12prompt图等权明确答案差异固定两judge/seed阈值，2000次seed6910成对prompt重采样；分析明确人工结果已见后的探索性，不制造预注册或独立人类真值。
+- 实跑paired.json：全Qwen1.5162%/Gemma1.9924%，差−.4762pp区间[-2.6786,+1.25]，只有2prompt非零；FLUX差−2.3065pp[-6.3988,0]、Ming+1.3542pp[0,+3.3333]，全/子组全部报告，未调多重比较，不宣称排名。输出私有，与uncertain未知界不同。两合成测试通过（相同judge零区间，缺可比图拒绝）。
+- 论文v8新增5.18，报告336真实回答/331明确对照、共同差异与图级定义区别、配对区间与单人/人工设计局限。23引用覆盖通过。新Temp/runs/20261005/manuscript-v8-1741阅读渲染25页/5图/31MathML、layout越界/缺标题/孤立标题0，第21页新节目视检查；source SHA21bfffe62e40c9263f4c6af61eb91de52096c9f9e5676d4f3a6bf303a41cff6a，PDF SHAa4d82ac8079a1ad719c1ba55793a6c89042dbd83227b423ec7185ac852482ba0。
+- 更新真实结果和当前入口，旧缺人工/blocked历史被最新事实取代；不读GenAI保留参考、不启动GPU、不声明全项目完成。下一步核查案例差异来源/交付范围，保留人工误判可能与抽样局限。
+
 ## 2026-10-05 17:38 — 接收真实48图盲审并完成首轮分析
 
 - 用户明确提供Temp/fresh-t2i-blind-assets-20261004/fresh_t2i_annotations.csv，51043字节/SHA344edcdebdd1d7f8bf56c1906958d9ee5575d1401940d29d5e59ac92011eaa88。复制至私有incoming/fresh48-20261005-1737，原/副本hash一致，无改答案。人工输入阻塞解除；此前blocked记录仅历史，目标未声明完成。
