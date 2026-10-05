@@ -23,6 +23,15 @@ now has an independently checked positive primary contrast against an extra
 holistic judge. It does not replace the original results or establish full
 production-cost superiority; fresh question-generation cost remains separate.
 
+The later [GenAI development pilot](research/genai_development_pilot_results_2026-10-05.md)
+measures all five stages on the same 384 inputs. It finds unfavorable from-zero
+atomic cost and no combination advantage; reserve ratings remain unparsed.
+The [original-selector diagnostic](research/genai_selector_definition_diagnostic_2026-10-05.md)
+is post-result development evidence, not confirmation. See the
+[GenAI CPU reproduction boundary and commands](research/genai_cpu_reproduction_2026-10-05.md).
+The earlier cached contrast does not establish an increment over the strongest
+atomic component on both primary metrics.
+
 ## Repository layout
 
 Local navigation and file-creation rules:

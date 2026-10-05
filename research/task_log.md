@@ -1,5 +1,13 @@
 # 项目任务记录
 
+## 2026-10-05 16:32 — GenAI完整CPU分析链实际重放
+
+- 上轮108f7eb完成新诊断必要测试属于进展。本轮发现README尚无GenAI五阶段/负面结果/CPU依赖边界；读三脚本真实CLI及输入hash门禁后，先实际运行再写复现文档。
+- 新目录Temp/runs/20261005/genai-cpu-reproduction-1634（唯一run ID，不覆盖旧输出）顺序运行summarize_genai_cost_pilot、build_genai_pilot_signals、evaluate_genai_development_pilot，三步exit0。成本和信号不读人工参考；统计只读既有私有开发标签，不读保留评分。
+- 新成本JSON、开发结果JSON、signals.csv、selections.json、receipt.json五份逐字节与原输出一致；成本SHA417267ca…、结果SHA837ce412…、信号e9da0bcf…，完整hash见genai_cpu_reproduction_2026-10-05.md。此为确定性CPU重放，不是GPU复跑/独立统计实现或语义认证。
+- README加入新增开发负面证据/强组件局限和复现入口。新文档区分公开聚合检查与需要完整回收目录/私有开发参考的重放，给实际CLI和失败即停规则，禁止以合成数据或保留标签绕过输入门禁。无需联网/GPU、新环境或C盘文件。
+- 下一步继续对原计划交付项做范围审计，真实48图人工面板尚缺；不把当前CPU重放说成全项目完成。
+
 ## 2026-10-05 16:31 — 新selector诊断针对性回归
 
 - 上轮a701333纠正最新入口并交接人工工作属于进展。本轮仅检查新增诊断实现，读原select_for_audit的百分位/失败比例/固定seed/ceil预算逻辑；未改原冻结代码或实验结果。
