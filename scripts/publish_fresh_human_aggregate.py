@@ -6,7 +6,6 @@ from pathlib import Path
 
 
 def aggregate(summary, paired):
-    digest=hashlib.sha256(json.dumps(summary).encode()).hexdigest()
     if not summary['complete_export'] or summary['clusters']!=12:
         raise ValueError('complete fixed panel required')
     if paired['status']!='post_result_single_reviewer_exploratory':
@@ -27,10 +26,23 @@ def aggregate(summary, paired):
         counts=lambda ids:{key:sum(rows[i][key] for i in ids) for key in keys}
         judges[name]=dict(overall=counts(rows),categories={category:counts([r['image_id'] for r in images if r['category']==category])
                             for category in summary['categories']},source_sha256=result['source_sha256'])
+    pair_fields=('status','replicates','seed','uncertain_answers_excluded_from_certain_comparison_not_imputed',
+                 'fixed_predictions_not_reselected','multiple_testing_adjusted','population_model_ranking_claimed',
+                 'input_sha256','source_sha256')
+    cell_fields=('qwen_prompt_equal_mismatch','gemma_prompt_equal_mismatch','difference_qwen_minus_gemma',
+                 'ci95_low','ci95_high','prompts_with_difference','clusters')
+    public_pair={key:paired[key] for key in pair_fields}
+    public_pair['results']={scope:{key:paired['results'][scope][key] for key in cell_fields}
+                            for scope in ('all','flux2','ming')}
+    hash_fields=('annotations','image_csv','mapping','rubric','panel')
+    input_hashes={key:summary['input_sha256'][key] for key in hash_fields}
+    for value in input_hashes.values():
+        if not isinstance(value,str) or len(value)!=64 or any(c not in '0123456789abcdef' for c in value):
+            raise ValueError('input provenance must be a SHA256, not private content')
     return dict(status='single_reviewer_exploratory_public_aggregate',images=48,prompt_clusters=12,
                 answers=answers,human_by_generator={k:keep(v) for k,v in summary['models'].items()},
                 human_by_prompt_category={k:{c:keep(v) for c,v in groups.items()} for k,groups in summary['categories'].items()},
-                judges=judges,paired=paired,input_sha256=summary['input_sha256'],
+                judges=judges,paired=public_pair,input_sha256=input_hashes,
                 no_reviewer_ids_or_image_annotations=True,category_is_prompt_category_not_error_taxonomy=True,
                 bounds_are_confidence_intervals=False,population_model_ranking_claimed=False)
 

@@ -1,5 +1,7 @@
 # 新48图单人盲审：首次真实结果
 
+18:46导出加固：最新公开文件为[aggregate v2](artifacts/fresh_human_panel_aggregate_v2_2026-10-05.json)，配对对象及input-hash也改为固定字段清单。恶意附加身份/备注字段不被导出，非SHA私有字符串拒绝，两个测试通过。与v1逐键比较除publisher源码hash外全部一致；v1保留历史，无结果变化或原始数据改动。
+
 18:44公开证据补充：[结构化聚合文件](artifacts/fresh_human_panel_aggregate_2026-10-05.json)包含总体/两生成器/全部六prompt类别和固定配对区间、输入及来源hash。已递归检查不含reviewer_id、image_id、备注、逐条答案、逐图生成种子或source_file，唯一seed字段为公开bootstrap参数6910，计数与真实私有结果一致。它不能替代需要私有输入的完整重放；原答案、映射和私有分析仍不发布。
 
 用户明确交回新面板CSV，2026-10-05 17:37分析。原文件51043字节，SHA256 `344edcdebdd1d7f8bf56c1906958d9ee5575d1401940d29d5e59ac92011eaa88`；只读副本存data/human_reviews/incoming/fresh48-20261005-1737。原始答案、身份与逐图关联均未加入Git。
