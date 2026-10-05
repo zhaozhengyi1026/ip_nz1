@@ -1,5 +1,14 @@
 # 项目任务记录
 
+## 2026-10-05 18:44 — 新人工面板公开聚合证据
+
+- 上轮2f986e0完成不确定性实际敏感性为进展。中断发生前无新执行工具；本轮git状态核仅用户PDF删除，没有不完整实验或需重启的本轮进程。
+- 新增publish_fresh_human_aggregate.py，从既有私有summary/paired构建公开计数、两generator图等权未知界、全部六prompt类别、两judge差异和固定12prompt配对结果，核paired输入hash精确对应；拒覆盖。实际输出research/artifacts/fresh_human_panel_aggregate_2026-10-05.json，不再只有文字报告和私有证据。
+- 独立递归核公开JSON无reviewer_id/image_id/notes/逐条answer/seed/source_file，计数310/21/5/0与judge5/7及12簇一致，原incomingCSV仍Git忽略。公开的6910分析参数键为paired.bootstrap seed，隐私检查将其判为seed，需区分公开重采样参数和逐图生成seed；不更改真实结果。
+- 更新报告公开入口；原始人工回答、身份/映射/逐图summary保持私有。无新GPU、标签修改或保留参考读取。下一步对公开导出边界修正检查并交付，目标不因公开JSON存在宣布全部完成。
+
+- 随即按准确边界重跑递归检查：seed只允许paired对象中的bootstrap6910，禁止任何逐图字段；检查与真实计数全部通过。报告改为“无逐图生成seed”以免误称连公开分析参数也不存在。
+
 ## 2026-10-05 17:49 — 五不确定条目的全部情景敏感性
 
 - 上轮58e10e2当前版完整交付测试为进展。本轮针对真实人工uncertain做实质敏感性，独立只读CSV/原映射/两冻结scores，确认5条均两judge预测Yes；内存枚举32种二元假设，不改真实答案、不把假设导入标签。
