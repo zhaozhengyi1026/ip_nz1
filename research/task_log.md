@@ -1,5 +1,11 @@
 # 项目任务记录
 
+## 2026-10-05 18:51 — 外部偏差与人工不确定性入稿v9
+
+- 上轮2a8c29c真实外部偏差诊断为进展。本轮manuscript_v0更新v9，5.15加入100低估/5高估、Q/参考均值、biasCI/MAE、全/available Spearman和因果不可识别；5.18补32hypothetical完成方式/两judge未知差异界及同预测差值恒定。所有原Q/alpha/人工答案未变。
+- 原11GenAI关联和23引用覆盖检查通过。新Temp/runs/20261005/manuscript-v9-1851渲染25页/5图/31MathML，layout越界/缺标题/孤立标题0；查看19—22页的新段落/跨页衔接，不把阅读预览称投稿认证。source SHAac038c8ace24581e5e91d6562410a8ee7bffd42c052c086b52f7e098f0eb46e6，PDF SHA4f43d7f67caa3f10fdd8d5da45f4051200bf37e9ae36b601b07a3c07a4a3bff8。
+- 更新最新入口，保留旧v8/缺人工历史观察；真实原始审查/逐图map不发布，无GPU或保留标签读取。下一步持续以实际交付缺口推进，避免把事后校准偏差说成已证明机制或独立迁移确认。
+
 ## 2026-10-05 18:49 — 外部固定评分偏差诊断
 
 - 上轮df54ace加固公开导出为进展。本轮回到科研解释，实际只读384固定signals/1932已规范化开发参考：独立初步loop发现105大误差100低估/5高估；新增diagnose_genai_score_transport.py核两个输入冻结SHA，报告六generator及all偏差、64簇2000seed6910区间和信号相关，无重拟合/选样改变。

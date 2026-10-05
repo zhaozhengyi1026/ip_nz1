@@ -2,7 +2,7 @@
 
 Zhengyi Zhao
 
-Draft v8 — 2026-10-05
+Draft v9 — 2026-10-05
 
 > This draft is grounded in the frozen formal-test artifacts. The 64-case
 > failure review is included only as a post-reveal exploratory analysis.
@@ -866,6 +866,20 @@ this pipeline or reveal reserve ratings. Calibration transport, reference
 constructs, omitted requirements and unknown training exposure remain possible
 explanations, not isolated causes.
 
+A post-result score-transport diagnostic found that 100 of the 105 large
+reference-relative errors were under-scores and five were over-scores.
+Mean Q was .4923 versus .6118 for the reference, giving signed bias -.1195
+(64-prompt bootstrap interval [-.1519, -.0886]) and MAE .1735. All six
+generators had negative mean bias. Spearman point correlations with absolute
+error were .0566 for disagreement, .0073 for the full fallback-treated atomic
+signal, and .0781 for the extra-judge signal; restricting to available atomic
+scores gave -.0740 for atomic discrepancy. These observations do not isolate
+calibration transport from reference constructs, prompt content or extraction
+failures, and correlation over the entire pool is not a test of top-budget
+effectiveness. We retain the original Q and selections rather than refit the
+target to improve these outcomes. Aggregate diagnostics are in
+`genai_score_transport_diagnostic_2026-10-05.json`.
+
 ### 5.16 Whole-pool uniform-random supplement
 
 The original random baseline fixes the missingness stratum, whereas the plan
@@ -938,6 +952,15 @@ reviewer uncertainty or adjust for multiple exploratory comparisons. The
 single-reviewer, authored small panel supports diagnostic examples, not
 population error prevalence, selector effectiveness or independent GenAI
 transfer confirmation. No new calibration or model training was performed.
+
+Both judges predicted Yes on all five uncertain human responses. Enumerating
+all 32 hypothetical binary completions without changing the recorded answers
+gave image-equal-weight mismatch ranges of 1.52--3.20% for Qwen and 1.99--3.68%
+for Gemma. Their difference remained -.48 percentage points because each
+completion added the same mismatch to both judges. This sensitivity does not
+remove sampling uncertainty or certify that ambiguous requirements have a
+definite binary truth. Public aggregate evidence is retained separately from
+private reviewer identities and image-level answers.
 
 ## 6. Discussion
 
