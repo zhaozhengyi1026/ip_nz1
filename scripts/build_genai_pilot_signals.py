@@ -7,7 +7,7 @@ from pathlib import Path
 from build_raw_automatic_features import build_rows
 from apply_frozen_calibration import apply_models
 from calibrate_automatic_features import predict
-from run_genai_cost_pilot import commands, sha
+from run_genai_cost_pilot import FREEZE, commands, sha
 
 CALIBRATION = Path('research/artifacts/evalmuse_replacement_400_calibration_receipt.json')
 EXTRA_FREEZE = Path('research/artifacts/expanded_vlm_stage_freeze_2026-10-03.json')
@@ -28,6 +28,7 @@ def main():
     measurement = json.loads(args.measurement.read_text())
     if (measurement['status'] != 'same_input_development_cost_measurements_validated'
             or measurement['source_sha256'] != sha('scripts/summarize_genai_cost_pilot.py')
+            or measurement['runtime_freeze_sha256'] != sha(FREEZE)
             or measurement['human_rating_values_read'] is not False):
         raise ValueError('matching actual measurement gate required')
     paths = {str(path.relative_to(args.run)): path for path in args.run.rglob('*') if path.is_file()}
@@ -42,6 +43,10 @@ def main():
         raise ValueError('extra calibration changed')
     command = commands(measurement['smoke'])[0]
     manifest = Path(command[command.index('--manifest') + 1])
+    freeze = json.loads(FREEZE.read_text(encoding='utf-8'))
+    expected_manifest = freeze['smoke_manifest_sha256'] if measurement['smoke'] else freeze['manifest_sha256']
+    if sha(manifest) != expected_manifest:
+        raise ValueError('frozen manifest changed after measurement validation')
     with manifest.open(encoding='utf-8', newline='') as handle:
         rows = list(csv.DictReader(handle))
     load = lambda name: json.loads((args.run / name).read_text(encoding='utf-8'))
@@ -71,6 +76,7 @@ def main():
     with (args.output / 'selections.json').open('x') as handle:
         json.dump(selections, handle, indent=2)
     receipt = dict(rows=len(signals), human_labels_read=False, Q_refitted=False,
+                   runtime_freeze_sha256=sha(FREEZE), manifest_sha256=sha(manifest),
                    compute_cost_matched=False, scope='development full signals at fixed human budgets',
                    atomic_available_rows=sum(row['atomic_available'] for row in signals),
                    atomic_incomplete_coverage_rows=sum(row['atomic_available'] and row['atomic_coverage_pass']=='false' for row in signals),
