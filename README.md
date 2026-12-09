@@ -1,4 +1,34 @@
-# Human-on-demand defense for T2I benchmark drift
+# Human Alignment and Budgeted Auditing in Text-to-Image Evaluation
+
+This project reproduces part of GenEval2 and studies how to use human review to
+find errors in automatic evaluators and estimate a generator's human pass rate.
+
+- **Read the paper:** [PDF](research/manuscript_geneval2_audit_2026-11-08.pdf) · [source](research/manuscript_geneval2_audit_2026-11-08.md)
+- **Verify tables and rebuild figures:** [public reproduction guide](docs/geneval2_public_reproduction.md)
+- **Inspect the results:** [frozen aggregates](research/artifacts/) · [paper figures](research/figures/)
+
+The independently evaluated GenEval2 pool contains 128 images. With the newer
+judge, Soft-TIFA GM attained 0.982 AUROC versus 0.952 for holistic VQAScore.
+Both judges still shared misclassifications. In the primary 13-review comparison,
+the raw holistic–atomic gap found 11 of 21 disagreements versus 7 for
+inter-judge disagreement; uncertainty and a stronger directional control limit
+the claim. With seven reviews per generator, targeted-plus-random correction
+raised the mean estimation error relative to uniform residual correction.
+
+The public package supports aggregate and figure reproduction. The GenEval2
+study is a partial independent reproduction on a selected pool with one human
+reviewer. It does not establish a temporal drift effect. Raw reviews, identity
+maps, generated image pools, model weights, and full logits are kept outside Git.
+
+| Directory | Contents |
+|---|---|
+| `research/` | Paper, protocols, frozen evidence and figures |
+| `scripts/` | Scoring, analysis, verification and plotting tools |
+| `superpod/` | Cluster job templates and runtime requirements |
+| `tests/` | Existing research pipeline tests |
+
+
+## Earlier EvalMuse work
 
 This repository contains the research plan, dataset-audit pipeline, frozen
 experiment manifests, tests, and SuperPOD launch files for studying whether a

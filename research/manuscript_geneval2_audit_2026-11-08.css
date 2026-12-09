@@ -1,0 +1,30 @@
+@page { size: A4; margin: 16mm 17mm 17mm; }
+* { box-sizing: border-box; }
+html { color: #17202a; }
+body { margin: 0 auto; max-width: 790px; font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.42; }
+#title-block-header { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #213f57; }
+.title { font-size: 25pt; line-height: 1.13; color: #193c53; margin: 0 0 9px; font-weight: bold; }
+.subtitle { font-size: 13pt; line-height: 1.3; margin: 7px 0 14px; color: #40556a; }
+.author { font-size: 12pt; margin: 8px 0 3px; }
+.date { font-size: 9pt; color: #52616c; margin: 3px 0; font-family: Arial, sans-serif; }
+h2 { font-size: 15pt; color: #193c53; margin: 20px 0 9px; border-bottom: .5px solid #bfccd6; padding-bottom: 4px; }
+h3 { font-size: 11.8pt; margin: 15px 0 6px; color: #213f57; }
+h1,h2,h3 { break-after: avoid; }
+p { margin: 0 0 9px; orphans: 3; widows: 3; }
+a { color: #245778; text-decoration: none; overflow-wrap: anywhere; }
+code { font-family: Consolas, monospace; font-size: 8.2pt; overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 8.7pt; line-height: 1.3; margin: 10px 0 15px; break-inside: avoid; }
+p:has(+ table) { break-after: avoid; }
+thead { border-top: 1.3px solid #35536a; border-bottom: .7px solid #8395a3; }
+tbody { border-bottom: 1px solid #8395a3; }
+th,td { padding: 5px 6px; vertical-align: top; }
+th { font-weight: 600; color: #203d51; }
+tbody tr:nth-child(even) { background: #f1f5f7; }
+figure { margin: 16px 0; break-inside: avoid; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { font-family: Arial, sans-serif; font-size: 8.5pt; line-height: 1.35; color: #3d4f5c; margin-top: 7px; }
+math { font-size: 1em; }
+math[display='block'] { margin: 13px 0; break-inside: avoid; }
+#references + ol { font-size: 9.3pt; line-height: 1.27; padding-left: 21px; }
+#references + ol p { margin-bottom: 6px; }
+@media print { body { max-width: none; } h2[id^='appendix'] { break-before: page; } }

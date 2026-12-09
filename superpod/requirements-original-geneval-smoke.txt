@@ -1,0 +1,24 @@
+# Compatibility probe only, not the original 2023 runtime or a formal lockfile.
+torch==2.0.1+cu118
+torchvision==0.15.2+cu118
+numpy==1.24.4
+pillow==9.4.0
+scipy==1.10.1
+pandas==1.5.3
+matplotlib==3.7.1
+scikit-learn==1.2.2
+pycocotools==2.0.7
+opencv-python==4.7.0.72
+addict==2.4.0
+yapf==0.33.0
+pyyaml==6.0.1
+terminaltables==3.1.10
+mmdet==2.28.2
+open-clip-torch==2.20.0
+clip-benchmark==1.6.2
+timm==0.9.2
+transformers==4.36.1
+huggingface-hub==0.19.4
+tqdm==4.65.0
+protobuf==3.20.3
+https://download.openmmlab.com/mmcv/dist/cu118/torch2.0.0/mmcv_full-1.7.2-cp310-cp310-manylinux1_x86_64.whl

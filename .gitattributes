@@ -28,3 +28,15 @@ research/artifacts/genai_canary_runtime_freeze_v3_2026-10-04.json -text
 research/artifacts/genai_canary_manifest_2026-10-04.csv -text
 research/artifacts/genai_cost_pilot_manifest_2026-10-05.csv -text
 research/artifacts/genai_cost_pilot_runtime_freeze_2026-10-05.json -text
+
+# Exact bytes of the public GenEval / GenEval2 aggregate evidence.
+research/artifacts/evaluation_validity_panels_2026-11-07.json -text whitespace=cr-at-eol
+research/artifacts/geneval2_budget_audit_2026-11-08.json -text whitespace=cr-at-eol
+research/artifacts/geneval2_gap_mechanism_2026-11-08.json -text whitespace=cr-at-eol
+research/artifacts/geneval2_same_image_judge_shift_2026-11-07.json -text whitespace=cr-at-eol
+research/artifacts/geneval_budget_feasibility_2026-11-08.json -text whitespace=cr-at-eol
+research/artifacts/geneval_score_correction_2026-11-08.json -text whitespace=cr-at-eol
+research/artifacts/original_geneval_96_results_2026-11-08.json -text whitespace=cr-at-eol
+
+# Matplotlib exports SVG path segments with trailing spaces.
+research/figures/*.svg whitespace=-blank-at-eol

@@ -1,0 +1,221 @@
+{
+  "scope": "verified_aggregate_exploratory_evidence_panels_no_private_labels",
+  "panels": {
+    "old_geneval": [
+      {
+        "source": "SDv2",
+        "images": 6,
+        "auto_rate": 0.5,
+        "human_rate": 0.8333333333333334
+      },
+      {
+        "source": "IF-XL",
+        "images": 6,
+        "auto_rate": 0.5,
+        "human_rate": 0.5
+      },
+      {
+        "source": "SDXL",
+        "images": 6,
+        "auto_rate": 0.5,
+        "human_rate": 0.6666666666666666
+      },
+      {
+        "source": "Qwen",
+        "images": 6,
+        "auto_rate": 0.6666666666666666,
+        "human_rate": 1.0
+      }
+    ],
+    "complexity": [
+      {
+        "atomicity": 3,
+        "images": 16,
+        "human_yes": 5,
+        "pooled_rate": 0.3125,
+        "Qwen": 0.5,
+        "SDXL": 0.125
+      },
+      {
+        "atomicity": 4,
+        "images": 16,
+        "human_yes": 7,
+        "pooled_rate": 0.4375,
+        "Qwen": 0.75,
+        "SDXL": 0.125
+      },
+      {
+        "atomicity": 5,
+        "images": 16,
+        "human_yes": 3,
+        "pooled_rate": 0.1875,
+        "Qwen": 0.375,
+        "SDXL": 0.0
+      },
+      {
+        "atomicity": 6,
+        "images": 16,
+        "human_yes": 2,
+        "pooled_rate": 0.125,
+        "Qwen": 0.25,
+        "SDXL": 0.0
+      },
+      {
+        "atomicity": 7,
+        "images": 16,
+        "human_yes": 1,
+        "pooled_rate": 0.0625,
+        "Qwen": 0.125,
+        "SDXL": 0.0
+      },
+      {
+        "atomicity": 8,
+        "images": 16,
+        "human_yes": 3,
+        "pooled_rate": 0.1875,
+        "Qwen": 0.375,
+        "SDXL": 0.0
+      },
+      {
+        "atomicity": 9,
+        "images": 16,
+        "human_yes": 2,
+        "pooled_rate": 0.125,
+        "Qwen": 0.25,
+        "SDXL": 0.0
+      },
+      {
+        "atomicity": 10,
+        "images": 16,
+        "human_yes": 1,
+        "pooled_rate": 0.0625,
+        "Qwen": 0.125,
+        "SDXL": 0.0
+      }
+    ],
+    "cohorts": [
+      {
+        "name": "Official pilot",
+        "images": 128,
+        "positives": 24,
+        "negatives": 104,
+        "auroc": {
+          "vqascore": 0.952323717948718,
+          "tifa": 0.9685496794871795,
+          "soft_tifa_am": 0.9723557692307693,
+          "soft_tifa_gm": 0.9819711538461539
+        },
+        "gm_differences": {
+          "soft_tifa_gm_minus_vqascore": 0.029647435897435903,
+          "soft_tifa_gm_minus_tifa": 0.013421474358974339,
+          "soft_tifa_gm_minus_soft_tifa_am": 0.009615384615384581
+        },
+        "intervals": {
+          "soft_tifa_gm_minus_vqascore": [
+            0.003700118676754141,
+            0.06690648611446007
+          ],
+          "soft_tifa_gm_minus_tifa": [
+            -0.004005367199000423,
+            0.03763164319781971
+          ],
+          "soft_tifa_gm_minus_soft_tifa_am": [
+            -0.005134145490020772,
+            0.02981366459627322
+          ]
+        },
+        "resampling_unit": "prompt_cluster_all_generators_together",
+        "conditions": 940,
+        "hard_disagreements": 85,
+        "hard_disagreement_rate": 0.09042553191489362
+      },
+      {
+        "name": "Challenge development",
+        "images": 28,
+        "positives": 12,
+        "negatives": 16,
+        "auroc": {
+          "vqascore": 0.9895833333333334,
+          "tifa": 0.96875,
+          "soft_tifa_am": 0.9791666666666666,
+          "soft_tifa_gm": 0.9635416666666666
+        },
+        "gm_differences": {
+          "soft_tifa_gm_minus_vqascore": -0.02604166666666674,
+          "soft_tifa_gm_minus_tifa": -0.00520833333333337,
+          "soft_tifa_gm_minus_soft_tifa_am": -0.015625
+        },
+        "intervals": {
+          "soft_tifa_gm_minus_vqascore": [
+            -0.07695312499999994,
+            0.0
+          ],
+          "soft_tifa_gm_minus_tifa": [
+            -0.02564102564102566,
+            0.02410032194696039
+          ],
+          "soft_tifa_gm_minus_soft_tifa_am": [
+            -0.04591836734693877,
+            0.0
+          ]
+        },
+        "resampling_unit": "pair_cluster_A_B_and_all_generators_together",
+        "conditions": 176,
+        "hard_disagreements": 17,
+        "hard_disagreement_rate": 0.09659090909090909
+      },
+      {
+        "name": "Reserved objects",
+        "images": 28,
+        "positives": 10,
+        "negatives": 18,
+        "auroc": {
+          "vqascore": 1.0,
+          "tifa": 0.9944444444444445,
+          "soft_tifa_am": 1.0,
+          "soft_tifa_gm": 1.0
+        },
+        "gm_differences": {
+          "soft_tifa_gm_minus_vqascore": 0.0,
+          "soft_tifa_gm_minus_tifa": 0.005555555555555536,
+          "soft_tifa_gm_minus_soft_tifa_am": 0.0
+        },
+        "intervals": {
+          "soft_tifa_gm_minus_vqascore": [
+            0.0,
+            0.0
+          ],
+          "soft_tifa_gm_minus_tifa": [
+            0.0,
+            0.023391812865497075
+          ],
+          "soft_tifa_gm_minus_soft_tifa_am": [
+            0.0,
+            0.0
+          ]
+        },
+        "resampling_unit": "pair_cluster_A_B_and_all_generators_together",
+        "conditions": 176,
+        "hard_disagreements": 30,
+        "hard_disagreement_rate": 0.17045454545454544
+      }
+    ]
+  },
+  "source_sha256": {
+    "summary": "1f1c071d98111ce72bdad85a95a5c73ef0d2837a38656d9d1626168abaaaecce",
+    "pilot": "4b61f4de9d608171c43b8b74a415a62e88637cdb7d1e72584010c7ac27c488bb",
+    "development": "daefd0f450cc428784844337868f21d3c2cde61a15013eaed98b9a2fba91e549",
+    "reserved": "ae333e0b234b5830616a217552296416ab103e494a773442db24148859369a63",
+    "bridge": "35b36487d31e48e4eb149d3c1201647d820e130cb34c1f4bd79fa4543d2feec1"
+  },
+  "builder_sha256": "66d6919072190f081dc2708679b86561172ea65a84c7ccfd7f4ac4e39ce6e7d9",
+  "matplotlib_version": "3.10.0",
+  "limitations": [
+    "one_reviewer",
+    "cohorts_not_pooled",
+    "different_reference_constructs",
+    "no_causal_time_or_complexity_claim",
+    "not_probability_calibration",
+    "conditions_not_independent"
+  ]
+}

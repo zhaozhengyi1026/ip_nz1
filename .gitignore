@@ -37,3 +37,22 @@ research/artifacts/*hidden_labels*.html
 
 # Large intermediate slide reconstruction workspace
 human_on_demand_defense/
+
+# Private review exports and local authoring materials
+/geneval1-*-annotations.csv
+/geneval1-*-annotations.json
+/geneval2-*-annotations.csv
+/geneval2-*-annotations.json
+**/annotations*.csv
+**/annotations*.json
+**/private-*.csv
+**/private-*.json
+**/PRIVATE_identity_map.csv
+/docs/meetings/
+/report/
+/research/*.pptx
+/research/*speaker_script*.md
+/research/*speaker_notes*.md
+/ppt_plan.txt
+/*.pdf
+/*.docx
