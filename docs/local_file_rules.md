@@ -7,7 +7,6 @@
 | 根目录 | README、plan、AGENTS、依赖及Git配置 | 是 |
 | `docs/` | 本地使用说明、文件规则和导航 | 是 |
 | `scripts/`、`tests/` | 正式代码、自动测试 | 是 |
-| `scripts/legacy/slides/` | 旧PPT修补工具；不属于实验流程 | 是 |
 | `superpod/` | SSH/集群运行说明和Slurm作业 | 是 |
 | `research/` | 研究方案、协议、分析报告、论文和任务日志 | 是 |
 | `research/artifacts/` | 可公开、经过核验的冻结记录/汇总；已有私有文件除外 | 仅公开文件 |
@@ -16,7 +15,6 @@
 | `data/human_reviews/incoming/` | 用户交回的原始审查CSV，不改内容 | 否 |
 | `external/` | 第三方项目源码 | 否 |
 | `.tools/` | rsync等本地工具，保持可执行路径稳定 | 否 |
-| `human_on_demand_defense_codexppt_final/` | 现有提案PPT和讲稿 | 是 |
 | `human_on_demand_defense/` | 旧幻灯片制作工作区，历史保留 | 否 |
 | `Temp/` | 临时输出、缓存、环境、测试和历史实验回收件 | 否 |
 

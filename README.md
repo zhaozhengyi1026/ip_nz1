@@ -97,7 +97,6 @@ repository's `Temp/` on D:, never the C: system temporary directory.
 - `scripts/`: deterministic dataset audit and sampling pipeline.
 - `tests/`: unit and CLI integration tests.
 - `superpod/`: HKUST SuperPOD preflight and Slurm files.
-- `human_on_demand_defense_codexppt_final/`: proposal deck, PDF, and speech.
 
 Raw EvalMuse images, external repositories, model weights, credentials, Slurm
 outputs, and label files used to preserve blinded evaluation are intentionally

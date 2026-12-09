@@ -22,8 +22,6 @@
 | 公开实验证据 | research/artifacts/；从对应报告链接和SHA追溯，不按名称猜“最终版” |
 | 论文正式图片 | research/figures/ |
 | 正式代码、测试、集群作业 | scripts/、tests/、superpod/ |
-| 提案PPT及讲稿 | human_on_demand_defense_codexppt_final/ |
-| 历史PPT修补脚本 | scripts/legacy/slides/；没有执行这些脚本 |
 
 ## 私有输入与历史临时文件
 

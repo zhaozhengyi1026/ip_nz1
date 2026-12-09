@@ -56,3 +56,14 @@ human_on_demand_defense/
 /ppt_plan.txt
 /*.pdf
 /*.docx
+
+# Local-only presentations and course reference material
+*.ppt
+*.pptx
+*.pptm
+*.pps
+*.ppsx
+*.odp
+/human_on_demand_defense_codexppt_final/
+/scripts/legacy/slides/
+/docs/local_references/
